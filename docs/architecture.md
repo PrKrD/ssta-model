@@ -53,6 +53,15 @@ modules never import FastAPI or the adapter. Only gamma is adjustable.
 - [experiments](../experiments/) provides thin runners/export commands using the
   tracked [configurations](../configs/).
 
+The isolated [regional advection comparison](advection_scheme_comparison.md)
+uses array-only `physics/advection.py` for shared spherical transports, donor-cell
+explicit/implicit updates and MUSCL–MC/RK2. Its analysis driver reuses the existing
+forcing and diffusion kernels on a fixed two-year regional experiment, with
+explicit baseline inflow and shared artificial diffusion boundaries. The
+production runner does not import or enable this experimental advection path;
+no exchange/obduction is applied. Its benchmarks and generated results remain
+separate from runtime inputs and historical exports.
+
 Physics/forcing must not import the orchestrator, and the package must not import
 experiments or frontend code. Parameter estimation/preparation is distinct from
 applying fixed parameters. H is unchanged de Boyer Montégut (2023) maximum monthly

@@ -1,0 +1,22 @@
+# Offline regional experiment only; not a production solver configuration.
+[inputs]
+baseline_config = "configs/historical_surface_flux_bilinear_h.toml"
+circulation = "data/processed/mean_circulation_era5_1979_2025.nc"
+
+[experiment]
+start_month = "1979-01"
+end_month = "1980-12"
+requested_north = -50.0
+requested_south = -55.0
+requested_west = 170.0
+requested_east = 190.0
+halo_cells = 2
+assessment_buffer_cells = 3
+
+[numerics]
+explicit_inward_cfl = 0.8
+muscl_absolute_face_cfl = 0.25
+implicit_short_step_days = 1.0
+principal_split = "surface_diffusion_then_advection"
+diffusion_boundary = "zero normal diffusive flux on regional edges for all cases"
+advection_boundary = "baseline monthly trajectory, linear time/space interpolation, prescribed inflow, interior donor outflow"
