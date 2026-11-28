@@ -121,7 +121,9 @@ def subduction(geostrophic, pumping):
     return np.where(np.isfinite(geo) & np.isfinite(w), geo - w, np.nan)
 
 
-def finite_volume_subduction(depth, east, north, latitude, longitude, ocean):
+def finite_volume_subduction(
+    depth, east, north, latitude, longitude, ocean, *, return_faces=False
+):
     """Conservative spherical -div(Hv), with unsupported ocean faces missing.
 
     Adapted from globetest app/subduction.py's shared-face construction. Coast
@@ -129,6 +131,8 @@ def finite_volume_subduction(depth, east, north, latitude, longitude, ocean):
     missing ocean neighbours and open latitude edges invalidate adjacent rates.
     No unavailable velocity is filled. Budget closes over the supported subset,
     including its known outward face fluxes; this is not a full-ocean budget.
+    With return_faces=True, append the actual east/north oriented face fluxes
+    (m³/s) for independent connected-region budgets; default results are unchanged.
     """
     h, u, v = (np.asarray(a, dtype=float) for a in (depth, east, north))
     phi, lam = _grid(latitude, longitude, h.shape)
@@ -188,7 +192,7 @@ def finite_volume_subduction(depth, east, north, latitude, longitude, ocean):
         )
     )
     integral = float(np.sum(rate[supported] * area[supported]))
-    return (
+    result = (
         rate,
         area,
         {
@@ -200,6 +204,9 @@ def finite_volume_subduction(depth, east, north, latitude, longitude, ocean):
             "closure_residual_m3_s": integral + boundary,
         },
     )
+    if return_faces:
+        return (*result, (east_face, north_face))
+    return result
 
 
 def strict_periodic_interpolation(field, latitude, longitude, target_lat, target_lon):

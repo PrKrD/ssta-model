@@ -38,6 +38,10 @@ modules never import FastAPI or the adapter. Only gamma is adjustable.
   `era5_h_candidate.py` reuses its source/interpolation kernels with the ERA5
   target mask and restricted polar retention; [candidate validation](h_era5_candidate.md)
   stays separate from runtime input/domain selection.
+  `mean_circulation.py` separately prepares the native-grid offline circulation
+  candidate using the selected H/domain and existing analysis kernels. Component
+  support, shared-face budgets and the proposed obduction-only coefficient are
+  explicit; this output is not a runtime input. See [preparation](mean_circulation_preparation.md).
   Runtime H selection now explicitly supports `baseline` and `era5_bilinear`.
   Original inputs/masks are validated first; the selected candidate changes H
   only, with complete active-cell coverage and exact polar-retention checks.
