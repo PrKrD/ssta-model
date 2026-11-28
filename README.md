@@ -5,8 +5,10 @@ historical 12-mode atmospheric forcing and raw turbulent heat-flux regressions.
 The primary historical simulation uses ERA5-targeted bilinear H, conservative
 horizontal diffusion (kappa=1000 m²/s), damping gamma=16.072239642825945 W/m²/K,
 and January 1979 ERA5 SSTA initialisation. This is retrospective comparison,
-not independent forecast validation. No advection, subduction, seasonal H or
-stochastic forcing is added.
+not independent forecast validation. The primary run omits advection, subduction,
+seasonal H and stochastic forcing. A separate, explicitly enabled
+[two-year MUSCL pilot](docs/global_muscl_advection_pilot.md) tests partial-coverage
+advection on the same global grid without replacing the primary run or viewer.
 
 Science remains at native 0.25° resolution. The 0.5° Cesium application displays
 **Model SSTA**, **ERA5 SSTA**, **Difference — Model − ERA5**, and fixed

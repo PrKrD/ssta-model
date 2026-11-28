@@ -1,0 +1,15 @@
+# Offline two-year global-grid experiment; no production/display replacement.
+[inputs]
+baseline_configuration = "configs/historical_surface_flux_bilinear_h.toml"
+baseline_directory = "runs/historical_surface_flux_bilinear_h"
+circulation = "data/processed/mean_circulation_era5_1979_2025.nc"
+
+[experiment]
+start_month = "1979-01"
+end_month = "1980-12"
+
+[numerics]
+muscl_absolute_cfl = 0.25
+
+[output]
+directory = "runs/global_muscl_advection_pilot"

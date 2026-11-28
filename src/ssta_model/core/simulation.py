@@ -6,6 +6,7 @@ import json
 import platform
 import subprocess
 import time
+from contextlib import ExitStack
 from pathlib import Path
 
 import netCDF4
@@ -286,9 +287,26 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
         )
     rows = []
     path = output_dir / f"{hemisphere}_sst.nc"
-    with create_output(
-        path, surface, valid, area, config, metadata, temperature
-    ) as output:
+    with ExitStack() as resources:
+        output = resources.enter_context(
+            create_output(path, surface, valid, area, config, metadata, temperature)
+        )
+        advection = None
+        if config.get("advection", {}).get("enabled", False):
+            from .advection import AdvectionStepper
+
+            advection = resources.enter_context(
+                AdvectionStepper(surface, valid, area, config, hemisphere, output_dir)
+            )
+            require(
+                np.array_equal(temperature, advection.initial, equal_nan=True),
+                "Boundary initialization differs from model",
+            )
+            output.equation += "; minus (v_geo + M_Ek/H) dot grad(Theta)"
+            output.advection_definition = "Partial-coverage MUSCL-MC/SSP-RK2; baseline-conditioned open inflow; transport-divergence correction; no exchange"
+            (output_dir / f"{hemisphere}_advection_coverage.json").write_text(
+                json.dumps(advection.coverage, indent=2)
+            )
         for index, (month, start, end, dt, position) in enumerate(
             zip(months, starts, ends, durations, positions)
         ):
@@ -297,6 +315,15 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
                 if config["physics"]["surface_forcing"]
                 else np.zeros(valid.shape, dtype="f8")
             )
+            advection_diagnostics = {}
+            original_temperature = temperature.copy() if advection else None
+            if (
+                advection
+                and config["advection"]["split_order"] == "advection_then_surface"
+            ):
+                temperature, advection_diagnostics = advection.step(
+                    temperature, month, start, end, dt
+                )
             if diffusion is not None:
                 new, solver_diagnostics = diffusion.step(temperature, forcing, dt)
                 maximum_residual = solver_diagnostics["maximum_budget_residual_w_m2"]
@@ -322,6 +349,39 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
                 diffusion is not None or maximum_residual <= 1e-10 * scale,
                 "Discrete heat-budget residual exceeds tolerance",
             )
+            if advection:
+                physical_source = dt * float(
+                    np.sum(
+                        area.values[valid]
+                        * (forcing[valid] - gamma * new[valid])
+                        / (rho * cp)
+                    )
+                )
+            if (
+                advection
+                and config["advection"]["split_order"] == "surface_then_advection"
+            ):
+                new, advection_diagnostics = advection.step(new, month, start, end, dt)
+            if advection:
+                change = float(
+                    np.sum(
+                        (area.values * depth)[valid]
+                        * (new[valid] - original_temperature[valid])
+                    )
+                )
+                external = advection_diagnostics["advection_external_outward_K_m3"]
+                correction = advection_diagnostics[
+                    "advection_divergence_correction_K_m3"
+                ]
+                relative = abs(change - physical_source + external - correction) / max(
+                    abs(change),
+                    abs(physical_source),
+                    abs(external),
+                    abs(correction),
+                    1.0,
+                )
+                require(relative < 1e-8, "Whole-step temperature budget failed")
+                advection_diagnostics["whole_step_relative_budget"] = relative
             output["time"][index] = end.astype(np.int64)
             output["time_bounds"][index] = [
                 start.astype(np.int64),
@@ -366,9 +426,15 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
                     "solver_relative_residual": solver_diagnostics[
                         "solver_relative_residual"
                     ],
+                    **advection_diagnostics,
                 }
             )
             temperature = new
+            if advection:
+                print(
+                    f"{hemisphere} {month}: {advection_diagnostics['advection_substeps']} MUSCL steps",
+                    flush=True,
+                )
             if diffusion is not None and (index + 1) % 60 == 0:
                 print(
                     f"{hemisphere}: {index + 1}/{len(months)} diffusion steps; last CG iterations={solver_diagnostics['solver_iterations']}",
@@ -379,6 +445,7 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
         writer.writeheader()
         writer.writerows(rows)
     return {
+        **({"advection_seconds": advection.elapsed} if advection else {}),
         "active_cells": int(valid.sum()),
         "first_integrated_month": str(months[0]),
         "initialization_month": config["initial_conditions"].get("month")

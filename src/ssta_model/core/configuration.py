@@ -89,4 +89,42 @@ def load_configuration(path, root=Path(".")):
         (root / "runs").resolve()
     ):
         raise ValueError("Generated output must be under runs/")
+    if "advection" in config:
+        adv = config["advection"]
+        if type(adv.get("enabled")) is not bool:
+            raise ValueError("advection.enabled must be boolean")
+        if adv["enabled"]:
+            if set(adv) - {
+                "enabled",
+                "circulation",
+                "baseline_directory",
+                "split_order",
+                "cfl",
+                "held_boundary",
+            }:
+                raise ValueError("Unknown experimental advection setting")
+            if (
+                config["experiment"]["start_month"],
+                config["experiment"]["end_month"],
+            ) != ("1979-01", "1980-12"):
+                raise ValueError(
+                    "Global advection is restricted to the reviewed two-year pilot"
+                )
+            if adv.get("split_order") not in (
+                "surface_then_advection",
+                "advection_then_surface",
+            ):
+                raise ValueError("Unknown advection split order")
+            cfl = adv.get("cfl", 0.25)
+            if (
+                type(cfl) not in (int, float)
+                or not np.isfinite(cfl)
+                or not 0 < cfl <= 0.25
+            ):
+                raise ValueError("Advection CFL must be in (0, 0.25]")
+            adv["cfl"] = cfl
+            if type(adv.get("held_boundary", False)) is not bool:
+                raise ValueError("held_boundary must be boolean")
+            for name in ("circulation", "baseline_directory"):
+                adv[name] = str((root / adv[name]).resolve())
     return config

@@ -215,8 +215,12 @@ class TransportGrid:
             end = offset + (k + 1) * dt
             g0 = boundary(begin)
             g1 = boundary(end)
-            bounds_min = min(bounds_min, *(float(a.min()) for a in (*g0, *g1)))
-            bounds_max = max(bounds_max, *(float(a.max()) for a in (*g0, *g1)))
+            bounds_min = min(
+                [bounds_min, *(float(a.min()) for a in (*g0, *g1) if a.size)]
+            )
+            bounds_max = max(
+                [bounds_max, *(float(a.max()) for a in (*g0, *g1) if a.size)]
+            )
             if method == "implicit":
                 new, budget = self.implicit(state, g1, dt)
             else:

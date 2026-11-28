@@ -121,6 +121,41 @@ def test_calendar_durations_leap_year_and_exact_end_boundaries():
     assert month_intervals("2100-02", "2100-02")[3][0] == 28 * 86400
 
 
+def test_explicitly_disabled_advection_preserves_original_runner(experiment):
+    root, config, _, _ = experiment
+    text = config.read_text()
+    run_experiment(config, root)
+    config.write_text(
+        text.replace('directory="runs/test"', 'directory="runs/disabled"')
+        + "\n[advection]\nenabled=false\n"
+    )
+    run_experiment(config, root)
+    for h in ["north", "south"]:
+        with (
+            xr.open_dataset(root / f"runs/test/{h}_sst.nc") as a,
+            xr.open_dataset(root / f"runs/disabled/{h}_sst.nc") as b,
+        ):
+            np.testing.assert_array_equal(a.sst_anomaly, b.sst_anomaly)
+
+
+def test_experimental_advection_rejects_unreviewed_period_and_cfl(experiment):
+    root, config, _, _ = experiment
+    text = config.read_text()
+    config.write_text(text + "\n[advection]\nenabled=true\n")
+    with pytest.raises(ValueError, match="two-year"):
+        load_configuration(config, root)
+    pilot = text.replace('start_month="1980-01"', 'start_month="1979-01"').replace(
+        'end_month="1980-03"', 'end_month="1980-12"'
+    )
+    for cfl in ["0.3", "0.0", "nan", "true"]:
+        config.write_text(
+            pilot
+            + f'\n[advection]\nenabled=true\nsplit_order="surface_then_advection"\ncfl={cfl}\n'
+        )
+        with pytest.raises(ValueError, match="CFL"):
+            load_configuration(config, root)
+
+
 @pytest.fixture
 def experiment(tmp_path):
     directory = tmp_path / "data/processed"
@@ -222,6 +257,67 @@ temperature_anomaly_k=0.0
 directory="runs/test"
 """)
     return tmp_path, config, ocean, products
+
+
+@pytest.mark.parametrize(
+    "split_order", ["surface_then_advection", "advection_then_surface"]
+)
+def test_enabled_zero_transport_recovers_coupled_runner(
+    experiment, monkeypatch, split_order
+):
+    """Exercise both optional hooks with the actual zero-flux packed integrator."""
+    from ssta_model.core import advection
+    from ssta_model.core.simulation import run_hemisphere
+    from ssta_model.data.model_inputs import spherical_cell_areas
+    from ssta_model.data.runtime import initial_temperature
+    from ssta_model.physics.masked_advection import MaskedMUSCL
+
+    root, path, ocean, products = experiment
+    config = load_configuration(path, root)
+    config["physics"]["horizontal_diffusion"] = True
+    config["parameters"]["kappa_m2_s"] = 1000.0
+
+    class ZeroTransport:
+        def __init__(self, surface, valid, area, config, hemisphere, output_dir):
+            self.initial, _ = initial_temperature(
+                surface, config["initial_conditions"], hemisphere
+            )
+            self.grid = MaskedMUSCL(
+                area.values * surface.H.values,
+                valid,
+                np.zeros(valid.shape),
+                np.zeros(valid.shape),
+            )
+            self.coverage = {}
+            self.elapsed = 0.0
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            pass
+
+        def step(self, state, month, start, end, dt):
+            new, info = self.grid.step(state, dt, lambda seconds: (np.array([]),))
+            return new, {"advection_" + key: value for key, value in info.items()}
+
+    monkeypatch.setattr(advection, "AdvectionStepper", ZeroTransport)
+    area = spherical_cell_areas(ocean)
+    for h, (pcs, regression, surface) in products.items():
+        model = {"pcs": pcs, "regression": regression, "surface": surface}
+        a = root / "runs" / f"control_{h}"
+        a.mkdir(parents=True)
+        b = root / "runs" / f"zero_{h}"
+        b.mkdir(parents=True)
+        run_hemisphere(model, h, extratropics(area, h), config, {}, a)
+        config["advection"] = {"enabled": True, "split_order": split_order}
+        run_hemisphere(model, h, extratropics(area, h), config, {}, b)
+        del config["advection"]
+        with (
+            xr.open_dataset(a / f"{h}_sst.nc") as first,
+            xr.open_dataset(b / f"{h}_sst.nc") as second,
+        ):
+            np.testing.assert_array_equal(first.sst_anomaly, second.sst_anomaly)
 
 
 def test_boundary_rejects_grid_modes_units_and_mask_changes(experiment):

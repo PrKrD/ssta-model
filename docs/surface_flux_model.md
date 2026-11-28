@@ -2,7 +2,9 @@
 
 The model follows the fixed-layer diffusion term specified in equation (16) of
 A. Czaja, *Notes on slab mixed layer heat and salt budgets: long timescales*,
-25 November 2026. Advection and subduction/obduction remain omitted.
+25 November 2026. The default baseline omits advection and subduction/obduction.
+The separate optional [two-year global advection pilot](global_muscl_advection_pilot.md)
+adds temperature advection only; it leaves the physical operators described here unchanged.
 
 ```text
  dTheta/dt = (F - gamma*Theta)/(rho*cp*H) + div_h(kappa*H*grad_h(Theta))/H

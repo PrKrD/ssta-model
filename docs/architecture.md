@@ -41,7 +41,8 @@ modules never import FastAPI or the adapter. Only gamma is adjustable.
   `mean_circulation.py` separately prepares the native-grid offline circulation
   candidate using the selected H/domain and existing analysis kernels. Component
   support, shared-face budgets and the proposed obduction-only coefficient are
-  explicit; this output is not a runtime input. See [preparation](mean_circulation_preparation.md).
+  explicit; this output is not a default runtime input. The optional global-grid
+  pilot below consumes its supported currents only. See [preparation](mean_circulation_preparation.md).
   Runtime H selection now explicitly supports `baseline` and `era5_bilinear`.
   Original inputs/masks are validated first; the selected candidate changes H
   only, with complete active-cell coverage and exact polar-retention checks.
@@ -58,9 +59,18 @@ uses array-only `physics/advection.py` for shared spherical transports, donor-ce
 explicit/implicit updates and MUSCL–MC/RK2. Its analysis driver reuses the existing
 forcing and diffusion kernels on a fixed two-year regional experiment, with
 explicit baseline inflow and shared artificial diffusion boundaries. The
-production runner does not import or enable this experimental advection path;
+regional comparison does not enable advection in default model configurations;
 no exchange/obduction is applied. Its benchmarks and generated results remain
 separate from runtime inputs and historical exports.
+
+The optional [global-grid MUSCL pilot](global_muscl_advection_pilot.md) reuses
+that limiter and RK2 integrator through a packed supported-face topology.
+`core/advection.py` validates the prepared circulation and saved baseline inflow;
+the monthly runner calls this stage only when explicitly enabled. The original
+parent domain and diffusion graph remain intact. Default configurations stay
+advection-disabled, while the experimental enabled configuration is restricted
+to January 1979–December 1980. Coverage masks, external flux budgets and monthly
+pilot results are saved separately; no substep output or exchange closure is added.
 
 Physics/forcing must not import the orchestrator, and the package must not import
 experiments or frontend code. Parameter estimation/preparation is distinct from

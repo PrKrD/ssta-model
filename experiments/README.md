@@ -31,6 +31,17 @@ The runner refuses existing outputs. Test with pytest/Ruff and a short
 actual-data solve before a long integration. Thread settings avoid BLAS overhead;
 physics, conservation and solver tolerances stay in the scientific package.
 
+## Optional global-grid advection pilot
+
+`run_global_muscl_pilot.py` uses the tracked two-year definition to run a matched
+control, MUSCL–MC/SSP-RK2 and reversed monthly splitting, with existing prepared
+circulation and saved baseline inflow. `analyse_global_muscl_pilot.py` reads the
+completed monthly outputs. Both default to the ignored
+`runs/global_muscl_advection_pilot/`; existing runs are never overwritten.
+The default historical model and current viewer remain unchanged. See the
+[coverage, boundaries and numerical limitations](../docs/global_muscl_advection_pilot.md)
+before considering a longer experiment.
+
 ## Archived sensitivity workflows
 
 Original containing-cell H with and without diffusion are retired from local
