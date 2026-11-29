@@ -80,16 +80,17 @@ All temperature tendencies have units K s⁻¹. A zero value must not be confuse
 
 ### 2.1 Missing anomalous Ekman mean-gradient forcing (proposed, not implemented)
 
-For `\mathbf v=\overline{\mathbf v}+\mathbf v'_{Ek}` and `\Theta=\overline\Theta+\Theta'`, subtracting the mean advective tendency gives
+For `\mathbf v=\overline{\mathbf v}+\mathbf v'_{Ek}` and `\Theta=\overline\Theta+\Theta'`, expanding the **instantaneous** advective tendency relative to its prescribed reference-state term, `−\overline{\mathbf v}\cdot\nabla_h\overline\Theta`, gives
 
 \[
-\bigl(-\mathbf v\cdot\nabla_h\Theta\bigr)'
+-\mathbf v\cdot\nabla_h\Theta
++\overline{\mathbf v}\cdot\nabla_h\overline\Theta
 =-\overline{\mathbf v}\cdot\nabla_h\Theta'
 -\mathbf v'_{Ek}\cdot\nabla_h\overline\Theta
--\mathbf v'_{Ek}\cdot\nabla_h\Theta',
+-\mathbf v'_{Ek}\cdot\nabla_h\Theta'.
 \]
 
-when the prescribed velocity perturbation is the PC-reconstructed Ekman component and the mean fields are held fixed. The **first two terms are first order**; the last is the anomaly–anomaly product, included in the current variable-velocity advection of `Θ'` but omitted by a strictly linearised model. The **middle term is missing** from the existing ordinary SST model: a wind anomaly can create a fixed-layer temperature anomaly by moving water across the climatological horizontal temperature gradient even when `Θ'=0`.
+This is an algebraic reference-state expansion, **not exactly a time-mean anomaly equation**: defining the anomaly by subtracting the temporal mean of the full nonlinear advective tendency also subtracts the mean covariance `\overline{\mathbf v'_{Ek}\cdot\nabla_h\Theta'}`. The **first two terms are first order**; the last is the anomaly–anomaly product, included in the current variable-velocity advection of `Θ'` but omitted by a strictly linearised model. The **middle term is missing** from the existing ordinary SST model: a wind anomaly can create a fixed-layer temperature anomaly by moving water across the climatological horizontal temperature gradient even when `Θ'=0`.
 
 In Czaja's notes (25 November 2026, page 3, equation (4), with the Appendix's heat-budget form), this is represented as the candidate anomalous Ekman heat flux
 
