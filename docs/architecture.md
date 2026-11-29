@@ -13,9 +13,13 @@ directories, with five-completion retention confined to interactive outputs. Sci
 modules never import FastAPI or the adapter. Native damping remains available
 through the research/API path; the viewer exposes only the [half-degree preview](interactive_sst_preview.md)
 also exposes kappa and an advection switch, on a fixed two-year/seven-day policy.
-It now offers mutually exclusive control, advection-only and
-[obduction-only](obduction_only_implementation.md) processes. Combined requests
-are rejected. The optional nonnegative s⁻¹ diagonal in `DiffusionStepper` defaults
+The preview now supports independent temperature-tendency switches and a
+[combined shared-face closure](combined_preview.md). `physics/paired_exchange.py`
+derives monthly net upward/downward exchange from the same packed MUSCL face
+divergence, including opens. Its nonnegative upward-volume/volume coefficient
+enters the unchanged implicit diffusion step; a verified paired record is
+required to use it with advection. `obduction_scheme=legacy` remains available
+for old mean obduction-only requests and their source evidence. The optional nonnegative s⁻¹ diagonal in `DiffusionStepper` defaults
 to None; research configurations never supply it. `data/obduction.py` caches
 strict-complete-child, volume-weighted exchange separately from base inputs.
 The coupled budget separates atmospheric forcing, surface damping, diffusion and
@@ -31,14 +35,14 @@ uses array-only `physics/ekman_mean_gradient.py` and source-bound preparation in
 against strict native spherical gradients of an annual ERA5 SST surface proxy.
 Supported native heat is area-summed into the preview with explicit partial-support
 fractions. `core/coupling.py` adds it separately from turbulent forcing and keeps
-its energy ledger distinct. It defaults off and requires PC advection without
-obduction; matched inflow controls use the same total source. No native research
+its energy ledger distinct. It defaults off in legacy API requests but is independent of advection and
+circulation variability; matched inflow controls use the same total source. No native research
 configuration or authoritative scientific input is changed.
 The mean-flow path remains the omitted-flag API default; the UI explicitly selects PC variability. Variable flow rebuilds the existing MUSCL
 object each month, retaining its core, limiter, RK2 and CFL policy. Compatible
 new controls retain explicitly keyed float64 boundary states; old float32-only
-controls are not silently treated as exact inflow. Pumping and time-varying S_u
-remain diagnostics, never an obduction temperature term. See the
+controls are not silently treated as exact inflow. Independently estimated pumping and S_u remain diagnostics in the combined path;
+its exchange instead uses the actual horizontal face divergence. See the
 [master process provenance](model_data_and_process_provenance.md). `data/preview_cache.py` owns validated
 static inputs and wet-footprint overlap to unchanged viewer geometry. Preview
 results share interactive concurrency/retention; promoted scientific evidence
@@ -153,9 +157,12 @@ half-degree viewer grid without rewriting source metadata or assets; the redunda
 native core layer is hidden. Completed previews display only Model SSTA with
 playback on exactly the same geometry; their Dataset selector is hidden. Result
 storage still retains unchanged v4 monthly buffers, control/ERA5 differences and
-budgets. The UI exposes only the fast half-degree simulation, with combined
-advection/obduction visibly unavailable and guarded before any request. Backend
-combined validation, numerical methods, cache identities and export schema are unchanged. Preview cache
+budgets. The UI exposes only the fast half-degree simulation, with seven independent controls, all enabled initially. New viewer requests
+explicitly select paired exchange and three-day coupling; legacy API defaults
+retain original seven-day behaviour. Budgets retain separate atmospheric, Ekman
+heating, damping, diffusion, horizontal flux/correction and vertical exchange
+energies. Process switches, closure and coupling policy enter result/control
+identities. The v4 display schema and source geometry remain unchanged. Preview cache
 and both interactive exporters use standalone static geometry, never retired
 historical results. [experiment_history.py](../src/ssta_model/experiment_history.py)
 checks the tracked history epoch; older directory scans or protected records

@@ -1,6 +1,6 @@
 # Optional anomalous Ekman mean-gradient heating — Task 2A
 
-Implemented and validated locally on 29 November 2026. The feature is opt-in; combined advection and obduction remains rejected.
+Task 2A was implemented and validated locally on 29 November 2026. This report records that experiment unchanged. [Task 2B](combined_preview.md) subsequently makes the source independently selectable and introduces the paired combined workflow; its new viewer defaults supersede the original control restrictions below.
 
 ## Definition and provenance
 

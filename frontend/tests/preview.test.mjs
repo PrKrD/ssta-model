@@ -14,7 +14,7 @@ test("preview validates diffusivity, advection and damping without coercion",()=
   assert.throws(()=>validatePreview({...parameters,advection:1}));
   assert.throws(()=>validatePreview({...parameters,gamma_w_m2_k:41}));
   assert.equal(validatePreview(parameters),parameters);
-  assert.throws(()=>validatePreview({...parameters,obduction:true}));
+  assert.throws(()=>validatePreview({...parameters,obduction:true,obduction_scheme:"legacy"}));
   assert.throws(()=>validatePreview({...parameters,advection:false,obduction:"yes"}));
   assert.equal(validatePreview({...parameters,advection:false,obduction:true}).obduction,true);
 });
@@ -44,7 +44,7 @@ test("failed and mismatched preview status cannot be loaded",async()=>{
 
 test("variable Ekman requires advection, survives request/status/manifest and keeps playback months",async()=>{
   const selected={...parameters,ekman_forcing:"pc"};
-  assert.throws(()=>validatePreview({...selected,advection:false}));
+  assert.equal(validatePreview({...selected,advection:false}).advection,false);
   assert.throws(()=>validatePreview({...selected,ekman_forcing:"other"}));
   let posted;
   const fetcher=async(url,options)=>{
@@ -65,7 +65,7 @@ test("variable Ekman requires advection, survives request/status/manifest and ke
 test("mean-gradient flag validates dependencies and rejects a mismatched completed status",async()=>{
  const selected={...parameters,ekman_forcing:"pc",ekman_mean_gradient:true};
  assert.equal(validatePreview(selected),selected);
- for(const bad of [{ekman_mean_gradient:1},{advection:false},{ekman_forcing:"mean"},{obduction:true}])assert.throws(()=>validatePreview({...selected,...bad}));
+ for(const bad of [{ekman_mean_gradient:1},{advection:1},{ekman_forcing:"bad"},{obduction:"yes"}])assert.throws(()=>validatePreview({...selected,...bad}));
  const fetcher=async url=>Response.json(url==="/api/run"?{run_id:id}:{mode:"preview",...selected,ekman_mean_gradient:false,status:"completed"});
  await assert.rejects(()=>runPreview(selected,{},()=>{},new AbortController().signal,fetcher,async()=>{}),/parameters differ/);
 });
@@ -83,4 +83,21 @@ test("enabled mean-gradient result loads with its flag, geometry and exact calen
  const result=await runPreview(selected,baseline,()=>{},new AbortController().signal,fetcher,async()=>{});
  assert.equal(result.entry.name,"1");assert.equal(result.data.manifest.parameters.ekman_mean_gradient,true);
  assert.equal((await result.frame(23,"model")).timestamp,"1981-01-01T00:00:00.000Z");
+});
+
+test("new independent controls validate and completed combined request preserves every parameter",async()=>{
+ const selected={...parameters,atmospheric_forcing:false,ekman_mean_gradient:true,advection:true,obduction:true,ekman_forcing:"mean",obduction_scheme:"paired",max_coupling_days:3};
+ assert.equal(validatePreview(selected),selected);
+ for(const bad of [{atmospheric_forcing:1},{obduction_scheme:"other"},{max_coupling_days:0},{max_coupling_days:NaN},{obduction_scheme:"legacy"}])assert.throws(()=>validatePreview({...selected,...bad}));
+ assert.equal(validatePreview({...selected,advection:false}).obduction,true);
+ const fetcher=async(url,options)=>{
+  if(url==="/api/run"){assert.deepEqual(JSON.parse(options.body),{mode:"preview",...selected});return Response.json({run_id:id});}
+  if(url===`/api/status/${id}`)return Response.json({mode:"preview",...selected,status:"completed"});
+  if(url===`/api/results/${id}`)return Response.json({dataset_url:`/api/results/${id}/manifest.json`,name:"1"});
+  if(url.endsWith("manifest.json"))return Response.json({...manifest(),parameters:selected});
+  return new Response(new Float32Array([.75,0]).buffer);
+ };
+ const baseline=new ComparisonData(validateComparison(manifest()),fetcher);
+ const result=await runPreview(selected,baseline,()=>{},new AbortController().signal,fetcher,async()=>{});
+ assert.equal(result.data.manifest.parameters.obduction,true);assert.equal(result.entry.obductionGammaUrl,null);
 });

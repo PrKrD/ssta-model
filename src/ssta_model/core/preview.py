@@ -63,9 +63,27 @@ def advance_month(
     *,
     max_days=7,
     ekman_mean_gradient=None,
+    paired_exchange=None,
 ):
-    if grid is not None and stepper.additional_rate is not None:
-        raise ValueError("Combined horizontal advection and obduction is not supported")
+    if (
+        grid is not None
+        and stepper.additional_rate is not None
+        and paired_exchange is None
+    ):
+        raise ValueError(
+            "Combined horizontal advection and obduction requires verified paired exchange"
+        )
+    if paired_exchange is not None:
+        support = paired_exchange["supported"]
+        expected = np.where(support, paired_exchange["lambda"], 0.0)
+        if stepper.additional_rate is None or not np.array_equal(
+            expected, stepper.additional_rate
+        ):
+            raise ValueError("Implicit exchange differs from paired face divergence")
+        if grid is not None and not np.array_equal(
+            grid.divergence, paired_exchange["divergence_m3_s"].ravel()[grid.active]
+        ):
+            raise ValueError("Advection and vertical exchange use different faces")
     month = np.datetime64(month, "M")
     start = month.astype("datetime64[s]")
     end = (month + 1).astype("datetime64[s]")
@@ -91,4 +109,20 @@ def advance_month(
     )
     if not np.isfinite(new[data["active"]]).all():
         raise RuntimeError("Nonfinite active preview SST")
+    if paired_exchange is not None:
+        support = paired_exchange["supported"]
+        boundary = paired_exchange["boundary_adjacent"]
+        budget.update(
+            paired_up_volume_m3=duration * float(np.nansum(paired_exchange["up_m3_s"])),
+            paired_down_volume_m3=duration
+            * float(np.nansum(paired_exchange["down_m3_s"])),
+            paired_horizontal_outward_volume_m3=duration
+            * float(np.nansum(paired_exchange["divergence_m3_s"])),
+            paired_open_volume_residual_m3=duration
+            * paired_exchange["volume_balance_residual_m3_s"],
+            paired_supported_area_m2=float(data["area"][support].sum()),
+            paired_boundary_adjacent_area_m2=float(data["area"][boundary].sum()),
+            paired_boundary_up_volume_m3=duration
+            * float(np.nansum(paired_exchange["up_m3_s"][boundary])),
+        )
     return new, {**solver, **budget}

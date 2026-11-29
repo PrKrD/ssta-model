@@ -164,7 +164,7 @@ def test_accuracy_is_distinct_from_stability():
 
 def test_process_flags_and_api_forwarding_reject_combination(tmp_path):
     with pytest.raises(ValueError, match="Combined"):
-        parameters(advection=True, obduction=True)
+        parameters(advection=True, obduction=True, obduction_scheme="legacy")
     assert not parameters(advection=False, obduction=True)["advection"]
     assert not parameters(advection=True)["obduction"]
     assert cache_identity(parameters(advection=False)) != cache_identity(
@@ -188,6 +188,7 @@ def test_process_flags_and_api_forwarding_reject_combination(tmp_path):
                 "gamma_w_m2_k": 16,
                 "advection": True,
                 "obduction": True,
+                "obduction_scheme": "legacy",
             },
         )
         assert bad.status_code == 422 and "Combined" in bad.json()["detail"]

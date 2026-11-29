@@ -206,8 +206,13 @@ def test_api_defaults_and_invalid_process_combinations(tmp_path):
     assert parameters(ekman_forcing="pc")["advection"]
     for extra in [
         {"ekman_forcing": "bad"},
-        {"ekman_forcing": "pc", "advection": False},
-        {"ekman_forcing": "pc", "advection": True, "obduction": True},
+        {"ekman_forcing": "pc", "advection": "no"},
+        {
+            "ekman_forcing": "pc",
+            "advection": True,
+            "obduction": True,
+            "obduction_scheme": "legacy",
+        },
     ]:
         with pytest.raises(ValueError):
             parameters(**extra)
@@ -218,7 +223,7 @@ def test_api_defaults_and_invalid_process_combinations(tmp_path):
                 "mode": "preview",
                 "gamma_w_m2_k": 16,
                 "advection": False,
-                "ekman_forcing": "pc",
+                "ekman_forcing": "bad",
             },
             {"mode": "preview", "gamma_w_m2_k": 16, "ekman_forcing": "unknown"},
         ]:

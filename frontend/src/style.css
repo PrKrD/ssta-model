@@ -55,3 +55,6 @@ output { float: right; font-variant-numeric: tabular-nums; }
   .panel { position: absolute; bottom: 32px; left: 10px; margin: 0; width: min(250px, calc(100% - 20px)); max-height: 43dvh; padding: 12px; }
   h1 { font-size: 17px; }
 }
+
+.process-toggle { display: flex; align-items: center; gap: .5rem; }
+.process-toggle input[type="checkbox"] { flex: 0 0 auto; width: auto; margin: 0; }

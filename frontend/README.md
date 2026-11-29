@@ -23,12 +23,21 @@ npm run build
 
 For interactive simulations, start `python -m uvicorn ssta_model.api:app --reload`
 from the root. Vite proxies `/api` to port 8000. **Fast 0.5° SST simulation** is
-the only simulation interface: set gamma/kappa, choose no ocean circulation,
-horizontal advection (default), or obduction, then press **Run Simulation**.
-**Advection + obduction — not yet available** is selectable for explanation,
-but disables Run and sends no request. The API independently rejects that combination.
-Horizontal advection offers fixed mean Ekman stress or mean plus
-PC-reconstructed monthly stress (default); other processes hide that choice.
+the only simulation interface. Its seven independent controls, in order, are:
+atmospheric heat forcing, Ekman heating, surface damping γ, horizontal advection,
+variable Ekman circulation (PCs), obduction and horizontal diffusion κ. The viewer
+starts all five toggles ON, at the original gamma and kappa=1000; new runs use
+three-day coupling. Gamma/kappa zero disable their terms. Switching processes
+never silently resets another switch. Tooltips explain the provisional surface
+proxy, mean circulation retained when PC variability is off, and shared-face
+net obduction with a zero subsurface **anomaly** reservoir.
+
+All tendencies can be isolated. Ekman heating uses historical wind PCs even when
+circulation variability or advection is off. New viewer obduction uses the paired
+coarse face-divergence closure, including when advection is off; old API requests
+for mean obduction-only retain the legacy native-derived closure. The simulation
+panel remains visible across Static, Paint Drops and numbered previews. See the
+[methods and validation](../docs/combined_preview.md).
 
 Validated completions load **Model SSTA only**, in kelvin with a zero-centred
 diverging scale, and enable the existing 24-month playback and picking.
@@ -146,11 +155,9 @@ Short timestep sensitivity is small, but native/coarse differences are appreciab
 the current scheme is stable, not established as five-year spatially converged.
 
 
-The optional **Anomalous Ekman heating across mean temperature gradient** checkbox
-is available only with horizontal advection and PC-reconstructed Ekman stress.
-It starts unchecked; older API requests also default off. It uses a provisional
-annual ERA5 SST surface proxy, not a measured depth-average. Unsupported source
-areas are omitted explicitly without changing the active model domain. Loaded
-experiment metadata identifies the option; ordinary names, retention, midpoint
-p2–p98 colours and pinned paint drops are unchanged. See the
-[scientific definition and validation](../docs/ekman_mean_gradient_forcing.md).
+Ekman heating retains the unchanged [Task 2A](../docs/ekman_mean_gradient_forcing.md)
+coefficients and provisional ERA5 surface proxy. It is ON in new viewer defaults;
+omitted API flags remain off. Normal midpoint p2–p98 colours and pinned paint-drop
+0–1 K colours are unchanged. Every request, status, manifest and scientific run
+records the independent settings; an incompatible legacy exchange closure is
+rejected explicitly rather than silently changed.

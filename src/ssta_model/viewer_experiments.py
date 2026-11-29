@@ -78,6 +78,7 @@ def install_experiment_routes(app, root, lock=None):
                         else f"{base}/coverage.bin",
                         "obductionGammaUrl": f"{base}/obduction_gamma.bin"
                         if manifest.get("parameters", {}).get("obduction")
+                        and (folder / "display/obduction_gamma.bin").is_file()
                         else None,
                     }
                 )

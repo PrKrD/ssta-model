@@ -34,6 +34,9 @@ def parameters(
     obduction=False,
     ekman_forcing="mean",
     ekman_mean_gradient=False,
+    atmospheric_forcing=True,
+    obduction_scheme=None,
+    max_coupling_days=7,
 ):
     gamma = validate_gamma(gamma)
     if (
@@ -46,34 +49,50 @@ def parameters(
         raise ValueError("Advection must be boolean")
     if type(obduction) is not bool:
         raise ValueError("Obduction must be boolean")
-    if advection and obduction:
-        raise ValueError(
-            "Combined advection and obduction is not supported; select one process"
-        )
-    if ekman_forcing not in ("mean", "pc") or (ekman_forcing == "pc" and not advection):
-        raise ValueError("PC Ekman variability requires horizontal advection only")
-    if type(ekman_mean_gradient) is not bool or (
-        ekman_mean_gradient and (not advection or ekman_forcing != "pc" or obduction)
+    if type(ekman_mean_gradient) is not bool or type(atmospheric_forcing) is not bool:
+        raise ValueError("Heat forcing switches must be boolean")
+    if ekman_forcing not in ("mean", "pc"):
+        raise ValueError("Ekman circulation must be mean or pc")
+    if obduction_scheme is None:
+        obduction_scheme = "paired" if advection or ekman_forcing == "pc" else "legacy"
+    if obduction_scheme not in ("paired", "legacy"):
+        raise ValueError("Obduction scheme must be paired or legacy")
+    if (
+        obduction
+        and obduction_scheme == "legacy"
+        and (advection or ekman_forcing == "pc")
     ):
-        raise ValueError(
-            "Ekman mean-gradient forcing requires PC advection with obduction disabled"
-        )
+        raise ValueError("Combined or variable circulation requires paired obduction")
+    if (
+        type(max_coupling_days) not in (int, float)
+        or not math.isfinite(max_coupling_days)
+        or not 1 <= max_coupling_days <= 7
+    ):
+        raise ValueError("Coupling days must be finite from 1 to 7")
+    from ssta_model.physics.paired_exchange import CLOSURE as PAIRED_CLOSURE
+
     return {
         "ekman_mean_gradient": ekman_mean_gradient,
+        "atmospheric_forcing": atmospheric_forcing,
+        "obduction_scheme": obduction_scheme,
         "mode": "preview",
         "ekman_forcing": ekman_forcing,
         "gamma_w_m2_k": gamma,
         "kappa_m2_s": float(kappa),
         "advection": advection,
         "obduction": obduction,
-        "obduction_closure": CLOSURE if obduction else "disabled",
+        "obduction_closure": (
+            PAIRED_CLOSURE if obduction_scheme == "paired" else CLOSURE
+        )
+        if obduction
+        else "disabled",
         "resolution_degrees": 0.5,
         "start_month": "1979-01",
         "end_month": "1980-12",
-        "max_coupling_days": 7,
+        "max_coupling_days": float(max_coupling_days),
         "cfl": 0.25,
         "split_order": "surface_then_advection",
-        "boundary": "same-parameter seven-day no-advection control, monthly linear inflow",
+        "boundary": "same-source same-coupling no-advection/no-obduction control, monthly linear inflow",
         "rho_kg_m3": 1025.0,
         "cp_j_kg_k": 3990.0,
         "schema": "sst-comparison-f32-v4",
@@ -188,6 +207,7 @@ def control_identity(root, settings, static_identity):
         "end_month",
         "ekman_mean_gradient",
         "ekman_mean_gradient_identity",
+        "atmospheric_forcing",
     ]
     return cache_identity(
         {
@@ -213,7 +233,11 @@ def reusable_control(
     """
     # Enabled controls must contain exactly the same extra source. No old control
     # lacking that term may supply boundary inflow.
-    if settings.get("ekman_mean_gradient"):
+    if (
+        settings.get("ekman_mean_gradient")
+        or not settings.get("atmospheric_forcing", True)
+        or settings["max_coupling_days"] != 7
+    ):
         return None
     registration = root / "configs/obduction_only.toml"
     legacy = {}
@@ -330,11 +354,16 @@ def run_preview(root, folder, settings):
         settings.get("obduction", False),
         settings.get("ekman_forcing", "mean"),
         settings.get("ekman_mean_gradient", False),
+        settings.get("atmospheric_forcing", True),
+        settings.get("obduction_scheme"),
+        settings.get("max_coupling_days", 7),
     )
     cache, manifest, preparation = prepare_cache(root)
     timings = {"static_cache": preparation}
     variable_folder = None
-    if settings["ekman_forcing"] == "pc":
+    if settings["ekman_forcing"] == "pc" and (
+        settings["advection"] or settings["obduction"]
+    ):
         from ssta_model.data.wind_stress import prepare_faces
 
         variable_folder, wind_manifest = prepare_faces(
@@ -354,7 +383,7 @@ def run_preview(root, folder, settings):
     kernel = None
     acceleration = {"engine": "numpy"}
     obduction_folder = None
-    if settings["obduction"]:
+    if settings["obduction"] and settings["obduction_scheme"] == "legacy":
         clock = perf_counter()
         obduction_folder, obduction_manifest = prepare_obduction(
             root, cache, manifest["identity"]
@@ -383,6 +412,7 @@ def run_preview(root, folder, settings):
                 shutil.copytree(prior / name, folder / name)
             shutil.copyfile(prior / "integrity.json", folder / "integrity.json")
             summary = {
+                **json.loads((prior / "summary.json").read_text()),
                 "identity": run_identity,
                 "parameters": settings,
                 "cached_from": prior.name,
@@ -421,6 +451,7 @@ def run_preview(root, folder, settings):
         stepper = diffusion_stepper(
             geometry, data, settings["gamma_w_m2_k"], settings["kappa_m2_s"]
         )
+        paired = settings["obduction"] and settings["obduction_scheme"] == "paired"
         grid = (
             MaskedMUSCL(
                 data["area"] * data["H"],
@@ -429,7 +460,7 @@ def run_preview(root, folder, settings):
                 data["south"],
                 kernel=kernel,
             )
-            if settings["advection"]
+            if settings["advection"] or paired
             else None
         )
         timings["load_setup"] += perf_counter() - clock
@@ -449,7 +480,11 @@ def run_preview(root, folder, settings):
             control = [data["initial"].copy()]
             control_diagnostics = []
             for i, month in enumerate(months[1:], 1):
-                forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                forcing = (
+                    np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                    if settings["atmospheric_forcing"]
+                    else np.zeros_like(data["H"])
+                )
                 extra = (
                     None
                     if heating is None
@@ -464,11 +499,12 @@ def run_preview(root, folder, settings):
                     month,
                     settings["gamma_w_m2_k"],
                     ekman_mean_gradient=extra,
+                    max_days=settings["max_coupling_days"],
                 )
                 control.append(current)
                 control_diagnostics.append(info)
         timings["matched_control"] += perf_counter() - clock
-        if settings["obduction"]:
+        if settings["obduction"] and not paired:
             data.update(load_obduction(obduction_folder, hemisphere))
             applied = np.where(
                 data["obduction_supported"], data["obduction_lambda"], 0.0
@@ -483,13 +519,18 @@ def run_preview(root, folder, settings):
         current = data["initial"].copy()
         model = [current.astype("f4")]
         records = []
+        exchange_maps = []
         clock = perf_counter()
         if grid is None and not settings["obduction"]:
             model = [a.astype("f4") for a in control]
             records = control_diagnostics
         else:
             for i, month in enumerate(months[1:], 1):
-                forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                forcing = (
+                    np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                    if settings["atmospheric_forcing"]
+                    else np.zeros_like(data["H"])
+                )
                 extra = (
                     None
                     if heating is None
@@ -508,10 +549,24 @@ def run_preview(root, folder, settings):
                         south,
                         kernel=kernel,
                     )
+                exchange = None
+                if paired:
+                    from ssta_model.physics.paired_exchange import paired_exchange
+
+                    exchange = paired_exchange(grid, data["area"], data["H"])
+                    exchange_maps.append(exchange)
+                    applied = np.where(exchange["supported"], exchange["lambda"], 0.0)
+                    stepper = diffusion_stepper(
+                        geometry,
+                        data,
+                        settings["gamma_w_m2_k"],
+                        settings["kappa_m2_s"],
+                        applied,
+                    )
                 current, info = advance_month(
                     data,
                     stepper,
-                    grid,
+                    grid if settings["advection"] else None,
                     current,
                     forcing,
                     month,
@@ -519,6 +574,8 @@ def run_preview(root, folder, settings):
                     control[i - 1],
                     control[i],
                     ekman_mean_gradient=extra,
+                    max_days=settings["max_coupling_days"],
+                    paired_exchange=exchange,
                 )
                 model.append(current.astype("f4"))
                 records.append(info)
@@ -605,7 +662,48 @@ def run_preview(root, folder, settings):
                 background=BACKGROUND,
                 missing="January initialization has no integrated source; unsupported locations missing, omitted only in solver",
             )
-        if settings["obduction"]:
+        if paired:
+            from ssta_model.physics.paired_exchange import CLOSURE as PAIRED_CLOSURE
+
+            for key, units in [
+                ("lambda", "s-1"),
+                ("S_u", "m s-1"),
+                ("divergence_m3_s", "m3 s-1"),
+                ("up_m3_s", "m3 s-1"),
+                ("down_m3_s", "m3 s-1"),
+            ]:
+                output[f"paired_{key}"] = (
+                    ("time", "latitude", "longitude"),
+                    np.stack(
+                        [np.full_like(data["H"], np.nan)]
+                        + [e[key] for e in exchange_maps]
+                    ),
+                )
+                output[f"paired_{key}"].attrs.update(
+                    units=units,
+                    definition=PAIRED_CLOSURE,
+                    missing="Initialization not integrated; unsupported ocean remains missing",
+                )
+            output["paired_supported"] = (
+                ("latitude", "longitude"),
+                exchange_maps[0]["supported"].astype("i1"),
+            )
+            output.paired_supported.attrs.update(
+                units="1", definition="actual fixed complete horizontal transport core"
+            )
+            output["paired_boundary_adjacent"] = (
+                ("time", "latitude", "longitude"),
+                np.stack(
+                    [np.zeros_like(data["core"], dtype="i1")]
+                    + [e["boundary_adjacent"].astype("i1") for e in exchange_maps]
+                ),
+            )
+            output.paired_boundary_adjacent.attrs.update(
+                units="1",
+                definition="Cells touching actual nonzero artificial open transport faces; January has no integrated exchange",
+            )
+            data["obduction_supported"] = exchange_maps[0]["supported"]
+        if settings["obduction"] and not paired:
             output.obduction_lambda.attrs.update(
                 units="s-1",
                 definition=CLOSURE,
@@ -689,7 +787,13 @@ def export_preview(
     denominator = np.load(cache / "display_area.npy")
     name = f"0.5° interactive preview · γ={settings['gamma_w_m2_k']:g} W m⁻² K⁻¹ · κ={settings['kappa_m2_s']:g} m²/s · advection {'on' if settings['advection'] else 'off'}"
     if settings.get("obduction"):
-        name += " · obduction only (zero subsurface anomaly)"
+        name += " · " + (
+            "paired net obduction"
+            if settings.get("obduction_scheme") == "paired"
+            else "legacy obduction only"
+        )
+    if not settings.get("atmospheric_forcing", True):
+        name += " · turbulent forcing off"
     if settings.get("ekman_mean_gradient"):
         name += " · anomalous Ekman mean-temperature-gradient heating"
     if settings.get("ekman_forcing") == "pc":
@@ -709,15 +813,18 @@ def export_preview(
         np.divide(
             supported_area, denominator, out=obduction_coverage, where=denominator > 0
         )
-        coefficient = sum(
-            weights[h]
-            @ np.where(
-                data[h]["obduction_supported"], data[h]["obduction_gamma"], 0.0
-            ).ravel()
-            for h in weights
-        )
-        gamma_obd = np.full_like(denominator, np.nan)
-        np.divide(coefficient, supported_area, out=gamma_obd, where=supported_area > 0)
+        if settings.get("obduction_scheme") == "legacy":
+            coefficient = sum(
+                weights[h]
+                @ np.where(
+                    data[h]["obduction_supported"], data[h]["obduction_gamma"], 0.0
+                ).ravel()
+                for h in weights
+            )
+            gamma_obd = np.full_like(denominator, np.nan)
+            np.divide(
+                coefficient, supported_area, out=gamma_obd, where=supported_area > 0
+            )
     for prefix, fields in [("display", states), ("display/control", controls)]:
         destination = folder / prefix
         (destination / "frames").mkdir(parents=True)
@@ -748,20 +855,21 @@ def export_preview(
             obduction_coverage.astype("<f4").tofile(
                 destination / "obduction_coverage.bin"
             )
-            gamma_obd.astype("<f4").tofile(destination / "obduction_gamma.bin")
+            if settings.get("obduction_scheme") == "legacy":
+                gamma_obd.astype("<f4").tofile(destination / "obduction_gamma.bin")
         manifest = {
             **historical,
             "frames": frames,
             "name": name + (" · matched control" if prefix.endswith("control") else ""),
             "description": name
             + (
-                ". Obduction-only assumes incoming subsurface water has zero SST anomaly. Unsupported cells retain forcing, surface damping and diffusion. Seven-day implicit linear exchange; strongest rates are temporally under-resolved and not physically validated. Wet-footprint overlap to unchanged viewer geometry."
+                f". Zero subsurface temperature anomaly. Closure: {settings.get('obduction_closure')}. Monthly circulation; surface/diffusion/exchange then advection, coupling ≤{settings['max_coupling_days']:g} days. Unsupported exchange remains missing; artificial core edges affect rates. Provisional net coarse exchange is not native gross exchange or observational validation."
                 if settings.get("obduction")
-                else ". Preview approximates spatial dynamics; seven-day surface-then-advection coupling, monthly parameter-matched control inflow. Wet-footprint overlap to unchanged viewer geometry."
+                else f". Preview approximates spatial dynamics; coupling ≤{settings['max_coupling_days']:g} days, surface then advection if enabled, monthly parameter-matched control inflow. Wet-footprint overlap to unchanged viewer geometry."
             ),
             "parameters": settings,
             "ekmanMeanGradientDescription": heating_description(settings),
-            "obductionDescription": "Obduction-only assumes incoming subsurface water has zero SST anomaly. Missing coefficient support is distinct from zero exchange."
+            "obductionDescription": f"{settings.get('obduction_closure')}. Incoming subsurface temperature anomaly is zero, not absolute temperature. Unsupported exchange is missing. Paired net coarse exchange differs from native gross exchange."
             if settings.get("obduction")
             else None,
             "role": "matched_no_advection_control"
@@ -782,7 +890,7 @@ def export_preview(
             },
         }
         manifest.pop("source_sha256", None)
-        if settings.get("obduction"):
+        if settings.get("obduction") and settings.get("obduction_scheme") == "legacy":
             finite_gamma = np.sort(gamma_obd[np.isfinite(gamma_obd)])
             manifest["obductionGammaPopulation"] = sorted(
                 [

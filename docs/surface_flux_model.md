@@ -137,3 +137,15 @@ The conservative process redistributes heat but cannot by itself repair missing
 forcing or guarantee better ERA5 agreement. The original zero/scalar initial
 condition remains available in the runner; retired demonstration configurations
 and frontend routes have been removed.
+
+
+## Optional combined preview transport and exchange
+
+The half-degree preview can now pair horizontal MUSCL face transport with implicit
+net upward exchange from those same monthly faces. See the exact
+[volume/heat identities, splitting and tests](combined_preview.md) and
+[provenance §9.3](model_data_and_process_provenance.md#93-paired-coarse-face-net-exchange-task-2b).
+The original native research configurations, fixed H and solver discretisation
+are unchanged. A net coarse exchange rate is not the legacy native-derived gross
+obduction estimate. Source, damping, diffusion and exchange are independently
+selectable; matched boundary controls retain the same total heating.

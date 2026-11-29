@@ -155,7 +155,7 @@ def test_zero_anomaly_generation_discrete_heat_budget_and_disabled_bitwise():
         ekman_mean_gradient=np.zeros_like(q),
     )
     np.testing.assert_array_equal(before, unchanged)
-    assert "ekman_mean_gradient_J" not in old
+    assert old["ekman_mean_gradient_J"] == 0
 
 
 def test_switch_validation_and_identity_separation(tmp_path):
@@ -163,9 +163,9 @@ def test_switch_validation_and_identity_separation(tmp_path):
     assert parameters()["ekman_mean_gradient"] is False
     for kwargs in [
         {"ekman_mean_gradient": 1},
-        {"ekman_mean_gradient": True},
-        {"ekman_mean_gradient": True, "advection": False},
-        {"ekman_mean_gradient": True, "obduction": True},
+        {"ekman_mean_gradient": "yes"},
+        {"ekman_mean_gradient": True, "advection": 1},
+        {"ekman_mean_gradient": True, "obduction": "yes"},
     ]:
         with pytest.raises(ValueError):
             parameters(**kwargs)
@@ -187,7 +187,7 @@ def test_switch_validation_and_identity_separation(tmp_path):
     with TestClient(create_app(tmp_path)) as client:
         for extra in [
             {"ekman_mean_gradient": True},
-            {"mode": "preview", "ekman_mean_gradient": True},
+            {"mode": "preview", "ekman_mean_gradient": "true"},
             {"mode": "preview", "ekman_forcing": "pc", "ekman_mean_gradient": 1},
         ]:
             assert (

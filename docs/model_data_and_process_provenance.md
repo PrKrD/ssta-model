@@ -6,7 +6,7 @@
 **Original source-data audit revision:** `96aef8589d94af5d9ae5a446282dd19f5768009b` (29 November 2026); this is the source audit reference, not a claim that the current branch still points there.  
 **Scientific-interpretation correction:** 29 November 2026; checked against A. Czaja's updated notes dated 25 November 2026. This documents missing physics and validation limitations, without changing numerical implementation.  
 **PC-Ekman extension:** 29 November 2026; source/implementation findings are recorded in [time_varying_ekman_implementation.md](time_varying_ekman_implementation.md). The original consolidation and all other process descriptions are retained.  
-**Ekman mean-gradient extension:** 29 November 2026; Task 2A is now optional and validated as described in §8.1 and [validation](ekman_mean_gradient_forcing.md). Combined advection/obduction remains disabled.
+**Ekman mean-gradient extension:** 29 November 2026; Task 2A is now optional and validated as described in §8.1 and [validation](ekman_mean_gradient_forcing.md). Task 2B subsequently adds opt-in paired combined exchange, described in §9.3 and [validation](combined_preview.md).
 **Document status:** Consolidated description of the implemented model and its inputs, with outstanding methodological limitations explicitly identified. It is not a claim that all parameterisations have been physically validated.
 
 ## 1. Purpose, scope and status
@@ -19,7 +19,16 @@ It distinguishes three kinds of statement:
 - **Modelling choice:** a simplified closure, parameter value, boundary condition or numerical approximation selected for this project.
 - **Validation status:** what numerical tests establish, as distinct from evidence of agreement with ocean observations.
 
-The current fixed-depth **extratropical fixed-layer temperature-anomaly** model has three mutually exclusive interactive configurations: **control** (surface forcing/damping and diffusion), **horizontal advection** (with surface/diffusion still active), and **obduction** (also with surface/diffusion active). The viewer defaults to **PC-variable Ekman transport** when horizontal advection is selected; the existing programmatic API retains its legacy `ekman_forcing="mean"` default unless explicitly overridden. PC-advection previews now additionally offer opt-in anomalous Ekman mean-gradient heating, using an explicitly provisional ERA5 surface-temperature background proxy (§8.1). The combined advection-plus-obduction model has **not** been implemented or validated. Four five-year regional paint-drop numerical experiments have been completed and pinned (§11.3–11.4); they are **advection-only synthetic tracer tests**, not the complete SST workflow. Sea surface salinity and subsurface-anomaly memory are not current model components. The former full historical baseline and exploratory runs were retired from the active viewer during the November 2026 cleanup, while the underlying methods, configurations and compact evidence were retained.
+The current fixed-depth **extratropical fixed-layer temperature-anomaly** preview
+has independent controls for atmospheric forcing, Ekman mean-gradient heating,
+surface damping, horizontal advection, circulation PC variability, obduction and
+diffusion. New viewer defaults enable the complete workflow with three-day
+coupling. Legacy omitted API fields retain mean circulation, seven-day coupling,
+atmospheric forcing on, Ekman heating off and obduction off. A combined path now
+uses **the actual horizontal face divergence** for paired net vertical exchange
+(§9.3), not an independently prepared pumping-derived coefficient. This is a
+numerically verified, provisional coarse closure, not observational validation.
+Four five-year regional paint-drop numerical experiments have been completed and pinned (§11.3–11.4); they are **advection-only synthetic tracer tests**, not the complete SST workflow. Sea surface salinity and subsurface-anomaly memory are not current model components. The former full historical baseline and exploratory runs were retired from the active viewer during the November 2026 cleanup, while the underlying methods, configurations and compact evidence were retained.
 
 ### 1.1 Summary lineage
 
@@ -63,7 +72,7 @@ The **proposed assembled physical equation**, showing the optional circulation t
 \mathbf v=\mathbf v_{\rm geo}+\frac{\mathbf M_{\rm Ek}}{H}.
 \]
 
-**This assembled equation is an inventory of implemented individual operators, not a physically complete anomaly equation or evidence that the combined simulation exists.** Task 2A now includes optional anomalous Ekman mean-gradient heating using an explicitly provisional annual ERA5 surface-temperature proxy (§8.1); the actual fixed-layer mean is not observed. This remains a reference-state formulation, not a strict temporal-mean nonlinear anomaly equation (§2.1). The current interactive runner deliberately rejects simultaneous advection and obduction because their discrete volume-budget, Ekman pumping and support conventions need reconciliation.
+**This assembled equation is an inventory of implemented individual operators, not a physically complete anomaly equation or evidence that the combined simulation exists.** Task 2A now includes optional anomalous Ekman mean-gradient heating using an explicitly provisional annual ERA5 surface-temperature proxy (§8.1); the actual fixed-layer mean is not observed. This remains a reference-state formulation, not a strict temporal-mean nonlinear anomaly equation (§2.1). The combined preview now reconciles horizontal and vertical volume fluxes through the shared-face net-exchange closure in §9.3. The old independent native-derived obduction coefficient cannot be used alongside advection.
 
 | Symbol | Units | Meaning and sign |
 |---|---|---|
@@ -437,7 +446,7 @@ Implemented horizontal advection transports fixed-layer **temperature-anomaly gr
 =-\mathbf v\cdot\nabla_h\Theta'.
 \]
 
-The implemented `0.5°` interactive **advection configuration** excludes obduction, but retains surface forcing/damping/diffusion unless it is an isolated paint-drop numerical test. It uses the prepared velocity and the existing active ocean, rather than integrating a full ocean circulation model. **The PC-variable preview applies `−v′_Ek·∇\bar\Theta` only when the new opt-in flag is enabled** (§8.1); paint drops intentionally remain transport of a prescribed initial anomaly with no continuing sources (§2.1).
+The `0.5°` preview now allows advection independently or paired with net obduction (§9.3); atmospheric heat, Ekman heating, damping and diffusion can each be isolated. Paint drops retain their original source-free behaviour. It uses the prepared velocity and the existing active ocean, rather than integrating a full ocean circulation model. **The PC-variable preview applies `−v′_Ek·∇\bar\Theta` only when the new opt-in flag is enabled** (§8.1); paint drops intentionally remain transport of a prescribed initial anomaly with no continuing sources (§2.1).
 
 On each active cell `i`, let `V_i=A_iH_i` (m³) and `F_if` (m³ s⁻¹) be an **outward-positive** face volume transport. Each shared internal face is calculated once from the supported depth-integrated circulation. With `q_f` the reconstructed face-side anomaly, the advection discretisation uses
 
@@ -500,8 +509,10 @@ onto an entire coarse tile. Source coefficients remain NaN where unavailable;
 are retained. The solver explicitly omits unavailable contributions while keeping
 the original active cells. Omission is **not measured zero heating**.
 
-The preview/API flag `ekman_mean_gradient` defaults to false. It requires
-`ekman_forcing="pc"`, horizontal advection enabled and obduction disabled.
+The preview/API flag `ekman_mean_gradient` defaults to false for legacy requests;
+the new viewer selects it explicitly. Task 2B safely removes the former PC-
+advection-only restriction: heating retains its original historical PC wind
+anomalies independently of circulation selection, advection or obduction.
 The matched no-advection inflow control uses identical **total** forcing,
 including this source when enabled; enabled controls cannot reuse an old
 control without it. Result and control identities include the flag and prepared
@@ -513,8 +524,8 @@ an integrated source; February is the first forced month.
 Implementation: [scalar physics](../src/ssta_model/physics/ekman_mean_gradient.py),
 [source preparation](../src/ssta_model/data/ekman_mean_gradient.py),
 [coupling](../src/ssta_model/core/coupling.py), and
-[paired validation](ekman_mean_gradient_forcing.md). This is an additional tested
-source in the **advection-only** configuration, not the full combined model.
+[paired validation](ekman_mean_gradient_forcing.md). This remains the same separately tested source; Task 2B now also applies it
+in the paired combined workflow without changing its proxy or coefficients.
 
 ## 9. Subduction, obduction and subsurface-anomaly closure
 
@@ -576,13 +587,76 @@ The supported coarse area is about **77.29%** of the active model area. Valid ph
 
 Numerically, `DiffusionStepper` adds the nonnegative `V_i λ_i` contribution to the implicit matrix diagonal. It is evaluated with the new temperature **jointly** with forcing, surface damping and horizontal diffusion—not as a new explicit stiff step. This ensures numerical stability for strong positive λ and allows a separate obduction heat-budget ledger.
 
-However, the established **seven-day backward-Euler default is not quantitatively converged at fast hotspots**. A February seven-/three-/one-day audit found a global **0.002368 K RMS** difference in the *matched obduction-minus-control response* between seven and one day, while maximum local response differences were larger. Well-supported interior regions generated about **91.97% of the measured quadratic exchange sink** in that one-month audit, so the widespread damping cannot be dismissed as only a few source-edge artifacts. The report recommends **at most one day for the next quantitative obduction comparison**, while maintaining seven days as an explicitly exploratory UI default.
+However, the established **seven-day backward-Euler default is not quantitatively converged at fast hotspots**. A February seven-/three-/one-day audit found a global **0.002368 K RMS** difference in the *matched obduction-minus-control response* between seven and one day, while maximum local response differences were larger. Well-supported interior regions generated about **91.97% of the measured quadratic exchange sink** in that one-month audit, so the widespread damping cannot be dismissed as only a few source-edge artifacts. The report recommends **at most one day for the next quantitative obduction comparison**, while maintaining seven days as the then-current exploratory UI default. Task 2B uses three days for its new complete workflow, still exploratory and not a replacement for quantitative one-day convergence.
 
 The zero-reservoir closure substantially reduced spatial SST anomaly variance in the earlier two-year experiment and slightly worsened global ERA5 RMSE. Neither this hindcast result nor excellent solver budget closure proves the physical closure is adequate.
 
-**Current restriction:** horizontal advection and obduction remain mutually exclusive. The subduction diagnostic uses geostrophic divergence and pumping, whereas the advective temperature operator uses total horizontal flow and its own supported coarse face transports. Their discrete volume divergence, source support and outer-boundary fluxes are **not automatically the same mass budget**. A combined implementation requires a separately specified consistent tracer/mass exchange construction and tests for double counting and artificial boundaries.
+**Legacy separation:** the independently prepared subduction diagnostic uses
+geostrophic divergence and pumping, whereas advection uses actual total-flow
+coarse faces. These remain different operators and supports. Task 2B now enables
+a separate paired combined path (§9.3), deriving vertical exchange directly from
+those same horizontal faces instead of inserting the legacy damping alongside
+advection. The old obduction-only evidence remains an isolated-closure study.
 
 Primary references: [`docs/mean_circulation_preparation.md`](../docs/mean_circulation_preparation.md), [`docs/obduction_only_implementation.md`](../docs/obduction_only_implementation.md), [`docs/obduction_sensitivity_and_timestep_audit.md`](../docs/obduction_sensitivity_and_timestep_audit.md), [`src/ssta_model/data/obduction.py`](../src/ssta_model/data/obduction.py).
+
+### 9.3 Paired coarse-face net exchange (Task 2B)
+
+The combined path uses exactly the actual monthly `MaskedMUSCL.divergence`,
+including valid prescribed-open-boundary faces and known-zero land faces:
+
+\[
+D_i=\sum_f F_{if},\quad S_{u,i}=-D_i/A_i,\quad
+B_{up,i}=\max(D_i,0),\quad B_{down,i}=\max(-D_i,0),\quad
+\lambda_{obd,i}=B_{up,i}/(A_iH_i).
+\]
+
+`D=Bup−Bdown` cellwise and `ΣD=Σ_open F_outward`; the vertical inward transport
+is `Bup−Bdown`, balancing outward horizontal volume. Both use m³/s. Thus D>0
+means upward obduction (Su<0); D<0 is downward departure, with no separate
+local temperature relaxation. For the same instantaneous state and face tracer,
+
+\[
+-\sum_fF_{if}(\Theta'_f-\Theta'_i)+B_{up,i}(\Theta'_b-\Theta'_i)
+=-\sum_fF_{if}\Theta'_f+B_{up,i}\Theta'_b-B_{down,i}\Theta'_i.
+\]
+
+`Θ′_b=0` means zero **subsurface temperature anomaly**, not absolute temperature.
+The right-hand conservative form and left-hand gradient/exchange form are
+independently tested. No independently estimated pumping-derived lambda is
+inserted in this combined path. The native-derived legacy mean obduction-only
+maps, code and evidence remain unchanged and available explicitly.
+
+Only the existing complete MUSCL core receives paired exchange. All other active
+cells retain their independently selected source/damping/diffusion evolution;
+exchange maps remain NaN there, never measured zero. Zero land fluxes, unsupported
+ocean and open core boundaries retain their existing meanings. Monthly maps
+save Su, D, Bup, Bdown, lambda, support and boundary-adjacency flags. A new month's
+PC faces update both advection and exchange, with no change to H or core.
+
+**Approximation:** positive/negative parts are taken after coarse face summation.
+Native simultaneous upward/downward exchanges can cancel; this is a provisional
+**net coarse-cell closure**, distinct from native-derived gross obduction. Rates
+near artificial core edges are separately diagnosed and are not observations.
+
+The implicit surface/diffusion/exchange stage precedes unchanged MUSCL-MC/SSP-RK2
+advection, CFL≤0.25. Each stage keeps its own heat ledger, because it evaluates
+tracer at a different split time; instantaneous algebra does not imply exact
+stagewise cancellation. The whole-step budget includes turbulent heating, Ekman
+heating, damping, diffusion, obduction, external tracer flux and actual RK
+horizontal divergence correction, all in joules. Existing residual tolerances
+are unchanged. New viewer runs use ≤3-day coupling after a real February 1/3/7-
+day check; strong local exchange remains temporally sensitive. The monthly
+control uses identical heating/damping/diffusion/coupling, with advection and
+obduction both off, for prescribed inflow. Heating choices enter control identity.
+
+API requests may select `obduction_scheme="paired"` explicitly. An omitted scheme
+resolves to paired for combined or PC-variable obduction, and to legacy for mean
+obduction-only. Explicit legacy+advection or legacy+PC-obduction is rejected. New
+viewer requests always choose paired. `atmospheric_forcing` independently defaults
+to true; `ekman_forcing="mean"` retains mean circulation, not zero transport.
+The numerical kernels remain independent of API/frontend code. Details and
+first full-run evidence: [combined preview](combined_preview.md).
 
 ## 10. Observed SST: initialization and retrospective validation
 
@@ -611,11 +685,11 @@ Primary references: [`docs/era5_comparison.md`](../docs/era5_comparison.md), [`s
 | Mean-Ekman advection (available; **legacy API default**) | Same | Same | Same | Fixed mean | Off |
 | PC-advection + mean-gradient heating (opt-in) | `F′ + Q′_Ek`, separate budgets | Same | Same | Monthly PC-Ekman + mean/geostrophy | Off |
 | Obduction only | On | On | On | Off | On |
-| Combined (not implemented) | — | — | — | **Rejected** | **Rejected in combination** |
+| Combined paired workflow (new viewer defaults) | `F′ + Q′_Ek`, independently switched | On | On | Mean + monthly PC Ekman | Same-face net upward exchange |
 
 The process switches are model features; the **surface-only source/damping/diffusion** baseline is a useful comparison, not evidence that all omitted ocean mechanisms vanish physically.
 
-For the interactive preview, forcing, damping, diffusion and optional obduction are solved in the same implicit step. Advection is split as a subsequent explicit MUSCL process. Splitting/coupling intervals are limited to seven days by default, with finer CFL transport substeps inside them. The two-year interactive window is fixed and not suitable by itself for decadal/interdecadal spectral inference. Old long-history experimental outputs were retired; their code and tracked evidence remain.
+For the interactive preview, forcing, damping, diffusion and optional obduction are solved in the same implicit step. Advection is split as a subsequent explicit MUSCL process. Legacy API splitting/coupling defaults remain seven days; new viewer requests explicitly use three days, with finer CFL transport substeps inside them. The two-year interactive window is fixed and not suitable by itself for decadal/interdecadal spectral inference. Old long-history experimental outputs were retired; their code and tracked evidence remain.
 
 ### 11.2 Coarsening from native 0.25° to solver 0.5°
 
@@ -627,7 +701,7 @@ A_c=\sum_{i\in c}A_i,\quad V_c=\sum_{i\in c}A_iH_i,\quad H_c=V_c/A_c.
 
 Observed initial anomalies are volume weighted, atmospheric regression coefficients are active-area weighted, supported coarse horizontal face transports sum native face transports, and H-dependent diffusion conductances use the prepared conservative face graph and coarse geometry. Physical zero, inactive land and unsupported circulation have different meanings; connected fine-scale water bodies can become merged within a coarse block.
 
-The existing Cesium display grid is **another geometrical object**, with 128,762 retained tiles and centres offset from the solver's 0.5° cells. Simulation variables are transferred to the unchanged display geometry using spherical area-overlap weights, including dateline wrapping and coast masks. Display values and saturation limits do not alter model state. The permanent **Static** mode exposes H, model/ocean fractions, velocity availability, preview MUSCL core, obduction supported/known-zero/positive masks, equivalent damping, mean circulation speed and signed total subduction; masks are labelled by their denominators. Static requires no monthly simulation output. Source-derived diagnostics are described as displayed on the 0.5° viewer grid; the redundant native-core choice is hidden without altering its scientific asset. Completed previews show Model SSTA only with playback and no Dataset selector. Comparisons, matched controls and budgets remain stored unchanged. The single fast-preview interface shows combined advection/obduction as unavailable and prevents its submission; the API independently rejects it.
+The existing Cesium display grid is **another geometrical object**, with 128,762 retained tiles and centres offset from the solver's 0.5° cells. Simulation variables are transferred to the unchanged display geometry using spherical area-overlap weights, including dateline wrapping and coast masks. Display values and saturation limits do not alter model state. The permanent **Static** mode exposes H, model/ocean fractions, velocity availability, preview MUSCL core, obduction supported/known-zero/positive masks, equivalent damping, mean circulation speed and signed total subduction; masks are labelled by their denominators. Static requires no monthly simulation output. Source-derived diagnostics are described as displayed on the 0.5° viewer grid; the redundant native-core choice is hidden without altering its scientific asset. Completed previews show Model SSTA only with playback and no Dataset selector. Comparisons, matched controls and budgets remain stored unchanged. The fast-preview interface now exposes the seven independent controls in scientific tendency order. Combined requests require paired face-divergence exchange, while old mean obduction-only requests retain the legacy closure. New viewer defaults and legacy API defaults are documented separately.
 
 The viewer history was reset on 29 November 2026. Old generated experiment cubes were removed, while source/processed products, numerical methods and scientific reports were preserved. Static remains the default; new control/advection/obduction runs appear after successful validated completion. **No historical baseline simulation is required to open Static or execute a current parameter-matched preview.**
 
@@ -761,7 +835,7 @@ historical SST run, circulation preparation or production physics change is made
 - Mean circulation: distinguish direct ERA5 mean stress from EOF stress anomalies, noncoeval MDT and wind periods, source-support losses and potentially unrealistic local divergence/subduction.
 - Advection: **completed** four five-year regional isolated-anomaly paint-drop runs and their read-only budget audit (§11.3–11.4), including Atlantic and the two southern cases with appreciable artificial-boundary effects. Short CFL refinement and seven-day native/coarse comparisons are completed; **five-year spatial convergence, physical current validation and boundary independence are not established**. The distinct anomalous Ekman mean-gradient forcing is now optional with an explicitly provisional surface proxy (§2.1, §8.1); its numerical verification is not fixed-layer observational validation.
 - Obduction: one-/three-/seven-day convergence, sensitivity to strong H gradients/source edges, and the zero-subsurface-anomaly assumption. Numerical convergence does not establish subsurface memory or feedback independence.
-- Combined advection/obduction: derive and validate a **single** discrete volume/heat budget with consistent fluxes, support and interfaces before enabling both.
+- Combined advection/obduction: Task 2B implements and numerically tests the shared-face net-exchange closure (§9.3). Native gross exchange, boundary independence, long-term behaviour and physical validity remain unresolved.
 - ERA5 verification: prioritise winter SST as a qualified surface proxy for the fixed-layer variable, treat summer/year-round comparisons as exploratory, preserve retrospective/in-sample qualifications, distinguish interval-end model states from monthly ERA5 means and account for finite circulation coverage.
 
 ### 12.1 Reproducibility boundaries
@@ -791,7 +865,7 @@ historical SST run, circulation preparation or production physics change is made
 4. **Anomalous Ekman mean-gradient forcing:** Task 2A now tests `−(M′_Ek/H)·∇\bar\Theta` separately from anomaly transport and turbulent regression using a provisional annual ERA5 surface proxy (§8.1). A defensible observed **fixed-layer** background and its supported gradients still require validation. The reference-state/strict-temporal-mean distinction in §2.1 remains.
 5. **Advection support:** The four regional five-year paint drops and numerical audit are **completed** (§11.3–11.4), but do not establish basinwide physical skill or five-year spatial convergence. How sensitive are full SST runs to incomplete mean-current coverage, prescribed matched-control inflow and coarse-flow transport?
 6. **Vertical exchange:** Can a zero-anomaly subsurface reservoir be justified for interannual/decadal variability, given that it discards re-emergence and memory? An optional prognostic or prescribed subsurface anomaly is **future work**, not the present model.
-7. **Combining circulation processes:** What compatible discrete continuity/temperature budget avoids double counting Ekman and vertical exchange and respects artificial boundaries? A deliberately provisional complete workflow should still pass dimensional, constant-state, finite-value and discrete-budget tests; the combined switch must remain disabled until then.
+7. **Combining circulation processes:** What compatible discrete continuity/temperature budget avoids double counting Ekman and vertical exchange and respects artificial boundaries? A deliberately provisional complete workflow should still pass dimensional, constant-state, finite-value and discrete-budget tests; the current paired combined workflow is numerically verified (§9.3), with provisional physical closure and boundary limitations; extending it requires further sensitivity tests.
 8. **Validation target and time span:** Start with qualified winter SST and fixed-layer-versus-surface uncertainty, then extend a reproducible combined workflow beyond the two-year interactive preview and analyse persistence, variance, regional evolution, autocorrelation and spectra. Year-round ERA5 SST is an exploratory proxy until an observation operator or fixed-layer reference is justified.
 
-**Bottom line:** The project has a defensible, traceable *implemented* statistical–dynamical system, but different pieces of the data chain have different provenance and levels of physical validation. The next goal is a **first end-to-end, budget-consistent combined workflow**, using explicitly provisional closures, not an assertion of high SST skill. Its provisionally implemented anomalous Ekman mean-gradient forcing, fixed-layer/SST observation mismatch and possible raw-flux/damping overlap must be specified and tested rather than hidden. A reproducible initial combined run can then serve as the baseline for systematic physical and numerical improvements.
+**Bottom line:** The project has a defensible, traceable *implemented* statistical–dynamical system, but different pieces of the data chain have different provenance and levels of physical validation. Task 2B now supplies the **first end-to-end, budget-consistent paired combined workflow**, using explicitly provisional closures rather than asserting high SST skill. Its provisionally implemented anomalous Ekman mean-gradient forcing, fixed-layer/SST observation mismatch and possible raw-flux/damping overlap must be specified and tested rather than hidden. A reproducible initial combined run can then serve as the baseline for systematic physical and numerical improvements.

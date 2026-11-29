@@ -49,6 +49,12 @@ class RunRequest(BaseModel):
     ekman_forcing: Literal["mean", "pc"] = "mean"
     ekman_mean_gradient: bool = Field(default=False, strict=True)
 
+    atmospheric_forcing: bool = Field(default=True, strict=True)
+    obduction_scheme: Literal["legacy", "paired"] | None = None
+    max_coupling_days: float = Field(
+        default=7.0, strict=True, ge=1, le=7, allow_inf_nan=False
+    )
+
     @model_validator(mode="after")
     def fixed_native(self):
         if self.mode == "damping" and self.model_fields_set & {
@@ -57,25 +63,24 @@ class RunRequest(BaseModel):
             "obduction",
             "ekman_forcing",
             "ekman_mean_gradient",
+            "atmospheric_forcing",
+            "obduction_scheme",
+            "max_coupling_days",
         }:
             raise ValueError("Select preview mode to adjust diffusivity/advection")
-        if self.advection and self.obduction:
-            raise ValueError("Combined advection and obduction is not supported")
-        if self.ekman_forcing == "pc" and (
-            self.mode != "preview" or not self.advection
-        ):
-            raise ValueError(
-                "PC Ekman variability requires preview horizontal advection"
+        if self.mode == "preview":
+            settings = parameters(
+                self.gamma_w_m2_k,
+                self.kappa_m2_s,
+                self.advection,
+                self.obduction,
+                self.ekman_forcing,
+                self.ekman_mean_gradient,
+                self.atmospheric_forcing,
+                self.obduction_scheme,
+                self.max_coupling_days,
             )
-        if self.ekman_mean_gradient and (
-            self.mode != "preview"
-            or not self.advection
-            or self.ekman_forcing != "pc"
-            or self.obduction
-        ):
-            raise ValueError(
-                "Ekman mean-gradient forcing requires PC advection with obduction disabled"
-            )
+            self.obduction_scheme = settings["obduction_scheme"]
         return self
 
 
@@ -119,7 +124,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
         return JSONResponse(
             status_code=422,
             content={
-                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview accepts kappa_m2_s from 0 to 5000, boolean advection/obduction, and ekman_forcing mean or pc (pc requires advection). ekman_mean_gradient is an optional boolean requiring PC advection and no obduction. Combined advection and obduction is not supported: select one or neither. Native damping mode keeps other settings fixed."
+                "detail": "Damping must be a finite number from 0 to 40, kappa from 0 to 5000, coupling days from 1 to 7; all process switches must be boolean. Ekman circulation is mean or pc. Combined or variable obduction requires the paired face-divergence closure. Native damping mode keeps other settings fixed."
             },
         )
 
@@ -179,6 +184,9 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                         body.obduction,
                         body.ekman_forcing,
                         body.ekman_mean_gradient,
+                        body.atmospheric_forcing,
+                        body.obduction_scheme,
+                        body.max_coupling_days,
                     ),
                 )
             else:
@@ -293,6 +301,9 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                         "obduction": body.obduction,
                         "ekman_forcing": body.ekman_forcing,
                         "ekman_mean_gradient": body.ekman_mean_gradient,
+                        "atmospheric_forcing": body.atmospheric_forcing,
+                        "obduction_scheme": body.obduction_scheme,
+                        "max_coupling_days": body.max_coupling_days,
                     }
                     if body.mode == "preview"
                     else {}
