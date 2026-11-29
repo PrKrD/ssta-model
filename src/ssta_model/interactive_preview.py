@@ -27,7 +27,13 @@ from ssta_model.interactive_storage import completed_runs
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 
-def parameters(gamma=DEFAULT_GAMMA, kappa=1000.0, advection=True, obduction=False):
+def parameters(
+    gamma=DEFAULT_GAMMA,
+    kappa=1000.0,
+    advection=True,
+    obduction=False,
+    ekman_forcing="mean",
+):
     gamma = validate_gamma(gamma)
     if (
         type(kappa) not in (int, float)
@@ -43,8 +49,11 @@ def parameters(gamma=DEFAULT_GAMMA, kappa=1000.0, advection=True, obduction=Fals
         raise ValueError(
             "Combined advection and obduction is not supported; select one process"
         )
+    if ekman_forcing not in ("mean", "pc") or (ekman_forcing == "pc" and not advection):
+        raise ValueError("PC Ekman variability requires horizontal advection only")
     return {
         "mode": "preview",
+        "ekman_forcing": ekman_forcing,
         "gamma_w_m2_k": gamma,
         "kappa_m2_s": float(kappa),
         "advection": advection,
@@ -149,7 +158,44 @@ def execute_preview(root, folder, settings):
         raise RuntimeError("Preview result integrity validation failed")
 
 
-def reusable_control(root, data, settings, static_identity, hemisphere):
+def control_identity(root, settings, static_identity):
+    paths = [
+        "core/diffusion.py",
+        "core/coupling.py",
+        "core/preview.py",
+        "core/integration.py",
+        "physics/horizontal_diffusion.py",
+        "forcing/historical.py",
+        "data/preview.py",
+        "data/runtime.py",
+    ]
+    keys = [
+        "gamma_w_m2_k",
+        "kappa_m2_s",
+        "rho_kg_m3",
+        "cp_j_kg_k",
+        "resolution_degrees",
+        "max_coupling_days",
+        "start_month",
+        "end_month",
+    ]
+    return cache_identity(
+        {
+            "schema": "float64-monthly-matched-control-v1",
+            "adapter": checksum(root / "src/ssta_model/interactive_preview.py"),
+            "static": static_identity,
+            "parameters": {k: settings[k] for k in keys},
+            "code": {p: checksum(root / "src/ssta_model" / p) for p in paths},
+            "numpy": np.__version__,
+            "scipy": version("scipy"),
+            "python": sys.version.split()[0],
+        }
+    )
+
+
+def reusable_control(
+    root, data, settings, static_identity, hemisphere, *, boundary_precision=False
+):
     """Reuse only checked complete controls; old registration requires input proof.
 
     A fresh February bitwise check guards the unchanged no-ocean solver path.
@@ -173,7 +219,9 @@ def reusable_control(root, data, settings, static_identity, hemisphere):
             evidence = root / legacy["static_validation"]
             if evidence.exists():
                 source_static = json.loads(evidence.read_text()).get("static_identity")
-        if source_static != static_identity:
+        if source_static != static_identity or summary.get(
+            "control_identity"
+        ) != control_identity(root, settings, static_identity):
             continue
         if not verify_result(folder):
             continue
@@ -206,12 +254,21 @@ def reusable_control(root, data, settings, static_identity, hemisphere):
                 )
             ):
                 continue
-            values = source.control.values.copy()
-        if not np.array_equal(values[0], data["initial"].astype("f4"), equal_nan=True):
+            if boundary_precision and "control_boundary" not in source:
+                continue
+            values = (
+                source.control_boundary.values.copy()
+                if boundary_precision
+                else source.control.values.copy()
+            )
+        expected_initial = (
+            data["initial"] if boundary_precision else data["initial"].astype("f4")
+        )
+        if not np.array_equal(values[0], expected_initial, equal_nan=True):
             continue
         # Rebuild only the first month as a bounded solver-compatibility check.
         _, geometry, _ = load_cached(
-            root / "runs/interactive_sst_preview/cache" / static_identity, hemisphere
+            root / "runs/application_cache/preview" / static_identity, hemisphere
         )
         stepper = diffusion_stepper(
             geometry, data, settings["gamma_w_m2_k"], settings["kappa_m2_s"]
@@ -226,7 +283,11 @@ def reusable_control(root, data, settings, static_identity, hemisphere):
             "1979-02",
             settings["gamma_w_m2_k"],
         )
-        if not np.array_equal(check.astype("f4"), values[1], equal_nan=True):
+        if not np.array_equal(
+            check if boundary_precision else check.astype("f4"),
+            values[1],
+            equal_nan=True,
+        ):
             continue
         return (
             list(values),
@@ -235,7 +296,10 @@ def reusable_control(root, data, settings, static_identity, hemisphere):
                 "run_id": folder.name,
                 "sha256": checksum(path),
                 "static_identity": static_identity,
-                "february_float32_bitwise_match": True,
+                "february_bitwise_match_precision": "float64"
+                if boundary_precision
+                else "float32",
+                "control_identity": summary["control_identity"],
                 "control_physics": "forcing, air-sea damping and diffusion only",
             },
         )
@@ -250,9 +314,18 @@ def run_preview(root, folder, settings):
         settings["kappa_m2_s"],
         settings["advection"],
         settings.get("obduction", False),
+        settings.get("ekman_forcing", "mean"),
     )
     cache, manifest, preparation = prepare_cache(root)
     timings = {"static_cache": preparation}
+    variable_folder = None
+    if settings["ekman_forcing"] == "pc":
+        from ssta_model.data.wind_stress import prepare_faces
+
+        variable_folder, wind_manifest = prepare_faces(
+            root, cache, manifest["identity"]
+        )
+        settings["pc_ekman_identity"] = wind_manifest["identity"]
     kernel = None
     acceleration = {"engine": "numpy"}
     obduction_folder = None
@@ -308,6 +381,12 @@ def run_preview(root, folder, settings):
         clock = perf_counter()
         data, geometry, weights[hemisphere] = load_cached(cache, hemisphere)
         data_by_hemisphere[hemisphere] = data
+        wind = None
+        if variable_folder is not None:
+            from ssta_model.data.wind_stress import load_faces
+
+            wind = load_faces(variable_folder, hemisphere)
+            np.testing.assert_array_equal(wind["core"], data["core"])
         stepper = diffusion_stepper(
             geometry, data, settings["gamma_w_m2_k"], settings["kappa_m2_s"]
         )
@@ -324,10 +403,13 @@ def run_preview(root, folder, settings):
         )
         timings["load_setup"] += perf_counter() - clock
         clock = perf_counter()
-        reused = (
-            reusable_control(root, data, settings, manifest["identity"], hemisphere)
-            if settings["obduction"]
-            else None
+        reused = reusable_control(
+            root,
+            data,
+            settings,
+            manifest["identity"],
+            hemisphere,
+            boundary_precision=settings["advection"],
         )
         control_sources[hemisphere] = reused[2] if reused else None
         if reused:
@@ -371,6 +453,19 @@ def run_preview(root, folder, settings):
         else:
             for i, month in enumerate(months[1:], 1):
                 forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                if wind is not None:
+                    from ssta_model.data.wind_stress import monthly_faces
+
+                    east, south = monthly_faces(
+                        wind, data["pcs"][i], data["east"], data["south"]
+                    )
+                    grid = MaskedMUSCL(
+                        data["area"] * data["H"],
+                        data["core"],
+                        east,
+                        south,
+                        kernel=kernel,
+                    )
                 current, info = advance_month(
                     data,
                     stepper,
@@ -393,6 +488,10 @@ def run_preview(root, folder, settings):
             {
                 "sst_anomaly": (("time", "latitude", "longitude"), states[hemisphere]),
                 "control": (("time", "latitude", "longitude"), controls[hemisphere]),
+                "control_boundary": (
+                    ("time", "latitude", "longitude"),
+                    np.asarray(control, dtype="f8"),
+                ),
                 **{
                     k: (
                         ("latitude", "longitude"),
@@ -433,6 +532,10 @@ def run_preview(root, folder, settings):
             "disabled; same gamma, kappa, initialization and forcing as paired model"
         )
         output.control.attrs["obduction"] = "disabled"
+        output.control_boundary.attrs.update(
+            units="K",
+            role="Float64 matched-control monthly states for identical prescribed inflow; no extra months",
+        )
         output.H.attrs["units"] = "m"
         output.area.attrs["units"] = "m2"
         if settings["obduction"]:
@@ -490,6 +593,7 @@ def run_preview(root, folder, settings):
         "diagnostics": diagnostics,
         "matched_control_sources": control_sources,
         "static_identity": manifest["identity"],
+        "control_identity": control_identity(root, settings, manifest["identity"]),
         "total_seconds": perf_counter() - started,
         "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "product_bytes": sum(
@@ -511,6 +615,8 @@ def export_preview(
     name = f"0.5° interactive preview · γ={settings['gamma_w_m2_k']:g} W m⁻² K⁻¹ · κ={settings['kappa_m2_s']:g} m²/s · advection {'on' if settings['advection'] else 'off'}"
     if settings.get("obduction"):
         name += " · obduction only (zero subsurface anomaly)"
+    if settings.get("ekman_forcing") == "pc":
+        name += " · mean + PC-reconstructed monthly Ekman"
     coverage = sum(weights[h] @ data[h]["core"].ravel().astype(float) for h in weights)
     if not settings["advection"]:
         coverage[:] = 0

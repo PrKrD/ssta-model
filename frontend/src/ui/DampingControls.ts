@@ -20,6 +20,7 @@ export class DampingControls {
       <div id="preview-parameters" hidden>
         <label class="control">Horizontal diffusivity κ (m²/s) <input id="preview-kappa" aria-label="Horizontal diffusivity" type="number" min="0" max="5000" step="any" value="1000" required></label>
         <label class="control">Ocean process <select id="preview-process"><option value="advection">Horizontal advection only</option><option value="none">No ocean circulation process</option><option value="obduction">Obduction only</option></select></label>
+        <label id="ekman-control" class="control">Ekman forcing <select id="ekman-forcing" aria-label="Ekman forcing"><option value="mean">Fixed mean Ekman stress</option><option value="pc">Mean + PC-reconstructed monthly stress</option></select></label>
         <p id="obduction-explanation" class="help" hidden>Obduction-only assumes incoming subsurface water has zero SST anomaly. Unsupported circulation keeps the original SST physics.</p>
         <p class="help">0.5° approximate preview · coupling ≤7 days · matched control.</p>
       </div>
@@ -28,11 +29,12 @@ export class DampingControls {
     </form>`;
     const form=element.querySelector("form")!,slider=element.querySelector<HTMLInputElement>('input[type="range"]')!,number=element.querySelector<HTMLInputElement>('input[type="number"]')!,button=element.querySelector("button")!;
     const mode=element.querySelector<HTMLSelectElement>("#simulation-mode")!,kappa=element.querySelector<HTMLInputElement>("#preview-kappa")!,process=element.querySelector<HTMLSelectElement>("#preview-process")!;
-    const switches=()=>({advection:process.value === "advection",obduction:process.value === "obduction"});
+    const ekman=element.querySelector<HTMLSelectElement>("#ekman-forcing")!;
+    const switches=()=>({advection:process.value === "advection",obduction:process.value === "obduction",ekman_forcing:process.value === "advection" ? ekman.value as "mean"|"pc" : "mean" as const});
     const statusLine = element.querySelector<HTMLParagraphElement>('p[role="status"]')!;
     const options={signal:this.events.signal};
     kappa.required=false;
-    process.addEventListener("change",()=>{element.querySelector<HTMLElement>("#obduction-explanation")!.hidden=process.value !== "obduction";},options);
+    process.addEventListener("change",()=>{element.querySelector<HTMLElement>("#obduction-explanation")!.hidden=process.value !== "obduction";element.querySelector<HTMLElement>("#ekman-control")!.hidden=process.value !== "advection";ekman.disabled=process.value !== "advection";},options);
     mode.addEventListener("change",()=>{element.querySelector<HTMLElement>("#preview-parameters")!.hidden=mode.value !== "preview";kappa.required=mode.value === "preview";},options);
     if(preview){mode.value="preview";element.querySelector<HTMLElement>("#preview-parameters")!.hidden=false;kappa.required=true;}
     slider.addEventListener("input",()=>{number.value=slider.value;},options);
@@ -43,7 +45,7 @@ export class DampingControls {
       let gamma: number;
       try {gamma=validateGamma(number.valueAsNumber);} catch(error) {statusLine.textContent=String(error);return;}
       if (mode.value === "preview") {try {validatePreview({gamma_w_m2_k:gamma,kappa_m2_s:kappa.valueAsNumber,...switches()});} catch(error) {statusLine.textContent=String(error);return;}}
-      button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=process.disabled=true;
+      button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=process.disabled=ekman.disabled=true;
       statusLine.textContent="Starting simulation…";
       this.request=new AbortController();
       const onStatus=(message:string)=>{if(!this.destroyed)statusLine.textContent=message;};
@@ -52,7 +54,7 @@ export class DampingControls {
         : runSimulation(gamma,grid,onStatus,this.request.signal).then(async data=>{if(!this.destroyed)await onComplete(data);});
       void request.then(()=>{if(!this.destroyed)statusLine.textContent=`Loaded 24 monthly states · γ = ${gamma} W m⁻² K⁻¹.`;})
         .catch(error=>{if(!this.destroyed)statusLine.textContent=`Unable to run simulation: ${String(error)}`;})
-        .finally(()=>{if(!this.destroyed)button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=process.disabled=false;});
+        .finally(()=>{if(!this.destroyed)button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=process.disabled=false;ekman.disabled=process.value !== "advection";});
     },options);
   }
   destroy(): void {this.destroyed=true;this.events.abort();this.request.abort();}

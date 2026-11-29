@@ -41,3 +41,23 @@ test("failed and mismatched preview status cannot be loaded",async()=>{
     await assert.rejects(runPreview(parameters,baseline,()=>{},new AbortController().signal,fetcher,async()=>{}));
   }
 });
+
+test("variable Ekman requires advection, survives request/status/manifest and keeps playback months",async()=>{
+  const selected={...parameters,ekman_forcing:"pc"};
+  assert.throws(()=>validatePreview({...selected,advection:false}));
+  assert.throws(()=>validatePreview({...selected,ekman_forcing:"other"}));
+  let posted;
+  const fetcher=async(url,options)=>{
+    if(url==="/api/run"){posted=JSON.parse(options.body);return Response.json({run_id:id});}
+    if(url===`/api/status/${id}`)return Response.json({mode:"preview",...selected,status:"completed"});
+    if(url===`/api/results/${id}`)return Response.json({dataset_url:`/api/results/${id}/manifest.json`,name:"Preview 001 · Variable Ekman"});
+    if(url.endsWith("manifest.json"))return Response.json({...manifest(),parameters:selected});
+    return new Response(new Float32Array([.75,0]).buffer);
+  };
+  const baseline=new ComparisonData(validateComparison(manifest()),fetcher);
+  const completed=await runPreview(selected,baseline,()=>{},new AbortController().signal,fetcher,async()=>{});
+  assert.equal(posted.ekman_forcing,"pc");
+  assert.equal(completed.entry.name,"Preview 001 · Variable Ekman");
+  assert.equal(completed.data.manifest.parameters.ekman_forcing,"pc");
+  assert.equal((await completed.frame(23,"model")).timestamp,"1981-01-01T00:00:00.000Z");
+});

@@ -1,0 +1,32 @@
+{
+  "identity": "3afa0aac02ac7e7805826c79f06529a88048858d176b335e4fd85de05cc3a24e",
+  "base_identity": "59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92",
+  "products": {
+    "north.npz": "8642ea03759350bde69a692e51cf0dd4a45d1a27d7c2232e1082cee707a359ef",
+    "south.npz": "67c8ad0be8fb68920651499f1f59013173cfe67a7e8739a1d2fe586cf56b4687"
+  },
+  "hemispheres": {
+    "north": {
+      "missing_mean_vector_cells": 0,
+      "core_cells": 23399,
+      "core_area_m2": 53490771141554.04,
+      "active_area_m2": 88678728808929.72,
+      "intercept_max_abs_N_m2": {
+        "eastward": 6.629309752565161e-17,
+        "northward": 1.1368479584579305e-16
+      }
+    },
+    "south": {
+      "missing_mean_vector_cells": 0,
+      "core_cells": 49898,
+      "core_area_m2": 111312963281480.11,
+      "active_area_m2": 139528335904947.62,
+      "intercept_max_abs_N_m2": {
+        "eastward": 6.569110439389217e-17,
+        "northward": 7.633919502937057e-17
+      }
+    }
+  },
+  "units": "m3 s-1 per original standardized PC unit on coarse boundary faces",
+  "support": "exactly identical finite native/coarse faces and fixed MUSCL core to selected mean inputs; incomplete anomalies are errors, never zero"
+}

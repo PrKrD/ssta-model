@@ -22,7 +22,15 @@ The coupled budget separates atmospheric forcing, surface damping, diffusion and
 implicit obduction, including signed warm/cold contributions.
 `interactive_preview.py` reuses the numerical kernels through array-only
 `core/preview.py`; it runs a parameter-matched no-advection control before
-prescribing monthly interpolated inflow. `data/preview_cache.py` owns validated
+prescribing monthly interpolated inflow. The optional [PC Ekman extension](time_varying_ekman_implementation.md)
+uses `data/wind_stress.py` to import verified annual joint stress maps, match the
+original PCs, and cache twelve native-summed face-transport bases per hemisphere.
+The mean-flow path remains default. Variable flow rebuilds the existing MUSCL
+object each month, retaining its core, limiter, RK2 and CFL policy. Compatible
+new controls retain explicitly keyed float64 boundary states; old float32-only
+controls are not silently treated as exact inflow. Pumping and time-varying S_u
+remain diagnostics, never an obduction temperature term. See the
+[master process provenance](model_data_and_process_provenance.md). `data/preview_cache.py` owns validated
 static inputs and wet-footprint overlap to unchanged viewer geometry. Preview
 results share interactive concurrency/retention; promoted scientific evidence
 is protected separately. No native research configuration is changed.

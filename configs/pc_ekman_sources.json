@@ -1,0 +1,45 @@
+{
+  "sources": {
+    "north_eastward.nc": {
+      "source": "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/northern_hemisphere/joint/eastward_stress.nc",
+      "bytes": 156500303,
+      "sha256": "9a88a0e494fbef6b2e351ca53decee60cdcb97a86d2175601a7b5a6c1a17446d"
+    },
+    "north_northward.nc": {
+      "source": "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/northern_hemisphere/joint/northward_stress.nc",
+      "bytes": 157296194,
+      "sha256": "cae527ba040b0852f8029286e0c0da0f76d62eec5f03f35f150e5fd45cec75b5"
+    },
+    "south_eastward.nc": {
+      "source": "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/southern_hemisphere/joint/eastward_stress.nc",
+      "bytes": 156369357,
+      "sha256": "a5edb54c7afe56a39d3fa46530a29744d413c0faaa6aece429ec99963c610c35"
+    },
+    "south_northward.nc": {
+      "source": "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/southern_hemisphere/joint/northward_stress.nc",
+      "bytes": 157104589,
+      "sha256": "2cad19389ab34c1c2e8fa94a76462381a39b85ab6e898b04b774211343ea4b41"
+    },
+    "north_pc_diagnostics.nc": {
+      "source": "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/reports/north_pc_diagnostics.nc",
+      "bytes": 73136,
+      "sha256": "046eec506edb9a16e8528d7427275b28bce9f192beafdc3859e9e951bad5ae62"
+    },
+    "south_pc_diagnostics.nc": {
+      "source": "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/reports/south_pc_diagnostics.nc",
+      "bytes": 73136,
+      "sha256": "4c87967c04b1209230f61fc5d7ef1b34270d92991a90ecac873b69f0567b7b8d"
+    }
+  },
+  "total_source_bytes": 627416715,
+  "upstream_revision": "f3fb7ef74073ab21adeb0b186fdd4b01cc774795",
+  "upstream_code_sha256": {
+    "backend/MSLP_EOF.md": "9630fbc0e150d3f79bef93e56d36ca99dc88fb2b10d3d6f7f2065c60ce0b5f55",
+    "backend/MSLP_SURFACE_REGRESSION.md": "861ee68286276842dc689a1d767125176dfa46ef99480e2484ec3f00da841c2c",
+    "backend/app/mslp_eof.py": "3324ccd614716045d0714b30e3decea9b902fed525f3f3906ef4422eb56c86ce",
+    "backend/app/mslp_surface_regression.py": "a4c15e4446d0715b13e2c1171fbef5210a736413050438ca160adbb604775c3b"
+  },
+  "selection": "annual joint coefficient(mode=1..12); no seasonal or individual fits; NH predictor only north, SH only south",
+  "pc_verification": "Exact values/mode order/time coordinates against current processed PCs; original signs/scaling unchanged",
+  "convention": "slope-only monthly anomalies; intercept and monthly climatology preserved in original imports but not added at runtime"
+}

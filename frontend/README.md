@@ -27,7 +27,11 @@ obduction only, set gamma/kappa and press **Run Simulation**. Combined ocean
 processes remain rejected. A validated completion appears with a concise name,
 loads automatically, and enables 24-month playback, ERA5 comparison and matched
 control differences. Static remains available. Native damping-only mode is also
-retained; it uses the same standalone geometry.
+retained; it uses the same standalone geometry. Under horizontal advection,
+**Ekman forcing** defaults to fixed mean stress and can select mean plus
+PC-reconstructed monthly stress. That choice is hidden for control/obduction.
+Only validated completed simulations are listed, with concise Mean advection /
+Variable Ekman names. See the [implementation and comparisons](../docs/time_varying_ekman_implementation.md).
 
 `data/static.ts` validates fixed metadata and loads individual float32 fields on
 demand. `data/experiments.ts` validates future result geometry against Static;

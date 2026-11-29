@@ -38,6 +38,7 @@ class RunRequest(BaseModel):
     )
     advection: bool = Field(default=True, strict=True)
     obduction: bool = Field(default=False, strict=True)
+    ekman_forcing: Literal["mean", "pc"] = "mean"
 
     @model_validator(mode="after")
     def fixed_native(self):
@@ -45,10 +46,17 @@ class RunRequest(BaseModel):
             "kappa_m2_s",
             "advection",
             "obduction",
+            "ekman_forcing",
         }:
             raise ValueError("Select preview mode to adjust diffusivity/advection")
         if self.advection and self.obduction:
             raise ValueError("Combined advection and obduction is not supported")
+        if self.ekman_forcing == "pc" and (
+            self.mode != "preview" or not self.advection
+        ):
+            raise ValueError(
+                "PC Ekman variability requires preview horizontal advection"
+            )
         return self
 
 
@@ -80,7 +88,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
         return JSONResponse(
             status_code=422,
             content={
-                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview accepts kappa_m2_s from 0 to 5000 and boolean advection/obduction. Combined advection and obduction is not supported: select one or neither. Native damping mode keeps other settings fixed."
+                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview accepts kappa_m2_s from 0 to 5000, boolean advection/obduction, and ekman_forcing mean or pc (pc requires advection). Combined advection and obduction is not supported: select one or neither. Native damping mode keeps other settings fixed."
             },
         )
 
@@ -133,6 +141,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                         body.kappa_m2_s,
                         body.advection,
                         body.obduction,
+                        body.ekman_forcing,
                     ),
                 )
             else:
@@ -189,13 +198,19 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                 "mode": body.mode,
                 "history_epoch": history_epoch(root),
                 "name": next_name(
-                    base, history_epoch(root), body.mode, body.advection, body.obduction
+                    base,
+                    history_epoch(root),
+                    body.mode,
+                    body.advection,
+                    body.obduction,
+                    body.ekman_forcing,
                 ),
                 **(
                     {
                         "kappa_m2_s": body.kappa_m2_s,
                         "advection": body.advection,
                         "obduction": body.obduction,
+                        "ekman_forcing": body.ekman_forcing,
                     }
                     if body.mode == "preview"
                     else {}
