@@ -8,6 +8,8 @@ from pathlib import Path
 from fastapi import HTTPException
 from fastapi.responses import FileResponse
 
+from ssta_model.interactive_storage import completed_runs
+
 
 def install_experiment_routes(app, root):
     root = Path(root)
@@ -39,6 +41,24 @@ def install_experiment_routes(app, root):
             if population_path.is_file()
             else None
         )
+        previews = []
+        for _, folder, state in completed_runs(root / "runs/interactive_damping"):
+            if state.get("mode") != "preview":
+                continue
+            path = folder / "display/manifest.json"
+            if not path.is_file():
+                continue
+            manifest = json.loads(path.read_text())
+            base = f"/api/results/{folder.name}"
+            previews.append(
+                {
+                    "id": f"preview_{folder.name}",
+                    "name": manifest["name"],
+                    "manifestUrl": f"{base}/manifest.json",
+                    "controlUrl": f"{base}/control/manifest.json",
+                    "coverageUrl": f"{base}/coverage.bin",
+                }
+            )
         return {
             "experiments": [
                 {
@@ -57,7 +77,8 @@ def install_experiment_routes(app, root):
                     else None,
                 }
                 for key, entry in available.items()
-            ],
+            ]
+            + previews,
             "responsePopulation": population,
         }
 

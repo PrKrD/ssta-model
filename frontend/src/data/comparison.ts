@@ -8,6 +8,7 @@ export const layerNames: Record<ComparisonLayer, string> = {
   difference: "Difference — Model − ERA5", depth: "Mixed-layer depth H",
 };
 interface Manifest {
+  responsePopulation?: number[];
   grid: GridGeometry;
   months: string[];
   timestamps: string[];

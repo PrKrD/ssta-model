@@ -10,7 +10,15 @@ run. `interactive.py` applies the fixed tracked 24-month template, invokes the
 existing runner in a child process and reuses the display aggregation. Active status
 lives in memory; completed runs have local timestamp records and unique ignored
 directories, with five-completion retention confined to interactive outputs. Scientific core
-modules never import FastAPI or the adapter. Only gamma is adjustable.
+modules never import FastAPI or the adapter. Native damping mode still exposes
+only gamma. The explicitly selected [half-degree preview](interactive_sst_preview.md)
+also exposes kappa and an advection switch, on a fixed two-year/seven-day policy.
+`interactive_preview.py` reuses the numerical kernels through array-only
+`core/preview.py`; it runs a parameter-matched no-advection control before
+prescribing monthly interpolated inflow. `data/preview_cache.py` owns validated
+static inputs and wet-footprint overlap to unchanged viewer geometry. Preview
+results share interactive concurrency/retention; promoted scientific evidence
+is protected separately. No native research configuration is changed.
 
 ## Scientific responsibilities
 
@@ -137,11 +145,14 @@ driver as NumPy; compilation and its source/compiler-keyed cache live in
 [core/advection_acceleration.py](../src/ssta_model/core/advection_acceleration.py),
 outside the numerical kernel. NumPy remains the default. Experimental
 [preview preprocessing](../src/ssta_model/data/preview.py) aggregates volumes,
-forcing and supported native face transports; it is used only by the bounded
-[performance benchmark](../experiments/benchmark_sst_performance.py), not by
-production simulation or the API. See the measured
+forcing and supported native face transports. The bounded
+[performance benchmark](../experiments/benchmark_sst_performance.py) and opt-in
+preview share it; the native research runner remains independent. Its 0.5° specialization supplies the
+opt-in interactive preview API; see [implementation](interactive_sst_preview.md).
+See the measured
 [performance review](sst_performance_and_fast_preview.md) for approximation,
-coverage and export limitations. No coarse preview is published automatically.
+coverage and export limitations. Coarse results are published only after an
+explicit request, successful integration and checked monthly/display products.
 
 Track definitions, source, tests and documentation. Scientific inputs live under
 ignored `data/`; generated outputs, audits and figures under ignored `runs/`.

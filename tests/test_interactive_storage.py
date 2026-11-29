@@ -84,6 +84,18 @@ def test_failed_products_and_symlink_safety(tmp_path):
     assert outside.exists()
 
 
+def test_promoted_preview_evidence_is_protected(tmp_path):
+    protected = completion(tmp_path, 0)
+    state = json.loads((protected / "state.json").read_text())
+    state["protected"] = True
+    (protected / "state.json").write_text(json.dumps(state))
+    for i in range(1, 8):
+        completion(tmp_path, i)
+    prune_completed(tmp_path)
+    assert protected.exists()
+    assert len(completed_runs(tmp_path)) == 6
+
+
 def test_legacy_completion_fallback(tmp_path):
     folder = tmp_path / ("a" * 32)
     (folder / "model").mkdir(parents=True)

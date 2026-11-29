@@ -9,7 +9,7 @@ export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Cata
   const response = await fetcher("/api/experiments", { cache: "no-cache" });
   if (!response.ok) throw new Error("Local experiment API unavailable");
   const data = await response.json() as Catalogue;
-  if (!Array.isArray(data.experiments) || data.experiments.some(e => !/^[a-z_]+$/.test(e.id) || !e.name?.trim() || e.manifestUrl !== `/api/experiments/${e.id}/manifest.json`)) throw new Error("Invalid experiment catalogue");
+  if (!Array.isArray(data.experiments) || data.experiments.some(e => !/^[a-z_][a-z0-9_]*$/.test(e.id) || !e.name?.trim() || e.manifestUrl !== (e.id.startsWith("preview_") && /^[a-f0-9]{32}$/.test(e.id.slice(8)) ? `/api/results/${e.id.slice(8)}/manifest.json` : `/api/experiments/${e.id}/manifest.json`))) throw new Error("Invalid experiment catalogue");
   if (data.responsePopulation !== null && (!Array.isArray(data.responsePopulation) || !data.responsePopulation.length || data.responsePopulation.some((v,i) => !Number.isFinite(v) || (i>0 && v<data.responsePopulation![i-1])))) throw new Error("Invalid response colour population");
   return data;
 }
@@ -44,7 +44,7 @@ export class ExperimentData {
           if (Number.isFinite(v) && (v<0 || v>1)) throw new Error("Invalid coverage fraction");
           return Number.isFinite(v) ? v : null;
         });
-        return validateField({gridId:this.data.manifest.grid.id, name:"MUSCL core coverage — active-ocean area fraction",units:"fraction",colorScale:"sequential",description:"Native 0.25° applied-advection core, aggregated by active ocean area to the unchanged 0.5° display cells. Partial tiles have fractions between zero and one.",timeLabel:"Static advection coverage; no playback",values},this.data.manifest.grid);
+        return validateField({gridId:this.data.manifest.grid.id, name:"MUSCL core coverage — active-ocean area fraction",units:"fraction",colorScale:"sequential",description:this.entry.id.startsWith("preview_") ? "0.5° preview core, wet-footprint overlap onto the unchanged viewer tiles; unsupported circulation stays unadvected." : "Native 0.25° applied-advection core, aggregated by active ocean area to the unchanged 0.5° display cells. Partial tiles have fractions between zero and one.",timeLabel:"Static advection coverage; no playback",values},this.data.manifest.grid);
       });
       return this.coverage;
     }
@@ -54,6 +54,6 @@ export class ExperimentData {
       return validateField({...model,name:"Advection response — model minus matched control",description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
     }
     const field = await this.data.frame(index,layer);
-    return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:`${this.entry.name}. ${field.description}`};
+    return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:this.entry.id.startsWith("preview_") ? field.description : `${this.entry.name}. ${field.description}`};
   }
 }

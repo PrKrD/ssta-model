@@ -15,6 +15,10 @@ Science remains at native 0.25° resolution. The 0.5° Cesium application displa
 **Mixed-layer depth H**, with monthly playback and physical-value tooltips.
 An optional local API adds 24-month [interactive damping](docs/interactive_damping.md)
 experiments using one gamma control and five-completed-run retention.
+An explicitly selected [fast 0.5° interactive preview](docs/interactive_sst_preview.md)
+adds gamma, kappa and an advection switch with parameter-matched boundary controls;
+its approximate two-year sequence was available in the browser in 53.72 seconds
+with prepared caches. The native research model and default viewer are retained.
 The same API also serves explicitly selected saved MUSCL experiments and matched
 controls; see the [viewer and timestep review](docs/global_advection_visualisation_and_timestep_review.md).
 

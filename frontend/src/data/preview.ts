@@ -1,0 +1,41 @@
+import { ExperimentData, type ExperimentEntry } from "./experiments";
+import type { ComparisonData } from "./comparison";
+import { validateGamma } from "./interactive";
+
+export interface PreviewParameters { gamma_w_m2_k: number; kappa_m2_s: number; advection: boolean }
+export function validatePreview(p: PreviewParameters): PreviewParameters {
+  validateGamma(p.gamma_w_m2_k);
+  if (!Number.isFinite(p.kappa_m2_s) || p.kappa_m2_s < 0 || p.kappa_m2_s > 5000 || typeof p.advection !== "boolean") throw new Error("Preview requires diffusivity from 0 to 5000 m²/s and an advection switch.");
+  return p;
+}
+async function json(response: Response): Promise<Record<string, unknown>> {
+  const body = await response.json();
+  if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : `Preview API error (${response.status}).`);
+  return body;
+}
+export async function runPreview(p: PreviewParameters, baseline: ComparisonData, onStatus: (status: string)=>void, signal: AbortSignal,
+  fetcher: typeof fetch = fetch, wait: ()=>Promise<void> = ()=>new Promise(resolve=>setTimeout(resolve,1000))): Promise<ExperimentData> {
+  validatePreview(p);
+  const started = await json(await fetcher("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"preview",...p}),signal}));
+  const id = started.run_id;
+  if (typeof id !== "string" || !/^[a-f0-9]{32}$/.test(id)) throw new Error("Invalid preview run ID.");
+  for (;;) {
+    if (signal.aborted) throw new Error("Preview loading cancelled; the server job may still finish.");
+    const state = await json(await fetcher(`/api/status/${id}`,{signal}));
+    if (state.mode !== "preview" || state.gamma_w_m2_k !== p.gamma_w_m2_k || state.kappa_m2_s !== p.kappa_m2_s || state.advection !== p.advection) throw new Error("Preview status parameters differ from request.");
+    if (state.status === "failed") throw new Error(String(state.error ?? "Preview failed."));
+    if (state.status === "completed") break;
+    if (state.status !== "queued" && state.status !== "running") throw new Error("Invalid preview status.");
+    onStatus(state.status === "queued" ? "Preview queued…" : "Running 0.5° preview: matched control, model and display preparation…");
+    await wait();
+  }
+  const result = await json(await fetcher(`/api/results/${id}`,{signal}));
+  if (result.dataset_url !== `/api/results/${id}/manifest.json`) throw new Error("Invalid preview dataset URL.");
+  onStatus("Loading completed 0.5° preview…");
+  const name = `0.5° interactive preview · γ=${Number(p.gamma_w_m2_k.toPrecision(6))} · κ=${p.kappa_m2_s} · advection ${p.advection ? "on" : "off"}`;
+  const entry: ExperimentEntry = {id:`preview_${id}`,name,manifestUrl:String(result.dataset_url),controlUrl:`/api/results/${id}/control/manifest.json`,coverageUrl:`/api/results/${id}/coverage.bin`};
+  const data = await ExperimentData.load(entry,baseline,(input,init)=>fetcher(input,{...init,signal}));
+  const manifest = data.data.manifest as typeof data.data.manifest & {parameters:PreviewParameters};
+  if (!manifest.parameters || Object.entries(p).some(([key,value])=>manifest.parameters[key as keyof PreviewParameters] !== value) || manifest.months.length !== 24 || manifest.months[0] !== "1979-01" || manifest.months[23] !== "1980-12") throw new Error("Completed preview does not match requested parameters/calendar.");
+  return data;
+}

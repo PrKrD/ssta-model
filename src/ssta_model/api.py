@@ -1,4 +1,4 @@
-"""Single-process local API for one fixed damping experiment at a time."""
+"""One local native damping or explicitly selected half-degree preview job."""
 
 import logging
 import re
@@ -7,15 +7,18 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from threading import Lock
+from time import perf_counter
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.background import BackgroundTask
 
 from ssta_model.interactive import execute_run
+from ssta_model.interactive_preview import execute_preview, parameters
 from ssta_model.interactive_storage import (
     RUN_ID,
     completed_runs,
@@ -28,9 +31,23 @@ from ssta_model.interactive_storage import (
 class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     gamma_w_m2_k: float = Field(strict=True, ge=0, le=40, allow_inf_nan=False)
+    mode: Literal["damping", "preview"] = "damping"
+    kappa_m2_s: float = Field(
+        default=1000.0, strict=True, ge=0, le=5000, allow_inf_nan=False
+    )
+    advection: bool = Field(default=True, strict=True)
+
+    @model_validator(mode="after")
+    def fixed_native(self):
+        if self.mode == "damping" and self.model_fields_set & {
+            "kappa_m2_s",
+            "advection",
+        }:
+            raise ValueError("Select preview mode to adjust diffusivity/advection")
+        return self
 
 
-def create_app(root=None, execute=execute_run):
+def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
     base = root / "runs/interactive_damping"
     records = {folder.name: state for _, folder, state in completed_runs(base)}
@@ -44,7 +61,7 @@ def create_app(root=None, execute=execute_run):
             app.state.executor = executor
             yield
 
-    app = FastAPI(title="Local SST damping experiment", lifespan=lifespan)
+    app = FastAPI(title="Local SST simulations", lifespan=lifespan)
     from ssta_model.viewer_experiments import install_experiment_routes
 
     install_experiment_routes(app, root)
@@ -54,7 +71,7 @@ def create_app(root=None, execute=execute_run):
         return JSONResponse(
             status_code=422,
             content={
-                "detail": "Request must contain only gamma_w_m2_k: a finite number from 0 to 40 W m-2 K-1."
+                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview mode also accepts kappa_m2_s from 0 to 5000 and boolean advection; native damping mode keeps other settings fixed."
             },
         )
 
@@ -92,12 +109,20 @@ def create_app(root=None, execute=execute_run):
                 )
             return dict(records[run_id])
 
-    def work(run_id, folder, gamma):
+    def work(run_id, folder, body):
         nonlocal active
+        clock = perf_counter()
         with lock:
             records[run_id]["status"] = "running"
         try:
-            execute(root, folder, gamma)
+            if body.mode == "preview":
+                preview_execute(
+                    root,
+                    folder,
+                    parameters(body.gamma_w_m2_k, body.kappa_m2_s, body.advection),
+                )
+            else:
+                execute(root, folder, body.gamma_w_m2_k)
             if not (folder / "display/manifest.json").is_file():
                 raise RuntimeError("Simulation produced no display manifest")
         except Exception as error:
@@ -117,7 +142,9 @@ def create_app(root=None, execute=execute_run):
         else:
             with lock:
                 records[run_id].update(
-                    status="completed", completed_at=datetime.now(UTC).isoformat()
+                    status="completed",
+                    completed_at=datetime.now(UTC).isoformat(),
+                    api_worker_seconds=perf_counter() - clock,
                 )
                 try:
                     persist(folder, run_id)
@@ -145,10 +172,16 @@ def create_app(root=None, execute=execute_run):
                 "gamma_w_m2_k": body.gamma_w_m2_k,
                 "status": "queued",
                 "error": None,
+                "mode": body.mode,
+                **(
+                    {"kappa_m2_s": body.kappa_m2_s, "advection": body.advection}
+                    if body.mode == "preview"
+                    else {}
+                ),
             }
             records[run_id] = dict(result)
             active = run_id
-            app.state.executor.submit(work, run_id, folder, body.gamma_w_m2_k)
+            app.state.executor.submit(work, run_id, folder, body)
         return result
 
     @app.get("/api/status/{run_id}")
@@ -170,7 +203,10 @@ def create_app(root=None, execute=execute_run):
 
     @app.get("/api/results/{run_id}/{asset:path}")
     async def asset(run_id: str, asset: str):
-        if not re.fullmatch(r"manifest\.json|frames/[0-9]{4}\.bin", asset):
+        if not re.fullmatch(
+            r"(?:control/)?(?:manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin)",
+            asset,
+        ):
             raise HTTPException(404, "Unknown display asset")
         completed(run_id)
         with lock:

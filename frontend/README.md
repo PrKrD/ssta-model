@@ -2,10 +2,19 @@
 
 Framework-free TypeScript/Vite/Cesium. Historical viewing uses local static
 assets independently of Python; the optional API runs one interactive damping
-experiment at a time. No runtime NetCDF parser, database, ion token or remote
+experiment or explicitly selected 0.5° preview at a time. No runtime NetCDF parser,
+database, ion token or remote
 imagery is required. Use WebGL and Node.js 22+.
 
 ## Run and regenerate assets
+
+For the [interactive preview](../docs/interactive_sst_preview.md), start the
+existing Python API on port 8000, select **Fast 0.5° interactive preview** under
+Simulation mode, choose γ, κ and advection, and press **Run Simulation**. Vite
+already proxies `/api`. Results automatically load with a matched control,
+24-month playback, ERA5 comparisons and footprint-aware geographic alignment.
+The historical baseline remains the initial displayed experiment. First-use
+preparation/compilation can exceed the measured warm-cache response time.
 
 The primary scientific run is `runs/historical_surface_flux_bilinear_h/`.
 Existing display assets open immediately with:

@@ -83,7 +83,10 @@ def prune_completed(base, protected=()):
     Errors propagate to the API's warning handler, never the scientific worker.
     """
     removed = []
-    for _, folder, _ in completed_runs(base)[KEEP_COMPLETED:]:
+    disposable = [
+        entry for entry in completed_runs(base) if not entry[2].get("protected", False)
+    ]
+    for _, folder, _ in disposable[KEEP_COMPLETED:]:
         if folder.name in protected:
             continue
         expired = base / ".expired"

@@ -35,7 +35,7 @@ async function bootstrap(): Promise<() => void> {
   const isStatic = () => selected === "coverage" || (selected !== "interactive" && selected !== "response" && isDepthLayer(selected));
   const getFrame = (i: number) => selected === "interactive" ? interactive!.frame(i) : experiment ? experiment.frame(i, selected) : comparison.frame(i, selected as ComparisonLayer);
   // Retain the historical SSTA limits so damping runs remain visually comparable.
-  const population = () => selected === "coverage" ? [0,0,1,1] : selected === "response" ? catalogue!.responsePopulation! : historical.population(selected === "interactive" ? "model" : selected);
+  const population = () => selected === "coverage" ? [0,0,1,1] : selected === "response" ? catalogue?.responsePopulation ?? experiment?.data.manifest.responsePopulation ?? [-1,0,1] : historical.population(selected === "interactive" ? "model" : selected);
   let field = await getFrame(0);
   let index = 0;
   element("description").textContent = field.description;
@@ -78,7 +78,7 @@ async function bootstrap(): Promise<() => void> {
       if (changedLayer) layer.setPopulation(population());
       layer.setField(field);
       element("dataset-name").textContent = field.name;
-      element("badge").textContent = selected === "interactive" ? "INTERACTIVE DAMPING · 0.5°" : experiment ? "GLOBAL ADVECTION EXPERIMENT · 0.5°" : "SST ANOMALY MODEL · 0.5°";
+      element("badge").textContent = experimentId.startsWith("preview_") ? "0.5° INTERACTIVE PREVIEW" : selected === "interactive" ? "INTERACTIVE DAMPING · 0.5°" : experiment ? "GLOBAL ADVECTION EXPERIMENT · 0.5°" : "SST ANOMALY MODEL · 0.5°";
       document.title = selected === "interactive" ? "SSTA Model · Interactive damping" : experiment ? `SSTA Model · ${experiment.entry.name}` : "SSTA Model · SST anomalies";
       if (changedLayer) controls.setType(field.colorScale, isStatic() || selected === "response");
       else legend.show(field, layer.getColorScale());
@@ -136,7 +136,7 @@ async function bootstrap(): Promise<() => void> {
   coverageOption.value = "coverage"; coverageOption.textContent = "MUSCL core coverage";
   const updateExperimentOptions = () => {
     responseOption.remove(); coverageOption.remove();
-    if (experiment?.control && catalogue?.responsePopulation) selector.append(responseOption);
+    if (experiment?.control) selector.append(responseOption);
     if (experiment?.entry.coverageUrl) selector.append(coverageOption);
   };
   const changeExperiment = async () => {
@@ -153,7 +153,7 @@ async function bootstrap(): Promise<() => void> {
       experiment = next;
       comparison = next?.data ?? historical;
       experimentId = id;
-      element("damping").hidden = experiment !== null;
+      element("damping").hidden = experiment !== null && !id.startsWith("preview_");
       selected = "model"; selector.value = selected;
       updateExperimentOptions();
       const matching = comparison.manifest.months.indexOf(month);
@@ -190,7 +190,14 @@ async function bootstrap(): Promise<() => void> {
     interactiveIndex = 0;
     configurePlayback(0);
     await showFrame();
-  });
+  }, {baseline: historical, onComplete: async next => {
+    if (disposed) return;
+    catalogue ??= {experiments:[],responsePopulation:null};
+    catalogue.experiments.push(next.entry);
+    const option=document.createElement("option");option.value=next.entry.id;option.textContent=next.entry.name;experimentSelector.append(option);
+    experiment=next;comparison=next.data;experimentId=next.entry.id;experimentSelector.value=experimentId;
+    selected="model";selector.value=selected;updateExperimentOptions();configurePlayback(0);await showFrame();
+  }});
   const visibility = () => playback.setHidden(document.hidden);
   document.addEventListener("visibilitychange", visibility);
   visibility();
