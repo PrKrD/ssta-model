@@ -58,7 +58,7 @@ def test_reset_ignores_protected_old_manifests_and_scans_but_registers_new(tmp_p
                 break
             time.sleep(0.01)
         assert state["status"] == "completed"
-        assert state["name"] == "Preview 001 · Mean advection"
+        assert state["name"] == "1"
         assert current_history(tmp_path, state)
         listed = c.get("/api/experiments").json()["experiments"]
         assert len(listed) == 1 and listed[0]["name"] == state["name"]

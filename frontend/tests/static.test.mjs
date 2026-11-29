@@ -20,7 +20,7 @@ test("Static boundary validation rejects paths, invalid support, sizes and dupli
 });
 test("Static is initial mode, hides playback, and retains future playback setup",async()=>{
   const html=await readFile(new URL("../index.html",import.meta.url),"utf8"),main=await readFile(new URL("../src/main.ts",import.meta.url),"utf8");
-  assert.match(html,/<option value="static">Static<\/option>/);assert.doesNotMatch(html,/value="baseline"/);
+  assert.match(html,/<option value="static">📌 Static<\/option>/);assert.doesNotMatch(html,/value="baseline"/);
   assert.match(main,/experimentId\s*=\s*"static"/);assert.match(main,/hidden\s*=\s*isStatic\(\)/);assert.match(main,/if\s*\(isStatic\(\)\)\s*return/);assert.match(main,/new PlaybackController/);assert.doesNotMatch(main,/loadComparison|era5_comparison/);
 });
 test("Static presentation hides redundant source core and preserves source metadata and values",async()=>{

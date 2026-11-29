@@ -538,35 +538,44 @@ Primary references: [`docs/interactive_sst_preview.md`](../docs/interactive_sst_
 
 ### 11.3 Atlantic paint-drop numerical validation
 
-The pinned mean/variable-Ekman demonstrations prescribe a synthetic +1 K square
-inside 38–42°N, 42–38°W, zero elsewhere on active ocean, **once** at 1 February
-1979. This is a numerical transport marker, not an observed warming event or a
-new model process. A deterministic nearest-centre search verifies all 64 initial
-cells plus a 2° surrounding buffer against both existing circulation cores.
-The cases share H, geostrophy, masks and MUSCL–MC/SSP-RK2 settings; only the
-historical-PC Ekman anomaly differs. Atmospheric forcing, air–sea damping,
-diffusion, vertical exchange and ERA5 initialization are disabled.
+The single current **📌 Atlantic Paint Drop** prescribes a synthetic +1 K square
+inside 38–42°N, 42–38°W, zero elsewhere on active ocean, once at 1 February 1979.
+A deterministic nearest-centre rule verifies all 64 cells plus a 2° surrounding
+buffer on the existing MUSCL core; exact cells and wet area are recorded. It is a
+numerical transport marker, not observed warming or a new physical process.
+The original mean geostrophy, direct mean Ekman transport and fixed H are retained;
+original standardized historical PCs add monthly Ekman anomalies from February
+1979 through January 1984. No fit or circulation preparation is repeated. Surface
+forcing/damping, diffusion, vertical exchange and ERA5 initialization are disabled.
 
-The unmodified temperature-gradient operator retains its divergence correction:
-`V_i dΘ_i/dt = −Σ_f F_if(Θ_f − Θ_i)`. Consequently the integrated anomaly content
-changes by **negative external outward tracer transport plus the divergence
-correction**; content conservation is expected only for closed nondivergent flow.
-Supported-core open boundaries prescribe zero incoming anomaly, allow outgoing
-anomaly to leave, and are not interpreted as land. Physical land fluxes remain
-zero. Unsupported active ocean stays at its zero background; the southern zero
-background is an exact invariant disconnected across the tropical gap. Display
-values use supported-core wet-footprint overlap on the unchanged viewer tiles;
-unsupported display support is missing, not zero.
+The unmodified MUSCL–MC/SSP-RK2 temperature-gradient operator retains
+`V_i dΘ_i/dt = −Σ_f F_if(Θ_f − Θ_i)`. Integrated anomaly-content change equals
+negative external outward tracer transport plus the divergence correction;
+conservation applies only to closed nondivergent flow. Incoming supported-core
+open-boundary anomaly is zero, outgoing transport leaves naturally, and physical
+land flux remains zero. Unsupported ocean is not land and keeps its zero initial
+background. The disconnected southern zero background is an exact invariant.
 
-Both cases save the initial state, every seven days and exact day 90 (14 frames,
-ending 2 May 1979), splitting at Gregorian month boundaries. The fixed sequential
-0–1 K display prevents colour rescaling from disguising numerical mixing.
-The retained diagnostic JSON records source/product/code hashes, exact initial
-cells, budgets, spread, peaks, CFL, timing and memory. A seven-day CFL refinement
-and a repeated full-case frame-hash comparison check numerical convergence and
-reproducibility. Reproduction/verification commands are in the
-[viewer instructions](../frontend/README.md); registry metadata is tracked while
-all numerical products remain ignored and protected from disposable clearing.
+Continuous integration ends on 1 February 1984 (1,826 days), saving the initial
+state, every seven days and exact endpoint: **262 snapshots**. Actual Gregorian
+month boundaries determine PC updates. Source/product/code hashes, PC calendar,
+initial cells, float64 integration, CFL, budgets, spread and runtime are recorded
+in compact ignored JSON alongside compressed solver states and display frames.
+A pre-run short timestep refinement converges; all 262 display-frame hashes
+matched a repeat execution. Final peak is approximately **0.167605 K**; the anomaly
+spreads and some leaves the supported core. Relative integrated budget residual
+is below 10⁻¹⁵ and CFL remains below 0.25. Decay/spreading are not counteracted by
+reinjection, physical diffusion, amplitude rescaling or recentering.
+
+Midpoint percentiles are recorded at 30 July 1981 (nearest true midpoint
+2 August 1981). Sparse p98 ≈5.8×10⁻¹⁰ K is unsuitable for an absolute tracer
+reference, so all frames use the same sequential 0–1 K scale. Ordinary SST
+previews instead use model-only midpoint p2–p98, with symmetric zero-centred
+limits and a documented display-only fallback for degenerate percentiles. This
+read-only viewing policy changes no model values. See the [viewer instructions](../frontend/README.md).
+The former two 90-day demonstrations are locally archived as prior evidence;
+only the five-year variable-Ekman case is currently pinned. Native grid/H/source
+provenance elsewhere in this document remains unchanged.
 
 
 ## 12. Numerical verification, scientific verification and reproducibility

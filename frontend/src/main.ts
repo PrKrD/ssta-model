@@ -26,7 +26,7 @@ async function bootstrap(): Promise<() => void> {
     const isFixedLayer = () => isStatic();
     const getFrame = () => isStatic() ? fixed.frame(selected) : experiment!.frame(index, "model");
     let field = await getFrame();
-    const population = () => isStatic() ? fixed.population(selected) : experiment!.data.population("model");
+    const population = () => isStatic() ? fixed.population(selected) : experiment instanceof ExperimentData ? experiment.colourReference.population : experiment!.data.population();
     const viewer = createViewer("globe"), layer = new GridLayer(viewer, grid, field, population()), tooltip = new Tooltip(element("tooltip"));
     let hovered: {
         cell: GridCell;
@@ -55,9 +55,13 @@ async function bootstrap(): Promise<() => void> {
             controls.setType(field.colorScale, true);
             element("dataset-name").textContent = field.name;
             element("description").textContent = field.description;
-            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC INITIAL ANOMALY · HORIZONTAL ADVECTION ONLY" : "0.5° INTERACTIVE PREVIEW";
+            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC ATLANTIC ANOMALY · HORIZONTAL ADVECTION ONLY · FIVE-YEAR SIMULATION" : "0.5° INTERACTIVE PREVIEW";
             document.title = `SSTA Model · ${isStatic() ? "Static" : experiment?.entry.name ?? "Model SSTA"}`;
             element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : experiment instanceof PaintDropData ? experiment.metadataLabel : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
+            if (experiment instanceof ExperimentData && !isStatic()) {
+                const reference = experiment.colourReference;
+                element("experiment-metadata").textContent += ` · colour reference: ${reference.timestamp} (nearest temporal midpoint, p2–p98${reference.fallback ? "; deterministic zero-centred fallback" : ""})`;
+            }
             element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().timestamps.length} ${isPaint() ? "snapshots" : "monthly states"} · ${dates().frameLabels[index]}`;
             refreshTooltip();
         }
@@ -130,6 +134,7 @@ async function bootstrap(): Promise<() => void> {
             configureLayers();
             configurePlayback();
             await showFrame();
+            if (next instanceof ExperimentData) controls.resetRange();
         }
         catch (error) {
             experimentSelector.value = previous;
@@ -145,7 +150,7 @@ async function bootstrap(): Promise<() => void> {
         if (disposed)
             return;
         // Server epoch is authoritative: replace, never merge stale entries.
-        experimentSelector.replaceChildren(new Option("Static", "static"));
+        experimentSelector.replaceChildren(new Option("📌 Static", "static"));
         for (const e of catalogue.experiments)
             experimentSelector.append(new Option(e.name, e.id));
         experimentSelector.value = experimentId;
@@ -167,6 +172,7 @@ async function bootstrap(): Promise<() => void> {
             configureLayers();
             configurePlayback();
             await showFrame();
+            controls.resetRange();
         });
     const clear = new ClearExperiments(element("clear-experiments") as HTMLButtonElement, element("clear-status"), async removed => {
         const nextSelection = selectionAfterClear(experimentId, removed);

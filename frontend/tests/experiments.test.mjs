@@ -61,6 +61,6 @@ test("shifted globe geometry and missing matched control months are rejected",as
 test("invalid catalogue and coverage fractions fail visibly",async()=>{
   await assert.rejects(()=>loadCatalogue(async()=>new Response(JSON.stringify({experiments:[{...entry,id:"../escape"}],responsePopulation:[0,1]}))),/catalogue/);
   const baseline=new ComparisonData(validateComparison(manifest()),fetch);
-  const data=await ExperimentData.load(entry,baseline,async url=>new Response(url.endsWith("manifest.json")?JSON.stringify(manifest()):buffer([0,2])));
+  const data=await ExperimentData.load(entry,baseline,async url=>new Response(url.endsWith("manifest.json")?JSON.stringify(manifest()):buffer(url.endsWith("coverage.bin")?[0,2]:[0,1,0,0])));
   await assert.rejects(()=>data.frame(0,"coverage"),/coverage fraction/);
 });

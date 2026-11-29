@@ -19,7 +19,12 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.background import BackgroundTask
 
-from ssta_model.experiment_history import current_history, history_epoch, next_name
+from ssta_model.experiment_history import (
+    current_history,
+    display_slots,
+    history_epoch,
+    next_name,
+)
 from ssta_model.interactive import execute_run
 from ssta_model.interactive_preview import execute_preview, parameters
 from ssta_model.interactive_storage import (
@@ -89,7 +94,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
     app = FastAPI(title="Local SST simulations", lifespan=lifespan)
     from ssta_model.viewer_experiments import install_experiment_routes
 
-    install_experiment_routes(app, root)
+    install_experiment_routes(app, root, lock=lock)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, error):
@@ -139,7 +144,12 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                     404,
                     "Unknown run ID; local run status resets when the API restarts.",
                 )
-            return dict(records[run_id])
+            result = dict(records[run_id])
+            if result["status"] == "completed" and result.get("mode") == "preview":
+                number = display_slots(root).get(run_id)
+                if number is not None:
+                    result["name"] = str(number)
+            return result
 
     def work(run_id, folder, body):
         nonlocal active
@@ -233,6 +243,8 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                 raise HTTPException(409, f"Clearing stopped safely: {error}") from error
             for run_id in removed:
                 records.pop(run_id, None)
+            # Empty history releases every display number, including 1.
+            display_slots(root)
             return {"removed": removed, "count": len(removed)}
 
     @app.post("/api/run", status_code=202)

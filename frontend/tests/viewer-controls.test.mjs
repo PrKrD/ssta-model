@@ -54,3 +54,8 @@ test("application shows only model preview frames, hides Dataset and restores St
   assert.match(main,/controls\.setType\(field\.colorScale, true\)/);
   assert.doesNotMatch(main,/InteractiveData|nativeData|runSimulation|0\.25/);
 });
+test("future horizontal advection defaults explicitly to PC Ekman while legacy API requests stay separate",async()=>{
+ const p=panel(),controls=new DampingControls(p,{},async()=>{});
+ assert.match(p.innerHTML,/<option value="pc" selected>/);
+ controls.destroy();
+});

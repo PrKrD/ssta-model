@@ -1,36 +1,43 @@
+import { midpointIndex } from "./midpointColours";
 import { validateField, validateGrid, timestamp, type GridGeometry, type NumericalField } from "./field";
 import type { ExperimentEntry, GeometryReference } from "./experiments";
 
 export interface PaintDropManifest {
-  format: "sst-paint-drop-f32-v1";
+  format: "sst-paint-drop-f32-v1" | "sst-paint-drop-f32-v2";
   name: string; description: string; grid: GridGeometry;
   timestamps: string[]; elapsedDays: number[]; frameLabels: string[];
   frames: {file:string;sha256:string}[];
   colorScale: {type:"sequential";minimum:0;maximum:1};
+  colourReference?: {index:number;timestamp:string;true_midpoint:string;p2:number|null;p98:number|null;policy:string};
   metadata: {initial_square:{bounds_degrees:{south:number;north:number;west:number;east:number}};circulation:string};
   parameters?: undefined;
 }
 export function validatePaintDrop(input: unknown, reference: GeometryReference): PaintDropManifest {
   const m=input as PaintDropManifest;
-  if(m?.format!=="sst-paint-drop-f32-v1" || !m.name?.trim() || !m.description?.trim())throw new Error("Invalid paint-drop manifest");
+  if(!["sst-paint-drop-f32-v1","sst-paint-drop-f32-v2"].includes(m?.format) || !m.name?.trim() || !m.description?.trim())throw new Error("Invalid paint-drop manifest");
   const grid=validateGrid(m.grid);
   if(JSON.stringify(grid)!==JSON.stringify(reference.manifest.grid))throw new Error("Paint-drop geometry differs from the existing globe");
-  const days=[...Array.from({length:13},(_,i)=>i*7),90];
-  if(!Array.isArray(m.timestamps)||!Array.isArray(m.elapsedDays)||!Array.isArray(m.frames)||!Array.isArray(m.frameLabels)||[m.timestamps,m.elapsedDays,m.frames,m.frameLabels].some(a=>a.length!==14))throw new Error("Paint drop requires initial, weekly and exact day-90 snapshots");
+  const duration=m.format==="sst-paint-drop-f32-v2"?1826:90;
+  const days=[...Array.from({length:Math.ceil(duration/7)},(_,i)=>i*7),duration];
+  if(!Array.isArray(m.timestamps)||!Array.isArray(m.elapsedDays)||!Array.isArray(m.frames)||!Array.isArray(m.frameLabels)||[m.timestamps,m.elapsedDays,m.frames,m.frameLabels].some(a=>a.length!==days.length))throw new Error("Paint drop requires initial, weekly and exact final snapshots");
   const times=m.timestamps.map(timestamp), start=Date.UTC(1979,1,1);
-  for(let i=0;i<14;i++){
+  for(let i=0;i<days.length;i++){
     if(m.elapsedDays[i]!==days[i] || Date.parse(times[i])!==start+days[i]*86400000 || m.frames[i]?.file!==`frames/${String(i).padStart(4,"0")}.bin` || !/^[a-f0-9]{64}$/.test(m.frames[i]?.sha256) || typeof m.frameLabels[i]!=="string" || !m.frameLabels[i].trim())throw new Error("Invalid paint-drop chronological snapshot/frame labels");
   }
   if(m.colorScale?.type!=="sequential"||m.colorScale.minimum!==0||m.colorScale.maximum!==1)throw new Error("Paint-drop colours must remain fixed at 0–1 K");
   const b=m.metadata?.initial_square?.bounds_degrees;
   if(!b||!Object.values(b).every(Number.isFinite)||b.north-b.south!==4||b.east-b.west!==4||!m.metadata.circulation?.trim())throw new Error("Missing paint-drop patch/circulation metadata");
+  if(m.format==="sst-paint-drop-f32-v2"){
+    const ref=m.colourReference,index=midpointIndex(times);
+    if(!ref||ref.index!==index||Date.parse(ref.timestamp)!==Date.parse(times[index])||![ref.p2,ref.p98].every(v=>v===null||Number.isFinite(v))||!ref.policy?.trim())throw new Error("Missing or invalid paint-drop midpoint colour provenance");
+  }
   return {...m,grid,timestamps:times};
 }
 export class PaintDropData {
   readonly obduction=false;
   get metadataLabel():string {
     const m=this.data.manifest,b=m.metadata.initial_square.bounds_degrees;
-    return `${m.metadata.circulation} · initial square ${b.south}–${b.north}°N, ${-b.west}–${-b.east}°W · 90 elapsed days · zero incoming anomaly`;
+    return `${m.metadata.circulation} · initial square ${b.south}–${b.north}°N, ${-b.west}–${-b.east}°W · ${m.elapsedDays[m.elapsedDays.length-1]} elapsed days · zero incoming anomaly`;
   }
   readonly data: {manifest:PaintDropManifest;population:()=>readonly number[]};
   private cache=new Map<number,Promise<NumericalField>>();

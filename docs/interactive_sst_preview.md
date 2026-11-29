@@ -61,7 +61,7 @@ fixed-field Dataset menu and no timeline. **Fast 0.5° SST simulation** has no
 mode selector. Set γ (0–40 W m⁻² K⁻¹), κ (0–5000 m²/s) and Ocean process:
 no ocean circulation, horizontal advection, or obduction. Defaults retain
 γ=16.072239642825945, κ=1000 and horizontal advection. Advection offers fixed
-mean Ekman stress (default) or mean plus PC-reconstructed monthly stress.
+mean Ekman stress or mean plus PC-reconstructed monthly stress (default).
 Other processes hide Ekman forcing. Dates and coupling policy remain fixed.
 
 **Advection + obduction — not yet available** is visible and selectable, but Run
@@ -395,17 +395,19 @@ No new dependencies or scientific inputs were added.
 
 ## Pinned synthetic advection check and clearing
 
-The current viewer additionally lists permanent mean/variable-Ekman **Atlantic
-Paint Drop** experiments after Static. They are independent 90-day advection-only
-numerical checks, not normal two-year SST previews; their 14 actual elapsed-day
-snapshots have fixed 0–1 K colours. Reproduce using
-`python experiments/run_atlantic_paint_drop.py`, or verify retained products with
-`--verify`. The source inputs/circulation and ordinary preview physics are unchanged.
-See the [viewer instructions](../frontend/README.md) and
-[scientific interpretation](model_data_and_process_provenance.md#113-atlantic-paint-drop-numerical-validation).
+The viewer pins **📌 Static** (default) and a single **📌 Atlantic Paint Drop**:
+PC-variable Ekman advection alone, from 1 February 1979 to 1 February 1984,
+with 262 initial/weekly/final snapshots. The sparse synthetic anomaly retains
+fixed 0–1 K colours; it is not a hindcast. Reproduce using
+`python experiments/run_atlantic_paint_drop.py`, or verify with `--verify`.
+Original 90-day demonstrations are archived, not current viewer entries.
 
-**Clear Experiments** confirms a server-calculated count before deleting only
-eligible disposable previews. Static, pinned results, protected evidence, active
-jobs/downloads and shared scientific/application caches are excluded. Cancelling
-changes nothing; a successful clear refreshes the list and restores Static if
-necessary. Existing model-only monthly previews otherwise behave as before.
+Disposable previews use stable reusable 1–5 display slots. Confirmed
+**Clear Experiments** deletes only eligible results, refreshes the catalogue and
+returns a deleted selection to Static. Clearing all releases slot 1. Pinned
+results, protected evidence, active jobs/downloads and shared inputs are excluded.
+PC Ekman is the default UI advection choice, without changing legacy API semantics.
+Ordinary colour controls use the nearest temporal-midpoint model population for
+p2–p98, fixed during playback/reset, with reference timestamp in the metadata.
+No existing simulations are rerun for this read-only display adaptation. Details
+and deterministic fallback rules are in the [viewer instructions](../frontend/README.md).

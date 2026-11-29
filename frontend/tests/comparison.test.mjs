@@ -108,3 +108,9 @@ test("difference subtracts stored floats directly and preserves asymmetric missi
   assert.deepEqual(era.values.slice(1),[null,null]);
   assert.ok(diff.values[0]<0);
 });
+test("model-only colour reference does not depend on ERA5 availability; paired comparisons retain common support",async()=>{
+ const data=new ComparisonData(validateComparison(manifest()),async()=>new Response(new Float32Array([1,2,NaN,NaN]).buffer));
+ assert.deepEqual((await data.frame(12,"model",true)).values,[1,2]);
+ assert.deepEqual((await data.frame(12,"difference")).values,[null,null]);
+ assert.deepEqual((await data.frame(12,"model")).values,[null,null]);
+});

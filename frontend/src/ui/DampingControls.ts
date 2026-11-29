@@ -16,7 +16,7 @@ export class DampingControls {
       <div id="preview-parameters">
         <label class="control">Horizontal diffusivity κ (m²/s) <input id="preview-kappa" aria-label="Horizontal diffusivity" type="number" min="0" max="5000" step="any" value="1000" required></label>
         <label class="control">Ocean process <select id="preview-process"><option value="none">No ocean circulation</option><option value="advection" selected>Horizontal advection</option><option value="obduction">Obduction</option><option value="combined">Advection + obduction — not yet available</option></select></label>
-        <label id="ekman-control" class="control">Ekman forcing <select id="ekman-forcing" aria-label="Ekman forcing"><option value="mean">Fixed mean Ekman stress</option><option value="pc">Mean + PC-reconstructed monthly stress</option></select></label>
+        <label id="ekman-control" class="control">Ekman forcing <select id="ekman-forcing" aria-label="Ekman forcing"><option value="mean">Fixed mean Ekman stress</option><option value="pc" selected>Mean + PC-reconstructed monthly stress</option></select></label>
         <p id="combined-explanation" class="help" role="note" hidden>Combined advection and obduction is not implemented yet. The horizontal and vertical transport budgets must be made consistent before this experiment can run.</p>
         <p id="obduction-explanation" class="help" hidden>Obduction-only assumes incoming subsurface water has zero SST anomaly. Unsupported circulation keeps the original SST physics.</p>
         <p class="help">0.5° approximate preview · coupling ≤7 days · matched control.</p>

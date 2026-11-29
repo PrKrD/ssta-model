@@ -25,7 +25,7 @@ implicit obduction, including signed warm/cold contributions.
 prescribing monthly interpolated inflow. The optional [PC Ekman extension](time_varying_ekman_implementation.md)
 uses `data/wind_stress.py` to import verified annual joint stress maps, match the
 original PCs, and cache twelve native-summed face-transport bases per hemisphere.
-The mean-flow path remains default. Variable flow rebuilds the existing MUSCL
+The mean-flow path remains the omitted-flag API default; the UI explicitly selects PC variability. Variable flow rebuilds the existing MUSCL
 object each month, retaining its core, limiter, RK2 and CFL policy. Compatible
 new controls retain explicitly keyed float64 boundary states; old float32-only
 controls are not silently treated as exact inflow. Pumping and time-varying S_u
@@ -194,16 +194,18 @@ remains retrospective and not independent forecast validation.
 
 The offline [paint-drop driver](../experiments/run_atlantic_paint_drop.py) calls
 [paint_drop.py](../src/ssta_model/paint_drop.py), reusing the unchanged preview
-face transports, topology and MUSCL–MC/RK2 operator directly. It does not call
+face transports, topology and MUSCL–MC/RK2 operator directly for one five-year PC-variable-Ekman experiment. It reads the
+original 61-month PC prefix, verifies agreement with cached PCs, and does not call
 surface/diffusion coupling or matched-control inflow. Zero incoming anomaly is
 prescribed at supported-core open faces. The southern zero background is an
 exact invariant separated by the unsupported tropical gap. Existing scientific
 inputs and ordinary preview cache identities remain unchanged.
 
 [pinned_experiments.toml](../configs/pinned_experiments.toml) independently
-registers hash-verified ignored products under `runs/pinned_experiments/`.
-The separate `sst-paint-drop-f32-v1` manifest has strictly validated elapsed-day
-snapshots and fixed colours; normal v4 monthly validation is unchanged. The same
+registers one hash-verified ignored five-year product under `runs/pinned_experiments/`.
+The versioned `sst-paint-drop-f32-v2` manifest strictly validates the 262 elapsed-day
+snapshots from 1979-02-01 to 1984-02-01; legacy v1 remains readable. Its
+timeline and fixed colours are independent of unchanged normal v4 monthly validation. The same
 Cesium geometry, picking and playback are reused. Pinned assets never enter the
 UUID retention namespace, survive history resets, and report missing/damaged
 assets explicitly.
@@ -215,3 +217,14 @@ eligible set. Only current-history, completed, unprotected preview UUID trees
 without symlinks can be deleted; active/downloaded records and all shared inputs
 are excluded. The UI confirms the count, refreshes the catalogue, and returns a
 deleted selection to Static. This is deliberate local deletion, not hiding rows.
+
+Display slots are reconciled under the same API lock into an atomic ignored
+UUID-to-1–5 mapping. Surviving slots persist across restart; completion reuses the
+vacated number, and clearing all eligibles frees slot 1. Scientific state names
+and UUIDs remain intact. The catalogue presents the two pinned entries first.
+The frontend's midpoint-colour adapter reads one saved model frame, independently
+of ERA5 support, and reuses its finite population through playback and reset.
+Signed symmetry and deterministic degenerate fallback are display policies;
+comparison/skill masks, exporter schemas and cache identities remain unchanged.
+PC Ekman is selected by default in the UI; omitted legacy API flags still mean
+fixed mean circulation.

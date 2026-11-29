@@ -18,7 +18,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     if args.verify:
         folder = root / "runs/pinned_experiments/atlantic_paint_drop"
-        for case in ["mean", "variable"]:
+        for case in ["variable"]:
             verify_pinned(folder / case)
         summary = json.loads((folder / "diagnostics.json").read_text())
         print(
@@ -27,7 +27,7 @@ if __name__ == "__main__":
                     "verified": True,
                     "duration_days": summary["duration_days"],
                     "frames": summary["frame_count"],
-                    "comparison": summary["comparison"],
+                    "final": summary["variable"]["frames"][-1],
                 },
                 indent=2,
             )

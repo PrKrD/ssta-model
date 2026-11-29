@@ -1,3 +1,4 @@
+import { midpointColours, type MidpointColours } from "./midpointColours";
 import { loadComparison, type ComparisonData, type ComparisonLayer } from "./comparison";
 import { validateField, type NumericalField, type GridGeometry } from "./field";
 
@@ -20,7 +21,7 @@ export class ExperimentData {
   private coverage: Promise<NumericalField> | undefined;
   private coefficient: Promise<NumericalField> | undefined;
   get obduction(): boolean { return this.data.manifest.parameters?.obduction === true; }
-  private constructor(readonly entry: ExperimentEntry, readonly data: ComparisonData, readonly control: ComparisonData | null, private controlIndices: number[], private fetcher: typeof fetch) { const plain = fetcher; this.fetcher = (input, init) => plain(input, init); }
+  private constructor(readonly entry: ExperimentEntry, readonly data: ComparisonData, readonly control: ComparisonData | null, private controlIndices: number[], private fetcher: typeof fetch, readonly colourReference: MidpointColours) { const plain = fetcher; this.fetcher = (input, init) => plain(input, init); }
 
   static async load(entry: ExperimentEntry, baseline: GeometryReference, fetcher: typeof fetch = fetch): Promise<ExperimentData> {
     const data = await loadComparison(fetcher, entry.manifestUrl);
@@ -34,7 +35,8 @@ export class ExperimentData {
       if (index < 0 || control.manifest.timestamps[index] !== data.manifest.timestamps[i]) throw new Error("Matched control month/timestamp missing");
       return index;
     });
-    return new ExperimentData(entry, data, control, indices, fetcher);
+    const colours = await midpointColours(data.manifest.timestamps, index => data.frame(index, "model", true));
+    return new ExperimentData(entry, data, control, indices, fetcher, colours);
   }
 
   async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
@@ -68,7 +70,7 @@ export class ExperimentData {
       const [model,control] = await Promise.all([this.data.frame(index,"model"),this.control.frame(this.controlIndices[index],"model")]);
       return validateField({...model,name:`${this.obduction ? "Obduction" : "Advection"} response — model minus matched control`,description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
     }
-    const field = await this.data.frame(index,layer);
+    const field = await this.data.frame(index,layer,layer === "model");
     return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:this.entry.id.startsWith("preview_") ? field.description : `${this.entry.name}. ${field.description}`};
   }
 }

@@ -69,7 +69,7 @@ export class ComparisonData {
     return isDepthLayer(layer) ? this.manifest.populations.depth : layer === "difference" ? this.manifest.populations.difference : this.manifest.populations.sst;
   }
 
-  async frame(index: number, layer: ComparisonLayer): Promise<NumericalField> {
+  async frame(index: number, layer: ComparisonLayer, modelSupportOnly = false): Promise<NumericalField> {
     if (!Number.isInteger(index) || index < 0 || index >= this.manifest.frames.length) throw new Error("Frame index out of range");
     if (isDepthLayer(layer)) {
       const filename = this.manifest.staticDepth.file;
@@ -103,6 +103,7 @@ export class ComparisonData {
     if (!["model", "era5", "difference"].includes(layer)) throw new Error("Unknown comparison layer");
     const values = Array.from({ length: count }, (_, i) => {
       const model = view.getFloat32(i * 4, true);
+      if (layer === "model" && modelSupportOnly) return Number.isFinite(model) ? model : null;
       const era5 = view.getFloat32((count + i) * 4, true);
       // Both operands must be present; never fill a missing ocean/land value.
       if (!Number.isFinite(model) || !Number.isFinite(era5)) return null;

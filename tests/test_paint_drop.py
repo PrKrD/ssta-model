@@ -22,11 +22,15 @@ def grid(east, *, core=None):
 
 def test_calendar_splits_and_exact_snapshots():
     times = snapshot_times()
-    assert len(times) == 14
-    assert str(times[-1]) == "1979-05-02T00:00:00"
+    assert len(times) == 262
+    assert str(times[-1]) == "1984-02-01T00:00:00"
+    np.testing.assert_array_equal(np.diff(times[:-1]) / np.timedelta64(1, "D"), 7)
+    assert float((times[-1] - times[-2]) / np.timedelta64(1, "D")) == 6
     segments = list(intervals(times))
-    assert sum(float((b - a) / np.timedelta64(1, "D")) for _, a, b, _ in segments) == 90
-    assert {m for _, _, _, m in segments} == {1, 2, 3, 4}
+    assert (
+        sum(float((b - a) / np.timedelta64(1, "D")) for _, a, b, _ in segments) == 1826
+    )
+    assert {m for _, _, _, m in segments} == set(range(1, 61))
     for _, a, b, month in segments:
         assert int(a.astype("datetime64[M]") - np.datetime64("1979-01", "M")) == month
         assert b <= (a.astype("datetime64[M]") + 1).astype("datetime64[s]")

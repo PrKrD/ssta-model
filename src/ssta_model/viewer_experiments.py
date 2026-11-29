@@ -4,16 +4,18 @@ import json
 import re
 import tomllib
 from pathlib import Path
+from threading import Lock
 
 from fastapi import HTTPException, Response
 from fastapi.responses import FileResponse
 
-from ssta_model.experiment_history import current_history, history_epoch
+from ssta_model.experiment_history import current_history, display_slots, history_epoch
 from ssta_model.interactive_storage import completed_runs
 from ssta_model.pinned_experiments import pinned_entries, verify_pinned
 
 
-def install_experiment_routes(app, root):
+def install_experiment_routes(app, root, lock=None):
+    lock = lock or Lock()
     root = Path(root)
     verified = {}
     sidecars = root / "runs/global_advection_timestep_review/viewer"
@@ -37,103 +39,110 @@ def install_experiment_routes(app, root):
         return result
 
     @app.get("/api/experiments")
-    async def experiments(response: Response):
-        response.headers["Cache-Control"] = "no-store"
-        available = {
-            key: entry
-            for key, entry in entries().items()
-            if (entry["path"] / "manifest.json").is_file()
-        }
-        population_path = sidecars / "response_population.json"
-        population = (
-            json.loads(population_path.read_text())
-            if population_path.is_file() and history_epoch(root) is None
-            else None
-        )
-        previews = []
-        for _, folder, state in completed_runs(root / "runs/interactive_damping"):
-            if state.get("mode") != "preview" or not current_history(root, state):
-                continue
-            path = folder / "display/manifest.json"
-            if not path.is_file():
-                continue
-            manifest = json.loads(path.read_text())
-            base = f"/api/results/{folder.name}"
-            previews.append(
-                {
-                    "id": f"preview_{folder.name}",
-                    "name": state.get("name", manifest["name"]),
-                    "manifestUrl": f"{base}/manifest.json",
-                    "controlUrl": f"{base}/control/manifest.json",
-                    "coverageUrl": f"{base}/obduction_coverage.bin"
-                    if manifest.get("parameters", {}).get("obduction")
-                    else f"{base}/coverage.bin",
-                    "obductionGammaUrl": f"{base}/obduction_gamma.bin"
-                    if manifest.get("parameters", {}).get("obduction")
-                    else None,
-                }
+    def experiments(response: Response):
+        with lock:
+            response.headers["Cache-Control"] = "no-store"
+            available = {
+                key: entry
+                for key, entry in entries().items()
+                if (entry["path"] / "manifest.json").is_file()
+            }
+            population_path = sidecars / "response_population.json"
+            population = (
+                json.loads(population_path.read_text())
+                if population_path.is_file() and history_epoch(root) is None
+                else None
             )
-        pinned = []
-        for key, entry in pinned_entries(root).items():
-            directory = entry["path"]
-            error = None
-            try:
-                # A read-only cached verification is invalidated by any product stat change.
-                fingerprint = tuple(
-                    (str(p), p.stat().st_size, p.stat().st_mtime_ns)
-                    for p in sorted(directory.parent.rglob("*"))
-                    if p.is_file()
+            slots = display_slots(root)
+            previews = []
+            for _, folder, state in completed_runs(root / "runs/interactive_damping"):
+                if (
+                    state.get("mode") != "preview"
+                    or not current_history(root, state)
+                    or folder.name not in slots
+                ):
+                    continue
+                path = folder / "display/manifest.json"
+                if not path.is_file():
+                    continue
+                manifest = json.loads(path.read_text())
+                base = f"/api/results/{folder.name}"
+                previews.append(
+                    {
+                        "id": f"preview_{folder.name}",
+                        "name": str(slots[folder.name]),
+                        "manifestUrl": f"{base}/manifest.json",
+                        "controlUrl": f"{base}/control/manifest.json",
+                        "coverageUrl": f"{base}/obduction_coverage.bin"
+                        if manifest.get("parameters", {}).get("obduction")
+                        else f"{base}/coverage.bin",
+                        "obductionGammaUrl": f"{base}/obduction_gamma.bin"
+                        if manifest.get("parameters", {}).get("obduction")
+                        else None,
+                    }
                 )
-                integrity = directory.parent / "integrity.json"
-                stamp = (
-                    *fingerprint,
-                    (
-                        str(integrity),
-                        integrity.stat().st_size,
-                        integrity.stat().st_mtime_ns,
-                    ),
-                )
-                if verified.get(key) != stamp:
-                    verify_pinned(directory)
-                    verified[key] = stamp
-            except (OSError, ValueError) as failure:
-                error = str(failure)
-            pinned.append(
-                {
-                    "id": key,
-                    "name": entry["name"],
-                    "kind": "paint-drop",
-                    "pinned": True,
-                    "available": error is None,
-                    "error": error,
-                    "manifestUrl": f"/api/experiments/{key}/manifest.json",
-                    "controlUrl": None,
-                    "coverageUrl": None,
-                }
-            )
-        return {
-            "experiments": pinned
-            + [
-                {
-                    "id": key,
-                    "name": entry["name"],
-                    "manifestUrl": f"/api/experiments/{key}/manifest.json",
-                    "controlUrl": (
-                        "/data/era5_comparison/manifest.json"
-                        if entry.get("control") == "baseline"
-                        else f"/api/experiments/{entry['control']}/manifest.json"
+            pinned = []
+            for key, entry in pinned_entries(root).items():
+                directory = entry["path"]
+                error = None
+                try:
+                    # A read-only cached verification is invalidated by any product stat change.
+                    fingerprint = tuple(
+                        (str(p), p.stat().st_size, p.stat().st_mtime_ns)
+                        for p in sorted(directory.parent.rglob("*"))
+                        if p.is_file()
                     )
-                    if entry.get("control") in {"baseline", *available}
-                    else None,
-                    "coverageUrl": f"/api/experiments/{key}/coverage.bin"
-                    if entry.get("coverage") and (sidecars / "coverage.bin").is_file()
-                    else None,
-                }
-                for key, entry in available.items()
-            ]
-            + previews,
-            "responsePopulation": population,
-        }
+                    integrity = directory.parent / "integrity.json"
+                    stamp = (
+                        *fingerprint,
+                        (
+                            str(integrity),
+                            integrity.stat().st_size,
+                            integrity.stat().st_mtime_ns,
+                        ),
+                    )
+                    if verified.get(key) != stamp:
+                        verify_pinned(directory)
+                        verified[key] = stamp
+                except (OSError, ValueError) as failure:
+                    error = str(failure)
+                pinned.append(
+                    {
+                        "id": key,
+                        "name": entry["name"],
+                        "kind": "paint-drop",
+                        "pinned": True,
+                        "available": error is None,
+                        "error": error,
+                        "manifestUrl": f"/api/experiments/{key}/manifest.json",
+                        "controlUrl": None,
+                        "coverageUrl": None,
+                    }
+                )
+            return {
+                "experiments": pinned
+                + [
+                    {
+                        "id": key,
+                        "name": entry["name"],
+                        "manifestUrl": f"/api/experiments/{key}/manifest.json",
+                        "controlUrl": (
+                            "/data/era5_comparison/manifest.json"
+                            if entry.get("control") == "baseline"
+                            else f"/api/experiments/{entry['control']}/manifest.json"
+                        )
+                        if entry.get("control") in {"baseline", *available}
+                        else None,
+                        "coverageUrl": f"/api/experiments/{key}/coverage.bin"
+                        if entry.get("coverage")
+                        and (sidecars / "coverage.bin").is_file()
+                        else None,
+                    }
+                    for key, entry in available.items()
+                ]
+                + sorted(previews, key=lambda e: int(e["name"])),
+                "responsePopulation": population,
+            }
 
     @app.get("/api/experiments/{experiment}/{asset:path}")
     async def experiment_asset(experiment: str, asset: str):

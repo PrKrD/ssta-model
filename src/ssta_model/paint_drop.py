@@ -3,10 +3,12 @@
 import json
 import resource
 import shutil
+import subprocess
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
+import xarray as xr
 
 from ssta_model.core.advection_acceleration import load_kernel
 from ssta_model.data.prepare import checksum
@@ -15,8 +17,10 @@ from ssta_model.data.wind_stress import load_faces, monthly_faces, prepare_faces
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 START = np.datetime64("1979-02-01", "s")
-DAYS = [*range(0, 90, 7), 90]
-LABEL = "Synthetic initial anomaly · horizontal advection only"
+END = np.datetime64("1984-02-01", "s")
+DURATION_DAYS = int((END - START) / np.timedelta64(1, "D"))
+DAYS = [*range(0, DURATION_DAYS, 7), DURATION_DAYS]
+LABEL = "Synthetic Atlantic anomaly · horizontal advection only · five-year simulation"
 
 
 def snapshot_times():
@@ -134,7 +138,9 @@ def diagnostics(field, data):
 def integrate(data, wind, patch, times, *, variable, kernel=None):
     np.testing.assert_array_equal(data["core"], wind["core"])
     state = np.where(data["active"], patch.astype(float), np.nan)
-    frames, records = [state.copy()], []
+    frames = np.empty((len(times), *state.shape), dtype="f8")
+    frames[0] = state
+    records = []
     grid, previous_month = None, None
     for index, start, stop, month in intervals(times):
         if previous_month != month:
@@ -154,8 +160,8 @@ def integrate(data, wind, patch, times, *, variable, kernel=None):
             {"start": str(start), "end": str(stop), "pc_index": month, **info}
         )
         if stop == times[index]:
-            frames.append(state.copy())
-    return np.array(frames), records
+            frames[index] = state
+    return frames, records
 
 
 def run(root):
@@ -186,9 +192,57 @@ def run(root):
     ).ravel()
     south, _, south_weights = load_cached(cache, "south")
     denominator += south_weights @ south["core"].ravel().astype(float)
-    results, summary = {}, {}
+    # Use original standardized PCs without refitting or changing normalization.
+    pc_source = root / "data/processed/north_pcs.nc"
+    with xr.open_dataset(pc_source) as original:
+        selected = original.sel(time=slice("1979-01-01", "1984-01-01"))
+        expected = np.arange("1979-01", "1984-02", dtype="datetime64[M]")
+        if not np.array_equal(
+            selected.time.values.astype("datetime64[M]"), expected
+        ) or not np.array_equal(selected["mode"], np.arange(1, 13)):
+            raise ValueError("Five-year historical PC calendar/modes differ")
+        pcs = selected.standardized_pc.values.copy()
+        pc_attributes = json.loads(
+            json.dumps(
+                dict(original.attrs),
+                default=lambda value: value.tolist()
+                if isinstance(value, np.ndarray)
+                else value.item(),
+            )
+        )
+    np.testing.assert_array_equal(pcs[:24], north["pcs"])
+    if not np.isfinite(pcs).all():
+        raise ValueError("Missing historical PC values")
+    north["pcs"] = pcs
+    initial = np.where(north["active"], patch.astype(float), np.nan)
+    # This short refinement gate precedes the complete five-year integration.
+    february_faces = monthly_faces(wind, pcs[1], north["east"], north["south"])
+    grid = MaskedMUSCL(
+        north["area"] * north["H"], north["core"], *february_faces, kernel=kernel
+    )
+    refined = [
+        advance(grid, initial, 7 * 86400, cfl=c)[0] for c in [0.25, 0.125, 0.0625]
+    ]
+    errors = [
+        float(np.sqrt(np.mean((a[north["core"]] - b[north["core"]]) ** 2)))
+        for a, b in zip(refined[:-1], refined[1:], strict=True)
+    ]
+    if errors[1] > errors[0]:
+        raise RuntimeError("Short timestep refinement failed")
+    summary = {
+        "seven_day_refinement": {
+            "CFL": [0.25, 0.125, 0.0625],
+            "successive_RMS_K": errors,
+        },
+        "pc_calendar": {
+            "first_applied_month": "1979-02",
+            "last_applied_month": "1984-01",
+            "source_sha256": checksum(pc_source),
+            "attributes": pc_attributes,
+        },
+    }
     destination.mkdir(parents=True)
-    for case, variable in [("mean", False), ("variable", True)]:
+    for case, variable in [("variable", True)]:
         clock = perf_counter()
         frames, records = integrate(
             north, wind, patch, times, variable=variable, kernel=kernel
@@ -207,10 +261,32 @@ def run(root):
             active=north["active"],
         )
         files = []
+        midpoint = START + (END - START) // 2
+        reference_index = int(np.argmin(abs(times - midpoint)))
+        colour_reference = None
         for i, state in enumerate(frames):
             value = north_weights @ np.where(north["core"], state, 0.0).ravel()
             displayed = np.full(len(denominator), np.nan)
             np.divide(value, denominator, out=displayed, where=denominator > 0)
+            if i == reference_index:
+                finite = displayed[np.isfinite(displayed)]
+                percentiles = (
+                    np.percentile(finite, [2, 98])
+                    if finite.size
+                    else np.array([np.nan, np.nan])
+                )
+                colour_reference = {
+                    "index": i,
+                    "timestamp": str(times[i]) + "Z",
+                    "true_midpoint": str(midpoint) + "Z",
+                    "p2": float(percentiles[0])
+                    if np.isfinite(percentiles[0])
+                    else None,
+                    "p98": float(percentiles[1])
+                    if np.isfinite(percentiles[1])
+                    else None,
+                    "policy": "Fixed 0–1 K sequential reference: sparse anomaly percentiles are degenerate or unsuitable; never rescale with decay",
+                }
             path = folder / f"frames/{i:04d}.bin"
             displayed.astype("<f4").tofile(path)
             files.append({"file": f"frames/{i:04d}.bin", "sha256": checksum(path)})
@@ -226,8 +302,8 @@ def run(root):
         if relative > 1e-10:
             raise RuntimeError("Integrated paint-drop budget failed")
         manifest = {
-            "format": "sst-paint-drop-f32-v1",
-            "name": f"Atlantic Paint Drop · {'Variable Ekman' if variable else 'Mean'}",
+            "format": "sst-paint-drop-f32-v2",
+            "name": "📌 Atlantic Paint Drop",
             "grid": grids,
             "description": LABEL
             + ". Zero incoming anomaly at supported-core open boundaries; unsupported ocean is not a coastline. Numerical mixing only; no physical diffusion.",
@@ -239,6 +315,7 @@ def run(root):
             ],
             "frames": files,
             "colorScale": {"type": "sequential", "minimum": 0, "maximum": 1},
+            "colourReference": colour_reference,
             "metadata": {
                 "initial_square": patch_info,
                 "circulation": "mean + monthly PC Ekman" if variable else "fixed mean",
@@ -261,41 +338,27 @@ def run(root):
             "maximum_CFL": max(r["max_absolute_face_CFL"] for r in records),
             "runtime_seconds": perf_counter() - clock,
         }
-        results[case] = frames
-    np.testing.assert_array_equal(results["mean"][0], results["variable"][0])
-    difference = results["variable"][-1] - results["mean"][-1]
-    summary["comparison"] = {
-        "area_weighted_RMS_K": float(
-            np.sqrt(
-                np.nansum(north["area"] * difference**2)
-                / north["area"][north["core"]].sum()
-            )
-        ),
-        "max_absolute_K": float(np.nanmax(abs(difference))),
-        "RMS_region": "Full northern supported core; dilution by unchanged zero background is explicit",
-    }
-    # Short real-flow refinement, same zero inflow and seven-day interval.
-    grid = MaskedMUSCL(
-        north["area"] * north["H"],
-        north["core"],
-        north["east"],
-        north["south"],
-        kernel=kernel,
-    )
-    refined = [
-        advance(grid, results["mean"][0], 7 * 86400, cfl=c)[0]
-        for c in [0.25, 0.125, 0.0625]
-    ]
-    summary["seven_day_refinement"] = {
-        "CFL": [0.25, 0.125, 0.0625],
-        "successive_RMS_K": [
-            float(np.sqrt(np.mean((a[north["core"]] - b[north["core"]]) ** 2)))
-            for a, b in zip(refined[:-1], refined[1:], strict=True)
-        ],
-    }
     summary.update(
         initial_square=patch_info,
-        duration_days=90,
+        model_version={
+            "format": "sst-paint-drop-f32-v2",
+            "git_base": subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip(),
+            "working_source_identity": "Exact source hashes recorded below, including changes after git_base",
+        },
+        duration_days=DURATION_DAYS,
+        start=str(START) + "Z",
+        end=str(END) + "Z",
+        numerical_settings={
+            "scheme": "MUSCL-MC / SSP-RK2",
+            "CFL_limit": 0.25,
+            "integration_dtype": "float64",
+            "snapshot_interval_days": 7,
+            "longitude": "periodic",
+            "stress": "fixed within each Gregorian month",
+        },
+        colour_reference=colour_reference,
         frame_count=len(times),
         initialization="Single +1 K top-hat; zero elsewhere on active ocean; no recurring injection",
         equation="V_i dT_i/dt = -sum_f F_if (T_face - T_i)",
@@ -325,6 +388,8 @@ def run(root):
                 Path(__file__),
                 root / "src/ssta_model/physics/masked_advection.py",
                 root / "src/ssta_model/physics/advection.py",
+                root / "src/ssta_model/physics/muscl_kernel.c",
+                root / "experiments/run_atlantic_paint_drop.py",
                 root / "src/ssta_model/data/wind_stress.py",
                 root / "src/ssta_model/core/advection_acceleration.py",
             ]
@@ -347,7 +412,8 @@ def run(root):
                     "initial_square",
                     "duration_days",
                     "frame_count",
-                    "comparison",
+                    "start",
+                    "end",
                     "seven_day_refinement",
                     "seconds",
                     "peak_rss_bytes",

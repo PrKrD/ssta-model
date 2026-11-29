@@ -1,10 +1,5 @@
-# Independent of disposable preview epochs and retention. Regenerate explicitly.
-[experiments.atlantic_paint_mean]
-name = "📌 Atlantic Paint Drop · Mean"
-directory = "runs/pinned_experiments/atlantic_paint_drop/mean"
-kind = "paint-drop"
-
-[experiments.atlantic_paint_variable]
-name = "📌 Atlantic Paint Drop · Variable Ekman"
+# Independent of disposable preview epochs and retention.
+[experiments.atlantic_paint]
+name = "📌 Atlantic Paint Drop"
 directory = "runs/pinned_experiments/atlantic_paint_drop/variable"
 kind = "paint-drop"

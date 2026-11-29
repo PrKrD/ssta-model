@@ -20,3 +20,11 @@ test("paint-drop frames validate size and hashes, keep zero distinct from missin
  for(const broken of [new Float32Array([0]).buffer,new Float32Array([1,NaN]).buffer]){const bad=await PaintDropData.load(entry,reference,async url=>url.endsWith("manifest.json")?Response.json(manifest()):new Response(broken));await assert.rejects(bad.frame(0),/size|hash/);}
  await assert.rejects(PaintDropData.load({...entry,available:false,error:"Pinned assets missing"},reference),/missing/);
 });
+test("five-year v2 paint drop keeps 262 exact weekly/remainder snapshots and midpoint provenance",()=>{
+ const days=[...Array.from({length:261},(_,i)=>i*7),1826],m=manifest();
+ m.format="sst-paint-drop-f32-v2";m.elapsedDays=days;m.timestamps=days.map(d=>new Date(Date.UTC(1979,1,1)+d*86400000).toISOString());m.frameLabels=days.map(d=>`Day ${d}`);m.frames=days.map((_,i)=>({file:`frames/${String(i).padStart(4,"0")}.bin`,sha256:sha}));
+ m.colourReference={index:130,timestamp:m.timestamps[130],true_midpoint:new Date(Date.UTC(1979,1,1)+913*86400000).toISOString(),p2:0,p98:0,policy:"Sparse anomaly: fixed 0–1 K"};
+ const valid=validatePaintDrop(m,reference);assert.equal(valid.frames.length,262);assert.equal(valid.timestamps[261],"1984-02-01T00:00:00.000Z");assert.equal(valid.elapsedDays[260],1820);
+ assert.throws(()=>validatePaintDrop({...m,colourReference:{...m.colourReference,index:0}},reference));
+ assert.throws(()=>validatePaintDrop({...m,timestamps:[...m.timestamps.slice(0,-1),"1984-01-31T00:00:00Z"]},reference));
+});

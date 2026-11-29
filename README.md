@@ -76,10 +76,14 @@ assets stay Git-ignored. See [architecture](docs/architecture.md),
 [H reconstruction](docs/h_era5_candidate.md), [experiment commands](experiments/README.md),
 [input provenance](data/README.md) and [output/retention guidance](runs/README.md).
 
-The viewer also permanently lists two **Atlantic Paint Drop** advection-only
-numerical demonstrations, with weekly snapshots over 90 days and fixed 0–1 K
-colours. Reproduce with `python experiments/run_atlantic_paint_drop.py`; use
-`--verify` to check existing products without integration. **Clear Experiments**
-confirms a count before removing disposable previews, preserving Static, pinned
-results, scientific inputs, protected evidence and active work. See the
-[viewer instructions](frontend/README.md).
+The viewer pins **📌 Static** and one **📌 Atlantic Paint Drop**: a five-year,
+variable-Ekman advection-only synthetic anomaly experiment (262 snapshots,
+1 February 1979–1 February 1984). Reproduce with
+`python experiments/run_atlantic_paint_drop.py`; use `--verify` for hash checks.
+Disposable previews occupy persistent reusable slots **1–5**. Confirmed
+**Clear Experiments** removes eligible previews and releases their slots; after
+clearing all, numbering restarts at 1. Pinned results and scientific inputs stay.
+Future advection previews default to PC-variable Ekman; existing API defaults and
+scientific outputs remain compatible. Ordinary model-only colours use a fixed
+midpoint-derived p2–p98 population; the sparse paint drop keeps a 0–1 K exception.
+See the [viewer instructions](frontend/README.md).

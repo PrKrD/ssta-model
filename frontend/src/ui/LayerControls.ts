@@ -42,18 +42,19 @@ export class LayerControls {
     select.addEventListener("change", sync, options);
     lower.addEventListener("input", sync, options);
     upper.addEventListener("input", sync, options);
-    element.querySelector("button")!.addEventListener("click", () => {
-      lower.max = "99";
-      upper.min = "1";
-      const range = defaultRange();
-      lower.value = String(range.lower);
-      upper.value = String(range.upper);
-      sync();
-    }, options);
+    element.querySelector("button")!.addEventListener("click", () => this.resetRange(), options);
     sync();
   }
 
   destroy(): void { this.events.abort(); }
+
+  resetRange(): void {
+    const [lower, upper] = Array.from(this.element.querySelectorAll("input"));
+    lower.max = "99"; upper.min = "1";
+    const range = defaultRange();
+    lower.value = String(range.lower); upper.value = String(range.upper);
+    this.element.querySelector("select")!.dispatchEvent(new Event("change"));
+  }
 
   setFixedRange(fixed: boolean): void {
     const [lower, upper] = Array.from(this.element.querySelectorAll("input"));
