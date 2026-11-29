@@ -28,3 +28,16 @@ test("five-year v2 paint drop keeps 262 exact weekly/remainder snapshots and mid
  assert.throws(()=>validatePaintDrop({...m,colourReference:{...m.colourReference,index:0}},reference));
  assert.throws(()=>validatePaintDrop({...m,timestamps:[...m.timestamps.slice(0,-1),"1984-01-31T00:00:00Z"]},reference));
 });
+test("regional paint metadata distinguishes southern latitudes and eastern longitudes without changing fixed colours",async()=>{
+ const m=manifest();m.metadata.initial_square.bounds_degrees={south:-47,north:-43,west:83,east:87};
+ const data=await PaintDropData.load({...entry,id:"southern_indian_paint",name:"📌 Southern Indian Paint Drop"},reference,async()=>Response.json(m));
+ assert.match(data.metadataLabel,/47°S–43°S/);assert.match(data.metadataLabel,/83°E–87°E/);
+ assert.deepEqual(data.data.population(),[0,1]);assert.equal(data.data.manifest.colorScale.maximum,1);
+});
+test("exact source parent footprints are shown without rewriting nominal selection metadata",async()=>{
+ const m=manifest();m.metadata.initial_square.bounds_degrees={south:-47,north:-43,west:83,east:87};
+ m.metadata.initial_square.cell_centres_lat_lon=Array.from({length:64},(_,i)=>[-46.625+Math.floor(i/8)*.5,83.125+(i%8)*.5]);
+ const data=await PaintDropData.load(entry,reference,async()=>Response.json(m));
+ assert.match(data.metadataLabel,/46.875°S–42.875°S/);assert.match(data.metadataLabel,/82.875°E–86.875°E/);
+ assert.equal(data.data.manifest.metadata.initial_square.bounds_degrees.south,-47);
+});

@@ -3,3 +3,21 @@
 name = "📌 Atlantic Paint Drop"
 directory = "runs/pinned_experiments/atlantic_paint_drop/variable"
 kind = "paint-drop"
+
+[experiments.north_pacific_paint]
+name = "📌 North Pacific Paint Drop"
+directory = "runs/pinned_experiments/north_pacific_paint_drop/variable"
+kind = "paint-drop"
+regenerate = "python experiments/run_regional_paint_drop.py --region north_pacific"
+
+[experiments.south_atlantic_paint]
+name = "📌 South Atlantic Paint Drop"
+directory = "runs/pinned_experiments/south_atlantic_paint_drop/variable"
+kind = "paint-drop"
+regenerate = "python experiments/run_regional_paint_drop.py --region south_atlantic"
+
+[experiments.southern_indian_paint]
+name = "📌 Southern Indian Paint Drop"
+directory = "runs/pinned_experiments/southern_indian_paint_drop/variable"
+kind = "paint-drop"
+regenerate = "python experiments/run_regional_paint_drop.py --region southern_indian"

@@ -228,3 +228,16 @@ Signed symmetry and deterministic degenerate fallback are display policies;
 comparison/skill masks, exporter schemas and cache identities remain unchanged.
 PC Ekman is selected by default in the UI; omitted legacy API flags still mean
 fixed mean circulation.
+
+Regional paint drops reuse the same `integrate`/export path in
+[paint_drop.py](../src/ssta_model/paint_drop.py), with a small declarative basin
+configuration and validated hemisphere-specific PC loader. Saved snapshots can
+be spooled to disk; regions execute sequentially, never as simultaneous state
+cubes. Existing Atlantic files are not rewritten. The read-only
+[audit](../src/ssta_model/analysis/paint_drop_audit.py) independently verifies stored
+hashes, interprets spherical centroids and boundary distances, and writes ignored
+JSON/CSV/figures. [Accuracy checks](../src/ssta_model/analysis/paint_drop_accuracy.py)
+reuse the original kernels for short CFL/native comparisons on common wet-child
+footprints. Their numerical and coarsening errors are not relabelled as physical
+mixing or observational skill. All four registered regions remain outside preview
+retention, clearing and numbering; ordinary midpoint colours are unchanged.

@@ -578,6 +578,79 @@ only the five-year variable-Ekman case is currently pinned. Native grid/H/source
 provenance elsewhere in this document remains unchanged.
 
 
+### 11.4 Regional expansion and read-only numerical audit
+
+The verified five-year Atlantic files and registration are preserved unchanged.
+The same advection-only driver adds North Pacific, South Atlantic and Southern
+Indian cases, each 1 February 1979–1 February 1984, with the same 262 snapshots,
+zero incoming anomaly, CFL ≤0.25, fixed H and original MUSCL–MC/SSP-RK2 kernel.
+NH PCs drive North Pacific; SH PCs separately drive the two southern cases.
+No predictor systems are summed and no scientific source products are regenerated.
+Nearest-target patch selection uses spherical distance, deterministic tie-breaking,
+a fixed 4° centre-selection window and an unchanged 2° complete support buffer.
+All three predeclared targets passed. The exact **selected parent footprints** are:
+
+| Region | Latitude bounds (°N) | Longitude bounds (°E) | Five-year peak (K) |
+| --- | --- | --- | --- |
+| Atlantic | 37.875 to 41.875 | −42.125 to −38.125 | 0.167605 |
+| North Pacific | 37.875 to 41.875 | −162.125 to −158.125 | 0.221238 |
+| South Atlantic | −41.875 to −37.875 | −17.125 to −13.125 | 0.188004 |
+| Southern Indian | −46.875 to −42.875 | 82.875 to 86.875 | 0.074526 |
+
+These grouped-cell edges differ from nominal centre-selection windows by 0.125°;
+wet area and exact initial cell lists, not a nominal rectangle area, define the
+anomaly. Original Atlantic metadata is not edited to hide this distinction.
+All integration is float64; generated outputs remain protected and ignored.
+
+The read-only audit verifies all saved hashes and computes every frame's area
+above 0.5/0.1/0.01/0.001 K, separate positive-anomaly area/volume spherical-vector
+centroids and great-circle spreads, content, cumulative export/correction and
+budget residual. Longitude is circular; centroids between widely separated lobes
+are not parcel trajectories. The original stored diagnostics used arithmetic
+latitude with circular longitude; the audit uses a 3D vector convention, so broad
+southern plumes have different reported centres without any field being changed.
+Weak/ambiguous centroid flags and their numerical
+criteria are recorded. Initial distance to the nearest open core face is about
+754/1137/1807/835 km respectively. Native ERA5 land-centre proximity is reported
+separately; grid-index distances are not kilometres or along-current travel paths.
+Masks distinguish real land, inactive ocean, support/stencil fringes and the
+geographic extratropical fringe. No missing current is filled.
+
+Boundary export accounts for **12.31%, ≈0%, 0.0201%, 47.58%** of net content
+loss in the above regional order; the remainder is the signed divergence
+correction. Equivalently, export is 10.35%, ≈0%, 0.0174%, 41.77% of each initial
+content. These are `K m³` budget fractions, not physical heat-loss or numerical
+mixing estimates. Appreciable (≥0.001 K) saved boundary contact appears by
+18 October 1979 in Atlantic and 19 June 1980 in Southern Indian. North Pacific
+has negligible export; South Atlantic exports weak tails without reaching that
+boundary-amplitude threshold at saved times. Total export is exact RK quadrature;
+its geographical/type split cannot be uniquely recovered from the original saved
+weekly states. Initial content differs by wet area and H, so raw regional losses
+must not be compared as mixing rates. Core coverage is 60.32% of NH and 79.78% of
+SH active area. Maximum saved relative budget residual is below 6.8×10⁻¹³, against
+the unchanged 10⁻¹⁰ gate; this certifies accounting, not spatial accuracy.
+
+Thirty-day Atlantic/South Atlantic CFL refinement (.25 → .125) gives signal-union
+area RMS differences ≈3.19×10⁻⁶ / 3.43×10⁻⁶ K, decreasing further at .0625.
+Seven-day 0.5° versus native 0.25° comparisons give ≈0.02864 / 0.02563 K on the
+signal union. Initial native wet children reproduce the same physical coarse
+footprints; native evolution is restricted to children of the coarse core,
+transport sums match to roundoff, and comparisons aggregate with volume weights.
+The differences combine spatial truncation, unresolved flow/stretching and coarse
+transport/divergence approximations; they are not a unique numerical diffusivity.
+Closed analytic translation benchmarks independently show Gaussian RMS reduction
+0.03822 → 0.01278 K under 0.5° → 0.25° refinement while conserving content.
+No full five-year resolution convergence or observational validation is claimed.
+The model is stable and useful for continued numerical investigation; incomplete
+coverage, absorbing open boundaries and spatial sensitivity remain material
+limitations before physically consistent combined-model development.
+
+Reproduce regional generation/verification and the four figures through the
+[viewer instructions](../frontend/README.md). Detailed evidence is in ignored
+`runs/paint_drop_audit/` JSON/CSV, including exact source/execution hashes. No long
+historical SST run, circulation preparation or production physics change is made.
+
+
 ## 12. Numerical verification, scientific verification and reproducibility
 
 **Numerical verification already established in the repository** includes: pressure-PC and regression metadata/scale checks; forcing reconstruction; fixed-H/mask and periodic-grid checks; conservative spherical diffusion; constant-tracer and sharp-front MUSCL tests; shared-face circulation budgets; missing-data support semantics; obduction unit/sign/implicit heat budgets; calendar endpoints; caching and output-integrity checks. These are testable properties of the specified implementation, **not independent demonstrations that its physical closures or source fields are realistic**.

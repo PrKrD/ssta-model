@@ -55,7 +55,7 @@ async function bootstrap(): Promise<() => void> {
             controls.setType(field.colorScale, true);
             element("dataset-name").textContent = field.name;
             element("description").textContent = field.description;
-            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC ATLANTIC ANOMALY · HORIZONTAL ADVECTION ONLY · FIVE-YEAR SIMULATION" : "0.5° INTERACTIVE PREVIEW";
+            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC ANOMALY · HORIZONTAL ADVECTION ONLY · FIVE-YEAR SIMULATION" : "0.5° INTERACTIVE PREVIEW";
             document.title = `SSTA Model · ${isStatic() ? "Static" : experiment?.entry.name ?? "Model SSTA"}`;
             element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : experiment instanceof PaintDropData ? experiment.metadataLabel : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
             if (experiment instanceof ExperimentData && !isStatic()) {

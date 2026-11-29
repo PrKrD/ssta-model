@@ -105,7 +105,14 @@ def install_experiment_routes(app, root, lock=None):
                         verify_pinned(directory)
                         verified[key] = stamp
                 except (OSError, ValueError) as failure:
-                    error = str(failure)
+                    error = (
+                        str(failure)
+                        + "; regenerate with "
+                        + entry.get(
+                            "regenerate",
+                            "python experiments/run_atlantic_paint_drop.py",
+                        )
+                    )
                 pinned.append(
                     {
                         "id": key,
@@ -157,7 +164,11 @@ def install_experiment_routes(app, root, lock=None):
             if not entry["path"].is_dir():
                 raise HTTPException(
                     404,
-                    "Pinned paint-drop assets missing; run python experiments/run_atlantic_paint_drop.py",
+                    "Pinned paint-drop assets missing; "
+                    + entry.get(
+                        "regenerate",
+                        "run python experiments/run_atlantic_paint_drop.py",
+                    ),
                 )
             # Verify the requested file against the immutable published integrity record.
             integrity = entry["path"].parent / "integrity.json"

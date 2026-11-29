@@ -54,7 +54,7 @@ def test_slot_migration_recovers_invalid_duplicates_and_excludes_evidence(tmp_pa
     assert display_slots(tmp_path) == slots
 
 
-def test_exactly_one_pinned_five_year_registration():
+def test_one_pinned_five_year_registration_per_declared_region():
     import tomllib
     from pathlib import Path
 
@@ -63,7 +63,12 @@ def test_exactly_one_pinned_five_year_registration():
             Path(__file__).resolve().parents[1] / "configs/pinned_experiments.toml"
         ).read_text()
     )["experiments"]
-    assert len(registry) == 1
+    assert list(registry) == [
+        "atlantic_paint",
+        "north_pacific_paint",
+        "south_atlantic_paint",
+        "southern_indian_paint",
+    ]
     entry = registry["atlantic_paint"]
     assert entry["name"] == "📌 Atlantic Paint Drop"
     assert entry["directory"] == "runs/pinned_experiments/atlantic_paint_drop/variable"

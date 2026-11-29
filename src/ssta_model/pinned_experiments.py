@@ -33,7 +33,7 @@ def verify_pinned(directory):
     integrity = directory.parent / "integrity.json"
     if not integrity.is_file() or integrity.resolve() != integrity.absolute():
         raise ValueError(
-            "Pinned paint-drop assets missing; run python experiments/run_atlantic_paint_drop.py"
+            "Pinned paint-drop assets missing; restore or regenerate this registered experiment"
         )
     records = json.loads(integrity.read_text())
     case = directory.name

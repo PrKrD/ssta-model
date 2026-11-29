@@ -193,3 +193,43 @@ def test_clear_refuses_symlink_expiry_marker(tmp_path):
     with pytest.raises(ValueError, match="linked expiry marker"):
         remove_completed(folder.parent, [folder.name])
     assert folder.is_dir() and outside.read_text() == "preserve"
+
+
+def test_all_regional_pins_survive_clear_pruning_and_restart(tmp_path):
+    config = tmp_path / "configs"
+    config.mkdir()
+    definitions = []
+    protected_paths = []
+    for region in ["atlantic", "north_pacific", "south_atlantic", "southern_indian"]:
+        path = tmp_path / f"runs/pinned_experiments/{region}_paint_drop/variable"
+        path.mkdir(parents=True)
+        (path / "manifest.json").write_text('{"format":"sst-paint-drop-f32-v2"}')
+        records = {
+            "variable/manifest.json": hashlib.sha256(
+                (path / "manifest.json").read_bytes()
+            ).hexdigest()
+        }
+        (path.parent / "integrity.json").write_text(json.dumps(records))
+        protected_paths.append(path)
+        definitions.append(
+            f'[experiments.{region}_paint]\nname="Pinned {region}"\ndirectory="runs/pinned_experiments/{region}_paint_drop/variable"\nkind="paint-drop"\n'
+        )
+    (config / "pinned_experiments.toml").write_text("\n".join(definitions))
+    for number in range(7):
+        completion(tmp_path, number)
+    prune_completed(tmp_path / "runs/interactive_damping")
+    with TestClient(create_app(tmp_path)) as client:
+        entries = client.get("/api/experiments").json()["experiments"]
+        assert len([entry for entry in entries if entry.get("pinned")]) == 4
+        plan = client.get("/api/experiments/clear-plan").json()
+        assert plan["count"] == 5
+        assert (
+            client.post("/api/experiments/clear", json={"token": plan["token"]}).json()[
+                "count"
+            ]
+            == 5
+        )
+    with TestClient(create_app(tmp_path)) as client:
+        assert len(client.get("/api/experiments").json()["experiments"]) == 4
+    for path in protected_paths:
+        verify_pinned(path)

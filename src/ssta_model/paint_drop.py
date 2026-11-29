@@ -20,7 +20,80 @@ START = np.datetime64("1979-02-01", "s")
 END = np.datetime64("1984-02-01", "s")
 DURATION_DAYS = int((END - START) / np.timedelta64(1, "D"))
 DAYS = [*range(0, DURATION_DAYS, 7), DURATION_DAYS]
-LABEL = "Synthetic Atlantic anomaly · horizontal advection only · five-year simulation"
+REGIONS = {
+    "atlantic": {
+        "title": "Atlantic",
+        "hemisphere": "north",
+        "target": (40, -40),
+        "latitude": (36, 44),
+        "longitude": (-46, -34),
+    },
+    "north_pacific": {
+        "title": "North Pacific",
+        "hemisphere": "north",
+        "target": (40, -160),
+        "latitude": (36, 44),
+        "longitude": (-166, -154),
+    },
+    "south_atlantic": {
+        "title": "South Atlantic",
+        "hemisphere": "south",
+        "target": (-40, -15),
+        "latitude": (-44, -36),
+        "longitude": (-21, -9),
+    },
+    "southern_indian": {
+        "title": "Southern Indian",
+        "hemisphere": "south",
+        "target": (-45, 85),
+        "latitude": (-49, -41),
+        "longitude": (79, 91),
+    },
+}
+
+
+def load_inputs(root, hemisphere, cache, wind_path):
+    """Reuse prepared transports and the matching original, unmodified PCs."""
+    if hemisphere not in ("north", "south"):
+        raise ValueError("Unknown PC hemisphere")
+    data, _, weights = load_cached(cache, hemisphere)
+    wind = load_faces(wind_path, hemisphere)
+    np.testing.assert_array_equal(data["core"], wind["core"])
+    pc_source = root / f"data/processed/{hemisphere}_pcs.nc"
+    with xr.open_dataset(pc_source) as original:
+        if original.attrs.get("hemisphere") != hemisphere:
+            raise ValueError("PC hemisphere mismatch")
+        selected = original.sel(time=slice("1979-01-01", "1984-01-01"))
+        expected = np.arange("1979-01", "1984-02", dtype="datetime64[M]")
+        if not np.array_equal(
+            selected.time.values.astype("datetime64[M]"), expected
+        ) or not np.array_equal(selected["mode"], np.arange(1, 13)):
+            raise ValueError("Five-year historical PC calendar/modes differ")
+        pcs = selected.standardized_pc.values.copy()
+        attributes = json.loads(
+            json.dumps(
+                dict(original.attrs),
+                default=lambda value: value.tolist()
+                if isinstance(value, np.ndarray)
+                else value.item(),
+            )
+        )
+    np.testing.assert_array_equal(pcs[:24], data["pcs"])
+    if not np.isfinite(pcs).all():
+        raise ValueError("Missing historical PC values")
+    data["pcs"] = pcs
+    return (
+        data,
+        wind,
+        weights,
+        {
+            "hemisphere": hemisphere,
+            "first_applied_month": "1979-02",
+            "last_applied_month": "1984-01",
+            "source_sha256": checksum(pc_source),
+            "attributes": attributes,
+        },
+    )
 
 
 def snapshot_times():
@@ -37,21 +110,43 @@ def intervals(times):
             start = stop
 
 
-def choose_patch(data, variable_core):
-    """Nearest integer centre to 40N,40W, with complete 4° square plus 2° buffer.
+def choose_patch(data, variable_core, region="atlantic"):
+    """Nearest geographic integer centre within declared region, 4° plus 2° buffer.
 
-    Predeclared central Atlantic search: centres 36–44N, 46–34W. No transport
-    speed or resulting animation enters selection; ties sort latitude/longitude.
+    No transport speed or resulting animation enters selection. Longitude wraps;
+    ties sort latitude/longitude. Existing Atlantic products are never modified.
     """
     lat = data["latitude"][:, None]
     lon = ((data["longitude"] + 180) % 360 - 180)[None, :]
+    configuration = REGIONS[region] if isinstance(region, str) else region
+    target_y, target_x = configuration["target"]
+
+    def distance(c):
+        dy = np.deg2rad(c[0] - target_y)
+        dx = np.deg2rad((c[1] - target_x + 180) % 360 - 180)
+        return (
+            np.sin(dy / 2) ** 2
+            + np.cos(np.deg2rad(c[0]))
+            * np.cos(np.deg2rad(target_y))
+            * np.sin(dx / 2) ** 2
+        )
+
     candidates = sorted(
-        ((y, x) for y in range(36, 45) for x in range(-46, -33)),
-        key=lambda c: ((c[0] - 40) ** 2 + (c[1] + 40) ** 2, c),
+        (
+            (y, x)
+            for y in range(
+                configuration["latitude"][0], configuration["latitude"][1] + 1
+            )
+            for x in range(
+                configuration["longitude"][0], configuration["longitude"][1] + 1
+            )
+        ),
+        key=lambda c: (distance(c), c),
     )
     for y, x in candidates:
-        patch = (abs(lat - y) < 2) & (abs(lon - x) < 2)
-        buffer = (abs(lat - y) < 4) & (abs(lon - x) < 4)
+        dx = abs((lon - x + 180) % 360 - 180)
+        patch = (abs(lat - y) < 2) & (dx < 2)
+        buffer = (abs(lat - y) < 4) & (dx < 4)
         if patch.sum() != 64 or not np.all((data["core"] & variable_core)[buffer]):
             continue
         rows, cols = np.where(patch)
@@ -64,7 +159,10 @@ def choose_patch(data, variable_core):
                 "west": x - 2,
                 "east": x + 2,
             },
-            "selection": "Nearest integer centre to (40,-40), latitude/longitude tie break; 36..44N, -46..-34E search; full square and 2-degree surrounding buffer in both fixed cores",
+            "selection": "Nearest integer centre by spherical distance, latitude/longitude tie break; complete 4-degree square and 2-degree surrounding buffer, no flow-speed or animation selection",
+            "search": configuration,
+            "support_buffer_degrees": 2,
+            "buffer_cells": int(buffer.sum()),
             "cells_row_column": np.column_stack([rows, cols]).tolist(),
             "cell_centres_lat_lon": np.column_stack(
                 [data["latitude"][rows], ((data["longitude"][cols] + 180) % 360 - 180)]
@@ -73,7 +171,7 @@ def choose_patch(data, variable_core):
             "supported_area_m2": float(data["area"][patch].sum()),
         }
     raise ValueError(
-        "No fully supported initial square in declared Atlantic search region"
+        "No fully supported initial square in declared regional search region"
     )
 
 
@@ -135,10 +233,15 @@ def diagnostics(field, data):
     }
 
 
-def integrate(data, wind, patch, times, *, variable, kernel=None):
+def integrate(data, wind, patch, times, *, variable, kernel=None, cfl=0.25, spool=None):
     np.testing.assert_array_equal(data["core"], wind["core"])
     state = np.where(data["active"], patch.astype(float), np.nan)
-    frames = np.empty((len(times), *state.shape), dtype="f8")
+    shape = (len(times), *state.shape)
+    frames = (
+        np.empty(shape, dtype="f8")
+        if spool is None
+        else np.memmap(spool, mode="w+", dtype="f8", shape=shape)
+    )
     frames[0] = state
     records = []
     grid, previous_month = None, None
@@ -154,7 +257,7 @@ def integrate(data, wind, patch, times, *, variable, kernel=None):
             )
             previous_month = month
         state, info = advance(
-            grid, state, float((stop - start) / np.timedelta64(1, "s"))
+            grid, state, float((stop - start) / np.timedelta64(1, "s")), cfl=cfl
         )
         records.append(
             {"start": str(start), "end": str(stop), "pc_index": month, **info}
@@ -164,9 +267,11 @@ def integrate(data, wind, patch, times, *, variable, kernel=None):
     return frames, records
 
 
-def run(root):
+def run(root, region="atlantic"):
     root = Path(root).resolve()
-    destination = root / "runs/pinned_experiments/atlantic_paint_drop"
+    configuration = REGIONS[region]
+    hemisphere = configuration["hemisphere"]
+    destination = root / f"runs/pinned_experiments/{region}_paint_drop"
     if destination.exists():
         raise FileExistsError(
             "Pinned output already exists; verify it rather than overwrite scientific evidence"
@@ -178,42 +283,21 @@ def run(root):
     if shutil.which("cc"):
         kernel, acceleration = load_kernel(root / "runs/advection_kernel_cache")
         acceleration["engine"] = "c"
-    north, _, north_weights = load_cached(cache, "north")
-    wind = load_faces(wind_path, "north")
-    patch, patch_info = choose_patch(north, wind["core"])
+    north, wind, north_weights, pc_calendar = load_inputs(
+        root, hemisphere, cache, wind_path
+    )
+    patch, patch_info = choose_patch(north, wind["core"], region)
     times = snapshot_times()
-    # Southern zero background is an exact invariant of the same linear operator.
-    # It cannot communicate with NH across the unsupported tropical gap.
     grids = json.loads(
         (root / "frontend/public/data/static/manifest.json").read_text()
     )["grid"]
     denominator = np.asarray(
         north_weights @ north["core"].ravel().astype(float)
     ).ravel()
-    south, _, south_weights = load_cached(cache, "south")
-    denominator += south_weights @ south["core"].ravel().astype(float)
-    # Use original standardized PCs without refitting or changing normalization.
-    pc_source = root / "data/processed/north_pcs.nc"
-    with xr.open_dataset(pc_source) as original:
-        selected = original.sel(time=slice("1979-01-01", "1984-01-01"))
-        expected = np.arange("1979-01", "1984-02", dtype="datetime64[M]")
-        if not np.array_equal(
-            selected.time.values.astype("datetime64[M]"), expected
-        ) or not np.array_equal(selected["mode"], np.arange(1, 13)):
-            raise ValueError("Five-year historical PC calendar/modes differ")
-        pcs = selected.standardized_pc.values.copy()
-        pc_attributes = json.loads(
-            json.dumps(
-                dict(original.attrs),
-                default=lambda value: value.tolist()
-                if isinstance(value, np.ndarray)
-                else value.item(),
-            )
-        )
-    np.testing.assert_array_equal(pcs[:24], north["pcs"])
-    if not np.isfinite(pcs).all():
-        raise ValueError("Missing historical PC values")
-    north["pcs"] = pcs
+    other = "south" if hemisphere == "north" else "north"
+    opposite, _, opposite_weights = load_cached(cache, other)
+    denominator += opposite_weights @ opposite["core"].ravel().astype(float)
+    pcs = north["pcs"]
     initial = np.where(north["active"], patch.astype(float), np.nan)
     # This short refinement gate precedes the complete five-year integration.
     february_faces = monthly_faces(wind, pcs[1], north["east"], north["south"])
@@ -234,21 +318,17 @@ def run(root):
             "CFL": [0.25, 0.125, 0.0625],
             "successive_RMS_K": errors,
         },
-        "pc_calendar": {
-            "first_applied_month": "1979-02",
-            "last_applied_month": "1984-01",
-            "source_sha256": checksum(pc_source),
-            "attributes": pc_attributes,
-        },
+        "pc_calendar": pc_calendar,
     }
     destination.mkdir(parents=True)
     for case, variable in [("variable", True)]:
         clock = perf_counter()
-        frames, records = integrate(
-            north, wind, patch, times, variable=variable, kernel=kernel
-        )
         folder = destination / case
         (folder / "frames").mkdir(parents=True)
+        spool = folder / "snapshots.raw"
+        frames, records = integrate(
+            north, wind, patch, times, variable=variable, kernel=kernel, spool=spool
+        )
         # Native-to-preview aggregation is already in the validated cache; these
         # snapshots retain the solver grid as well as the unchanged viewer tiles.
         np.savez_compressed(
@@ -303,9 +383,9 @@ def run(root):
             raise RuntimeError("Integrated paint-drop budget failed")
         manifest = {
             "format": "sst-paint-drop-f32-v2",
-            "name": "📌 Atlantic Paint Drop",
+            "name": f"📌 {configuration['title']} Paint Drop",
             "grid": grids,
-            "description": LABEL
+            "description": f"Synthetic {configuration['title']} anomaly · horizontal advection only · five-year simulation"
             + ". Zero incoming anomaly at supported-core open boundaries; unsupported ocean is not a coastline. Numerical mixing only; no physical diffusion.",
             "timestamps": [str(t) + "Z" for t in times],
             "elapsedDays": DAYS,
@@ -321,7 +401,9 @@ def run(root):
                 "circulation": "mean + monthly PC Ekman" if variable else "fixed mean",
                 "source_grid": "Existing volume-consistent 0.5-degree preview",
                 "display": "Supported-core spherical wet-footprint overlap on unchanged viewer grid; zero differs from missing circulation support",
-                "southern_hemisphere": "Identically zero invariant, no cross-tropical connection; displayed on existing SH core",
+                "hemisphere": hemisphere,
+                "region": region,
+                "opposite_hemisphere": "Identically zero invariant, no cross-tropical connection; displayed on its existing core",
             },
         }
         (folder / "manifest.json").write_text(
@@ -340,6 +422,8 @@ def run(root):
         }
     summary.update(
         initial_square=patch_info,
+        region=region,
+        hemisphere=hemisphere,
         model_version={
             "format": "sst-paint-drop-f32-v2",
             "git_base": subprocess.check_output(
@@ -390,6 +474,7 @@ def run(root):
                 root / "src/ssta_model/physics/advection.py",
                 root / "src/ssta_model/physics/muscl_kernel.c",
                 root / "experiments/run_atlantic_paint_drop.py",
+                root / "experiments/run_regional_paint_drop.py",
                 root / "src/ssta_model/data/wind_stress.py",
                 root / "src/ssta_model/core/advection_acceleration.py",
             ]
@@ -398,6 +483,9 @@ def run(root):
     (destination / "diagnostics.json").write_text(
         json.dumps(summary, indent=2, allow_nan=False)
     )
+    frames.flush()
+    del frames
+    spool.unlink()  # Disposable spool of saved snapshots only; official float64 NPZ retained.
     integrity = {
         str(p.relative_to(destination)): checksum(p)
         for p in destination.rglob("*")

@@ -76,10 +76,17 @@ assets stay Git-ignored. See [architecture](docs/architecture.md),
 [H reconstruction](docs/h_era5_candidate.md), [experiment commands](experiments/README.md),
 [input provenance](data/README.md) and [output/retention guidance](runs/README.md).
 
-The viewer pins **📌 Static** and one **📌 Atlantic Paint Drop**: a five-year,
-variable-Ekman advection-only synthetic anomaly experiment (262 snapshots,
+The viewer pins **📌 Static** and four regional paint drops: Atlantic, North Pacific,
+South Atlantic and Southern Indian. They are five-year variable-Ekman advection-only
+synthetic anomaly experiments (262 snapshots,
 1 February 1979–1 February 1984). Reproduce with
-`python experiments/run_atlantic_paint_drop.py`; use `--verify` for hash checks.
+`python experiments/run_atlantic_paint_drop.py`; regional generation uses
+`python experiments/run_regional_paint_drop.py --region north_pacific` (also
+`south_atlantic`, `southern_indian`). Add `--verify` for hash checks. The original
+Atlantic evidence remains unchanged. `python experiments/audit_regional_paint_drops.py`
+produces ignored per-frame diagnostics, comparison figures and bounded accuracy
+checks. Source gaps and spatial coarsening limit physical interpretation; this
+does not integrate advection/obduction into the production model.
 Disposable previews occupy persistent reusable slots **1–5**. Confirmed
 **Clear Experiments** removes eligible previews and releases their slots; after
 clearing all, numbering restarts at 1. Pinned results and scientific inputs stay.

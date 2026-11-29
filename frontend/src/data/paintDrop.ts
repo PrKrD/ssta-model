@@ -9,7 +9,7 @@ export interface PaintDropManifest {
   frames: {file:string;sha256:string}[];
   colorScale: {type:"sequential";minimum:0;maximum:1};
   colourReference?: {index:number;timestamp:string;true_midpoint:string;p2:number|null;p98:number|null;policy:string};
-  metadata: {initial_square:{bounds_degrees:{south:number;north:number;west:number;east:number}};circulation:string};
+  metadata: {initial_square:{cell_centres_lat_lon?:[number,number][];bounds_degrees:{south:number;north:number;west:number;east:number}};circulation:string};
   parameters?: undefined;
 }
 export function validatePaintDrop(input: unknown, reference: GeometryReference): PaintDropManifest {
@@ -27,6 +27,8 @@ export function validatePaintDrop(input: unknown, reference: GeometryReference):
   if(m.colorScale?.type!=="sequential"||m.colorScale.minimum!==0||m.colorScale.maximum!==1)throw new Error("Paint-drop colours must remain fixed at 0–1 K");
   const b=m.metadata?.initial_square?.bounds_degrees;
   if(!b||!Object.values(b).every(Number.isFinite)||b.north-b.south!==4||b.east-b.west!==4||!m.metadata.circulation?.trim())throw new Error("Missing paint-drop patch/circulation metadata");
+  const cells=m.metadata.initial_square.cell_centres_lat_lon;
+  if(cells!==undefined&&(!Array.isArray(cells)||!cells.length||cells.some(c=>!Array.isArray(c)||c.length!==2||!c.every(Number.isFinite))))throw new Error("Invalid initial wet-cell coordinates");
   if(m.format==="sst-paint-drop-f32-v2"){
     const ref=m.colourReference,index=midpointIndex(times);
     if(!ref||ref.index!==index||Date.parse(ref.timestamp)!==Date.parse(times[index])||![ref.p2,ref.p98].every(v=>v===null||Number.isFinite(v))||!ref.policy?.trim())throw new Error("Missing or invalid paint-drop midpoint colour provenance");
@@ -36,8 +38,14 @@ export function validatePaintDrop(input: unknown, reference: GeometryReference):
 export class PaintDropData {
   readonly obduction=false;
   get metadataLabel():string {
-    const m=this.data.manifest,b=m.metadata.initial_square.bounds_degrees;
-    return `${m.metadata.circulation} · initial square ${b.south}–${b.north}°N, ${-b.west}–${-b.east}°W · ${m.elapsedDays[m.elapsedDays.length-1]} elapsed days · zero incoming anomaly`;
+    const m=this.data.manifest,initial=m.metadata.initial_square,window=initial.bounds_degrees;
+    const cells=initial.cell_centres_lat_lon;
+    const origin=(window.west+window.east)/2;
+    const longitudes=cells?.map(c=>origin+(c[1]-origin+180)%360-180);
+    const b=cells?.length&&longitudes ? {south:Math.min(...cells.map(c=>c[0]))-.25,north:Math.max(...cells.map(c=>c[0]))+.25,west:Math.min(...longitudes)-.25,east:Math.max(...longitudes)+.25} : window;
+    const latitude=(v:number)=>`${Math.abs(v)}°${v<0?"S":"N"}`;
+    const longitude=(v:number)=>`${Math.abs(v)}°${v<0?"W":"E"}`;
+    return `${m.metadata.circulation} · initial square ${latitude(b.south)}–${latitude(b.north)}, ${longitude(b.west)}–${longitude(b.east)} · ${m.elapsedDays[m.elapsedDays.length-1]} elapsed days · zero incoming anomaly`;
   }
   readonly data: {manifest:PaintDropManifest;population:()=>readonly number[]};
   private cache=new Map<number,Promise<NumericalField>>();

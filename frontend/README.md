@@ -62,9 +62,17 @@ contains field definitions, units, source hashes, evidence, limitations and
 storage accounting. The historical v4 exporter and older analysis code remain
 available for deliberate reproduction, after their documented inputs are restored.
 
-The permanent entries are **📌 Static** (default) and **📌 Atlantic Paint Drop**.
-The single paint-drop run uses mean geostrophy plus mean and historical-PC Ekman
-transport; its one-time +1 K square spans 38–42°N, 42–38°W. It runs continuously
+The permanent entries are **📌 Static** (default), **📌 Atlantic Paint Drop**,
+**📌 North Pacific Paint Drop**, **📌 South Atlantic Paint Drop** and
+**📌 Southern Indian Paint Drop**. All use mean geostrophy plus mean and
+hemisphere-specific historical-PC Ekman transport. The original Atlantic output
+is verified and preserved unchanged. New one-time +1 K centre-selection windows:
+North Pacific 38–42°N, 162–158°W; South Atlantic 42–38°S, 17–13°W;
+Southern Indian 47–43°S, 83–87°E. Every 4° square and its 2° surrounding buffer
+passed the same strict support check; no location was chosen by animation quality.
+Exact wet cells and actual parent-footprint bounds are in the generated audit.
+The centre-selection windows differ from physical grouped-cell edges by 0.125°;
+no values or coastlines were moved to change that convention. Each runs continuously
 from 1 February 1979 to 1 February 1984 (1,826 elapsed days), saving 262 initial,
 weekly and exact-final snapshots. No surface forcing, damping, diffusion,
 ERA5 initialization or vertical exchange is applied. The unmodified MUSCL
@@ -77,6 +85,22 @@ Generate once with `python experiments/run_atlantic_paint_drop.py` from the root
 verify existing hashes with the same command plus `--verify`. Retained preview
 and original PC-Ekman inputs are required. NumPy is supported; a local C compiler
 enables existing acceleration. The command refuses to overwrite pinned evidence.
+Generate new regions sequentially, without touching Atlantic:
+
+```sh
+python experiments/run_regional_paint_drop.py --region north_pacific
+python experiments/run_regional_paint_drop.py --region south_atlantic
+python experiments/run_regional_paint_drop.py --region southern_indian
+python experiments/audit_regional_paint_drops.py
+```
+
+The regional command accepts `--verify` and refuses to overwrite evidence. The
+last command verifies all original outputs, writes per-frame JSON/CSV and four
+figures to `runs/paint_drop_audit/`, and performs bounded 30-day CFL and seven-day
+native/coarse comparisons for Atlantic and South Atlantic. It never reruns the
+five-year Atlantic experiment. The shared driver loads the correct NH/SH PCs,
+spools only saved float64 snapshots, and processes one region at a time.
+
 The independent `configs/pinned_experiments.toml` registry persists across history
 clearing/restarts. Generated products and compact diagnostics remain ignored
 under `runs/pinned_experiments/`; missing/damaged assets report regeneration instructions.
@@ -100,9 +124,21 @@ symmetric brackets of ±max(1 K, absolute finite midpoint extrema), preserving z
 without changing or filling scientific values. Existing saved results are read
 safely; no exporter schema, scientific cache identity or simulation is changed.
 
-Paint-drop metadata records midpoint percentiles (reference 30 July 1981,
-nearest 2 August). Its p98 is only about 5.8×10⁻¹⁰ K because the signal is sparse,
-so it retains the fixed sequential **0–1 K** exception through all five years.
+All paint-drop metadata records midpoint percentiles (reference 30 July 1981,
+nearest 2 August); sparse signals retain the fixed sequential **0–1 K** exception
+through all five years. Atlantic p98 is only about 5.8×10⁻¹⁰ K.
 Automatic rescaling and percentile controls are locked for this sparse diagnostic;
 its declining amplitude is never brightened by renormalisation. Tooltips retain
 actual kelvin values, including zero and explicit missing support.
+
+The audit distinguishes source-classified land, unsupported/stencil-fringe ocean
+and the artificial extratropical fringe. Distances to open-face midpoints are
+in great-circle km; grid distances are periodic Manhattan indices, not flow paths.
+Land proximity uses original ERA5 land-cell centres, not missing velocity masks.
+Weekly boundary-contact timing is only resolved to saved snapshots; the exact
+integrated export comes from RK budgets. Its geographical split cannot be uniquely
+recovered from the original weekly states. Peak reduction alone does not measure
+heat loss or a unique numerical diffusivity. Area- and volume-weighted spherical
+centroids are separate diagnostics; broad/multilobed centroids are not parcels.
+Short timestep sensitivity is small, but native/coarse differences are appreciable:
+the current scheme is stable, not established as five-year spatially converged.
