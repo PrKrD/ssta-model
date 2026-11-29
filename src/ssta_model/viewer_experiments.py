@@ -10,10 +10,12 @@ from fastapi.responses import FileResponse
 
 from ssta_model.experiment_history import current_history, history_epoch
 from ssta_model.interactive_storage import completed_runs
+from ssta_model.pinned_experiments import pinned_entries, verify_pinned
 
 
 def install_experiment_routes(app, root):
     root = Path(root)
+    verified = {}
     sidecars = root / "runs/global_advection_timestep_review/viewer"
 
     def entries():
@@ -71,8 +73,47 @@ def install_experiment_routes(app, root):
                     else None,
                 }
             )
+        pinned = []
+        for key, entry in pinned_entries(root).items():
+            directory = entry["path"]
+            error = None
+            try:
+                # A read-only cached verification is invalidated by any product stat change.
+                fingerprint = tuple(
+                    (str(p), p.stat().st_size, p.stat().st_mtime_ns)
+                    for p in sorted(directory.parent.rglob("*"))
+                    if p.is_file()
+                )
+                integrity = directory.parent / "integrity.json"
+                stamp = (
+                    *fingerprint,
+                    (
+                        str(integrity),
+                        integrity.stat().st_size,
+                        integrity.stat().st_mtime_ns,
+                    ),
+                )
+                if verified.get(key) != stamp:
+                    verify_pinned(directory)
+                    verified[key] = stamp
+            except (OSError, ValueError) as failure:
+                error = str(failure)
+            pinned.append(
+                {
+                    "id": key,
+                    "name": entry["name"],
+                    "kind": "paint-drop",
+                    "pinned": True,
+                    "available": error is None,
+                    "error": error,
+                    "manifestUrl": f"/api/experiments/{key}/manifest.json",
+                    "controlUrl": None,
+                    "coverageUrl": None,
+                }
+            )
         return {
-            "experiments": [
+            "experiments": pinned
+            + [
                 {
                     "id": key,
                     "name": entry["name"],
@@ -96,12 +137,36 @@ def install_experiment_routes(app, root):
 
     @app.get("/api/experiments/{experiment}/{asset:path}")
     async def experiment_asset(experiment: str, asset: str):
-        definitions = entries()
+        pinned = pinned_entries(root)
+        definitions = {**entries(), **pinned}
         if experiment not in definitions or not re.fullmatch(
             r"manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin", asset
         ):
             raise HTTPException(404, "Unknown experiment asset")
         entry = definitions[experiment]
+        if experiment in pinned:
+            if not entry["path"].is_dir():
+                raise HTTPException(
+                    404,
+                    "Pinned paint-drop assets missing; run python experiments/run_atlantic_paint_drop.py",
+                )
+            # Verify the requested file against the immutable published integrity record.
+            integrity = entry["path"].parent / "integrity.json"
+            if not integrity.is_file() or integrity.resolve() != integrity.absolute():
+                raise HTTPException(409, "Pinned integrity record missing or linked")
+            from ssta_model.data.prepare import checksum
+
+            record = json.loads(integrity.read_text())
+            requested = entry["path"] / asset
+            key = f"{entry['path'].name}/{asset}"
+            if (
+                requested.resolve() != requested.absolute()
+                or not requested.is_file()
+                or record.get(key) != checksum(requested)
+            ):
+                raise HTTPException(
+                    409, "Pinned asset missing, linked or failed integrity"
+                )
         path = (
             sidecars / asset
             if asset == "coverage.bin" and entry.get("coverage")

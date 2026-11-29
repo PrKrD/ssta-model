@@ -536,6 +536,39 @@ The viewer history was reset on 29 November 2026. Old generated experiment cubes
 
 Primary references: [`docs/interactive_sst_preview.md`](../docs/interactive_sst_preview.md), [`docs/experiment_reset_and_static_viewer.md`](../docs/experiment_reset_and_static_viewer.md), [`src/ssta_model/data/preview.py`](../src/ssta_model/data/preview.py), [`src/ssta_model/data/static_viewer.py`](../src/ssta_model/data/static_viewer.py).
 
+### 11.3 Atlantic paint-drop numerical validation
+
+The pinned mean/variable-Ekman demonstrations prescribe a synthetic +1 K square
+inside 38–42°N, 42–38°W, zero elsewhere on active ocean, **once** at 1 February
+1979. This is a numerical transport marker, not an observed warming event or a
+new model process. A deterministic nearest-centre search verifies all 64 initial
+cells plus a 2° surrounding buffer against both existing circulation cores.
+The cases share H, geostrophy, masks and MUSCL–MC/SSP-RK2 settings; only the
+historical-PC Ekman anomaly differs. Atmospheric forcing, air–sea damping,
+diffusion, vertical exchange and ERA5 initialization are disabled.
+
+The unmodified temperature-gradient operator retains its divergence correction:
+`V_i dΘ_i/dt = −Σ_f F_if(Θ_f − Θ_i)`. Consequently the integrated anomaly content
+changes by **negative external outward tracer transport plus the divergence
+correction**; content conservation is expected only for closed nondivergent flow.
+Supported-core open boundaries prescribe zero incoming anomaly, allow outgoing
+anomaly to leave, and are not interpreted as land. Physical land fluxes remain
+zero. Unsupported active ocean stays at its zero background; the southern zero
+background is an exact invariant disconnected across the tropical gap. Display
+values use supported-core wet-footprint overlap on the unchanged viewer tiles;
+unsupported display support is missing, not zero.
+
+Both cases save the initial state, every seven days and exact day 90 (14 frames,
+ending 2 May 1979), splitting at Gregorian month boundaries. The fixed sequential
+0–1 K display prevents colour rescaling from disguising numerical mixing.
+The retained diagnostic JSON records source/product/code hashes, exact initial
+cells, budgets, spread, peaks, CFL, timing and memory. A seven-day CFL refinement
+and a repeated full-case frame-hash comparison check numerical convergence and
+reproducibility. Reproduction/verification commands are in the
+[viewer instructions](../frontend/README.md); registry metadata is tracked while
+all numerical products remain ignored and protected from disposable clearing.
+
+
 ## 12. Numerical verification, scientific verification and reproducibility
 
 **Numerical verification already established in the repository** includes: pressure-PC and regression metadata/scale checks; forcing reconstruction; fixed-H/mask and periodic-grid checks; conservative spherical diffusion; constant-tracer and sharp-front MUSCL tests; shared-face circulation budgets; missing-data support semantics; obduction unit/sign/implicit heat budgets; calendar endpoints; caching and output-integrity checks. These are testable properties of the specified implementation, **not independent demonstrations that its physical closures or source fields are realistic**.

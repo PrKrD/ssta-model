@@ -1,0 +1,54 @@
+"""Explicit protected scientific exports, independent of preview history epochs."""
+
+import json
+import re
+import tomllib
+from pathlib import Path
+
+from ssta_model.data.prepare import checksum
+
+
+def pinned_entries(root):
+    root = Path(root).resolve()
+    config = root / "configs/pinned_experiments.toml"
+    if not config.is_file():
+        return {}
+    result = tomllib.loads(config.read_text()).get("experiments", {})
+    protected = root / "runs/pinned_experiments"
+    for key, entry in result.items():
+        directory = root / entry["directory"]
+        if (
+            not re.fullmatch(r"[a-z][a-z0-9_]*", key)
+            or not directory.is_relative_to(protected)
+            or directory.resolve() != directory.absolute()
+        ):
+            raise ValueError("Unsafe pinned experiment registration")
+        entry["path"] = directory
+    return result
+
+
+def verify_pinned(directory):
+    """Validate hashes and safe regular files before exposing a generated case."""
+    directory = Path(directory)
+    integrity = directory.parent / "integrity.json"
+    if not integrity.is_file() or integrity.resolve() != integrity.absolute():
+        raise ValueError(
+            "Pinned paint-drop assets missing; run python experiments/run_atlantic_paint_drop.py"
+        )
+    records = json.loads(integrity.read_text())
+    case = directory.name
+    if not isinstance(records, dict) or f"{case}/manifest.json" not in records:
+        raise ValueError("Pinned manifest is not hash-registered")
+    for name, digest in records.items():
+        path = directory.parent / name
+        if (
+            Path(name).is_absolute()
+            or ".." in Path(name).parts
+            or path.resolve() != path.absolute()
+            or not path.is_file()
+            or checksum(path) != digest
+        ):
+            raise ValueError(
+                "Pinned experiment integrity failed; preserve products for investigation"
+            )
+    return records

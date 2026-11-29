@@ -61,3 +61,25 @@ historical result cubes. The [reset report](../docs/experiment_reset_and_static_
 contains field definitions, units, source hashes, evidence, limitations and
 storage accounting. The historical v4 exporter and older analysis code remain
 available for deliberate reproduction, after their documented inputs are restored.
+
+Two permanent **📌 Atlantic Paint Drop** entries follow Static. They show a
+single synthetic +1 K initial square (38–42°N, 42–38°W) transported by mean or
+PC-variable Ekman circulation alone. Their 14 snapshots span 1 February–2 May
+1979 (90 elapsed days), with fixed sequential 0–1 K colours. No forcing, damping,
+diffusion or ERA5 initialization is applied. Use the normal playback controls;
+missing circulation support remains distinct from zero anomaly.
+
+Generate once with `python experiments/run_atlantic_paint_drop.py` from the root;
+verify existing hashes with the same command plus `--verify`. This requires the
+retained preview and PC-Ekman input datasets. NumPy is supported; a local C
+compiler enables the existing acceleration. The command refuses to overwrite
+existing pinned evidence. Registry entries persist in `configs/pinned_experiments.toml`,
+independently of preview UUIDs/history. Missing/damaged pinned assets produce an
+explicit error. Generated products remain ignored under `runs/pinned_experiments/`.
+
+**Clear Experiments** requests a server-calculated count and requires confirmation.
+It removes only eligible completed disposable previews in the current history,
+returns to Static if the selected preview was deleted, and refreshes the list.
+Static, pinned experiments, protected evidence, active jobs, downloads and shared
+application/input caches are preserved. A changed deletion set requires a fresh
+confirmation. Cancelling keeps all results.

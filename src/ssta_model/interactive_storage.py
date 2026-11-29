@@ -112,3 +112,45 @@ def discard_failed_products(folder):
             path.unlink()
         elif path.is_dir():
             shutil.rmtree(path)
+
+
+def remove_completed(base, run_ids):
+    """Remove only revalidated disposable previews; caller holds the API lock.
+
+    Inputs are server-selected IDs, never filesystem paths. Shared caches and
+    pinned exports are outside this fixed UUID directory namespace.
+    """
+
+    eligible = {
+        folder.name: folder
+        for _, folder, state in completed_runs(base)
+        if state.get("mode") == "preview"
+        and state.get("run_id") == folder.name
+        and not state.get("protected", False)
+    }
+    if any(
+        not RUN_ID.fullmatch(run_id) or run_id not in eligible for run_id in run_ids
+    ):
+        raise ValueError("Unsafe or no longer disposable run ID")
+    removed = []
+    for run_id in run_ids:
+        folder = eligible[run_id]
+        if folder.resolve() != folder.absolute() or any(
+            p.is_symlink() for p in folder.rglob("*")
+        ):
+            raise ValueError("Refusing linked disposable run")
+        expired = base / ".expired"
+        if expired.is_symlink():
+            raise ValueError("Refusing linked expiry directory")
+        expired.mkdir(exist_ok=True)
+        marker = expired / run_id
+        if marker.is_symlink():
+            raise ValueError("Refusing linked expiry marker")
+        marker.touch()
+        try:
+            shutil.rmtree(folder)
+        except OSError:
+            marker.unlink(missing_ok=True)
+            raise
+        removed.append(run_id)
+    return removed

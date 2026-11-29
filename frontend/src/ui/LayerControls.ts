@@ -4,6 +4,7 @@ import type { PercentileRange } from "../globe/ColorScale";
 
 /** Native controls retain keyboard and touch support without a UI framework. */
 export class LayerControls {
+  private savedRange: PercentileRange | null = null;
   private events = new AbortController();
 
   constructor(
@@ -53,6 +54,18 @@ export class LayerControls {
   }
 
   destroy(): void { this.events.abort(); }
+
+  setFixedRange(fixed: boolean): void {
+    const [lower, upper] = Array.from(this.element.querySelectorAll("input"));
+    if (fixed && !this.savedRange) {
+      this.savedRange = {lower:lower.valueAsNumber, upper:upper.valueAsNumber};
+      lower.value = "0"; upper.value = "100";
+    } else if (!fixed && this.savedRange) {
+      lower.value = String(this.savedRange.lower); upper.value = String(this.savedRange.upper);
+      this.savedRange = null;
+    }
+    lower.disabled = upper.disabled = this.element.querySelector("button")!.disabled = fixed;
+  }
 
   setType(type: ColorScaleType, locked = false): void {
     const select = this.element.querySelector("select")!;

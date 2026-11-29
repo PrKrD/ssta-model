@@ -4,7 +4,7 @@ import { validateField, type NumericalField, type GridGeometry } from "./field";
 export interface GeometryReference {manifest:{grid:GridGeometry}}
 
 export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma";
-export interface ExperimentEntry { id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
+export interface ExperimentEntry { kind?: "paint-drop"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
 export interface Catalogue { experiments: ExperimentEntry[]; responsePopulation: number[] | null }
 
 export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Catalogue> {

@@ -6,7 +6,7 @@ export class LayerLegend {
   private timestamp: HTMLElement | null = null;
   constructor(private element: HTMLElement) {}
 
-  show(field: NumericalField, scale: ResolvedColorScale | null): void {
+  show(field: NumericalField, scale: ResolvedColorScale | null, fixed = false): void {
     this.element.replaceChildren();
     const line = (text: string, className = "") => {
       const element = document.createElement("p");
@@ -31,7 +31,7 @@ export class LayerLegend {
         label.textContent = Number(value.toPrecision(4)).toString();
         labels.append(label);
       }
-      line(`p${scale.lower}–p${scale.upper} · ${scale.type === "diverging"
+      line(fixed ? "Fixed 0–1 K · square-root normalization" : `p${scale.lower}–p${scale.upper} · ${scale.type === "diverging"
         ? "symmetric limits; neutral = zero"
         : "square-root normalization"}`, "help");
     }

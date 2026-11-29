@@ -75,3 +75,11 @@ assets stay Git-ignored. See [architecture](docs/architecture.md),
 [scientific equations](docs/surface_flux_model.md), [ERA5 conventions](docs/era5_comparison.md),
 [H reconstruction](docs/h_era5_candidate.md), [experiment commands](experiments/README.md),
 [input provenance](data/README.md) and [output/retention guidance](runs/README.md).
+
+The viewer also permanently lists two **Atlantic Paint Drop** advection-only
+numerical demonstrations, with weekly snapshots over 90 days and fixed 0–1 K
+colours. Reproduce with `python experiments/run_atlantic_paint_drop.py`; use
+`--verify` to check existing products without integration. **Clear Experiments**
+confirms a count before removing disposable previews, preserving Static, pinned
+results, scientific inputs, protected evidence and active work. See the
+[viewer instructions](frontend/README.md).

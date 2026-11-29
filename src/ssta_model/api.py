@@ -1,5 +1,7 @@
 """One local native damping or explicitly selected half-degree preview job."""
 
+import hashlib
+import json
 import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +27,7 @@ from ssta_model.interactive_storage import (
     completed_runs,
     discard_failed_products,
     prune_completed,
+    remove_completed,
     write_state,
 )
 
@@ -60,6 +63,11 @@ class RunRequest(BaseModel):
         return self
 
 
+class ClearRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    token: str = Field(pattern=r"^[a-f0-9]{64}$", strict=True)
+
+
 def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
     base = root / "runs/interactive_damping"
@@ -85,6 +93,13 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, error):
+        if request.url.path == "/api/experiments/clear":
+            return JSONResponse(
+                status_code=422,
+                content={
+                    "detail": "Clear requires only a valid confirmation token; paths and run lists are not accepted."
+                },
+            )
         return JSONResponse(
             status_code=422,
             content={
@@ -177,6 +192,48 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                         "Could not record completion/retention; results preserved"
                     )
                 active = None
+
+    def clear_plan():
+        eligible = [
+            (folder.name, state.get("completed_at"))
+            for _, folder, state in completed_runs(base)
+            if state.get("mode") == "preview"
+            and state.get("run_id") == folder.name
+            and current_history(root, state)
+            and not state.get("protected", False)
+            and folder.name not in serving
+            and folder.name != active
+        ]
+        ids = [run_id for run_id, _ in eligible]
+        return {
+            "count": len(ids),
+            "token": hashlib.sha256(
+                json.dumps(eligible, sort_keys=True).encode()
+            ).hexdigest(),
+            "run_ids": ids,
+        }
+
+    @app.get("/api/experiments/clear-plan")
+    async def preview_clear_plan():
+        with lock:
+            return clear_plan()
+
+    @app.post("/api/experiments/clear")
+    async def clear_previews(body: ClearRequest):
+        with lock:
+            plan = clear_plan()
+            if body.token != plan["token"]:
+                raise HTTPException(
+                    409,
+                    "Disposable runs changed; review and confirm a fresh clear plan.",
+                )
+            try:
+                removed = remove_completed(base, plan["run_ids"])
+            except (OSError, ValueError) as error:
+                raise HTTPException(409, f"Clearing stopped safely: {error}") from error
+            for run_id in removed:
+                records.pop(run_id, None)
+            return {"removed": removed, "count": len(removed)}
 
     @app.post("/api/run", status_code=202)
     async def run(body: RunRequest):

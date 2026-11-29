@@ -1,5 +1,7 @@
 import "cesium/Build/Cesium/Widgets/widgets.css";
 import "./style.css";
+import { PaintDropData } from "./data/paintDrop";
+import { ClearExperiments, selectionAfterClear } from "./ui/ClearExperiments";
 import { loadStatic } from "./data/static";
 import { ExperimentData, loadCatalogue, type Catalogue } from "./data/experiments";
 import type { GridCell } from "./data/field";
@@ -16,9 +18,10 @@ function element(id: string): HTMLElement { const e = document.getElementById(id
     throw new Error(`Missing element: ${id}`); return e; }
 async function bootstrap(): Promise<() => void> {
     const fixed = await loadStatic(), grid = fixed.manifest.grid;
-    let experiment: ExperimentData | null = null;
+    let experiment: ExperimentData | PaintDropData | null = null;
     let experimentId = "static", selected = "depth", index = 0, generation = 0, disposed = false;
     let catalogue: Catalogue = { experiments: [], responsePopulation: null };
+    const isPaint = () => experiment instanceof PaintDropData;
     const isStatic = () => experimentId === "static";
     const isFixedLayer = () => isStatic();
     const getFrame = () => isStatic() ? fixed.frame(selected) : experiment!.frame(index, "model");
@@ -35,7 +38,7 @@ async function bootstrap(): Promise<() => void> {
     else
         tooltip.hide(); };
     const legend = new LayerLegend(element("legend"));
-    const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(type, range); legend.show(field, layer.getColorScale()); refreshTooltip(); });
+    const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(isPaint() ? "sequential" : type, isPaint() ? {lower:0,upper:100} : range); legend.show(field, layer.getColorScale(), isPaint()); refreshTooltip(); });
     const picking = new GridPicking(viewer, layer, (cell, x, y) => { hovered = cell ? { cell, x, y } : null; refreshTooltip(); });
     let playback: PlaybackController | undefined, playbackControls: PlaybackControls | undefined;
     const dates = () => experiment!.data.manifest;
@@ -48,16 +51,18 @@ async function bootstrap(): Promise<() => void> {
             field = next;
             layer.setPopulation(population());
             layer.setField(field);
+            controls.setFixedRange(isPaint());
             controls.setType(field.colorScale, true);
             element("dataset-name").textContent = field.name;
             element("description").textContent = field.description;
-            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : "0.5° INTERACTIVE PREVIEW";
+            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC INITIAL ANOMALY · HORIZONTAL ADVECTION ONLY" : "0.5° INTERACTIVE PREVIEW";
             document.title = `SSTA Model · ${isStatic() ? "Static" : experiment?.entry.name ?? "Model SSTA"}`;
-            element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
-            element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().months.length} monthly states · ${dates().frameLabels[index]}`;
+            element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : experiment instanceof PaintDropData ? experiment.metadataLabel : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
+            element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().timestamps.length} ${isPaint() ? "snapshots" : "monthly states"} · ${dates().frameLabels[index]}`;
             refreshTooltip();
         }
         catch (error) {
+            if (ticket !== generation || disposed) return;
             playback?.pause();
             element("status").textContent = `Unable to load dataset: ${String(error)}`;
         }
@@ -116,7 +121,8 @@ async function bootstrap(): Promise<() => void> {
         experimentSelector.disabled = true;
         try {
             const id = experimentSelector.value;
-            const next = id === "static" ? null : await ExperimentData.load(catalogue.experiments.find(e => e.id === id)!, fixed);
+            const entry = catalogue.experiments.find(e => e.id === id);
+            const next = id === "static" ? null : entry?.kind === "paint-drop" ? await PaintDropData.load(entry, fixed) : await ExperimentData.load(entry!, fixed);
             experiment = next;
             experimentId = id;
             selected = id === "static" ? "depth" : "model";
@@ -162,12 +168,17 @@ async function bootstrap(): Promise<() => void> {
             configurePlayback();
             await showFrame();
         });
+    const clear = new ClearExperiments(element("clear-experiments") as HTMLButtonElement, element("clear-status"), async removed => {
+        const nextSelection = selectionAfterClear(experimentId, removed);
+        if (nextSelection !== experimentId) { experimentSelector.value = nextSelection; await selectExperiment(); }
+        await refreshCatalogue();
+    });
     const visibility = () => playback?.setHidden(document.hidden);
     document.addEventListener("visibilitychange", visibility);
     configureLayers();
     configurePlayback();
     await showFrame();
-    return () => { disposed = true; generation++; damping.destroy(); playback?.destroy(); playbackControls?.destroy(); controls.destroy(); picking.destroy(); layer.destroy(); viewer.destroy(); selector.removeEventListener("change", changeLayer); experimentSelector.removeEventListener("change", selectExperiment); document.removeEventListener("visibilitychange", visibility); };
+    return () => { disposed = true; generation++; damping.destroy(); clear.destroy(); playback?.destroy(); playbackControls?.destroy(); controls.destroy(); picking.destroy(); layer.destroy(); viewer.destroy(); selector.removeEventListener("change", changeLayer); experimentSelector.removeEventListener("change", selectExperiment); document.removeEventListener("visibilitychange", visibility); };
 }
 bootstrap().then(dispose => { window.addEventListener("pagehide", dispose, { once: true }); if (import.meta.hot)
     import.meta.hot.dispose(dispose); }).catch(error => { console.error(error); element("status").textContent = String(error); });

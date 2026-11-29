@@ -189,3 +189,29 @@ versions, solver settings/iterations/residuals and monthly statistics. Float64
 integration is streamed to checked compressed float32 output. Numerical
 conservation/convergence is separate from scientific agreement with ERA5, which
 remains retrospective and not independent forecast validation.
+
+## Pinned numerical demonstrations and disposable clearing
+
+The offline [paint-drop driver](../experiments/run_atlantic_paint_drop.py) calls
+[paint_drop.py](../src/ssta_model/paint_drop.py), reusing the unchanged preview
+face transports, topology and MUSCL–MC/RK2 operator directly. It does not call
+surface/diffusion coupling or matched-control inflow. Zero incoming anomaly is
+prescribed at supported-core open faces. The southern zero background is an
+exact invariant separated by the unsupported tropical gap. Existing scientific
+inputs and ordinary preview cache identities remain unchanged.
+
+[pinned_experiments.toml](../configs/pinned_experiments.toml) independently
+registers hash-verified ignored products under `runs/pinned_experiments/`.
+The separate `sst-paint-drop-f32-v1` manifest has strictly validated elapsed-day
+snapshots and fixed colours; normal v4 monthly validation is unchanged. The same
+Cesium geometry, picking and playback are reused. Pinned assets never enter the
+UUID retention namespace, survive history resets, and report missing/damaged
+assets explicitly.
+
+The local API's `GET /api/experiments/clear-plan` and
+`POST /api/experiments/clear` serialize with publication/retention/downloads under
+the existing lock. A confirmation token binds the independently recalculated
+eligible set. Only current-history, completed, unprotected preview UUID trees
+without symlinks can be deleted; active/downloaded records and all shared inputs
+are excluded. The UI confirms the count, refreshes the catalogue, and returns a
+deleted selection to Static. This is deliberate local deletion, not hiding rows.

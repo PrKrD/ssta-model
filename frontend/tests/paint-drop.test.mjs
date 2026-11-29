@@ -1,0 +1,22 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {loadModule} from "./load-module.mjs";
+const {validatePaintDrop,PaintDropData}=await loadModule("../src/data/paintDrop.ts");
+const grid={id:"fixed",cells:[{id:"a",west:0,east:.5,south:40,north:40.5},{id:"b",west:.5,east:1,south:40,north:40.5}]};
+const reference={manifest:{grid}},days=[...Array.from({length:13},(_,i)=>i*7),90];
+const binary=new Float32Array([0,NaN]).buffer,sha=createHash("sha256").update(new Uint8Array(binary)).digest("hex");
+const entry={id:"atlantic_paint_mean",name:"Pinned mean",manifestUrl:"/api/experiments/atlantic_paint_mean/manifest.json",controlUrl:null,coverageUrl:null,kind:"paint-drop",pinned:true};
+function manifest(){return {format:"sst-paint-drop-f32-v1",name:"Synthetic tracer",description:"Synthetic initial anomaly · horizontal advection only",grid,elapsedDays:days,
+ timestamps:days.map(d=>new Date(Date.UTC(1979,1,1)+d*86400000).toISOString()),frameLabels:days.map(d=>`Day ${d} · actual UTC snapshot`),frames:days.map((_,i)=>({file:`frames/${String(i).padStart(4,"0")}.bin`,sha256:sha})),colorScale:{type:"sequential",minimum:0,maximum:1},metadata:{initial_square:{bounds_degrees:{south:38,north:42,west:-42,east:-38}},circulation:"fixed mean"}};}
+test("paint drop has exact elapsed calendar timeline, immutable 0–1 K scale and compatible geometry",()=>{
+ const m=validatePaintDrop(manifest(),reference);assert.equal(m.timestamps[13],"1979-05-02T00:00:00.000Z");assert.equal(m.frames.length,14);assert.equal(m.elapsedDays[12],84);
+ for(const changed of [{...manifest(),timestamps:manifest().timestamps.toReversed()},{...manifest(),elapsedDays:[0,1]},{...manifest(),frames:manifest().frames.slice(1)},{...manifest(),colorScale:{type:"sequential",minimum:0,maximum:.5}},{...manifest(),grid:{...grid,id:"other"}}])assert.throws(()=>validatePaintDrop(changed,reference));
+});
+test("paint-drop frames validate size and hashes, keep zero distinct from missing and support final snapshot",async()=>{
+ const data=await PaintDropData.load(entry,reference,async url=>url.endsWith("manifest.json")?Response.json(manifest()):new Response(binary));
+ for(const i of [0,13]){const frame=await data.frame(i);assert.deepEqual(frame.values,[0,null]);assert.equal(frame.units,"K");assert.equal(frame.colorScale,"sequential");}
+ assert.deepEqual(data.data.population(),[0,1]);await assert.rejects(data.frame(14),/index/);
+ for(const broken of [new Float32Array([0]).buffer,new Float32Array([1,NaN]).buffer]){const bad=await PaintDropData.load(entry,reference,async url=>url.endsWith("manifest.json")?Response.json(manifest()):new Response(broken));await assert.rejects(bad.frame(0),/size|hash/);}
+ await assert.rejects(PaintDropData.load({...entry,available:false,error:"Pinned assets missing"},reference),/missing/);
+});

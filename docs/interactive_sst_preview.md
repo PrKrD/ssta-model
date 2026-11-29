@@ -392,3 +392,20 @@ Final checks: Python **186 tests passed**; frontend **39 tests passed**;
 production build, Ruff lint/format checks and `git diff --check` passed. The
 existing Starlette/httpx deprecation and Cesium bundle-size warnings remain.
 No new dependencies or scientific inputs were added.
+
+## Pinned synthetic advection check and clearing
+
+The current viewer additionally lists permanent mean/variable-Ekman **Atlantic
+Paint Drop** experiments after Static. They are independent 90-day advection-only
+numerical checks, not normal two-year SST previews; their 14 actual elapsed-day
+snapshots have fixed 0–1 K colours. Reproduce using
+`python experiments/run_atlantic_paint_drop.py`, or verify retained products with
+`--verify`. The source inputs/circulation and ordinary preview physics are unchanged.
+See the [viewer instructions](../frontend/README.md) and
+[scientific interpretation](model_data_and_process_provenance.md#113-atlantic-paint-drop-numerical-validation).
+
+**Clear Experiments** confirms a server-calculated count before deleting only
+eligible disposable previews. Static, pinned results, protected evidence, active
+jobs/downloads and shared scientific/application caches are excluded. Cancelling
+changes nothing; a successful clear refreshes the list and restores Static if
+necessary. Existing model-only monthly previews otherwise behave as before.
