@@ -21,3 +21,12 @@ name = "📌 Southern Indian Paint Drop"
 directory = "runs/pinned_experiments/southern_indian_paint_drop/variable"
 kind = "paint-drop"
 regenerate = "python experiments/run_regional_paint_drop.py --region southern_indian"
+
+# Presentation only: preserve the four independent asset registrations above.
+[collections.paint_drops]
+name = "📌 Paint Drops"
+[collections.paint_drops.datasets]
+atlantic_paint = "Atlantic"
+north_pacific_paint = "North Pacific"
+south_atlantic_paint = "South Atlantic"
+southern_indian_paint = "Southern Indian"

@@ -56,7 +56,7 @@ async function bootstrap(): Promise<() => void> {
             element("dataset-name").textContent = field.name;
             element("description").textContent = field.description;
             element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC ANOMALY · HORIZONTAL ADVECTION ONLY · FIVE-YEAR SIMULATION" : "0.5° INTERACTIVE PREVIEW";
-            document.title = `SSTA Model · ${isStatic() ? "Static" : experiment?.entry.name ?? "Model SSTA"}`;
+            document.title = `SSTA Model · ${isStatic() ? "Static" : paintCollection() ? `📌 Paint Drops · ${experiment?.entry.name}` : experiment?.entry.name ?? "Model SSTA"}`;
             element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : experiment instanceof PaintDropData ? experiment.metadataLabel : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
             if (experiment instanceof ExperimentData && !isStatic()) {
                 const reference = experiment.colourReference;
@@ -102,9 +102,13 @@ async function bootstrap(): Promise<() => void> {
         playbackControls.setDisabled(isFixedLayer(), playback.getState());
     };
     const selector = element("comparison-layer") as HTMLSelectElement, experimentSelector = element("experiment") as HTMLSelectElement;
+    const paintCollection = () => {
+        const entry = catalogue.experiments.find(e => e.id === experimentId);
+        return entry?.kind === "paint-drop-collection" ? entry : null;
+    };
     const configureLayers = () => {
         selector.replaceChildren();
-        const options = isStatic() ? fixed.visibleFields().map(f => [f.id, f.name]) : [["model", "Model SSTA"]];
+        const options = isStatic() ? fixed.visibleFields().map(f => [f.id, f.name]) : paintCollection()?.datasets.map(e => [e.id, e.name]) ?? [["model", "Model SSTA"]];
         for (const [value, name] of options) {
             const option = document.createElement("option");
             option.value = value;
@@ -112,24 +116,49 @@ async function bootstrap(): Promise<() => void> {
             selector.append(option);
         }
         selector.value = selected;
-        element("comparison-control").hidden = !isStatic();
+        element("comparison-control").hidden = !isStatic() && !paintCollection();
     };
-    const changeLayer = () => { selected = selector.value; if (isFixedLayer())
-        playback?.pause(); if (playback)
-        playbackControls?.setDisabled(isFixedLayer(), playback.getState()); void showFrame(); };
+    const changeLayer = async () => {
+        const previous = selected;
+        playback?.pause();
+        generation++;
+        selector.disabled = true;
+        experimentSelector.disabled = true;
+        try {
+            const collection = paintCollection();
+            if (collection) {
+                const entry = collection.datasets.find(e => e.id === selector.value);
+                if (!entry) throw new Error("Unknown paint-drop dataset");
+                const next = await PaintDropData.load(entry, fixed);
+                experiment = next;
+                selected = entry.id;
+                index = 0;
+                configurePlayback();
+            } else selected = selector.value;
+            await showFrame();
+        } catch (error) {
+            selector.value = previous;
+            element("status").textContent = String(error);
+        } finally {
+            selector.disabled = false;
+            experimentSelector.disabled = false;
+        }
+    };
     selector.addEventListener("change", changeLayer);
     const selectExperiment = async () => {
         playback?.pause();
         generation++;
         const previous = experimentId;
         experimentSelector.disabled = true;
+        selector.disabled = true;
         try {
             const id = experimentSelector.value;
             const entry = catalogue.experiments.find(e => e.id === id);
-            const next = id === "static" ? null : entry?.kind === "paint-drop" ? await PaintDropData.load(entry, fixed) : await ExperimentData.load(entry!, fixed);
+            const dataset = entry?.kind === "paint-drop-collection" ? entry.datasets[0] : entry;
+            const next = id === "static" ? null : dataset?.kind === "paint-drop" ? await PaintDropData.load(dataset, fixed) : await ExperimentData.load(dataset!, fixed);
             experiment = next;
             experimentId = id;
-            selected = id === "static" ? "depth" : "model";
+            selected = id === "static" ? "depth" : entry?.kind === "paint-drop-collection" ? dataset!.id : "model";
             index = 0;
             configureLayers();
             configurePlayback();
@@ -142,6 +171,7 @@ async function bootstrap(): Promise<() => void> {
         }
         finally {
             experimentSelector.disabled = false;
+            selector.disabled = false;
         }
     };
     experimentSelector.addEventListener("change", selectExperiment);

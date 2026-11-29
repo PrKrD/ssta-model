@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 
 from ssta_model.experiment_history import current_history, display_slots, history_epoch
 from ssta_model.interactive_storage import completed_runs
-from ssta_model.pinned_experiments import pinned_entries, verify_pinned
+from ssta_model.pinned_experiments import group_pinned, pinned_entries, verify_pinned
 
 
 def install_experiment_routes(app, root, lock=None):
@@ -127,7 +127,7 @@ def install_experiment_routes(app, root, lock=None):
                     }
                 )
             return {
-                "experiments": pinned
+                "experiments": group_pinned(root, pinned)
                 + [
                     {
                         "id": key,

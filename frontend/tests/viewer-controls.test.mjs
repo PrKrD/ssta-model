@@ -49,8 +49,8 @@ test("supported UI paths submit preview flags and both Ekman choices without a n
 test("application shows only model preview frames, hides Dataset and restores Static controls",async()=>{
   const main=await readFile(new URL("../src/main.ts",import.meta.url),"utf8");
   assert.match(main,/experimentId = "static"/);assert.match(main,/fixed\.frame\(selected\) : experiment!\.frame\(index, "model"\)/);
-  assert.match(main,/comparison-control"\)\.hidden = !isStatic\(\)/);
-  assert.match(main,/playback"\)\.hidden = isStatic\(\)/);assert.match(main,/selected = id === "static" \? "depth" : "model"/);
+  assert.match(main,/comparison-control"\)\.hidden = !isStatic\(\) && !paintCollection\(\)/);
+  assert.match(main,/playback"\)\.hidden = isStatic\(\)/);assert.match(main,/selected = id === "static" \? "depth" : entry\?\.kind === "paint-drop-collection"/);
   assert.match(main,/controls\.setType\(field\.colorScale, true\)/);
   assert.doesNotMatch(main,/InteractiveData|nativeData|runSimulation|0\.25/);
 });

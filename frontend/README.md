@@ -62,9 +62,11 @@ contains field definitions, units, source hashes, evidence, limitations and
 storage accounting. The historical v4 exporter and older analysis code remain
 available for deliberate reproduction, after their documented inputs are restored.
 
-The permanent entries are **📌 Static** (default), **📌 Atlantic Paint Drop**,
-**📌 North Pacific Paint Drop**, **📌 South Atlantic Paint Drop** and
-**📌 Southern Indian Paint Drop**. All use mean geostrophy plus mean and
+The permanent entries are **📌 Static** (default) and **📌 Paint Drops**.
+Paint Drops has a Dataset selector for Atlantic, North Pacific, South Atlantic
+and Southern Indian; switching regions pauses and resets playback to the initial
+frame. All four retain their original manifests, five-year outputs and fixed
+0–1 K scale, protected from Clear Experiments. All use mean geostrophy plus mean and
 hemisphere-specific historical-PC Ekman transport. The original Atlantic output
 is verified and preserved unchanged. New one-time +1 K centre-selection windows:
 North Pacific 38–42°N, 162–158°W; South Atlantic 42–38°S, 17–13°W;

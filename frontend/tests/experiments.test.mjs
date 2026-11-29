@@ -64,3 +64,17 @@ test("invalid catalogue and coverage fractions fail visibly",async()=>{
   const data=await ExperimentData.load(entry,baseline,async url=>new Response(url.endsWith("manifest.json")?JSON.stringify(manifest()):buffer(url.endsWith("coverage.bin")?[0,2]:[0,1,0,0])));
   await assert.rejects(()=>data.frame(0,"coverage"),/coverage fraction/);
 });
+
+test("paint-drop collection keeps ordered regional assets and rejects unsafe or duplicate members",async()=>{
+  const datasets=["atlantic","north_pacific","south_atlantic","southern_indian"].map((region,i)=>({
+    id:`${region}_paint`,name:["Atlantic","North Pacific","South Atlantic","Southern Indian"][i],
+    kind:"paint-drop",pinned:true,manifestUrl:`/api/experiments/${region}_paint/manifest.json`,controlUrl:null,coverageUrl:null
+  }));
+  const group={id:"paint_drops",name:"📌 Paint Drops",kind:"paint-drop-collection",pinned:true,datasets};
+  const load=groups=>loadCatalogue(async()=>Response.json({experiments:groups,responsePopulation:null}));
+  assert.deepEqual((await load([group])).experiments,[group]);
+  for(const children of [[],[datasets[0],datasets[0]],[{...datasets[0],manifestUrl:"/other/manifest.json"}],[{...datasets[0],pinned:false}],[{...datasets[0],kind:"paint-drop-collection"}]]) {
+    await assert.rejects(()=>load([{...group,datasets:children}]),/catalogue/);
+  }
+  await assert.rejects(()=>load([group,datasets[0]]),/catalogue/);
+});

@@ -52,3 +52,42 @@ def verify_pinned(directory):
                 "Pinned experiment integrity failed; preserve products for investigation"
             )
     return records
+
+
+def group_pinned(root, entries):
+    """Group catalogue presentation without changing protected asset registrations."""
+    config = Path(root) / "configs/pinned_experiments.toml"
+    collections = (
+        tomllib.loads(config.read_text()).get("collections", {})
+        if config.is_file()
+        else {}
+    )
+    by_id = {entry["id"]: entry for entry in entries}
+    used = set()
+    groups = []
+    for key, collection in collections.items():
+        datasets = collection.get("datasets", {})
+        if (
+            not re.fullmatch(r"[a-z][a-z0-9_]*", key)
+            or key in by_id
+            or not collection.get("name", "").strip()
+            or not datasets
+            or any(
+                child not in by_id or child in used or not name.strip()
+                for child, name in datasets.items()
+            )
+        ):
+            raise ValueError("Invalid pinned collection registration")
+        groups.append(
+            {
+                "id": key,
+                "name": collection["name"],
+                "kind": "paint-drop-collection",
+                "pinned": True,
+                "datasets": [
+                    {**by_id[child], "name": name} for child, name in datasets.items()
+                ],
+            }
+        )
+        used.update(datasets)
+    return groups + [entry for entry in entries if entry["id"] not in used]

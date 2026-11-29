@@ -6,13 +6,22 @@ export interface GeometryReference {manifest:{grid:GridGeometry}}
 
 export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma";
 export interface ExperimentEntry { kind?: "paint-drop"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
-export interface Catalogue { experiments: ExperimentEntry[]; responsePopulation: number[] | null }
+export interface PaintDropCollection { id: string; name: string; kind: "paint-drop-collection"; pinned: true; datasets: ExperimentEntry[] }
+export interface Catalogue { experiments: (ExperimentEntry | PaintDropCollection)[]; responsePopulation: number[] | null }
 
 export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Catalogue> {
   const response = await fetcher("/api/experiments", { cache: "no-cache" });
   if (!response.ok) throw new Error("Local experiment API unavailable");
   const data = await response.json() as Catalogue;
-  if (!Array.isArray(data.experiments) || data.experiments.some(e => !/^[a-z_][a-z0-9_]*$/.test(e.id) || !e.name?.trim() || e.manifestUrl !== (e.id.startsWith("preview_") && /^[a-f0-9]{32}$/.test(e.id.slice(8)) ? `/api/results/${e.id.slice(8)}/manifest.json` : `/api/experiments/${e.id}/manifest.json`))) throw new Error("Invalid experiment catalogue");
+  const validName = (e: {id:string;name:string}) => /^[a-z_][a-z0-9_]*$/.test(e.id) && !!e.name?.trim();
+  const validEntry = (e: ExperimentEntry) => validName(e) && e.manifestUrl === (e.id.startsWith("preview_") && /^[a-f0-9]{32}$/.test(e.id.slice(8)) ? `/api/results/${e.id.slice(8)}/manifest.json` : `/api/experiments/${e.id}/manifest.json`);
+  const seen = new Set<string>();
+  const unique = (id: string) => { if (seen.has(id)) return false; seen.add(id); return true; };
+  if (!Array.isArray(data.experiments) || data.experiments.some(e => {
+    if (!validName(e) || !unique(e.id)) return true;
+    if (e.kind !== "paint-drop-collection") return !validEntry(e);
+    return e.pinned !== true || !Array.isArray(e.datasets) || !e.datasets.length || e.datasets.some(child => child.kind !== "paint-drop" || child.pinned !== true || !validEntry(child) || !unique(child.id));
+  })) throw new Error("Invalid experiment catalogue");
   if (data.responsePopulation !== null && (!Array.isArray(data.responsePopulation) || !data.responsePopulation.length || data.responsePopulation.some((v,i) => !Number.isFinite(v) || (i>0 && v<data.responsePopulation![i-1])))) throw new Error("Invalid response colour population");
   return data;
 }

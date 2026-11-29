@@ -195,7 +195,8 @@ def test_clear_refuses_symlink_expiry_marker(tmp_path):
     assert folder.is_dir() and outside.read_text() == "preserve"
 
 
-def test_all_regional_pins_survive_clear_pruning_and_restart(tmp_path):
+@pytest.mark.parametrize("grouped", [False, True])
+def test_all_regional_pins_survive_clear_pruning_and_restart(tmp_path, grouped):
     config = tmp_path / "configs"
     config.mkdir()
     definitions = []
@@ -215,12 +216,38 @@ def test_all_regional_pins_survive_clear_pruning_and_restart(tmp_path):
             f'[experiments.{region}_paint]\nname="Pinned {region}"\ndirectory="runs/pinned_experiments/{region}_paint_drop/variable"\nkind="paint-drop"\n'
         )
     (config / "pinned_experiments.toml").write_text("\n".join(definitions))
+    if grouped:
+        with (config / "pinned_experiments.toml").open("a") as stream:
+            stream.write(
+                '\n[collections.paint_drops]\nname="📌 Paint Drops"\n[collections.paint_drops.datasets]\n'
+            )
+            for region in [
+                "atlantic",
+                "north_pacific",
+                "south_atlantic",
+                "southern_indian",
+            ]:
+                stream.write(f'{region}_paint="{region.replace("_", " ").title()}"\n')
     for number in range(7):
         completion(tmp_path, number)
     prune_completed(tmp_path / "runs/interactive_damping")
     with TestClient(create_app(tmp_path)) as client:
         entries = client.get("/api/experiments").json()["experiments"]
-        assert len([entry for entry in entries if entry.get("pinned")]) == 4
+        assert len([entry for entry in entries if entry.get("pinned")]) == (
+            1 if grouped else 4
+        )
+        children = entries[0]["datasets"] if grouped else entries[:4]
+        if grouped:
+            assert entries[0]["name"] == "📌 Paint Drops"
+            assert [child["name"] for child in children] == [
+                "Atlantic",
+                "North Pacific",
+                "South Atlantic",
+                "Southern Indian",
+            ]
+        for child in children:
+            assert child["available"] and child["pinned"]
+            assert client.get(child["manifestUrl"]).status_code == 200
         plan = client.get("/api/experiments/clear-plan").json()
         assert plan["count"] == 5
         assert (
@@ -230,6 +257,9 @@ def test_all_regional_pins_survive_clear_pruning_and_restart(tmp_path):
             == 5
         )
     with TestClient(create_app(tmp_path)) as client:
-        assert len(client.get("/api/experiments").json()["experiments"]) == 4
+        entries = client.get("/api/experiments").json()["experiments"]
+        assert len(entries) == (1 if grouped else 4)
+        for child in entries[0]["datasets"] if grouped else entries:
+            assert client.get(child["manifestUrl"]).status_code == 200
     for path in protected_paths:
         verify_pinned(path)
