@@ -38,7 +38,7 @@ fractions. `core/coupling.py` adds it separately from turbulent forcing and keep
 its energy ledger distinct. It defaults off in legacy API requests but is independent of advection and
 circulation variability; matched inflow controls use the same total source. No native research
 configuration or authoritative scientific input is changed.
-The mean-flow path remains the omitted-flag API default; the UI explicitly selects PC variability. Variable flow rebuilds the existing MUSCL
+The mean-flow path remains the omitted-flag API default; the UI also starts with mean circulation; PC variability remains selectable. Variable flow rebuilds the existing MUSCL
 object each month, retaining its core, limiter, RK2 and CFL policy. Compatible
 new controls retain explicitly keyed float64 boundary states; old float32-only
 controls are not silently treated as exact inflow. Independently estimated pumping and S_u remain diagnostics in the combined path;
@@ -157,7 +157,7 @@ half-degree viewer grid without rewriting source metadata or assets; the redunda
 native core layer is hidden. Completed previews display only Model SSTA with
 playback on exactly the same geometry; their Dataset selector is hidden. Result
 storage still retains unchanged v4 monthly buffers, control/ERA5 differences and
-budgets. The UI exposes only the fast half-degree simulation, with seven independent controls, all enabled initially. New viewer requests
+budgets. The UI exposes only the fast half-degree simulation, with seven independent controls; the four temperature-tendency toggles start ON and circulation PC variability starts OFF. New viewer requests
 explicitly select paired exchange and three-day coupling; legacy API defaults
 retain original seven-day behaviour. Budgets retain separate atmospheric, Ekman
 heating, damping, diffusion, horizontal flux/correction and vertical exchange
@@ -242,7 +242,8 @@ The frontend's midpoint-colour adapter reads one saved model frame, independentl
 of ERA5 support, and reuses its finite population through playback and reset.
 Signed symmetry and deterministic degenerate fallback are display policies;
 comparison/skill masks, exporter schemas and cache identities remain unchanged.
-PC Ekman is selected by default in the UI; omitted legacy API flags still mean
+Mean geostrophic and mean Ekman circulation are selected by default in the UI;
+historical PCs remain active in atmospheric and Ekman-gradient heating; omitted legacy API flags still mean
 fixed mean circulation.
 
 Regional paint drops reuse the same `integrate`/export path in

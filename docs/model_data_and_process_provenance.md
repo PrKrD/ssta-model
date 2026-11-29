@@ -22,8 +22,9 @@ It distinguishes three kinds of statement:
 The current fixed-depth **extratropical fixed-layer temperature-anomaly** preview
 has independent controls for atmospheric forcing, Ekman mean-gradient heating,
 surface damping, horizontal advection, circulation PC variability, obduction and
-diffusion. New viewer defaults enable the complete workflow with three-day
-coupling. Legacy omitted API fields retain mean circulation, seven-day coupling,
+diffusion. New viewer defaults enable the four temperature-tendency toggles with
+three-day coupling and **mean circulation** (PC velocity anomalies OFF). Historical
+PCs still drive atmospheric turbulent forcing and anomalous Ekman-gradient heating. Legacy omitted API fields retain mean circulation, seven-day coupling,
 atmospheric forcing on, Ekman heating off and obduction off. A combined path now
 uses **the actual horizontal face divergence** for paired net vertical exchange
 (§9.3), not an independently prepared pumping-derived coefficient. This is a
@@ -439,7 +440,7 @@ Implementation: [interactive_preview.py](../src/ssta_model/interactive_preview.p
 
 ## 8. Horizontal temperature advection: circulation to supported numerical fluxes
 
-Implemented horizontal advection transports fixed-layer **temperature-anomaly gradients** along the selected flow: fixed mean (available) or mean geostrophy plus mean and PC-reconstructed monthly Ekman variability (**viewer default**, §7.4):
+Implemented horizontal advection transports fixed-layer **temperature-anomaly gradients** along the selected flow: fixed mean (available) or mean geostrophy plus mean and PC-reconstructed monthly Ekman variability (optional, §7.4):
 
 \[
 \left.\frac{\partial\Theta'}{\partial t}\right|_{\rm adv}
@@ -681,11 +682,11 @@ Primary references: [`docs/era5_comparison.md`](../docs/era5_comparison.md), [`s
 | Configuration | Forcing `F'` | Air–sea damping `γ` | Diffusion `κ` | Advection | Obduction |
 |---|---|---|---|---|---|
 | Control | On | On | On | Off | Off |
-| Variable-Ekman advection (**viewer default**) | On | On | On | Monthly PC-Ekman anomaly + same mean/geostrophy | Off |
-| Mean-Ekman advection (available; **legacy API default**) | Same | Same | Same | Fixed mean | Off |
+| Variable-Ekman advection (optional) | On | On | On | Monthly PC-Ekman anomaly + same mean/geostrophy | Off |
+| Mean-Ekman advection (**viewer and legacy API circulation default**) | Same | Same | Same | Fixed mean | Off |
 | PC-advection + mean-gradient heating (opt-in) | `F′ + Q′_Ek`, separate budgets | Same | Same | Monthly PC-Ekman + mean/geostrophy | Off |
 | Obduction only | On | On | On | Off | On |
-| Combined paired workflow (new viewer defaults) | `F′ + Q′_Ek`, independently switched | On | On | Mean + monthly PC Ekman | Same-face net upward exchange |
+| Combined paired workflow (new viewer defaults) | `F′ + Q′_Ek`, independently switched | On | On | Fixed mean geostrophy + mean Ekman | Same-face net upward exchange |
 
 The process switches are model features; the **surface-only source/damping/diffusion** baseline is a useful comparison, not evidence that all omitted ocean mechanisms vanish physically.
 

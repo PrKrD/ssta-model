@@ -19,7 +19,7 @@ remains 0.25°; existing 0.5° display geometry is unchanged.
 The optional local API generates new [fast previews](docs/interactive_sst_preview.md)
 with seven independent controls: atmospheric heat forcing, Ekman heating, gamma,
 horizontal advection, variable Ekman circulation, obduction and kappa. The viewer
-defaults to all processes enabled; omitted API fields retain legacy defaults.
+defaults to the four temperature-tendency toggles enabled and variable Ekman circulation OFF; omitted API fields retain legacy defaults.
 The [combined preview](docs/combined_preview.md) pairs vertical exchange with the
 actual monthly horizontal face divergence, using a provisional zero-subsurface-
 anomaly, net coarse-cell closure. New viewer runs use ≤3-day coupling and retain
@@ -102,7 +102,7 @@ does not integrate advection/obduction into the production model.
 Disposable previews occupy persistent reusable slots **1–5**. Confirmed
 **Clear Experiments** removes eligible previews and releases their slots; after
 clearing all, numbering restarts at 1. Pinned results and scientific inputs stay.
-Future advection previews default to PC-variable Ekman; existing API defaults and
+New previews default to fixed mean geostrophic and mean Ekman circulation; historical PCs still drive atmospheric and Ekman-gradient heating; existing API defaults and
 scientific outputs remain compatible. Ordinary model-only colours use a fixed
 midpoint-derived p2–p98 population; the sparse paint drop keeps a 0–1 K exception.
 See the [viewer instructions](frontend/README.md).

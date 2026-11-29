@@ -16,7 +16,7 @@ export class DampingControls {
         <input aria-label="Surface damping value" type="number" min="0" max="40" step="any" value="${DEFAULT_GAMMA}" required>
       </div>
       <label class="control process-toggle"><input id="preview-advection" type="checkbox" checked> Horizontal advection</label>
-      <label class="control process-toggle" title="ON adds monthly PC Ekman anomalies to mean geostrophy and mean Ekman transport. OFF retains the mean circulation; it does not turn off Ekman heating."><input id="variable-ekman" type="checkbox" checked> Variable Ekman circulation (PCs)</label>
+      <label class="control process-toggle" title="ON adds monthly PC Ekman anomalies to mean geostrophy and mean Ekman transport. OFF retains the mean circulation; it does not turn off Ekman heating."><input id="variable-ekman" type="checkbox"> Variable Ekman circulation (PCs)</label>
       <label class="control process-toggle" title="Net upward exchange inferred from the same coarse horizontal face transports; zero subsurface temperature anomaly. Also uses the paired monthly closure when advection is off. Artificial core edges influence these provisional rates."><input id="preview-obduction" type="checkbox" checked> Obduction</label>
       <label class="control">Horizontal diffusion κ (m²/s) <input id="preview-kappa" aria-label="Horizontal diffusivity" type="number" min="0" max="5000" step="any" value="1000" required></label>
       <p class="help">Fixed H · January 1979 initialization · historical atmospheric PCs · zero subsurface anomaly · 0.5° preview</p>

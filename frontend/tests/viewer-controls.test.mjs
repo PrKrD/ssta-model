@@ -7,7 +7,7 @@ class Control extends EventTarget {value="";valueAsNumber=16;disabled=false;hidd
 const toggles=["#atmospheric-forcing","#ekman-mean-gradient","#preview-advection","#variable-ekman","#preview-obduction"];
 function panel(){
  const nodes=new Map(["form",'input[type="range"]','input[type="number"]',"button","#preview-kappa",...toggles,'p[role="status"]'].map(k=>[k,new Control()]));
- for(const key of toggles)nodes.get(key).checked=true;
+ for(const key of toggles)nodes.get(key).checked=key!=="#variable-ekman";
  nodes.get("#preview-kappa").valueAsNumber=1000;
  return {innerHTML:"",querySelector:key=>nodes.get(key),nodes};
 }
@@ -15,7 +15,7 @@ test("seven controls are ordered, complete defaults are visible, and combined re
  const p=panel(),c=new DampingControls(p,{},async()=>{});
  const labels=["Atmospheric heat forcing","Ekman heating","Surface damping γ","Horizontal advection","Variable Ekman circulation (PCs)","> Obduction","Horizontal diffusion κ"];
  const indices=labels.map(s=>p.innerHTML.indexOf(s));assert(indices.every(i=>i>=0));assert.deepEqual([...indices].sort((a,b)=>a-b),indices);
- for(const key of toggles)assert.match(p.innerHTML,new RegExp(`id="${key.slice(1)}" type="checkbox" checked`));
+ for(const key of toggles)assert.match(p.innerHTML,new RegExp(`id="${key.slice(1)}" type="checkbox"${key==="#variable-ekman" ? ">" : " checked"}`));
  assert.match(p.innerHTML,/16.072239642825945/);assert.match(p.innerHTML,/Fixed H · January 1979 initialization · historical atmospheric PCs · zero subsurface anomaly · 0.5° preview/);
  assert.match(p.innerHTML,/OFF retains the mean circulation/);assert.match(p.innerHTML,/Net upward exchange inferred from the same coarse horizontal face transports/);
  assert.doesNotMatch(p.innerHTML,/preview-process|not yet available|combined-explanation/);c.destroy();
@@ -51,4 +51,15 @@ test("application retains model-only previews, Static datasets and pinned collec
  assert.match(main,/comparison-control"\)\.hidden = !isStatic\(\) && !paintCollection\(\)/);
  assert.match(main,/playback"\)\.hidden = isStatic\(\)/);assert.match(main,/controls\.setType\(field\.colorScale, true\)/);
  assert.match(main,/paired net exchange/);assert.match(main,/atmospheric heat/);assert.doesNotMatch(main,/InteractiveData|nativeData|runSimulation|0\.25/);
+});
+
+
+test("default preview keeps both PC heat sources on and selects mean circulation",async()=>{
+ const p=panel(),c=new DampingControls(p,{},async()=>{});let posted;
+ const original=globalThis.fetch;globalThis.fetch=async(url,options)=>{posted=JSON.parse(options.body);return Response.json({detail:"validation stop"},{status:400});};
+ try {p.nodes.get("form").dispatchEvent(new Event("submit",{cancelable:true}));await new Promise(resolve=>setTimeout(resolve,0));
+ assert.equal(posted.ekman_forcing,"mean");assert.equal(posted.atmospheric_forcing,true);assert.equal(posted.ekman_mean_gradient,true);
+ assert.equal(posted.advection,true);assert.equal(posted.obduction,true);assert.equal(posted.kappa_m2_s,1000);
+ assert.equal(p.nodes.get("#variable-ekman").checked,false);
+ } finally {globalThis.fetch=original;c.destroy();}
 });

@@ -26,7 +26,8 @@ from the root. Vite proxies `/api` to port 8000. **Fast 0.5° SST simulation** i
 the only simulation interface. Its seven independent controls, in order, are:
 atmospheric heat forcing, Ekman heating, surface damping γ, horizontal advection,
 variable Ekman circulation (PCs), obduction and horizontal diffusion κ. The viewer
-starts all five toggles ON, at the original gamma and kappa=1000; new runs use
+starts atmospheric forcing, Ekman heating, advection and obduction ON, with
+variable Ekman circulation OFF, at the original gamma and kappa=1000; new runs use
 three-day coupling. Gamma/kappa zero disable their terms. Switching processes
 never silently resets another switch. Tooltips explain the provisional surface
 proxy, mean circulation retained when PC variability is off, and shared-face
