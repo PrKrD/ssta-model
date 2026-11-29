@@ -1,0 +1,16 @@
+# Offline diagnostic protocol; not read by the API or scientific runtime.
+month = "1979-02"
+gamma_w_m2_k = 16.072239642825945
+kappa_m2_s = 1000.0
+max_days = [7, 3, 1]
+physical_sensitivity_max_days = 1
+advection = false
+missing_support_rings = [2, 4]
+source_latitude_limits = [-66.5, 77.5] # original Maximenko source centres
+source_edge_strip_degrees = 1.0
+h_gradient_quantile = 0.95
+strong_gamma_quantile = 0.95
+# C2 omits positive exchange if ANY active native child is within 4 taxicab
+# grid rings of missing open-ocean combined velocity OR within the source strip.
+# C3 omits positive exchange if ANY active child exceeds the GLOBAL area-weighted
+# native supported H-gradient p95. These are diagnostic omissions, not corrections.
