@@ -59,6 +59,9 @@ async function bootstrap(): Promise<() => void> {
             document.title = `SSTA Model · ${isStatic() ? "Static" : paintCollection() ? `📌 Paint Drops · ${experiment?.entry.name}` : experiment?.entry.name ?? "Model SSTA"}`;
             element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : experiment instanceof PaintDropData ? experiment.metadataLabel : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
             if (experiment instanceof ExperimentData && !isStatic()) {
+                if (experiment.data.manifest.parameters?.ekman_mean_gradient) {
+                    element("experiment-metadata").textContent += " · anomalous Ekman mean-gradient heating on · provisional ERA5 surface proxy; unsupported source omitted";
+                }
                 const reference = experiment.colourReference;
                 element("experiment-metadata").textContent += ` · colour reference: ${reference.timestamp} (nearest temporal midpoint, p2–p98${reference.fallback ? "; deterministic zero-centred fallback" : ""})`;
             }

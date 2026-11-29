@@ -33,6 +33,7 @@ def parameters(
     advection=True,
     obduction=False,
     ekman_forcing="mean",
+    ekman_mean_gradient=False,
 ):
     gamma = validate_gamma(gamma)
     if (
@@ -51,7 +52,14 @@ def parameters(
         )
     if ekman_forcing not in ("mean", "pc") or (ekman_forcing == "pc" and not advection):
         raise ValueError("PC Ekman variability requires horizontal advection only")
+    if type(ekman_mean_gradient) is not bool or (
+        ekman_mean_gradient and (not advection or ekman_forcing != "pc" or obduction)
+    ):
+        raise ValueError(
+            "Ekman mean-gradient forcing requires PC advection with obduction disabled"
+        )
     return {
+        "ekman_mean_gradient": ekman_mean_gradient,
         "mode": "preview",
         "ekman_forcing": ekman_forcing,
         "gamma_w_m2_k": gamma,
@@ -178,13 +186,15 @@ def control_identity(root, settings, static_identity):
         "max_coupling_days",
         "start_month",
         "end_month",
+        "ekman_mean_gradient",
+        "ekman_mean_gradient_identity",
     ]
     return cache_identity(
         {
             "schema": "float64-monthly-matched-control-v1",
             "adapter": checksum(root / "src/ssta_model/interactive_preview.py"),
             "static": static_identity,
-            "parameters": {k: settings[k] for k in keys},
+            "parameters": {k: settings.get(k) for k in keys},
             "code": {p: checksum(root / "src/ssta_model" / p) for p in paths},
             "numpy": np.__version__,
             "scipy": version("scipy"),
@@ -201,6 +211,10 @@ def reusable_control(
     A fresh February bitwise check guards the unchanged no-ocean solver path.
     No float32 control state is used to advance the obduction model.
     """
+    # Enabled controls must contain exactly the same extra source. No old control
+    # lacking that term may supply boundary inflow.
+    if settings.get("ekman_mean_gradient"):
+        return None
     registration = root / "configs/obduction_only.toml"
     legacy = {}
     if registration.exists():
@@ -315,6 +329,7 @@ def run_preview(root, folder, settings):
         settings["advection"],
         settings.get("obduction", False),
         settings.get("ekman_forcing", "mean"),
+        settings.get("ekman_mean_gradient", False),
     )
     cache, manifest, preparation = prepare_cache(root)
     timings = {"static_cache": preparation}
@@ -326,6 +341,16 @@ def run_preview(root, folder, settings):
             root, cache, manifest["identity"]
         )
         settings["pc_ekman_identity"] = wind_manifest["identity"]
+    heating_folder = None
+    if settings["ekman_mean_gradient"]:
+        from ssta_model.data.ekman_mean_gradient import prepare_heating
+
+        clock = perf_counter()
+        heating_folder, heating_manifest = prepare_heating(
+            root, cache, manifest["identity"]
+        )
+        settings["ekman_mean_gradient_identity"] = heating_manifest["identity"]
+        timings["ekman_mean_gradient_preparation"] = perf_counter() - clock
     kernel = None
     acceleration = {"engine": "numpy"}
     obduction_folder = None
@@ -381,6 +406,12 @@ def run_preview(root, folder, settings):
         clock = perf_counter()
         data, geometry, weights[hemisphere] = load_cached(cache, hemisphere)
         data_by_hemisphere[hemisphere] = data
+        heating = None
+        if heating_folder is not None:
+            from ssta_model.data.ekman_mean_gradient import load_heating
+
+            heating = load_heating(heating_folder, hemisphere)
+            data["ekman_mean_gradient_support_fraction"] = heating["support_fraction"]
         wind = None
         if variable_folder is not None:
             from ssta_model.data.wind_stress import load_faces
@@ -419,6 +450,11 @@ def run_preview(root, folder, settings):
             control_diagnostics = []
             for i, month in enumerate(months[1:], 1):
                 forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                extra = (
+                    None
+                    if heating is None
+                    else np.einsum("k,kij->ij", data["pcs"][i], heating["coefficient"])
+                )
                 current, info = advance_month(
                     data,
                     stepper,
@@ -427,6 +463,7 @@ def run_preview(root, folder, settings):
                     forcing,
                     month,
                     settings["gamma_w_m2_k"],
+                    ekman_mean_gradient=extra,
                 )
                 control.append(current)
                 control_diagnostics.append(info)
@@ -453,6 +490,11 @@ def run_preview(root, folder, settings):
         else:
             for i, month in enumerate(months[1:], 1):
                 forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                extra = (
+                    None
+                    if heating is None
+                    else np.einsum("k,kij->ij", data["pcs"][i], heating["coefficient"])
+                )
                 if wind is not None:
                     from ssta_model.data.wind_stress import monthly_faces
 
@@ -476,6 +518,7 @@ def run_preview(root, folder, settings):
                     settings["gamma_w_m2_k"],
                     control[i - 1],
                     control[i],
+                    ekman_mean_gradient=extra,
                 )
                 model.append(current.astype("f4"))
                 records.append(info)
@@ -512,7 +555,7 @@ def run_preview(root, folder, settings):
                         value.astype("i1") if value.dtype == bool else value,
                     )
                     for k, value in data.items()
-                    if k.startswith("obduction_")
+                    if k.startswith(("obduction_", "ekman_mean_gradient_"))
                 },
             },
             coords={
@@ -538,6 +581,30 @@ def run_preview(root, folder, settings):
         )
         output.H.attrs["units"] = "m"
         output.area.attrs["units"] = "m2"
+        if heating is not None:
+            from ssta_model.data.ekman_mean_gradient import BACKGROUND, POLICY
+
+            output.attrs["ekman_mean_gradient_background"] = BACKGROUND
+            output.attrs["ekman_mean_gradient_policy"] = POLICY
+            output.ekman_mean_gradient_support_fraction.attrs.update(
+                units="1", definition=POLICY
+            )
+            output["ekman_mean_gradient_forcing"] = (
+                ("time", "latitude", "longitude"),
+                np.stack(
+                    [np.full_like(data["H"], np.nan)]
+                    + [
+                        np.einsum("k,kij->ij", pc, heating["coefficient"])
+                        for pc in data["pcs"][1:24]
+                    ]
+                ),
+            )
+            output.ekman_mean_gradient_forcing.attrs.update(
+                units="W m-2",
+                definition="Effective horizontal transport heating; not atmospheric turbulent flux",
+                background=BACKGROUND,
+                missing="January initialization has no integrated source; unsupported locations missing, omitted only in solver",
+            )
         if settings["obduction"]:
             output.obduction_lambda.attrs.update(
                 units="s-1",
@@ -604,6 +671,14 @@ def run_preview(root, folder, settings):
     return summary
 
 
+def heating_description(settings):
+    if not settings.get("ekman_mean_gradient"):
+        return None
+    from ssta_model.data.ekman_mean_gradient import BACKGROUND, POLICY
+
+    return f"-rho cp M'_Ek dot grad(Tbar). {BACKGROUND}. {POLICY}"
+
+
 def export_preview(
     root, folder, cache, states, controls, data, weights, settings, run_identity
 ):
@@ -615,6 +690,8 @@ def export_preview(
     name = f"0.5° interactive preview · γ={settings['gamma_w_m2_k']:g} W m⁻² K⁻¹ · κ={settings['kappa_m2_s']:g} m²/s · advection {'on' if settings['advection'] else 'off'}"
     if settings.get("obduction"):
         name += " · obduction only (zero subsurface anomaly)"
+    if settings.get("ekman_mean_gradient"):
+        name += " · anomalous Ekman mean-temperature-gradient heating"
     if settings.get("ekman_forcing") == "pc":
         name += " · mean + PC-reconstructed monthly Ekman"
     coverage = sum(weights[h] @ data[h]["core"].ravel().astype(float) for h in weights)
@@ -683,6 +760,7 @@ def export_preview(
                 else ". Preview approximates spatial dynamics; seven-day surface-then-advection coupling, monthly parameter-matched control inflow. Wet-footprint overlap to unchanged viewer geometry."
             ),
             "parameters": settings,
+            "ekmanMeanGradientDescription": heating_description(settings),
             "obductionDescription": "Obduction-only assumes incoming subsurface water has zero SST anomaly. Missing coefficient support is distinct from zero exchange."
             if settings.get("obduction")
             else None,

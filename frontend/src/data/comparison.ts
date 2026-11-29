@@ -8,7 +8,7 @@ export const layerNames: Record<ComparisonLayer, string> = {
   difference: "Difference — Model − ERA5", depth: "Mixed-layer depth H",
 };
 interface Manifest {
-  parameters?: {obduction?: boolean;advection?:boolean;gamma_w_m2_k?:number;ekman_forcing?:"mean"|"pc";kappa_m2_s?:number};
+  parameters?: {ekman_mean_gradient?:boolean;obduction?: boolean;advection?:boolean;gamma_w_m2_k?:number;ekman_forcing?:"mean"|"pc";kappa_m2_s?:number};
   obductionGammaPopulation?: number[];
   responsePopulation?: number[];
   grid: GridGeometry;

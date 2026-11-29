@@ -17,6 +17,7 @@ export class DampingControls {
         <label class="control">Horizontal diffusivity κ (m²/s) <input id="preview-kappa" aria-label="Horizontal diffusivity" type="number" min="0" max="5000" step="any" value="1000" required></label>
         <label class="control">Ocean process <select id="preview-process"><option value="none">No ocean circulation</option><option value="advection" selected>Horizontal advection</option><option value="obduction">Obduction</option><option value="combined">Advection + obduction — not yet available</option></select></label>
         <label id="ekman-control" class="control">Ekman forcing <select id="ekman-forcing" aria-label="Ekman forcing"><option value="mean">Fixed mean Ekman stress</option><option value="pc" selected>Mean + PC-reconstructed monthly stress</option></select></label>
+        <label id="ekman-gradient-control" class="control" hidden><span><input id="ekman-mean-gradient" type="checkbox"> Anomalous Ekman heating across mean temperature gradient</span><span class="help">Optional · provisional ERA5 surface-temperature proxy, not a depth-average. Unsupported source areas remain labelled missing.</span></label>
         <p id="combined-explanation" class="help" role="note" hidden>Combined advection and obduction is not implemented yet. The horizontal and vertical transport budgets must be made consistent before this experiment can run.</p>
         <p id="obduction-explanation" class="help" hidden>Obduction-only assumes incoming subsurface water has zero SST anomaly. Unsupported circulation keeps the original SST physics.</p>
         <p class="help">0.5° approximate preview · coupling ≤7 days · matched control.</p>
@@ -27,7 +28,8 @@ export class DampingControls {
     const form=element.querySelector("form")!,slider=element.querySelector<HTMLInputElement>('input[type="range"]')!,number=element.querySelector<HTMLInputElement>('input[type="number"]')!,button=element.querySelector("button")!;
     const kappa=element.querySelector<HTMLInputElement>("#preview-kappa")!,process=element.querySelector<HTMLSelectElement>("#preview-process")!;
     const ekman=element.querySelector<HTMLSelectElement>("#ekman-forcing")!;
-    const switches=()=>({advection:process.value === "advection",obduction:process.value === "obduction",ekman_forcing:process.value === "advection" ? ekman.value as "mean"|"pc" : "mean" as const});
+    const gradient=element.querySelector<HTMLInputElement>("#ekman-mean-gradient")!;
+    const switches=()=>({...gradient.checked ? {ekman_mean_gradient:true} : {},advection:process.value === "advection",obduction:process.value === "obduction",ekman_forcing:process.value === "advection" ? ekman.value as "mean"|"pc" : "mean" as const});
     const statusLine = element.querySelector<HTMLParagraphElement>('p[role="status"]')!;
     const options={signal:this.events.signal};
     const updateProcess=()=>{
@@ -37,8 +39,13 @@ export class DampingControls {
       element.querySelector<HTMLElement>("#obduction-explanation")!.hidden=process.value !== "obduction";
       element.querySelector<HTMLElement>("#ekman-control")!.hidden=process.value !== "advection";
       ekman.disabled=process.value !== "advection";
+      const supportsGradient=process.value === "advection" && ekman.value === "pc";
+      element.querySelector<HTMLElement>("#ekman-gradient-control")!.hidden=!supportsGradient;
+      gradient.disabled=!supportsGradient;
+      if(!supportsGradient)gradient.checked=false;
     };
     process.addEventListener("change",updateProcess,options);
+    ekman.addEventListener("change",updateProcess,options);
     updateProcess();
     slider.addEventListener("input",()=>{number.value=slider.value;},options);
     number.addEventListener("input",()=>{if(Number.isFinite(number.valueAsNumber))slider.value=String(Math.round(number.valueAsNumber));},options);
@@ -48,7 +55,7 @@ export class DampingControls {
       const gamma=number.valueAsNumber;
       const parameters={gamma_w_m2_k:gamma,kappa_m2_s:kappa.valueAsNumber,...switches()};
       try {validatePreview(parameters);} catch(error) {statusLine.textContent=String(error);return;}
-      button.disabled=slider.disabled=number.disabled=kappa.disabled=process.disabled=ekman.disabled=true;
+      button.disabled=slider.disabled=number.disabled=kappa.disabled=process.disabled=ekman.disabled=gradient.disabled=true;
       statusLine.textContent="Starting simulation…";
       this.request=new AbortController();
       const onStatus=(message:string)=>{if(!this.destroyed)statusLine.textContent=message;};

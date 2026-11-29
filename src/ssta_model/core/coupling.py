@@ -21,12 +21,23 @@ def refined_month(
     end,
     max_days,
     reverse,
+    *,
+    ekman_mean_gradient=None,
 ):
     pieces = int(np.ceil(duration / (max_days * 86400)))
     delta = duration / pieces
     state = temperature.copy()
     rho_cp = parameters["rho_kg_m3"] * parameters["cp_j_kg_k"]
     volume = area[valid] * depth[valid]
+    atmospheric = forcing
+    if ekman_mean_gradient is not None:
+        q = np.asarray(ekman_mean_gradient, float)
+        if q.shape != forcing.shape or np.isinf(q).any():
+            raise ValueError("Invalid Ekman mean-gradient heating")
+        # Explicit omission of unsupported heating, retaining the active domain.
+        forcing = forcing.copy()
+        support = valid & np.isfinite(q)
+        forcing[support] += q[support]
     physical_source = 0.0
     records = []
     iterations = 0
@@ -42,6 +53,8 @@ def refined_month(
             "obduction_damping_J",
         ]
     }
+    if ekman_mean_gradient is not None:
+        heat_terms["ekman_mean_gradient_J"] = 0.0
     obduction_warm = obduction_cold = 0.0
     for k in range(pieces):
 
@@ -88,12 +101,18 @@ def refined_month(
         if obduction is not None:
             removal = delta * float(np.sum(volume * obduction[valid] * state[valid]))
             physical_source -= removal
+        if obduction is not None or ekman_mean_gradient is not None:
             heat_terms["atmospheric_forcing_J"] += delta * float(
-                np.sum(area[valid] * forcing[valid])
+                np.sum(area[valid] * atmospheric[valid])
             )
             heat_terms["air_sea_damping_J"] -= delta * float(
                 np.sum(area[valid] * gamma * state[valid])
             )
+            if ekman_mean_gradient is not None:
+                heat_terms["ekman_mean_gradient_J"] += delta * float(
+                    np.sum(area[support] * q[support])
+                )
+        if obduction is not None:
             heat_terms["obduction_damping_J"] -= rho_cp * removal
             obduction_warm -= (
                 rho_cp
@@ -105,6 +124,9 @@ def refined_month(
                 * delta
                 * float(np.sum(volume * obduction[valid] * np.minimum(state[valid], 0)))
             )
+        if (
+            obduction is not None or ekman_mean_gradient is not None
+        ) and diffusion is not None:
             g = diffusion.geometry
             pooled = g.reduce(state, diffusion.native_mass) / g.mass
             heat_terms["horizontal_diffusion_J"] -= (
@@ -151,11 +173,15 @@ def refined_month(
         content_change_K_m3=change,
         maximum_substep_solver_iterations=max_iterations,
     )
-    if obduction is not None:
+    if obduction is not None or ekman_mean_gradient is not None:
         diagnostics.update(heat_terms)
+        diagnostics["advection_external_outward_J"] = rho_cp * external
+        diagnostics["advection_divergence_correction_J"] = rho_cp * correction
         diagnostics["heat_content_change_J"] = rho_cp * change
-        diagnostics["heat_budget_residual_J"] = rho_cp * change - sum(
-            heat_terms.values()
+        diagnostics["heat_budget_residual_J"] = (
+            rho_cp * change
+            - sum(heat_terms.values())
+            + rho_cp * (external - correction)
         )
         diagnostics["obduction_warm_anomaly_removal_J"] = obduction_warm
         diagnostics["obduction_cold_anomaly_relaxation_J"] = obduction_cold

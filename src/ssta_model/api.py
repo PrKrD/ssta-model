@@ -47,6 +47,7 @@ class RunRequest(BaseModel):
     advection: bool = Field(default=True, strict=True)
     obduction: bool = Field(default=False, strict=True)
     ekman_forcing: Literal["mean", "pc"] = "mean"
+    ekman_mean_gradient: bool = Field(default=False, strict=True)
 
     @model_validator(mode="after")
     def fixed_native(self):
@@ -55,6 +56,7 @@ class RunRequest(BaseModel):
             "advection",
             "obduction",
             "ekman_forcing",
+            "ekman_mean_gradient",
         }:
             raise ValueError("Select preview mode to adjust diffusivity/advection")
         if self.advection and self.obduction:
@@ -64,6 +66,15 @@ class RunRequest(BaseModel):
         ):
             raise ValueError(
                 "PC Ekman variability requires preview horizontal advection"
+            )
+        if self.ekman_mean_gradient and (
+            self.mode != "preview"
+            or not self.advection
+            or self.ekman_forcing != "pc"
+            or self.obduction
+        ):
+            raise ValueError(
+                "Ekman mean-gradient forcing requires PC advection with obduction disabled"
             )
         return self
 
@@ -108,7 +119,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
         return JSONResponse(
             status_code=422,
             content={
-                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview accepts kappa_m2_s from 0 to 5000, boolean advection/obduction, and ekman_forcing mean or pc (pc requires advection). Combined advection and obduction is not supported: select one or neither. Native damping mode keeps other settings fixed."
+                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview accepts kappa_m2_s from 0 to 5000, boolean advection/obduction, and ekman_forcing mean or pc (pc requires advection). ekman_mean_gradient is an optional boolean requiring PC advection and no obduction. Combined advection and obduction is not supported: select one or neither. Native damping mode keeps other settings fixed."
             },
         )
 
@@ -167,6 +178,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                         body.advection,
                         body.obduction,
                         body.ekman_forcing,
+                        body.ekman_mean_gradient,
                     ),
                 )
             else:
@@ -280,6 +292,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                         "advection": body.advection,
                         "obduction": body.obduction,
                         "ekman_forcing": body.ekman_forcing,
+                        "ekman_mean_gradient": body.ekman_mean_gradient,
                     }
                     if body.mode == "preview"
                     else {}

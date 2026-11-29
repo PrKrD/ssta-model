@@ -4,9 +4,9 @@ import {readFile} from "node:fs/promises";
 import {loadModule} from "./load-module.mjs";
 const {DampingControls}=await loadModule("../src/ui/DampingControls.ts");
 // Small event-target fixture exercises the actual control handlers without a DOM dependency.
-class Control extends EventTarget {value="";valueAsNumber=16;disabled=false;hidden=false;textContent="";}
+class Control extends EventTarget {value="";valueAsNumber=16;disabled=false;hidden=false;checked=false;textContent="";}
 function panel(){
-  const nodes=new Map(["form",'input[type="range"]','input[type="number"]',"button","#preview-kappa","#preview-process","#ekman-forcing","#combined-explanation","#obduction-explanation","#ekman-control",'p[role="status"]'].map(key=>[key,new Control()]));
+  const nodes=new Map(["form",'input[type="range"]','input[type="number"]',"button","#preview-kappa","#preview-process","#ekman-forcing","#combined-explanation","#obduction-explanation","#ekman-control","#ekman-gradient-control","#ekman-mean-gradient",'p[role="status"]'].map(key=>[key,new Control()]));
   nodes.get("#preview-process").value="advection";nodes.get("#ekman-forcing").value="mean";nodes.get("#preview-kappa").valueAsNumber=1000;
   return {innerHTML:"",querySelector:key=>nodes.get(key),nodes};
 }
@@ -58,4 +58,16 @@ test("future horizontal advection defaults explicitly to PC Ekman while legacy A
  const p=panel(),controls=new DampingControls(p,{},async()=>{});
  assert.match(p.innerHTML,/<option value="pc" selected>/);
  controls.destroy();
+});
+
+test("mean-gradient heating is opt-in, limited to PC advection and submitted explicitly",async()=>{
+ const p=panel(), controls=new DampingControls(p,{},async()=>{});
+ const check=p.nodes.get("#ekman-mean-gradient"),ekman=p.nodes.get("#ekman-forcing");
+ assert.equal(check.checked,false);assert.equal(check.disabled,true);
+ change(ekman,"pc");assert.equal(check.disabled,false);check.checked=true;
+ const original=globalThis.fetch;let posted;
+ globalThis.fetch=async(url,options)=>{posted=JSON.parse(options.body);return Response.json({detail:"test stop"},{status:400});};
+ try {p.nodes.get("form").dispatchEvent(new Event("submit",{cancelable:true}));await new Promise(resolve=>setTimeout(resolve,0));assert.equal(posted.ekman_mean_gradient,true);assert.equal(posted.ekman_forcing,"pc");
+ change(p.nodes.get("#preview-process"),"obduction");assert.equal(check.checked,false);assert.equal(check.disabled,true);
+ } finally {globalThis.fetch=original;controls.destroy();}
 });

@@ -144,3 +144,13 @@ heat loss or a unique numerical diffusivity. Area- and volume-weighted spherical
 centroids are separate diagnostics; broad/multilobed centroids are not parcels.
 Short timestep sensitivity is small, but native/coarse differences are appreciable:
 the current scheme is stable, not established as five-year spatially converged.
+
+
+The optional **Anomalous Ekman heating across mean temperature gradient** checkbox
+is available only with horizontal advection and PC-reconstructed Ekman stress.
+It starts unchecked; older API requests also default off. It uses a provisional
+annual ERA5 SST surface proxy, not a measured depth-average. Unsupported source
+areas are omitted explicitly without changing the active model domain. Loaded
+experiment metadata identifies the option; ordinary names, retention, midpoint
+p2–p98 colours and pinned paint drops are unchanged. See the
+[scientific definition and validation](../docs/ekman_mean_gradient_forcing.md).

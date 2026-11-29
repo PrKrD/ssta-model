@@ -25,6 +25,15 @@ implicit obduction, including signed warm/cold contributions.
 prescribing monthly interpolated inflow. The optional [PC Ekman extension](time_varying_ekman_implementation.md)
 uses `data/wind_stress.py` to import verified annual joint stress maps, match the
 original PCs, and cache twelve native-summed face-transport bases per hemisphere.
+The optional [Ekman mean-gradient heating](ekman_mean_gradient_forcing.md) source
+uses array-only `physics/ekman_mean_gradient.py` and source-bound preparation in
+`data/ekman_mean_gradient.py`. It contracts twelve original stress/PC coefficients
+against strict native spherical gradients of an annual ERA5 SST surface proxy.
+Supported native heat is area-summed into the preview with explicit partial-support
+fractions. `core/coupling.py` adds it separately from turbulent forcing and keeps
+its energy ledger distinct. It defaults off and requires PC advection without
+obduction; matched inflow controls use the same total source. No native research
+configuration or authoritative scientific input is changed.
 The mean-flow path remains the omitted-flag API default; the UI explicitly selects PC variability. Variable flow rebuilds the existing MUSCL
 object each month, retaining its core, limiter, RK2 and CFL policy. Compatible
 new controls retain explicitly keyed float64 boundary states; old float32-only

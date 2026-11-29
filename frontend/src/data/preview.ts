@@ -6,12 +6,13 @@ export function validateGamma(value: number): number {
   return value;
 }
 
-export interface PreviewParameters { gamma_w_m2_k: number; kappa_m2_s: number; advection: boolean; obduction?: boolean; ekman_forcing?: "mean" | "pc" }
+export interface PreviewParameters { gamma_w_m2_k: number; kappa_m2_s: number; advection: boolean; obduction?: boolean; ekman_forcing?: "mean" | "pc"; ekman_mean_gradient?: boolean }
 export function validatePreview(p: PreviewParameters): PreviewParameters {
   validateGamma(p.gamma_w_m2_k);
   if (!Number.isFinite(p.kappa_m2_s) || p.kappa_m2_s < 0 || p.kappa_m2_s > 5000 || typeof p.advection !== "boolean") throw new Error("Preview requires diffusivity from 0 to 5000 m²/s and an advection switch.");
   if ((p.obduction !== undefined && typeof p.obduction !== "boolean") || (p.advection && p.obduction)) throw new Error("Select advection only or obduction only; the combined experiment is not supported.");
   if ((p.ekman_forcing !== undefined && !["mean","pc"].includes(p.ekman_forcing)) || (p.ekman_forcing === "pc" && !p.advection)) throw new Error("PC Ekman variability requires horizontal advection only.");
+  if ((p.ekman_mean_gradient !== undefined && typeof p.ekman_mean_gradient !== "boolean") || (p.ekman_mean_gradient && (!p.advection || p.obduction || p.ekman_forcing !== "pc"))) throw new Error("Ekman mean-gradient heating requires PC advection with obduction disabled.");
   return p;
 }
 async function json(response: Response): Promise<Record<string, unknown>> {
@@ -28,7 +29,7 @@ export async function runPreview(p: PreviewParameters, baseline: GeometryReferen
   for (;;) {
     if (signal.aborted) throw new Error("Preview loading cancelled; the server job may still finish.");
     const state = await json(await fetcher(`/api/status/${id}`,{signal}));
-    if (state.mode !== "preview" || state.gamma_w_m2_k !== p.gamma_w_m2_k || state.kappa_m2_s !== p.kappa_m2_s || state.advection !== p.advection || (state.obduction ?? false) !== (p.obduction ?? false) || (state.ekman_forcing ?? "mean") !== (p.ekman_forcing ?? "mean")) throw new Error("Preview status parameters differ from request.");
+    if (state.mode !== "preview" || state.gamma_w_m2_k !== p.gamma_w_m2_k || state.kappa_m2_s !== p.kappa_m2_s || state.advection !== p.advection || (state.obduction ?? false) !== (p.obduction ?? false) || (state.ekman_forcing ?? "mean") !== (p.ekman_forcing ?? "mean") || (state.ekman_mean_gradient ?? false) !== (p.ekman_mean_gradient ?? false)) throw new Error("Preview status parameters differ from request.");
     if (state.status === "failed") throw new Error(String(state.error ?? "Preview failed."));
     if (state.status === "completed") break;
     if (state.status !== "queued" && state.status !== "running") throw new Error("Invalid preview status.");

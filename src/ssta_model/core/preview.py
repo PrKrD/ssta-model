@@ -62,6 +62,7 @@ def advance_month(
     following=None,
     *,
     max_days=7,
+    ekman_mean_gradient=None,
 ):
     if grid is not None and stepper.additional_rate is not None:
         raise ValueError("Combined horizontal advection and obduction is not supported")
@@ -86,6 +87,7 @@ def advance_month(
         end,
         max_days,
         False,
+        ekman_mean_gradient=ekman_mean_gradient,
     )
     if not np.isfinite(new[data["active"]]).all():
         raise RuntimeError("Nonfinite active preview SST")
