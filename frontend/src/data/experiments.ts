@@ -1,0 +1,59 @@
+import { loadComparison, type ComparisonData, type ComparisonLayer } from "./comparison";
+import { validateField, type NumericalField } from "./field";
+
+export type ExperimentLayer = ComparisonLayer | "response" | "coverage";
+export interface ExperimentEntry { id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null }
+export interface Catalogue { experiments: ExperimentEntry[]; responsePopulation: number[] | null }
+
+export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Catalogue> {
+  const response = await fetcher("/api/experiments", { cache: "no-cache" });
+  if (!response.ok) throw new Error("Local experiment API unavailable");
+  const data = await response.json() as Catalogue;
+  if (!Array.isArray(data.experiments) || data.experiments.some(e => !/^[a-z_]+$/.test(e.id) || !e.name?.trim() || e.manifestUrl !== `/api/experiments/${e.id}/manifest.json`)) throw new Error("Invalid experiment catalogue");
+  if (data.responsePopulation !== null && (!Array.isArray(data.responsePopulation) || !data.responsePopulation.length || data.responsePopulation.some((v,i) => !Number.isFinite(v) || (i>0 && v<data.responsePopulation![i-1])))) throw new Error("Invalid response colour population");
+  return data;
+}
+
+export class ExperimentData {
+  private coverage: Promise<NumericalField> | undefined;
+  private constructor(readonly entry: ExperimentEntry, readonly data: ComparisonData, readonly control: ComparisonData | null, private controlIndices: number[], private fetcher: typeof fetch) { const plain = fetcher; this.fetcher = (input, init) => plain(input, init); }
+
+  static async load(entry: ExperimentEntry, baseline: ComparisonData, fetcher: typeof fetch = fetch): Promise<ExperimentData> {
+    const data = await loadComparison(fetcher, entry.manifestUrl);
+    const control = entry.controlUrl ? entry.controlUrl === "/data/era5_comparison/manifest.json" ? baseline : await loadComparison(fetcher, entry.controlUrl) : null;
+    for (const other of [data, control].filter((v): v is ComparisonData => v !== null)) {
+      if (JSON.stringify(other.manifest.grid) !== JSON.stringify(baseline.manifest.grid)) throw new Error("Experiment geometry differs from the existing globe");
+    }
+    const indices = data.manifest.months.map((month,i) => {
+      if (!control) return -1;
+      const index = control.manifest.months.indexOf(month);
+      if (index < 0 || control.manifest.timestamps[index] !== data.manifest.timestamps[i]) throw new Error("Matched control month/timestamp missing");
+      return index;
+    });
+    return new ExperimentData(entry, data, control, indices, fetcher);
+  }
+
+  async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
+    if (layer === "coverage") {
+      if (!this.entry.coverageUrl) throw new Error("Coverage unavailable");
+      this.coverage ??= this.fetcher(this.entry.coverageUrl).then(async r => {
+        if (!r.ok) throw new Error("Coverage unavailable");
+        const buffer = await r.arrayBuffer();
+        if (buffer.byteLength !== this.data.manifest.grid.cells.length*4) throw new Error("Coverage size mismatch");
+        const values = Array.from(new Float32Array(buffer), v => {
+          if (Number.isFinite(v) && (v<0 || v>1)) throw new Error("Invalid coverage fraction");
+          return Number.isFinite(v) ? v : null;
+        });
+        return validateField({gridId:this.data.manifest.grid.id, name:"MUSCL core coverage — active-ocean area fraction",units:"fraction",colorScale:"sequential",description:"Native 0.25° applied-advection core, aggregated by active ocean area to the unchanged 0.5° display cells. Partial tiles have fractions between zero and one.",timeLabel:"Static advection coverage; no playback",values},this.data.manifest.grid);
+      });
+      return this.coverage;
+    }
+    if (layer === "response") {
+      if (!this.control) throw new Error("Matched control unavailable");
+      const [model,control] = await Promise.all([this.data.frame(index,"model"),this.control.frame(this.controlIndices[index],"model")]);
+      return validateField({...model,name:"Advection response — model minus matched control",description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
+    }
+    const field = await this.data.frame(index,layer);
+    return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:`${this.entry.name}. ${field.description}`};
+  }
+}

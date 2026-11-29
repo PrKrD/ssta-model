@@ -89,6 +89,21 @@ def load_configuration(path, root=Path(".")):
         (root / "runs").resolve()
     ):
         raise ValueError("Generated output must be under runs/")
+    if "coupling" in config:
+        policy = config["coupling"]
+        days = policy.get("max_interval_days")
+        if (
+            set(policy) != {"max_interval_days"}
+            or type(days) not in (int, float)
+            or not np.isfinite(days)
+            or days <= 0
+        ):
+            raise ValueError("Coupling interval must be finite positive days")
+        if (config["experiment"]["start_month"], config["experiment"]["end_month"]) != (
+            "1979-01",
+            "1980-12",
+        ):
+            raise ValueError("Refined coupling is restricted to the two-year pilot")
     if "advection" in config:
         adv = config["advection"]
         if type(adv.get("enabled")) is not bool:
@@ -101,8 +116,11 @@ def load_configuration(path, root=Path(".")):
                 "split_order",
                 "cfl",
                 "held_boundary",
+                "engine",
             }:
                 raise ValueError("Unknown experimental advection setting")
+            if adv.get("engine", "numpy") not in ("numpy", "c"):
+                raise ValueError("Advection engine must be numpy or c")
             if (
                 config["experiment"]["start_month"],
                 config["experiment"]["end_month"],

@@ -57,7 +57,7 @@ export class ComparisonData {
   private cache = new Map<number, Promise<ArrayBuffer>>();
   private depths = new Map<ComparisonLayer, Promise<ArrayBuffer>>();
   private fetcher: typeof fetch;
-  constructor(readonly manifest: Manifest, fetcher: typeof fetch = fetch) {
+  constructor(readonly manifest: Manifest, fetcher: typeof fetch = fetch, readonly baseUrl = "/data/era5_comparison") {
     // Call the supplied function without assigning ComparisonData as native fetch's receiver.
     this.fetcher = (input, init) => fetcher(input, init);
   }
@@ -70,7 +70,7 @@ export class ComparisonData {
     if (!Number.isInteger(index) || index < 0 || index >= this.manifest.frames.length) throw new Error("Frame index out of range");
     if (isDepthLayer(layer)) {
       const filename = this.manifest.staticDepth.file;
-      if (!this.depths.has(layer)) this.depths.set(layer, this.fetcher(`/data/era5_comparison/${filename}`).then(async response => {
+      if (!this.depths.has(layer)) this.depths.set(layer, this.fetcher(`${this.baseUrl}/${filename}`).then(async response => {
         if (!response.ok) throw new Error("Unable to load fixed H");
         const buffer = await response.arrayBuffer();
         if (buffer.byteLength !== this.manifest.grid.cells.length * 4) throw new Error("H file size mismatch");
@@ -85,7 +85,7 @@ export class ComparisonData {
       return validateField({gridId:this.manifest.grid.id,name:layerNames[layer],units:"m",colorScale:"sequential",description:this.manifest.depthDescription,timeLabel:"Fixed throughout the simulation · de Boyer Montégut (2023)",values},this.manifest.grid);
     }
     if (!this.cache.has(index)) {
-      const request = this.fetcher(`/data/era5_comparison/${this.manifest.frames[index].file}`).then(async response => {
+      const request = this.fetcher(`${this.baseUrl}/${this.manifest.frames[index].file}`).then(async response => {
         if (!response.ok) throw new Error(`Unable to load comparison frame: ${response.status}`);
         const buffer = await response.arrayBuffer();
         if (buffer.byteLength !== this.manifest.grid.cells.length * 2 * 4) throw new Error("Comparison frame size mismatch");
@@ -110,8 +110,8 @@ export class ComparisonData {
   }
 }
 
-export async function loadComparison(fetcher: typeof fetch = fetch): Promise<ComparisonData> {
-  const response = await fetcher("/data/era5_comparison/manifest.json", { cache: "no-cache" });
+export async function loadComparison(fetcher: typeof fetch = fetch, url = "/data/era5_comparison/manifest.json"): Promise<ComparisonData> {
+  const response = await fetcher(url, { cache: "no-cache" });
   if (!response.ok) throw new Error("Comparison export unavailable");
-  return new ComparisonData(validateComparison(await response.json()), fetcher);
+  return new ComparisonData(validateComparison(await response.json()), fetcher, url.slice(0, url.lastIndexOf("/")));
 }

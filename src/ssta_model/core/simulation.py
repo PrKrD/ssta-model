@@ -302,7 +302,7 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
                 np.array_equal(temperature, advection.initial, equal_nan=True),
                 "Boundary initialization differs from model",
             )
-            output.equation += "; minus (v_geo + M_Ek/H) dot grad(Theta)"
+            output.equation += " - rho*cp*H*(v_geo + M_Ek/H) dot grad(Theta)"
             output.advection_definition = "Partial-coverage MUSCL-MC/SSP-RK2; baseline-conditioned open inflow; transport-divergence correction; no exchange"
             (output_dir / f"{hemisphere}_advection_coverage.json").write_text(
                 json.dumps(advection.coverage, indent=2)
@@ -315,73 +315,102 @@ def run_hemisphere(products, hemisphere, area, config, metadata, output_dir):
                 if config["physics"]["surface_forcing"]
                 else np.zeros(valid.shape, dtype="f8")
             )
-            advection_diagnostics = {}
-            original_temperature = temperature.copy() if advection else None
-            if (
-                advection
-                and config["advection"]["split_order"] == "advection_then_surface"
-            ):
-                temperature, advection_diagnostics = advection.step(
-                    temperature, month, start, end, dt
+            if "coupling" in config:
+                from .coupling import refined_month
+
+                new, solver_diagnostics, advection_diagnostics = refined_month(
+                    temperature,
+                    forcing,
+                    depth,
+                    valid,
+                    area.values,
+                    dt,
+                    config["parameters"],
+                    gamma,
+                    diffusion,
+                    advection,
+                    month,
+                    start,
+                    end,
+                    config["coupling"]["max_interval_days"],
+                    config.get("advection", {}).get("split_order")
+                    == "advection_then_surface",
                 )
-            if diffusion is not None:
-                new, solver_diagnostics = diffusion.step(temperature, forcing, dt)
                 maximum_residual = solver_diagnostics["maximum_budget_residual_w_m2"]
             else:
-                new = backward_euler(
-                    temperature, forcing, depth, valid, dt, rho, cp, gamma
-                )
-                residual = capacity * (
-                    (new[valid] - temperature[valid]) / dt
-                    - surface_tendency(new[valid], forcing[valid], capacity, gamma)
-                )
-                maximum_residual = float(np.max(abs(residual)))
-                solver_diagnostics = {
-                    "solver_iterations": 0,
-                    "solver_relative_residual": 0.0,
-                }
-            scale = max(
-                1.0,
-                float(np.max(abs(forcing[valid]))),
-                float(np.max(abs(gamma * new[valid]))),
-            )
-            require(
-                diffusion is not None or maximum_residual <= 1e-10 * scale,
-                "Discrete heat-budget residual exceeds tolerance",
-            )
-            if advection:
-                physical_source = dt * float(
-                    np.sum(
-                        area.values[valid]
-                        * (forcing[valid] - gamma * new[valid])
-                        / (rho * cp)
+                advection_diagnostics = {}
+                original_temperature = temperature.copy() if advection else None
+                if (
+                    advection
+                    and config["advection"]["split_order"] == "advection_then_surface"
+                ):
+                    temperature, advection_diagnostics = advection.step(
+                        temperature, month, start, end, dt
                     )
-                )
-            if (
-                advection
-                and config["advection"]["split_order"] == "surface_then_advection"
-            ):
-                new, advection_diagnostics = advection.step(new, month, start, end, dt)
-            if advection:
-                change = float(
-                    np.sum(
-                        (area.values * depth)[valid]
-                        * (new[valid] - original_temperature[valid])
+                if diffusion is not None:
+                    new, solver_diagnostics = diffusion.step(temperature, forcing, dt)
+                    maximum_residual = solver_diagnostics[
+                        "maximum_budget_residual_w_m2"
+                    ]
+                else:
+                    new = backward_euler(
+                        temperature, forcing, depth, valid, dt, rho, cp, gamma
                     )
-                )
-                external = advection_diagnostics["advection_external_outward_K_m3"]
-                correction = advection_diagnostics[
-                    "advection_divergence_correction_K_m3"
-                ]
-                relative = abs(change - physical_source + external - correction) / max(
-                    abs(change),
-                    abs(physical_source),
-                    abs(external),
-                    abs(correction),
+                    residual = capacity * (
+                        (new[valid] - temperature[valid]) / dt
+                        - surface_tendency(new[valid], forcing[valid], capacity, gamma)
+                    )
+                    maximum_residual = float(np.max(abs(residual)))
+                    solver_diagnostics = {
+                        "solver_iterations": 0,
+                        "solver_relative_residual": 0.0,
+                    }
+                scale = max(
                     1.0,
+                    float(np.max(abs(forcing[valid]))),
+                    float(np.max(abs(gamma * new[valid]))),
                 )
-                require(relative < 1e-8, "Whole-step temperature budget failed")
-                advection_diagnostics["whole_step_relative_budget"] = relative
+                require(
+                    diffusion is not None or maximum_residual <= 1e-10 * scale,
+                    "Discrete heat-budget residual exceeds tolerance",
+                )
+                if advection:
+                    physical_source = dt * float(
+                        np.sum(
+                            area.values[valid]
+                            * (forcing[valid] - gamma * new[valid])
+                            / (rho * cp)
+                        )
+                    )
+                if (
+                    advection
+                    and config["advection"]["split_order"] == "surface_then_advection"
+                ):
+                    new, advection_diagnostics = advection.step(
+                        new, month, start, end, dt
+                    )
+                if advection:
+                    change = float(
+                        np.sum(
+                            (area.values * depth)[valid]
+                            * (new[valid] - original_temperature[valid])
+                        )
+                    )
+                    external = advection_diagnostics["advection_external_outward_K_m3"]
+                    correction = advection_diagnostics[
+                        "advection_divergence_correction_K_m3"
+                    ]
+                    relative = abs(
+                        change - physical_source + external - correction
+                    ) / max(
+                        abs(change),
+                        abs(physical_source),
+                        abs(external),
+                        abs(correction),
+                        1.0,
+                    )
+                    require(relative < 1e-8, "Whole-step temperature budget failed")
+                    advection_diagnostics["whole_step_relative_budget"] = relative
             output["time"][index] = end.astype(np.int64)
             output["time_bounds"][index] = [
                 start.astype(np.int64),

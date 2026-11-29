@@ -1,0 +1,10 @@
+# Coupling changes only. Case definitions inherit all physics from completed pilot.
+[inputs]
+monthly_pilot = "runs/global_muscl_advection_pilot"
+
+[experiment]
+start_month = "1979-01"
+end_month = "1980-12"
+
+[output]
+directory = "runs/global_advection_timestep_review"

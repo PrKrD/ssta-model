@@ -71,6 +71,11 @@ parent domain and diffusion graph remain intact. Default configurations stay
 advection-disabled, while the experimental enabled configuration is restricted
 to January 1979–December 1980. Coverage masks, external flux budgets and monthly
 pilot results are saved separately; no substep output or exchange closure is added.
+Optional shared coupling intervals reuse the same physical kernels with monthly
+forcing held fixed; only monthly states are saved. Read-only saved-experiment
+API routes and a URL-aware frontend loader serve allowlisted exports on the
+unchanged geometry, without replacing baseline assets or interactive retention.
+See the [visualisation/timestep review](global_advection_visualisation_and_timestep_review.md).
 
 Physics/forcing must not import the orchestrator, and the package must not import
 experiments or frontend code. Parameter estimation/preparation is distinct from
@@ -126,6 +131,17 @@ to ignored archive locations, never the active viewer. Their original native
 runs must first be reproduced to use them; see [retirement](historical_retirement.md).
 
 ## Reproducibility and storage
+
+The optional native MUSCL `engine = "c"` uses the same reconstruction and RK2
+driver as NumPy; compilation and its source/compiler-keyed cache live in
+[core/advection_acceleration.py](../src/ssta_model/core/advection_acceleration.py),
+outside the numerical kernel. NumPy remains the default. Experimental
+[preview preprocessing](../src/ssta_model/data/preview.py) aggregates volumes,
+forcing and supported native face transports; it is used only by the bounded
+[performance benchmark](../experiments/benchmark_sst_performance.py), not by
+production simulation or the API. See the measured
+[performance review](sst_performance_and_fast_preview.md) for approximation,
+coverage and export limitations. No coarse preview is published automatically.
 
 Track definitions, source, tests and documentation. Scientific inputs live under
 ignored `data/`; generated outputs, audits and figures under ignored `runs/`.

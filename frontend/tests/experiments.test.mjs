@@ -1,0 +1,51 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {loadModule} from "./load-module.mjs";
+
+const {ComparisonData,validateComparison}=await loadModule("../src/data/comparison.ts");
+const {ExperimentData,loadCatalogue}=await loadModule("../src/data/experiments.ts");
+
+function manifest(count=24){
+  return {format:"sst-comparison-f32-v4",grid:{id:"fixed",cells:[{id:"a",west:0,east:.5,south:40,north:40.5},{id:"b",west:.5,east:1,south:40,north:40.5}]},
+    months:Array.from({length:count},(_,i)=>new Date(Date.UTC(1979,i,1)).toISOString().slice(0,7)),
+    timestamps:Array.from({length:count},(_,i)=>new Date(Date.UTC(1979,i+1,1)).toISOString()),
+    frameLabels:Array.from({length:count},(_,i)=>`Month ${i}`),frames:Array.from({length:count},(_,i)=>({file:`frames/${String(i).padStart(4,"0")}.bin`})),
+    staticDepth:{file:"depth.bin"},depthDescription:"Fixed H",populations:{sst:[-2,0,2],difference:[-1,0,1],depth:[50,100]},description:"Saved experiment"};
+}
+const entry={id:"pilot_b",name:"MUSCL pilot B",manifestUrl:"/api/experiments/pilot_b/manifest.json",controlUrl:"/data/era5_comparison/manifest.json",coverageUrl:"/api/experiments/pilot_b/coverage.bin"};
+function buffer(values){return new Float32Array(values).buffer;}
+
+test("completed experiment retains its actual 24-month timeline and uses matched control values",async()=>{
+  const calls=[];
+  const fetcher=async function(url){
+    assert.equal(this,undefined,"native fetch must not receive a class instance");calls.push(url);
+    if(url.endsWith("manifest.json"))return new Response(JSON.stringify(manifest()));
+    if(url.endsWith("coverage.bin"))return new Response(buffer([0,.75]));
+    return new Response(buffer([3,NaN,2,NaN]));
+  };
+  const baseline=new ComparisonData(validateComparison(manifest(574)),async()=>new Response(buffer([1,NaN,2,NaN])));
+  const data=await ExperimentData.load(entry,baseline,fetcher);
+  assert.equal(data.data.manifest.months.length,24);
+  assert.equal(data.data.manifest.months.at(-1),"1980-12");
+  assert.deepEqual((await data.frame(23,"response")).values,[2,null]);
+  assert.deepEqual((await data.frame(0,"coverage")).values,[0,.75]);
+  assert.equal((await data.frame(0,"coverage")).units,"fraction");
+  assert.equal((await data.frame(0,"depth").catch(()=>null)),null,"malformed static H is rejected");
+  assert(calls.includes("/api/experiments/pilot_b/frames/0023.bin"));
+  await assert.rejects(()=>data.frame(24,"model"),/out of range/);
+});
+
+test("shifted globe geometry and missing matched control months are rejected",async()=>{
+  const baseline=new ComparisonData(validateComparison(manifest()),fetch);
+  const shifted=manifest();shifted.grid.cells[0].west=1;shifted.grid.cells[0].east=1.5;
+  await assert.rejects(()=>ExperimentData.load(entry,baseline,async()=>new Response(JSON.stringify(shifted))),/geometry/);
+  const shortControl=new ComparisonData(validateComparison(manifest(1)),fetch);
+  await assert.rejects(()=>ExperimentData.load(entry,shortControl,async()=>new Response(JSON.stringify(manifest()))),/month/);
+});
+
+test("invalid catalogue and coverage fractions fail visibly",async()=>{
+  await assert.rejects(()=>loadCatalogue(async()=>new Response(JSON.stringify({experiments:[{...entry,id:"../escape"}],responsePopulation:[0,1]}))),/catalogue/);
+  const baseline=new ComparisonData(validateComparison(manifest()),fetch);
+  const data=await ExperimentData.load(entry,baseline,async url=>new Response(url.endsWith("manifest.json")?JSON.stringify(manifest()):buffer([0,2])));
+  await assert.rejects(()=>data.frame(0,"coverage"),/coverage fraction/);
+});

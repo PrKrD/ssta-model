@@ -58,11 +58,19 @@ class AdvectionStepper:
             d.ocean.values == 1,
             valid,
         )
+        kernel = None
+        self.acceleration = {"engine": options.get("engine", "numpy")}
+        if options.get("engine", "numpy") == "c":
+            from ssta_model.core.advection_acceleration import load_kernel
+
+            kernel, metadata = load_kernel()
+            self.acceleration.update(metadata)
         self.grid = MaskedMUSCL(
             area.values * surface.H.values,
             geometry["core"],
             geometry["east"],
             geometry["south"],
+            kernel=kernel,
         )
         self.core = geometry["core"]
         self.valid = valid
@@ -113,6 +121,8 @@ class AdvectionStepper:
             self.previous = initial.astype(float)
             self.initial = initial.copy()
             self.index = 0
+            self._boundary_month = None
+            self._offset = 0.0
             self.elapsed = 0.0
             self.boundary_left = self.grid.native_left[self.grid.open]
             self.boundary_right = self.grid.native_right[self.grid.open]
@@ -134,6 +144,7 @@ class AdvectionStepper:
                 attrs={
                     "definition": "vector=complete velocity; faces=all incident known; stencil=eligible MC stencil with coastal fallback; core=stencil plus supported exterior ring; halo=first ocean ring; second_halo=second cardinal ocean ring",
                     "unknown_ocean": "never a wall or zero-filled velocity; core eroded until all used faces supported",
+                    "acceleration_json": json.dumps(self.acceleration),
                 },
             ).to_netcdf(
                 output_dir / f"{hemisphere}_advection_coverage.nc",
@@ -161,7 +172,25 @@ class AdvectionStepper:
         self.baseline.close()
 
     def step(self, state, month, start, end, duration):
+        return self.substep(
+            state,
+            month,
+            start,
+            end,
+            duration,
+            offset=0.0,
+            month_duration=duration,
+            final=True,
+        )
+
+    def substep(
+        self, state, month, start, end, duration, *, offset, month_duration, final
+    ):
         wall = perf_counter()
+        if duration <= 0 or offset < 0 or offset + duration > month_duration + 1e-8:
+            raise ValueError("Invalid coupling subinterval")
+        if not np.isclose(offset, self._offset, rtol=0, atol=1e-8):
+            raise ValueError("Non-contiguous boundary subinterval")
         b = self.baseline
         if str(b.forcing_month.values[self.index]) != str(month) or b.time.values[
             self.index
@@ -172,7 +201,12 @@ class AdvectionStepper:
             bounds, [start.astype("datetime64[ns]"), end.astype("datetime64[ns]")]
         ):
             raise ValueError("Boundary interval mismatch")
-        following = b.sst_anomaly.isel(time=self.index).values.astype(float)
+        if self._boundary_month is None:
+            self._following = b.sst_anomaly.isel(time=self.index).values.astype(float)
+            self._boundary_month = str(month)
+        if self._boundary_month != str(month):
+            raise ValueError("Previous boundary month not completed")
+        following = self._following
         if (
             not np.isfinite(following[self.valid]).all()
             or not np.isfinite(self.previous[self.valid]).all()
@@ -186,7 +220,7 @@ class AdvectionStepper:
         g0, g1 = faces(self.previous), faces(following)
 
         def boundary(seconds):
-            fraction = 0.0 if self.held else seconds / duration
+            fraction = 0.0 if self.held else (offset + seconds) / month_duration
             if not -1e-12 <= fraction <= 1 + 1e-12:
                 raise ValueError("Boundary extrapolation forbidden")
             return ((1 - fraction) * g0 + fraction * g1,)
@@ -199,7 +233,13 @@ class AdvectionStepper:
             raise RuntimeError("Advection budget/nonfinite failure")
         if not np.array_equal(new[~self.core], state[~self.core], equal_nan=True):
             raise RuntimeError("Advection changed a non-core cell")
-        self.previous = following
-        self.index += 1
+        self._offset = offset + duration
+        if final:
+            if not np.isclose(self._offset, month_duration, rtol=0, atol=1e-8):
+                raise ValueError("Boundary month ended prematurely")
+            self.previous = following
+            self.index += 1
+            self._boundary_month = None
+            self._offset = 0.0
         self.elapsed += perf_counter() - wall
         return new, {"advection_" + k: v for k, v in info.items()}

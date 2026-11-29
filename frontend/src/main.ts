@@ -13,6 +13,7 @@ import { PlaybackController } from "./PlaybackController";
 import { PlaybackControls } from "./ui/PlaybackControls";
 import { DampingControls } from "./ui/DampingControls";
 import type { InteractiveData } from "./data/interactive";
+import { ExperimentData, loadCatalogue, type ExperimentLayer, type Catalogue } from "./data/experiments";
 
 function element(id: string): HTMLElement {
   const found = document.getElementById(id);
@@ -21,16 +22,20 @@ function element(id: string): HTMLElement {
 }
 
 async function bootstrap(): Promise<() => void> {
-  const comparison = await loadComparison();
+  const historical = await loadComparison();
+  let comparison = historical;
+  let experiment: ExperimentData | null = null;
+  let experimentId = "baseline";
+  let catalogue: Catalogue | null = null;
   const grid = comparison.manifest.grid;
   let interactive: InteractiveData | null = null;
-  let selected: ComparisonLayer | "interactive" = "model";
+  let selected: ExperimentLayer | "interactive" = "model";
   const times = () => selected === "interactive" ? interactive!.manifest.timestamps : comparison.manifest.timestamps;
   const labels = () => selected === "interactive" ? interactive!.manifest.frameLabels : comparison.manifest.frameLabels;
-  const isStatic = () => selected !== "interactive" && isDepthLayer(selected);
-  const getFrame = (i: number) => selected === "interactive" ? interactive!.frame(i) : comparison.frame(i, selected);
+  const isStatic = () => selected === "coverage" || (selected !== "interactive" && selected !== "response" && isDepthLayer(selected));
+  const getFrame = (i: number) => selected === "interactive" ? interactive!.frame(i) : experiment ? experiment.frame(i, selected) : comparison.frame(i, selected as ComparisonLayer);
   // Retain the historical SSTA limits so damping runs remain visually comparable.
-  const population = () => comparison.population(selected === "interactive" ? "model" : selected);
+  const population = () => selected === "coverage" ? [0,0,1,1] : selected === "response" ? catalogue!.responsePopulation! : historical.population(selected === "interactive" ? "model" : selected);
   let field = await getFrame(0);
   let index = 0;
   element("description").textContent = field.description;
@@ -57,11 +62,11 @@ async function bootstrap(): Promise<() => void> {
   });
   const status = () => {
     element("status").textContent = isStatic()
-      ? `H is fixed · playback paused · selected month ${comparison.manifest.months[index]} preserved`
+      ? `${selected === "coverage" ? "Coverage" : "H"} is fixed · playback paused · selected month ${comparison.manifest.months[index]} preserved`
       : `0.5° common-ocean spatial aggregates · ${grid.cells.length} cells · ${times().length} months · fixed colour limits`;
   };
   let generation = 0;
-  let displayedLayer: ComparisonLayer | "interactive" = selected;
+  let displayedKey = `${experimentId}:${selected}`;
   const showFrame = async () => {
     const ticket = ++generation;
     element("status").textContent = `Loading ${labels()[index]}…`;
@@ -69,16 +74,16 @@ async function bootstrap(): Promise<() => void> {
       const next = await getFrame(index);
       if (ticket !== generation) return;
       field = next;
-      const changedLayer = displayedLayer !== selected;
+      const changedLayer = displayedKey !== `${experimentId}:${selected}`;
       if (changedLayer) layer.setPopulation(population());
       layer.setField(field);
       element("dataset-name").textContent = field.name;
-      element("badge").textContent = selected === "interactive" ? "INTERACTIVE DAMPING · 0.5°" : "SST ANOMALY MODEL · 0.5°";
-      document.title = selected === "interactive" ? "SSTA Model · Interactive damping" : "SSTA Model · SST anomalies";
-      if (changedLayer) controls.setType(field.colorScale, isStatic());
+      element("badge").textContent = selected === "interactive" ? "INTERACTIVE DAMPING · 0.5°" : experiment ? "GLOBAL ADVECTION EXPERIMENT · 0.5°" : "SST ANOMALY MODEL · 0.5°";
+      document.title = selected === "interactive" ? "SSTA Model · Interactive damping" : experiment ? `SSTA Model · ${experiment.entry.name}` : "SSTA Model · SST anomalies";
+      if (changedLayer) controls.setType(field.colorScale, isStatic() || selected === "response");
       else legend.show(field, layer.getColorScale());
       element("description").textContent = field.description;
-      displayedLayer = selected;
+      displayedKey = `${experimentId}:${selected}`;
       refreshTooltip();
       status();
     } catch (error) {
@@ -115,7 +120,7 @@ async function bootstrap(): Promise<() => void> {
   const changeLayer = () => {
     const wasInteractive = selected === "interactive";
     if (wasInteractive) interactiveIndex = index; else historicalIndex = index;
-    selected = selector.value as ComparisonLayer | "interactive";
+    selected = selector.value as ExperimentLayer | "interactive";
     if (wasInteractive !== (selected === "interactive")) configurePlayback(selected === "interactive" ? interactiveIndex : historicalIndex);
     if (isStatic()) playback.pause();
     playbackControls.setDisabled(isStatic(), playback.getState());
@@ -123,11 +128,60 @@ async function bootstrap(): Promise<() => void> {
   };
   selector.addEventListener("change", changeLayer);
   let disposed = false;
+  const experimentSelector = element("experiment") as HTMLSelectElement;
+  const experimentIndices = new Map<string, number>();
+  const responseOption = document.createElement("option");
+  responseOption.value = "response"; responseOption.textContent = "Advection response — model − matched control";
+  const coverageOption = document.createElement("option");
+  coverageOption.value = "coverage"; coverageOption.textContent = "MUSCL core coverage";
+  const updateExperimentOptions = () => {
+    responseOption.remove(); coverageOption.remove();
+    if (experiment?.control && catalogue?.responsePopulation) selector.append(responseOption);
+    if (experiment?.entry.coverageUrl) selector.append(coverageOption);
+  };
+  const changeExperiment = async () => {
+    playback.pause();
+    generation++;
+    const previous = experimentId;
+    const month = comparison.manifest.months[index];
+    experimentIndices.set(previous,index);
+    experimentSelector.disabled = true;
+    try {
+      const id = experimentSelector.value;
+      const entry = catalogue?.experiments.find(e => e.id === id);
+      const next = id === "baseline" ? null : await ExperimentData.load(entry!,historical);
+      experiment = next;
+      comparison = next?.data ?? historical;
+      experimentId = id;
+      element("damping").hidden = experiment !== null;
+      selected = "model"; selector.value = selected;
+      updateExperimentOptions();
+      const matching = comparison.manifest.months.indexOf(month);
+      configurePlayback(experimentIndices.get(id) ?? (matching < 0 ? 0 : matching));
+      historicalIndex = index;
+      await showFrame();
+    } catch (error) {
+      experimentSelector.value = previous;
+      element("status").textContent = `Unable to load experiment: ${String(error)}`;
+    } finally { experimentSelector.disabled = false; }
+  };
+  experimentSelector.addEventListener("change",changeExperiment);
+  void loadCatalogue().then(data => {
+    if (disposed) return;
+    catalogue = data;
+    for (const entry of data.experiments) {
+      const option = document.createElement("option"); option.value = entry.id; option.textContent = entry.name;
+      experimentSelector.append(option);
+    }
+  }).catch(() => { experimentSelector.title = "Start the local API to select experimental exports; the baseline works without it."; });
   const damping = new DampingControls(element("damping"), grid, async data => {
     await data.frame(0);
     if (disposed) return;
     if (selected !== "interactive") historicalIndex = index;
     interactive = data;
+    experimentIndices.set(experimentId,index);
+    experiment = null; experimentId = "baseline"; comparison = historical;
+    experimentSelector.value = "baseline"; element("damping").hidden = false; updateExperimentOptions();
     let option = selector.querySelector<HTMLOptionElement>('option[value="interactive"]');
     if (!option) {option = document.createElement("option"); option.value = "interactive"; selector.append(option);}
     option.textContent = data.manifest.name;
@@ -146,6 +200,7 @@ async function bootstrap(): Promise<() => void> {
     generation++;
     damping.destroy();
     selector.removeEventListener("change", changeLayer);
+    experimentSelector.removeEventListener("change",changeExperiment);
     document.removeEventListener("visibilitychange", visibility);
     playback.destroy();
     playbackControls.destroy();

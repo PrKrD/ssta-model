@@ -82,7 +82,8 @@ class MaskedMUSCL(TransportGrid):
     No implicit matrix or full-grid state is built per substep.
     """
 
-    def __init__(self, volume, core, east, south):
+    def __init__(self, volume, core, east, south, *, kernel=None):
+        self.kernel = kernel
         self.shape = core.shape
         self.active = np.flatnonzero(core)
         if not len(self.active):
@@ -174,7 +175,51 @@ class MaskedMUSCL(TransportGrid):
             self.right[self.has_right], weights=self.flux[self.has_right], minlength=n
         )
 
+        if kernel is not None:
+            self.boundary_index = np.full(len(self.flux), -1, dtype=np.int64)
+            self.boundary_index[self.open] = np.arange(self.open.sum())
+            self._sx = np.empty(n)
+            self._sy = np.empty(n)
+            self._q = np.empty(len(self.flux))
+
     def rhs(self, t, boundary, order=2):
+        if self.kernel is None:
+            return self.rhs_numpy(t, boundary, order)
+        t = np.ascontiguousarray(t, dtype="f8")
+        if t.shape != self.volume.shape:
+            raise ValueError("Packed tracer shape differs from active volume")
+        if order != 2 or not np.isfinite(t).all():
+            raise ValueError("Finite MUSCL tracer required")
+        (g,) = boundary
+        g = np.ascontiguousarray(g, dtype="f8")
+        if g.shape != self.outward.shape or not np.isfinite(g).all():
+            raise ValueError("Unsupported baseline boundary state")
+        rate = np.empty_like(t)
+        self.kernel(
+            len(t),
+            len(self.flux),
+            t,
+            self.volume,
+            self.flux,
+            self.left,
+            self.right,
+            *self.slope_neighbours,
+            self.slope_x,
+            self.slope_y,
+            self.axis,
+            self.boundary_index,
+            g,
+            self._sx,
+            self._sy,
+            self._q,
+            rate,
+        )
+        return rate, {
+            "external_outward_K_m3_s": float(np.sum(self.outward * self._q[self.open])),
+            "divergence_correction_K_m3_s": float(np.sum(t * self.divergence)),
+        }
+
+    def rhs_numpy(self, t, boundary, order=2):
         if order != 2 or not np.isfinite(t).all():
             raise ValueError("Finite MUSCL tracer required")
         west, east, north, south = self.slope_neighbours

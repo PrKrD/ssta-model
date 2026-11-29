@@ -45,6 +45,9 @@ def create_app(root=None, execute=execute_run):
             yield
 
     app = FastAPI(title="Local SST damping experiment", lifespan=lifespan)
+    from ssta_model.viewer_experiments import install_experiment_routes
+
+    install_experiment_routes(app, root)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, error):

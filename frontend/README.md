@@ -117,3 +117,14 @@ Cesium assets are bundled under `/cesium`; serve at the website root. The bundle
 remains large. See [architecture](../docs/architecture.md),
 [historical retirement and storage](../docs/historical_retirement.md) and
 [scientific comparison conventions](../docs/era5_comparison.md).
+# Saved circulation experiments
+
+With the local API running (`python -m uvicorn ssta_model.api:app --reload` from
+the repository root), the **Experiment** selector loads allowlisted saved exports
+without replacing the historical default. Choose the monthly MUSCL pilot or a
+completed seven-/three-day coupling case; reload to discover newly completed
+exports. **Dataset** offers ERA5, fixed H, model−ERA5, and on advection cases the
+matched-control response and static core coverage. Response colours are separately
+zero-centred; SST colours stay common across experiments. Damping-run controls
+remain on the default model only. See the
+[timestep/viewer review](../docs/global_advection_visualisation_and_timestep_review.md).

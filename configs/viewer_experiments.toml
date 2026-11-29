@@ -1,0 +1,38 @@
+# Explicit local exports only; baseline assets/default selection stay unchanged.
+[experiments.pilot_b]
+name = "Global MUSCL pilot B · monthly coupling"
+directory = "runs/global_muscl_advection_pilot/B/display"
+control = "baseline"
+coverage = true
+
+[experiments.seven_control]
+name = "7-day coupling · no-advection control"
+directory = "runs/global_advection_timestep_review/7day/A/display"
+
+[experiments.seven_b]
+name = "Global MUSCL · coupling ≤7 days"
+directory = "runs/global_advection_timestep_review/7day/B/display"
+control = "seven_control"
+coverage = true
+
+[experiments.seven_reverse]
+name = "Global MUSCL · coupling ≤7 days, reversed"
+directory = "runs/global_advection_timestep_review/7day/C/display"
+control = "seven_control"
+coverage = true
+
+[experiments.three_control]
+name = "3-day coupling · no-advection control"
+directory = "runs/global_advection_timestep_review/3day/A/display"
+
+[experiments.three_b]
+name = "Global MUSCL · coupling ≤3 days"
+directory = "runs/global_advection_timestep_review/3day/B/display"
+control = "three_control"
+coverage = true
+
+[experiments.three_reverse]
+name = "Global MUSCL · coupling ≤3 days, reversed"
+directory = "runs/global_advection_timestep_review/3day/C/display"
+control = "three_control"
+coverage = true
