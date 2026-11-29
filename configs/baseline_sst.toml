@@ -1,0 +1,27 @@
+# Notes-aligned exploratory fixed-layer anomaly baseline; no parameter tuning.
+[simulation]
+name = "📌 Baseline SST"
+initial_month = "1979-01"
+first_integrated_month = "1979-02"
+last_integrated_month = "1984-01"
+initial_timestamp = "1979-02-01T00:00:00Z"
+final_timestamp = "1984-02-01T00:00:00Z"
+states = 61
+integrations = 60
+
+[parameters]
+gamma_w_m2_k = 16.072239642825945
+kappa_m2_s = 1000.0
+atmospheric_forcing = true
+ekman_mean_gradient = true
+advection = true
+ekman_forcing = "mean"
+obduction = true
+obduction_scheme = "paired"
+max_coupling_days = 3.0
+
+[interpretation]
+framework = "Notes-aligned, not exact native mean-subduction implementation"
+vertical_exchange = "Same fixed mean horizontal coarse face divergence; provisional net coarse exchange, not native gross exchange"
+subsurface = "Zero subsurface temperature anomaly, not absolute temperature"
+background = "Unchanged Task 2A equal-twelve-month 1979–2025 ERA5 surface proxy, not observed depth-average"

@@ -118,7 +118,7 @@ def install_experiment_routes(app, root, lock=None):
                     {
                         "id": key,
                         "name": entry["name"],
-                        "kind": "paint-drop",
+                        "kind": entry.get("kind", "paint-drop"),
                         "pinned": True,
                         "available": error is None,
                         "error": error,

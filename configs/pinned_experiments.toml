@@ -30,3 +30,9 @@ atlantic_paint = "Atlantic"
 north_pacific_paint = "North Pacific"
 south_atlantic_paint = "South Atlantic"
 southern_indian_paint = "Southern Indian"
+
+[experiments.baseline_sst]
+name = "📌 Baseline SST"
+directory = "runs/pinned_experiments/baseline_sst/display"
+kind = "sst"
+regenerate = "python experiments/run_baseline_sst.py --verify (preserve existing products; --preflight then --run only for a new baseline)"

@@ -78,3 +78,19 @@ test("paint-drop collection keeps ordered regional assets and rejects unsafe or 
   }
   await assert.rejects(()=>load([group,datasets[0]]),/catalogue/);
 });
+
+test("protected baseline uses ordinary diverging SST playback across all 61 real monthly states",async()=>{
+ const e={id:"baseline_sst",name:"📌 Baseline SST",kind:"sst",pinned:true,available:true,manifestUrl:"/api/experiments/baseline_sst/manifest.json",controlUrl:null,coverageUrl:null};
+ const catalogue=await loadCatalogue(async()=>Response.json({experiments:[e],responsePopulation:null}));
+ assert.deepEqual(catalogue.experiments,[e]);
+ const calls=[];
+ const fetcher=async url=>{calls.push(url);return url.endsWith("manifest.json")?Response.json(manifest(61)):new Response(buffer([-.75,1.25,0,0]));};
+ const result=await ExperimentData.load(e,{manifest:{grid:manifest().grid}},fetcher);
+ assert.equal(result.data.manifest.months.length,61);
+ assert.equal(result.data.manifest.months[0],"1979-01");assert.equal(result.data.manifest.months[60],"1984-01");
+ const final=await result.frame(60,"model");assert.equal(final.timestamp,"1984-02-01T00:00:00.000Z");
+ assert.equal(final.colorScale,"diverging");assert.deepEqual(final.values,[-.75,1.25]);
+ assert.deepEqual(result.colourReference.population,[-.75,1.25]);
+ assert(calls.includes("/api/experiments/baseline_sst/frames/0060.bin"));
+ await assert.rejects(()=>result.frame(61,"model"),/out of range/);
+});

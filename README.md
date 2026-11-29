@@ -30,6 +30,15 @@ scientific storage.
 The [history reset report](docs/experiment_reset_and_static_viewer.md)
 documents the retired results, preserved evidence and reproduction prerequisites.
 
+The permanent **📌 Baseline SST** is the [five-year notes-aligned baseline](docs/baseline_sst.md):
+1 February 1979–1 February 1984, 61 states, fixed mean circulation, historical-PC
+atmospheric and Ekman-gradient heating, paired net obduction, original gamma/H
+and kappa=1000, with three-day coupling. Full-precision science and provenance
+live under protected `runs/pinned_experiments/baseline_sst/`, outside clearing and
+retention. It is a fixed-layer anomaly proxy, not exact native mean subduction or
+validated surface SST. Verify with `python experiments/run_baseline_sst.py --verify`.
+The interactive Run button still produces the existing two-year previews.
+
 ## Start locally
 
 Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in

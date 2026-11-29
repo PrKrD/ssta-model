@@ -63,7 +63,9 @@ def test_one_pinned_five_year_registration_per_declared_region():
             Path(__file__).resolve().parents[1] / "configs/pinned_experiments.toml"
         ).read_text()
     )["experiments"]
-    assert list(registry) == [
+    assert [
+        key for key, entry in registry.items() if entry["kind"] == "paint-drop"
+    ] == [
         "atlantic_paint",
         "north_pacific_paint",
         "south_atlantic_paint",
@@ -72,3 +74,14 @@ def test_one_pinned_five_year_registration_per_declared_region():
     entry = registry["atlantic_paint"]
     assert entry["name"] == "📌 Atlantic Paint Drop"
     assert entry["directory"] == "runs/pinned_experiments/atlantic_paint_drop/variable"
+
+
+def test_protected_baseline_registration_uses_ordinary_sst_loader():
+    from pathlib import Path
+
+    from ssta_model.pinned_experiments import pinned_entries
+
+    entry = pinned_entries(Path(__file__).resolve().parents[1])["baseline_sst"]
+    assert entry["name"] == "📌 Baseline SST"
+    assert entry["kind"] == "sst"
+    assert entry["directory"] == "runs/pinned_experiments/baseline_sst/display"

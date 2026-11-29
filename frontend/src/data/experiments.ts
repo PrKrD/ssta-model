@@ -5,7 +5,7 @@ import { validateField, type NumericalField, type GridGeometry } from "./field";
 export interface GeometryReference {manifest:{grid:GridGeometry}}
 
 export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma";
-export interface ExperimentEntry { kind?: "paint-drop"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
+export interface ExperimentEntry { kind?: "paint-drop" | "sst"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
 export interface PaintDropCollection { id: string; name: string; kind: "paint-drop-collection"; pinned: true; datasets: ExperimentEntry[] }
 export interface Catalogue { experiments: (ExperimentEntry | PaintDropCollection)[]; responsePopulation: number[] | null }
 

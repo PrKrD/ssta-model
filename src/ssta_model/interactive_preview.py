@@ -132,16 +132,22 @@ def verify_result(folder, expected=None):
             return False
         for prefix in ["display", "display/control"]:
             manifest = json.loads((folder / prefix / "manifest.json").read_text())
-            expected_months = (
+            expected_months = record.get(
+                "months",
                 np.arange("1979-01", "1981-01", dtype="datetime64[M]")
                 .astype(str)
-                .tolist()
+                .tolist(),
             )
+            dates = np.array(expected_months, dtype="datetime64[M]")
+            if not len(dates) or not np.array_equal(
+                dates, np.arange(dates[0], dates[-1] + 1, dtype="datetime64[M]")
+            ):
+                return False
             n = len(manifest["grid"]["cells"])
             if (
                 manifest["format"] != "sst-comparison-f32-v4"
                 or manifest["months"] != expected_months
-                or len(manifest["frames"]) != 24
+                or len(manifest["frames"]) != len(expected_months)
             ):
                 return False
             for i, frame in enumerate(manifest["frames"]):
@@ -344,7 +350,7 @@ def reusable_control(
     return None
 
 
-def run_preview(root, folder, settings):
+def run_preview(root, folder, settings, *, history=None, scientific_float64=False):
     started = perf_counter()
     root, folder = Path(root), Path(folder)
     settings = parameters(
@@ -358,6 +364,24 @@ def run_preview(root, folder, settings):
         settings.get("obduction_scheme"),
         settings.get("max_coupling_days", 7),
     )
+    months = np.arange("1979-01", "1981-01", dtype="datetime64[M]")
+    if history is not None:
+        months = history["months"]
+        if not np.array_equal(
+            months, np.arange("1979-01", "1984-02", dtype="datetime64[M]")
+        ):
+            raise ValueError(
+                "Baseline requires exactly 61 monthly states, ending February 1, 1984"
+            )
+        settings.update(
+            mode="baseline",
+            name="📌 Baseline SST",
+            end_month=str(months[-1]),
+            history_identity=history["identity"],
+        )
+    state_dtype = "f8" if scientific_float64 else "f4"
+    if scientific_float64:
+        settings["scientific_storage"] = "float64"
     cache, manifest, preparation = prepare_cache(root)
     timings = {"static_cache": preparation}
     variable_folder = None
@@ -431,10 +455,14 @@ def run_preview(root, folder, settings):
         load_setup=0.0, matched_control=0.0, advection_model=0.0, monthly_output=0.0
     )
     (folder / "model").mkdir()
-    months = np.arange("1979-01", "1981-01", dtype="datetime64[M]")
     for hemisphere in ["north", "south"]:
         clock = perf_counter()
         data, geometry, weights[hemisphere] = load_cached(cache, hemisphere)
+        if history is not None:
+            np.testing.assert_array_equal(
+                history[hemisphere + "_pcs"][:24], data["pcs"]
+            )
+            data["pcs"] = history[hemisphere + "_pcs"]
         data_by_hemisphere[hemisphere] = data
         heating = None
         if heating_folder is not None:
@@ -517,12 +545,12 @@ def run_preview(root, folder, settings):
                 applied,
             )
         current = data["initial"].copy()
-        model = [current.astype("f4")]
+        model = [current.astype(state_dtype)]
         records = []
         exchange_maps = []
         clock = perf_counter()
         if grid is None and not settings["obduction"]:
-            model = [a.astype("f4") for a in control]
+            model = [a.astype(state_dtype) for a in control]
             records = control_diagnostics
         else:
             for i, month in enumerate(months[1:], 1):
@@ -577,11 +605,11 @@ def run_preview(root, folder, settings):
                     max_days=settings["max_coupling_days"],
                     paired_exchange=exchange,
                 )
-                model.append(current.astype("f4"))
+                model.append(current.astype(state_dtype))
                 records.append(info)
         timings["advection_model"] += perf_counter() - clock
         states[hemisphere] = np.stack(model)
-        controls[hemisphere] = np.asarray(control, dtype="f4")
+        controls[hemisphere] = np.asarray(control, dtype=state_dtype)
         diagnostics[hemisphere] = {"model": records, "control": control_diagnostics}
         clock = perf_counter()
         output = xr.Dataset(
@@ -652,7 +680,7 @@ def run_preview(root, folder, settings):
                     [np.full_like(data["H"], np.nan)]
                     + [
                         np.einsum("k,kij->ij", pc, heating["coefficient"])
-                        for pc in data["pcs"][1:24]
+                        for pc in data["pcs"][1 : len(months)]
                     ]
                 ),
             )
@@ -736,6 +764,7 @@ def run_preview(root, folder, settings):
         weights,
         settings,
         run_identity,
+        history=history,
     )
     timings["display_export"] = perf_counter() - clock
     files = {
@@ -745,7 +774,14 @@ def run_preview(root, folder, settings):
         if p.is_file()
     }
     (folder / "integrity.json").write_text(
-        json.dumps({"identity": run_identity, "files": files}, indent=2)
+        json.dumps(
+            {
+                "identity": run_identity,
+                "files": files,
+                "months": months.astype(str).tolist(),
+            },
+            indent=2,
+        )
     )
     if not verify_result(folder, run_identity):
         raise RuntimeError("Preview completion checks failed")
@@ -778,14 +814,27 @@ def heating_description(settings):
 
 
 def export_preview(
-    root, folder, cache, states, controls, data, weights, settings, run_identity
+    root,
+    folder,
+    cache,
+    states,
+    controls,
+    data,
+    weights,
+    settings,
+    run_identity,
+    *,
+    history=None,
 ):
     from ssta_model.data.static_viewer import comparison_template
 
-    historical = comparison_template(root)
-    era = np.load(cache / "era5.npy")
+    months = None if history is None else history["months"]
+    historical = comparison_template(root, months=months)
+    era = np.load(cache / "era5.npy") if history is None else history["era5"]
     denominator = np.load(cache / "display_area.npy")
     name = f"0.5° interactive preview · γ={settings['gamma_w_m2_k']:g} W m⁻² K⁻¹ · κ={settings['kappa_m2_s']:g} m²/s · advection {'on' if settings['advection'] else 'off'}"
+    if settings.get("name"):
+        name = settings["name"]
     if settings.get("obduction"):
         name += " · " + (
             "paired net obduction"
@@ -829,7 +878,7 @@ def export_preview(
         destination = folder / prefix
         (destination / "frames").mkdir(parents=True)
         frames = []
-        for i in range(24):
+        for i in range(len(historical["months"])):
             if not all(
                 np.isfinite(fields[h][i][data[h]["active"]]).all() for h in weights
             ):
@@ -884,10 +933,7 @@ def export_preview(
             "configuration_identity": run_identity,
             "depthDescription": historical["depthDescription"]
             + " Unchanged native-H reference display; preview uses volume-consistent coarse H.",
-            **{
-                key: historical[key][:24]
-                for key in ["months", "timestamps", "frameLabels"]
-            },
+            **{key: historical[key] for key in ["months", "timestamps", "frameLabels"]},
         }
         manifest.pop("source_sha256", None)
         if settings.get("obduction") and settings.get("obduction_scheme") == "legacy":

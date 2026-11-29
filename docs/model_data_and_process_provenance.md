@@ -869,3 +869,41 @@ historical SST run, circulation preparation or production physics change is made
 8. **Validation target and time span:** Start with qualified winter SST and fixed-layer-versus-surface uncertainty, then extend a reproducible combined workflow beyond the two-year interactive preview and analyse persistence, variance, regional evolution, autocorrelation and spectra. Year-round ERA5 SST is an exploratory proxy until an observation operator or fixed-layer reference is justified.
 
 **Bottom line:** The project has a defensible, traceable *implemented* statistical–dynamical system, but different pieces of the data chain have different provenance and levels of physical validation. Task 2B now supplies the **first end-to-end, budget-consistent paired combined workflow**, using explicitly provisional closures rather than asserting high SST skill. Its provisionally implemented anomalous Ekman mean-gradient forcing, fixed-layer/SST observation mismatch and possible raw-flux/damping overlap must be specified and tested rather than hidden. A reproducible initial combined run can then serve as the baseline for systematic physical and numerical improvements.
+
+
+## 14. Permanent five-year notes-aligned baseline (Task 3)
+
+The exact tracked [baseline configuration](../configs/baseline_sst.toml) and
+[validated results/methods](baseline_sst.md) define **📌 Baseline SST** separately
+from disposable two-year previews. Atmospheric turbulent and Task 2A anomalous
+Ekman mean-gradient heating are ON and driven by all original historical PCs;
+gamma=16.072239642825945 W/(m² K), fixed bilinear H, kappa=1000 m²/s, horizontal
+advection and paired obduction are ON; circulation variability is **OFF**.
+Only velocity/paired exchange use fixed mean geostrophy+mean Ekman flow; turning
+off PC velocity does not turn off either historical-PC heating source.
+
+There are 61 monthly states: observed January 1979 initialization at 1 February
+1979 plus 60 integrations February 1979–January 1984, ending 1 February 1984.
+The original three-day coupling, CFL≤0.25, MUSCL-MC/SSP-RK2 and backward-Euler
+operators/tolerances are unchanged. The zero subsurface value is an anomaly.
+This is **notes-aligned, not exact native mean subduction**: its exchange is the
+same supported coarse mean face-divergence net closure of §9.3, not a replacement
+of that closure with the independently prepared native field. The annual ERA5
+surface-temperature gradient remains a provisional fixed-layer proxy.
+
+Float64 scientific/control states, 61 float32 viewer frames, exact configurations,
+original input hashes (including external stress fits), software/execution and
+publication identities, monthly individual heat/volume ledgers, retrospective
+comparison fields and compact diagnostics are sealed under
+`runs/pinned_experiments/baseline_sst/`. Existing pins and two-year results remain
+unchanged. The registry, clear namespace and no-overwrite driver protect this
+package; restart never requires integrating it again. New previews retain their
+24-state default, and all current parameter choices remain available independently.
+
+Monthly statistics, four established ocean boxes, raw mean-series autocorrelations
+and descriptive AR(1) persistence, and all-month/winter ERA5 metrics are retained.
+DJF north/JJA south comparisons exclude initialization. Fixed-layer versus
+surface and interval-end versus monthly-mean mismatches, historical in-sample
+fitting, short duration, three-day temporal sensitivity, artificial boundaries
+and incomplete currents remain limitations. Results were not used to tune any
+parameter, and no long historical extension or stochastic forcing was attempted.

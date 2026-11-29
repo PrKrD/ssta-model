@@ -309,13 +309,17 @@ def build_static(root):
     return manifest
 
 
-def comparison_template(root):
+def comparison_template(root, *, months=None):
     """Calendar and fixed display limits for NEW runs, independent of retired cubes."""
     source = json.loads(
         (Path(root) / "frontend/public/data/static/manifest.json").read_text()
     )
     depth = next(f for f in source["fields"] if f["id"] == "depth")
-    months = np.arange("1979-01", "1981-01", dtype="datetime64[M]")
+    months = (
+        np.arange("1979-01", "1981-01", dtype="datetime64[M]")
+        if months is None
+        else np.asarray(months, dtype="datetime64[M]")
+    )
     return dict(
         format="sst-comparison-f32-v4",
         grid=source["grid"],

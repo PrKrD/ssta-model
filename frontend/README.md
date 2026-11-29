@@ -71,7 +71,8 @@ contains field definitions, units, source hashes, evidence, limitations and
 storage accounting. The historical v4 exporter and older analysis code remain
 available for deliberate reproduction, after their documented inputs are restored.
 
-The permanent entries are **📌 Static** (default) and **📌 Paint Drops**.
+The permanent entries are **📌 Static** (default), **📌 Paint Drops** and
+**📌 Baseline SST**.
 Paint Drops has a Dataset selector for Atlantic, North Pacific, South Atlantic
 and Southern Indian; switching regions pauses and resets playback to the initial
 frame. All four retain their original manifests, five-year outputs and fixed
@@ -161,3 +162,14 @@ omitted API flags remain off. Normal midpoint p2–p98 colours and pinned paint-
 0–1 K colours are unchanged. Every request, status, manifest and scientific run
 records the independent settings; an incompatible legacy exchange closure is
 rejected explicitly rather than silently changed.
+
+
+**📌 Baseline SST** is a permanent five-year ordinary SST sequence, alongside
+Static and Paint Drops and ahead of numbered previews. It has 61 states from the
+January 1979 initialization (1 February 1979) through the January 1984 integration
+endpoint (1 February 1984). Its fixed mean circulation excludes PC velocity
+anomalies, while historical PCs still drive turbulent forcing and Ekman heating.
+It uses normal zero-centred midpoint p2–p98 colours, not paint-drop fixed colours.
+The simulation panel continues creating unchanged two-year previews; it does not
+edit the protected baseline. Clear Experiments/retention never include baseline
+files. See [definition, launch and verification](../docs/baseline_sst.md).

@@ -218,7 +218,7 @@ exact invariant separated by the unsupported tropical gap. Existing scientific
 inputs and ordinary preview cache identities remain unchanged.
 
 [pinned_experiments.toml](../configs/pinned_experiments.toml) independently
-registers one hash-verified ignored five-year product under `runs/pinned_experiments/`.
+registers explicit hash-verified ignored five-year products under `runs/pinned_experiments/`.
 The versioned `sst-paint-drop-f32-v2` manifest strictly validates the 262 elapsed-day
 snapshots from 1979-02-01 to 1984-02-01; legacy v1 remains readable. Its
 timeline and fixed colours are independent of unchanged normal v4 monthly validation. The same
@@ -237,7 +237,7 @@ deleted selection to Static. This is deliberate local deletion, not hiding rows.
 Display slots are reconciled under the same API lock into an atomic ignored
 UUID-to-1–5 mapping. Surviving slots persist across restart; completion reuses the
 vacated number, and clearing all eligibles frees slot 1. Scientific state names
-and UUIDs remain intact. The catalogue presents the two pinned entries first.
+and UUIDs remain intact. The viewer presents the permanent collections and baseline before disposable entries.
 The frontend's midpoint-colour adapter reads one saved model frame, independently
 of ERA5 support, and reuses its finite population through playback and reset.
 Signed symmetry and deterministic degenerate fallback are display policies;
@@ -257,3 +257,24 @@ reuse the original kernels for short CFL/native comparisons on common wet-child
 footprints. Their numerical and coarsening errors are not relabelled as physical
 mixing or observational skill. All four registered regions remain outside preview
 retention, clearing and numbering; ordinary midpoint colours are unchanged.
+
+
+## Protected five-year baseline
+
+[baseline_sst.py](../src/ssta_model/baseline_sst.py) is a thin protected workflow
+around the existing coupled preview runner and fixed tracked configuration.
+[data/preview_history.py](../src/ssta_model/data/preview_history.py) reads original
+61-month PC/ERA5 sequences without rebuilding fixed scientific inputs, verifies
+the cached 24-state prefix, and preserves missing comparison support explicitly.
+The runner accepts this explicit history/float64-storage option; ordinary API
+requests remain fixed two-year previews. Calendar exports/result checks derive
+length from the verified period rather than assuming 24 states. Scientific
+float64 storage and float32 v4 display remain separate.
+
+[analysis/baseline_sst.py](../src/ssta_model/analysis/baseline_sst.py) computes compact
+monthly/regional/persistence and retrospective winter/all-month diagnostics; it
+never changes integration parameters. A flat whole-package integrity seal reuses
+the pinned asset protocol. The registry's `sst` kind selects the existing ordinary
+SST/midpoint-colour loader, while paint-drop collections remain separate. The
+baseline folder lies outside UUID clearing and retention. See the
+[configuration and validation](baseline_sst.md).
