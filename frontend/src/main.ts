@@ -9,6 +9,7 @@ import { GridLayer } from "./globe/GridLayer";
 import { GridPicking } from "./globe/GridPicking";
 import { createViewer } from "./globe/Viewer";
 import { LayerControls } from "./ui/LayerControls";
+import { sstInformation } from "./ui/ExperimentInfo";
 import { LayerLegend } from "./ui/LayerLegend";
 import { Tooltip } from "./ui/Tooltip";
 import { DampingControls } from "./ui/DampingControls";
@@ -38,7 +39,7 @@ async function bootstrap(): Promise<() => void> {
     else
         tooltip.hide(); };
     const legend = new LayerLegend(element("legend"));
-    const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(isPaint() ? "sequential" : type, isPaint() ? {lower:0,upper:100} : range); legend.show(field, layer.getColorScale(), isPaint()); refreshTooltip(); });
+    const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(isPaint() ? "sequential" : type, isPaint() ? {lower:0,upper:100} : range); legend.show(experiment instanceof ExperimentData ? { ...field, name: "Model SSTA" } : field, layer.getColorScale(), isPaint()); refreshTooltip(); });
     const picking = new GridPicking(viewer, layer, (cell, x, y) => { hovered = cell ? { cell, x, y } : null; refreshTooltip(); });
     let playback: PlaybackController | undefined, playbackControls: PlaybackControls | undefined;
     const dates = () => experiment!.data.manifest;
@@ -53,18 +54,18 @@ async function bootstrap(): Promise<() => void> {
             layer.setField(field);
             controls.setFixedRange(isPaint());
             controls.setType(field.colorScale, true);
-            element("dataset-name").textContent = field.name;
-            element("description").textContent = field.description;
-            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : isPaint() ? "SYNTHETIC ANOMALY · HORIZONTAL ADVECTION ONLY · FIVE-YEAR SIMULATION" : experiment?.entry.id === "baseline_sst" ? "NOTES-ALIGNED BASELINE · FIXED-LAYER ANOMALY · 0.5°" : "0.5° INTERACTIVE PREVIEW";
+            const summary = experiment instanceof ExperimentData && !isStatic()
+                ? sstInformation(experiment.entry.name, experiment.data.manifest) : null;
+            element("dataset-name").textContent = summary?.title ?? field.name;
+            element("description").hidden = summary !== null;
+            element("description").textContent = summary ? "" : field.description;
+            element("badge").hidden = summary !== null;
+            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : "SYNTHETIC ANOMALY · HORIZONTAL ADVECTION ONLY · FIVE-YEAR SIMULATION";
             document.title = `SSTA Model · ${isStatic() ? "Static" : paintCollection() ? `📌 Paint Drops · ${experiment?.entry.name}` : experiment?.entry.name ?? "Model SSTA"}`;
-            element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : experiment instanceof PaintDropData ? experiment.metadataLabel : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · atmospheric heat ${experiment?.data.manifest.parameters?.atmospheric_forcing === false ? "off" : "on"} · advection ${experiment?.data.manifest.parameters?.advection ? "on" : "off"} · ${experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC Ekman circulation" : "mean circulation"} · obduction ${experiment?.obduction ? experiment?.data.manifest.parameters?.obduction_scheme === "paired" ? "paired net exchange" : "legacy fixed closure" : "off"} · ${experiment?.data.manifest.months[0]}–${experiment?.data.manifest.months[experiment.data.manifest.months.length - 1]} · coupling ≤${experiment?.data.manifest.parameters?.max_coupling_days ?? 7} days`;
-            if (experiment instanceof ExperimentData && !isStatic()) {
-                if (experiment.data.manifest.parameters?.ekman_mean_gradient) {
-                    element("experiment-metadata").textContent += " · anomalous Ekman mean-gradient heating on · provisional ERA5 surface proxy; unsupported source omitted";
-                }
-                const reference = experiment.colourReference;
-                element("experiment-metadata").textContent += ` · colour reference: ${reference.timestamp} (nearest temporal midpoint, p2–p98${reference.fallback ? "; deterministic zero-centred fallback" : ""})`;
-            }
+            element("experiment-metadata").classList.toggle("sst-summary", summary !== null);
+            element("experiment-metadata").textContent = summary?.metadata ?? (isStatic()
+                ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately"
+                : experiment instanceof PaintDropData ? experiment.metadataLabel : "");
             element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().timestamps.length} ${isPaint() ? "snapshots" : "monthly states"} · ${dates().frameLabels[index]}`;
             refreshTooltip();
         }

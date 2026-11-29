@@ -58,3 +58,6 @@ output { float: right; font-variant-numeric: tabular-nums; }
 
 .process-toggle { display: flex; align-items: center; gap: .5rem; }
 .process-toggle input[type="checkbox"] { flex: 0 0 auto; width: auto; margin: 0; }
+
+/* Preserve compact scientific summaries without widening the mobile panel. */
+.sst-summary { white-space: pre-line; overflow-wrap: anywhere; }

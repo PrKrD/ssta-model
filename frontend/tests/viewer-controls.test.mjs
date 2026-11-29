@@ -50,7 +50,7 @@ test("application retains model-only previews, Static datasets and pinned collec
  assert.match(main,/experimentId = "static"/);assert.match(main,/fixed\.frame\(selected\) : experiment!\.frame\(index, "model"\)/);
  assert.match(main,/comparison-control"\)\.hidden = !isStatic\(\) && !paintCollection\(\)/);
  assert.match(main,/playback"\)\.hidden = isStatic\(\)/);assert.match(main,/controls\.setType\(field\.colorScale, true\)/);
- assert.match(main,/paired net exchange/);assert.match(main,/atmospheric heat/);assert.doesNotMatch(main,/InteractiveData|nativeData|runSimulation|0\.25/);
+ assert.match(main,/sstInformation\(experiment.entry.name, experiment.data.manifest\)/);assert.match(main,/element\("description"\)\.hidden = summary !== null/);assert.doesNotMatch(main,/colour reference:|paired net exchange|provisional ERA5 surface proxy/);assert.doesNotMatch(main,/InteractiveData|nativeData|runSimulation|0\.25/);
 });
 
 

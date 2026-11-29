@@ -130,8 +130,8 @@ Model-only previews now load the saved model frame nearest the true elapsed-time
 midpoint (earlier frame wins a tie), excluding nonfinite/missing model values.
 Its population supplies p2–p98 limits for the whole animation; the existing
 diverging scale makes them symmetric around physical zero. Percentile sliders
-use this fixed population; Reset restores p2–p98 from it. The reference timestamp
-appears in visualisation metadata. Degenerate/indistinguishable percentiles
+use this fixed population; Reset restores p2–p98 from it. The reference calculation
+is documented here rather than repeated in the panel. Degenerate/indistinguishable percentiles
 (within 32 machine epsilons times max(1, absolute endpoints)) use display-only
 symmetric brackets of ±max(1 K, absolute finite midpoint extrema), preserving zero
 without changing or filling scientific values. Existing saved results are read
@@ -174,3 +174,9 @@ It uses normal zero-centred midpoint p2–p98 colours, not paint-drop fixed colo
 The simulation panel continues creating unchanged two-year previews; it does not
 edit the protected baseline. Clear Experiments/retention never include baseline
 files. See [definition, launch and verification](../docs/baseline_sst.md).
+
+Baseline SST and ordinary SST information panels show one experiment title, the
+actual first/last state timestamps and resolution, rounded γ/κ with units, and
+five process ON/OFF statuses. Long descriptions, closure details and colour-reference
+methodology remain in manifests, scientific outputs and the documentation rather
+than the panel. Static and Paint Drops retain their field-specific information.
