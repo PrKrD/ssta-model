@@ -32,6 +32,17 @@ def refined_month(
     iterations = 0
     maximum_residual = relative_residual = 0.0
     max_iterations = 0
+    obduction = getattr(diffusion, "additional_rate", None)
+    heat_terms = {
+        name: 0.0
+        for name in [
+            "atmospheric_forcing_J",
+            "air_sea_damping_J",
+            "horizontal_diffusion_J",
+            "obduction_damping_J",
+        ]
+    }
+    obduction_warm = obduction_cold = 0.0
     for k in range(pieces):
 
         def transport(current):
@@ -74,6 +85,31 @@ def refined_month(
         physical_source += delta * float(
             np.sum(area[valid] * (forcing[valid] - gamma * state[valid]) / rho_cp)
         )
+        if obduction is not None:
+            removal = delta * float(np.sum(volume * obduction[valid] * state[valid]))
+            physical_source -= removal
+            heat_terms["atmospheric_forcing_J"] += delta * float(
+                np.sum(area[valid] * forcing[valid])
+            )
+            heat_terms["air_sea_damping_J"] -= delta * float(
+                np.sum(area[valid] * gamma * state[valid])
+            )
+            heat_terms["obduction_damping_J"] -= rho_cp * removal
+            obduction_warm -= (
+                rho_cp
+                * delta
+                * float(np.sum(volume * obduction[valid] * np.maximum(state[valid], 0)))
+            )
+            obduction_cold -= (
+                rho_cp
+                * delta
+                * float(np.sum(volume * obduction[valid] * np.minimum(state[valid], 0)))
+            )
+            g = diffusion.geometry
+            pooled = g.reduce(state, diffusion.native_mass) / g.mass
+            heat_terms["horizontal_diffusion_J"] -= (
+                rho_cp * delta * float(np.sum(g.exchange(pooled)))
+            )
         if not reverse:
             state = transport(state)
     summed = [
@@ -115,6 +151,14 @@ def refined_month(
         content_change_K_m3=change,
         maximum_substep_solver_iterations=max_iterations,
     )
+    if obduction is not None:
+        diagnostics.update(heat_terms)
+        diagnostics["heat_content_change_J"] = rho_cp * change
+        diagnostics["heat_budget_residual_J"] = rho_cp * change - sum(
+            heat_terms.values()
+        )
+        diagnostics["obduction_warm_anomaly_removal_J"] = obduction_warm
+        diagnostics["obduction_cold_anomaly_relaxation_J"] = obduction_cold
     return (
         state,
         {

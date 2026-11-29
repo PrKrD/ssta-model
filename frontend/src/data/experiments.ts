@@ -1,8 +1,8 @@
 import { loadComparison, type ComparisonData, type ComparisonLayer } from "./comparison";
 import { validateField, type NumericalField } from "./field";
 
-export type ExperimentLayer = ComparisonLayer | "response" | "coverage";
-export interface ExperimentEntry { id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null }
+export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma";
+export interface ExperimentEntry { id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
 export interface Catalogue { experiments: ExperimentEntry[]; responsePopulation: number[] | null }
 
 export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Catalogue> {
@@ -16,6 +16,8 @@ export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Cata
 
 export class ExperimentData {
   private coverage: Promise<NumericalField> | undefined;
+  private coefficient: Promise<NumericalField> | undefined;
+  get obduction(): boolean { return this.data.manifest.parameters?.obduction === true; }
   private constructor(readonly entry: ExperimentEntry, readonly data: ComparisonData, readonly control: ComparisonData | null, private controlIndices: number[], private fetcher: typeof fetch) { const plain = fetcher; this.fetcher = (input, init) => plain(input, init); }
 
   static async load(entry: ExperimentEntry, baseline: ComparisonData, fetcher: typeof fetch = fetch): Promise<ExperimentData> {
@@ -34,6 +36,17 @@ export class ExperimentData {
   }
 
   async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
+    if (layer === "obduction_gamma") {
+      if (!this.entry.obductionGammaUrl || !this.obduction) throw new Error("Obduction coefficient unavailable");
+      this.coefficient ??= this.fetcher(this.entry.obductionGammaUrl).then(async r=>{
+        if (!r.ok) throw new Error("Obduction coefficient unavailable");
+        const buffer=await r.arrayBuffer();
+        if (buffer.byteLength!==this.data.manifest.grid.cells.length*4) throw new Error("Coefficient size mismatch");
+        const values=Array.from(new Float32Array(buffer),v=>{if(Number.isFinite(v)&&v<0)throw new Error("Negative obduction damping");return Number.isFinite(v)?v:null;});
+        return validateField({gridId:this.data.manifest.grid.id,name:"Equivalent obduction damping γ_obd — supported overlap only",units:"W m⁻² K⁻¹",colorScale:"sequential",description:"0.5° preview, zero-subsurface-anomaly obduction closure. Unsupported coefficient area is missing, not zero; inspect support coverage for partial tiles. Surface γ is a separate unchanged parameter.",timeLabel:"Static coefficient · not observationally validated",values},this.data.manifest.grid);
+      });
+      return this.coefficient;
+    }
     if (layer === "coverage") {
       if (!this.entry.coverageUrl) throw new Error("Coverage unavailable");
       this.coverage ??= this.fetcher(this.entry.coverageUrl).then(async r => {
@@ -44,14 +57,14 @@ export class ExperimentData {
           if (Number.isFinite(v) && (v<0 || v>1)) throw new Error("Invalid coverage fraction");
           return Number.isFinite(v) ? v : null;
         });
-        return validateField({gridId:this.data.manifest.grid.id, name:"MUSCL core coverage — active-ocean area fraction",units:"fraction",colorScale:"sequential",description:this.entry.id.startsWith("preview_") ? "0.5° preview core, wet-footprint overlap onto the unchanged viewer tiles; unsupported circulation stays unadvected." : "Native 0.25° applied-advection core, aggregated by active ocean area to the unchanged 0.5° display cells. Partial tiles have fractions between zero and one.",timeLabel:"Static advection coverage; no playback",values},this.data.manifest.grid);
+        return validateField({gridId:this.data.manifest.grid.id, name:this.obduction ? "Obduction-supported active-ocean area fraction" : "MUSCL core coverage — active-ocean area fraction",units:"fraction",colorScale:"sequential",description:this.obduction ? "0.5° preview strict complete-child obduction support. Unsupported area keeps forcing, surface damping and diffusion; zero coverage does not mean physically zero obduction." : this.entry.id.startsWith("preview_") ? "0.5° preview core, wet-footprint overlap onto the unchanged viewer tiles; unsupported circulation stays unadvected." : "Native 0.25° applied-advection core, aggregated by active ocean area to the unchanged 0.5° display cells. Partial tiles have fractions between zero and one.",timeLabel:"Static process coverage; no playback",values},this.data.manifest.grid);
       });
       return this.coverage;
     }
     if (layer === "response") {
       if (!this.control) throw new Error("Matched control unavailable");
       const [model,control] = await Promise.all([this.data.frame(index,"model"),this.control.frame(this.controlIndices[index],"model")]);
-      return validateField({...model,name:"Advection response — model minus matched control",description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
+      return validateField({...model,name:`${this.obduction ? "Obduction" : "Advection"} response — model minus matched control`,description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
     }
     const field = await this.data.frame(index,layer);
     return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:this.entry.id.startsWith("preview_") ? field.description : `${this.entry.name}. ${field.description}`};

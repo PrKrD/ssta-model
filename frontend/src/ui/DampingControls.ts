@@ -19,17 +19,20 @@ export class DampingControls {
       </div>
       <div id="preview-parameters" hidden>
         <label class="control">Horizontal diffusivity κ (m²/s) <input id="preview-kappa" aria-label="Horizontal diffusivity" type="number" min="0" max="5000" step="any" value="1000" required></label>
-        <label class="control"><input id="preview-advection" type="checkbox" checked> Horizontal advection</label>
-        <p class="help">0.5° approximate preview · coupling ≤7 days · matched-parameter inflow.</p>
+        <label class="control">Ocean process <select id="preview-process"><option value="advection">Horizontal advection only</option><option value="none">No ocean circulation process</option><option value="obduction">Obduction only</option></select></label>
+        <p id="obduction-explanation" class="help" hidden>Obduction-only assumes incoming subsurface water has zero SST anomaly. Unsupported circulation keeps the original SST physics.</p>
+        <p class="help">0.5° approximate preview · coupling ≤7 days · matched control.</p>
       </div>
       <button type="submit">Run Simulation</button>
       <p role="status" class="help" aria-live="polite">Fixed January 1979–December 1980 experiment.</p>
     </form>`;
     const form=element.querySelector("form")!,slider=element.querySelector<HTMLInputElement>('input[type="range"]')!,number=element.querySelector<HTMLInputElement>('input[type="number"]')!,button=element.querySelector("button")!;
-    const mode=element.querySelector<HTMLSelectElement>("#simulation-mode")!,kappa=element.querySelector<HTMLInputElement>("#preview-kappa")!,advection=element.querySelector<HTMLInputElement>("#preview-advection")!;
+    const mode=element.querySelector<HTMLSelectElement>("#simulation-mode")!,kappa=element.querySelector<HTMLInputElement>("#preview-kappa")!,process=element.querySelector<HTMLSelectElement>("#preview-process")!;
+    const switches=()=>({advection:process.value === "advection",obduction:process.value === "obduction"});
     const statusLine = element.querySelector<HTMLParagraphElement>('p[role="status"]')!;
     const options={signal:this.events.signal};
     kappa.required=false;
+    process.addEventListener("change",()=>{element.querySelector<HTMLElement>("#obduction-explanation")!.hidden=process.value !== "obduction";},options);
     mode.addEventListener("change",()=>{element.querySelector<HTMLElement>("#preview-parameters")!.hidden=mode.value !== "preview";kappa.required=mode.value === "preview";},options);
     slider.addEventListener("input",()=>{number.value=slider.value;},options);
     number.addEventListener("input",()=>{if(Number.isFinite(number.valueAsNumber))slider.value=String(Math.round(number.valueAsNumber));},options);
@@ -38,17 +41,17 @@ export class DampingControls {
       if(button.disabled)return;
       let gamma: number;
       try {gamma=validateGamma(number.valueAsNumber);} catch(error) {statusLine.textContent=String(error);return;}
-      if (mode.value === "preview") {try {validatePreview({gamma_w_m2_k:gamma,kappa_m2_s:kappa.valueAsNumber,advection:advection.checked});} catch(error) {statusLine.textContent=String(error);return;}}
-      button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=advection.disabled=true;
+      if (mode.value === "preview") {try {validatePreview({gamma_w_m2_k:gamma,kappa_m2_s:kappa.valueAsNumber,...switches()});} catch(error) {statusLine.textContent=String(error);return;}}
+      button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=process.disabled=true;
       statusLine.textContent="Starting simulation…";
       this.request=new AbortController();
       const onStatus=(message:string)=>{if(!this.destroyed)statusLine.textContent=message;};
       const request = mode.value === "preview" && preview
-        ? runPreview({gamma_w_m2_k:gamma,kappa_m2_s:kappa.valueAsNumber,advection:advection.checked},preview.baseline,onStatus,this.request.signal).then(async data=>{if(!this.destroyed)await preview.onComplete(data);})
+        ? runPreview({gamma_w_m2_k:gamma,kappa_m2_s:kappa.valueAsNumber,...switches()},preview.baseline,onStatus,this.request.signal).then(async data=>{if(!this.destroyed)await preview.onComplete(data);})
         : runSimulation(gamma,grid,onStatus,this.request.signal).then(async data=>{if(!this.destroyed)await onComplete(data);});
       void request.then(()=>{if(!this.destroyed)statusLine.textContent=`Loaded 24 monthly states · γ = ${gamma} W m⁻² K⁻¹.`;})
         .catch(error=>{if(!this.destroyed)statusLine.textContent=`Unable to run simulation: ${String(error)}`;})
-        .finally(()=>{if(!this.destroyed)button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=advection.disabled=false;});
+        .finally(()=>{if(!this.destroyed)button.disabled=slider.disabled=number.disabled=mode.disabled=kappa.disabled=process.disabled=false;});
     },options);
   }
   destroy(): void {this.destroyed=true;this.events.abort();this.request.abort();}

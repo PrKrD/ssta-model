@@ -7,6 +7,7 @@ import resource
 import shutil
 import subprocess
 import sys
+import tomllib
 from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
@@ -16,6 +17,7 @@ import xarray as xr
 
 from ssta_model.core.advection_acceleration import load_kernel
 from ssta_model.core.preview import advance_month, diffusion_stepper
+from ssta_model.data.obduction import CLOSURE, load_obduction, prepare_obduction
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import cache_identity
 from ssta_model.data.preview_cache import load_cached, prepare_cache
@@ -24,7 +26,7 @@ from ssta_model.interactive_storage import completed_runs
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 
-def parameters(gamma=DEFAULT_GAMMA, kappa=1000.0, advection=True):
+def parameters(gamma=DEFAULT_GAMMA, kappa=1000.0, advection=True, obduction=False):
     gamma = validate_gamma(gamma)
     if (
         type(kappa) not in (int, float)
@@ -34,11 +36,19 @@ def parameters(gamma=DEFAULT_GAMMA, kappa=1000.0, advection=True):
         raise ValueError("Diffusivity must be a finite number from 0 to 5000 m2/s")
     if type(advection) is not bool:
         raise ValueError("Advection must be boolean")
+    if type(obduction) is not bool:
+        raise ValueError("Obduction must be boolean")
+    if advection and obduction:
+        raise ValueError(
+            "Combined advection and obduction is not supported; select one process"
+        )
     return {
         "mode": "preview",
         "gamma_w_m2_k": gamma,
         "kappa_m2_s": float(kappa),
         "advection": advection,
+        "obduction": obduction,
+        "obduction_closure": CLOSURE if obduction else "disabled",
         "resolution_degrees": 0.5,
         "start_month": "1979-01",
         "end_month": "1980-12",
@@ -138,17 +148,119 @@ def execute_preview(root, folder, settings):
         raise RuntimeError("Preview result integrity validation failed")
 
 
+def reusable_control(root, data, settings, static_identity, hemisphere):
+    """Reuse only checked complete controls; old registration requires input proof.
+
+    A fresh February bitwise check guards the unchanged no-ocean solver path.
+    No float32 control state is used to advance the obduction model.
+    """
+    registration = root / "configs/obduction_only.toml"
+    legacy = {}
+    if registration.exists():
+        legacy = tomllib.loads(registration.read_text())["control_reuse"]
+    for _, folder, state in completed_runs(root / "runs/interactive_damping"):
+        if state.get("mode") != "preview":
+            continue
+        summary_path = folder / "summary.json"
+        if not summary_path.exists():
+            continue
+        summary = json.loads(summary_path.read_text())
+        source_static = summary.get("static_identity")
+        if not source_static and folder.name == legacy.get("run_id"):
+            evidence = root / legacy["static_validation"]
+            if evidence.exists():
+                source_static = json.loads(evidence.read_text()).get("static_identity")
+        if source_static != static_identity:
+            continue
+        if not verify_result(folder):
+            continue
+        path = folder / "model" / f"{hemisphere}.nc"
+        if not path.exists():
+            continue
+        with xr.open_dataset(path) as source:
+            p = json.loads(source.attrs["parameters_json"])
+            keys = [
+                "gamma_w_m2_k",
+                "kappa_m2_s",
+                "rho_kg_m3",
+                "cp_j_kg_k",
+                "resolution_degrees",
+                "max_coupling_days",
+                "start_month",
+                "end_month",
+            ]
+            if any(p.get(k) != settings[k] for k in keys):
+                continue
+            if not (
+                np.array_equal(source.H, data["H"], equal_nan=True)
+                and np.array_equal(source.area, data["area"])
+                and np.array_equal(source.active.values == 1, data["active"])
+                and np.array_equal(source.latitude, data["latitude"])
+                and np.array_equal(source.longitude, data["longitude"])
+                and np.array_equal(
+                    source.month.values.astype(str),
+                    np.arange("1979-01", "1981-01", dtype="datetime64[M]").astype(str),
+                )
+            ):
+                continue
+            values = source.control.values.copy()
+        if not np.array_equal(values[0], data["initial"].astype("f4"), equal_nan=True):
+            continue
+        # Rebuild only the first month as a bounded solver-compatibility check.
+        _, geometry, _ = load_cached(
+            root / "runs/interactive_sst_preview/cache" / static_identity, hemisphere
+        )
+        stepper = diffusion_stepper(
+            geometry, data, settings["gamma_w_m2_k"], settings["kappa_m2_s"]
+        )
+        forcing = np.einsum("k,kij->ij", data["pcs"][1], data["beta"])
+        check, _ = advance_month(
+            data,
+            stepper,
+            None,
+            data["initial"],
+            forcing,
+            "1979-02",
+            settings["gamma_w_m2_k"],
+        )
+        if not np.array_equal(check.astype("f4"), values[1], equal_nan=True):
+            continue
+        return (
+            list(values),
+            summary["diagnostics"][hemisphere]["control"],
+            {
+                "run_id": folder.name,
+                "sha256": checksum(path),
+                "static_identity": static_identity,
+                "february_float32_bitwise_match": True,
+                "control_physics": "forcing, air-sea damping and diffusion only",
+            },
+        )
+    return None
+
+
 def run_preview(root, folder, settings):
     started = perf_counter()
     root, folder = Path(root), Path(folder)
     settings = parameters(
-        settings["gamma_w_m2_k"], settings["kappa_m2_s"], settings["advection"]
+        settings["gamma_w_m2_k"],
+        settings["kappa_m2_s"],
+        settings["advection"],
+        settings.get("obduction", False),
     )
     cache, manifest, preparation = prepare_cache(root)
     timings = {"static_cache": preparation}
     kernel = None
     acceleration = {"engine": "numpy"}
-    if shutil.which("cc"):
+    obduction_folder = None
+    if settings["obduction"]:
+        clock = perf_counter()
+        obduction_folder, obduction_manifest = prepare_obduction(
+            root, cache, manifest["identity"]
+        )
+        settings["obduction_identity"] = obduction_manifest["identity"]
+        timings["obduction_preparation"] = perf_counter() - clock
+    if settings["advection"] and shutil.which("cc"):
         kernel, acceleration = load_kernel(root / "runs/advection_kernel_cache")
         acceleration["engine"] = "c"
     # Compile timing is telemetry, not scientific identity.
@@ -181,6 +293,7 @@ def run_preview(root, folder, settings):
     data_by_hemisphere = {}
     weights = {}
     diagnostics = {}
+    control_sources = {}
     timings.update(
         load_setup=0.0, matched_control=0.0, advection_model=0.0, monthly_output=0.0
     )
@@ -206,27 +319,48 @@ def run_preview(root, folder, settings):
         )
         timings["load_setup"] += perf_counter() - clock
         clock = perf_counter()
-        control = [data["initial"].copy()]
-        control_diagnostics = []
-        for i, month in enumerate(months[1:], 1):
-            forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
-            current, info = advance_month(
-                data,
-                stepper,
-                None,
-                control[-1],
-                forcing,
-                month,
-                settings["gamma_w_m2_k"],
-            )
-            control.append(current)
-            control_diagnostics.append(info)
+        reused = (
+            reusable_control(root, data, settings, manifest["identity"], hemisphere)
+            if settings["obduction"]
+            else None
+        )
+        control_sources[hemisphere] = reused[2] if reused else None
+        if reused:
+            control, control_diagnostics, _ = reused
+        else:
+            control = [data["initial"].copy()]
+            control_diagnostics = []
+            for i, month in enumerate(months[1:], 1):
+                forcing = np.einsum("k,kij->ij", data["pcs"][i], data["beta"])
+                current, info = advance_month(
+                    data,
+                    stepper,
+                    None,
+                    control[-1],
+                    forcing,
+                    month,
+                    settings["gamma_w_m2_k"],
+                )
+                control.append(current)
+                control_diagnostics.append(info)
         timings["matched_control"] += perf_counter() - clock
+        if settings["obduction"]:
+            data.update(load_obduction(obduction_folder, hemisphere))
+            applied = np.where(
+                data["obduction_supported"], data["obduction_lambda"], 0.0
+            )
+            stepper = diffusion_stepper(
+                geometry,
+                data,
+                settings["gamma_w_m2_k"],
+                settings["kappa_m2_s"],
+                applied,
+            )
         current = data["initial"].copy()
         model = [current.astype("f4")]
         records = []
         clock = perf_counter()
-        if grid is None:
+        if grid is None and not settings["obduction"]:
             model = [a.astype("f4") for a in control]
             records = control_diagnostics
         else:
@@ -268,6 +402,14 @@ def run_preview(root, folder, settings):
                         "ocean_fraction",
                     ]
                 },
+                **{
+                    k: (
+                        ("latitude", "longitude"),
+                        value.astype("i1") if value.dtype == bool else value,
+                    )
+                    for k, value in data.items()
+                    if k.startswith("obduction_")
+                },
             },
             coords={
                 "time": (months + 1).astype("datetime64[ns]"),
@@ -285,13 +427,31 @@ def run_preview(root, folder, settings):
         output.control.attrs["advection"] = (
             "disabled; same gamma, kappa, initialization and forcing as paired model"
         )
+        output.control.attrs["obduction"] = "disabled"
         output.H.attrs["units"] = "m"
         output.area.attrs["units"] = "m2"
+        if settings["obduction"]:
+            output.obduction_lambda.attrs.update(
+                units="s-1",
+                definition=CLOSURE,
+                missing="unsupported, omitted from solver; not physical zero",
+            )
+            output.obduction_gamma.attrs["units"] = "W m-2 K-1"
+            for key in [
+                "obduction_supported",
+                "obduction_unsupported",
+                "obduction_positive",
+                "obduction_zero",
+                "obduction_support_fraction",
+            ]:
+                output[key].attrs["units"] = "1"
         output.to_netcdf(
             folder / "model" / f"{hemisphere}.nc",
             encoding={k: {"zlib": True, "complevel": 1} for k in output.data_vars},
         )
         timings["monthly_output"] += perf_counter() - clock
+    if settings["obduction"]:
+        timings["obduction_model"] = timings["advection_model"]
     clock = perf_counter()
     export_preview(
         root,
@@ -321,7 +481,10 @@ def run_preview(root, folder, settings):
         "parameters": settings,
         "timings": timings,
         "acceleration": acceleration,
+        "advection_kernel_invoked": settings["advection"],
         "diagnostics": diagnostics,
+        "matched_control_sources": control_sources,
+        "static_identity": manifest["identity"],
         "total_seconds": perf_counter() - started,
         "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "product_bytes": sum(
@@ -341,11 +504,32 @@ def export_preview(
     era = np.load(cache / "era5.npy")
     denominator = np.load(cache / "display_area.npy")
     name = f"0.5° interactive preview · γ={settings['gamma_w_m2_k']:g} W m⁻² K⁻¹ · κ={settings['kappa_m2_s']:g} m²/s · advection {'on' if settings['advection'] else 'off'}"
+    if settings.get("obduction"):
+        name += " · obduction only (zero subsurface anomaly)"
     coverage = sum(weights[h] @ data[h]["core"].ravel().astype(float) for h in weights)
     if not settings["advection"]:
         coverage[:] = 0
     np.divide(coverage, denominator, out=coverage, where=denominator > 0)
     coverage[denominator == 0] = np.nan
+    obduction_coverage = None
+    if settings.get("obduction"):
+        supported_area = sum(
+            weights[h] @ data[h]["obduction_supported"].ravel().astype(float)
+            for h in weights
+        )
+        obduction_coverage = np.full_like(denominator, np.nan)
+        np.divide(
+            supported_area, denominator, out=obduction_coverage, where=denominator > 0
+        )
+        coefficient = sum(
+            weights[h]
+            @ np.where(
+                data[h]["obduction_supported"], data[h]["obduction_gamma"], 0.0
+            ).ravel()
+            for h in weights
+        )
+        gamma_obd = np.full_like(denominator, np.nan)
+        np.divide(coefficient, supported_area, out=gamma_obd, where=supported_area > 0)
     for prefix, fields in [("display", states), ("display/control", controls)]:
         destination = folder / prefix
         (destination / "frames").mkdir(parents=True)
@@ -372,17 +556,34 @@ def export_preview(
             destination / "depth.bin",
         )
         coverage.astype("<f4").tofile(destination / "coverage.bin")
+        if obduction_coverage is not None:
+            obduction_coverage.astype("<f4").tofile(
+                destination / "obduction_coverage.bin"
+            )
+            gamma_obd.astype("<f4").tofile(destination / "obduction_gamma.bin")
         manifest = {
             **historical,
             "frames": frames,
             "name": name + (" · matched control" if prefix.endswith("control") else ""),
             "description": name
-            + ". Preview approximates spatial dynamics; seven-day surface-then-advection coupling, monthly parameter-matched control inflow. Wet-footprint overlap to unchanged viewer geometry.",
+            + (
+                ". Obduction-only assumes incoming subsurface water has zero SST anomaly. Unsupported cells retain forcing, surface damping and diffusion. Seven-day implicit linear exchange; strongest rates are temporally under-resolved and not physically validated. Wet-footprint overlap to unchanged viewer geometry."
+                if settings.get("obduction")
+                else ". Preview approximates spatial dynamics; seven-day surface-then-advection coupling, monthly parameter-matched control inflow. Wet-footprint overlap to unchanged viewer geometry."
+            ),
             "parameters": settings,
+            "obductionDescription": "Obduction-only assumes incoming subsurface water has zero SST anomaly. Missing coefficient support is distinct from zero exchange."
+            if settings.get("obduction")
+            else None,
             "role": "matched_no_advection_control"
             if prefix.endswith("control")
             else "preview_model",
-            "control_parameters": {**settings, "advection": False},
+            "control_parameters": {
+                **settings,
+                "advection": False,
+                "obduction": False,
+                "obduction_closure": "disabled",
+            },
             "configuration_identity": run_identity,
             "depthDescription": historical["depthDescription"]
             + " Unchanged native-H reference display; preview uses volume-consistent coarse H.",
@@ -392,6 +593,15 @@ def export_preview(
             },
         }
         manifest.pop("source_sha256", None)
+        if settings.get("obduction"):
+            finite_gamma = np.sort(gamma_obd[np.isfinite(gamma_obd)])
+            manifest["obductionGammaPopulation"] = sorted(
+                [
+                    *finite_gamma[::64].tolist(),
+                    float(finite_gamma.min()),
+                    float(finite_gamma.max()),
+                ]
+            )
         (destination / "manifest.json").write_text(
             json.dumps(manifest, separators=(",", ":"), allow_nan=False)
         )

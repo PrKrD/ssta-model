@@ -16,6 +16,12 @@ already proxies `/api`. Results automatically load with a matched control,
 The historical baseline remains the initial displayed experiment. First-use
 preparation/compilation can exceed the measured warm-cache response time.
 
+**Ocean process** now selects no circulation, horizontal advection only, or
+[obduction only](../docs/obduction_only_implementation.md). Obduction has a matched
+control response, explicit support coverage and an equivalent damping layer;
+unsupported coefficients stay missing. It assumes zero incoming subsurface
+anomaly. Selecting both processes is not supported by the API.
+
 The primary scientific run is `runs/historical_surface_flux_bilinear_h/`.
 Existing display assets open immediately with:
 

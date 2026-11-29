@@ -13,6 +13,13 @@ directories, with five-completion retention confined to interactive outputs. Sci
 modules never import FastAPI or the adapter. Native damping mode still exposes
 only gamma. The explicitly selected [half-degree preview](interactive_sst_preview.md)
 also exposes kappa and an advection switch, on a fixed two-year/seven-day policy.
+It now offers mutually exclusive control, advection-only and
+[obduction-only](obduction_only_implementation.md) processes. Combined requests
+are rejected. The optional nonnegative s⁻¹ diagonal in `DiffusionStepper` defaults
+to None; research configurations never supply it. `data/obduction.py` caches
+strict-complete-child, volume-weighted exchange separately from base inputs.
+The coupled budget separates atmospheric forcing, surface damping, diffusion and
+implicit obduction, including signed warm/cold contributions.
 `interactive_preview.py` reuses the numerical kernels through array-only
 `core/preview.py`; it runs a parameter-matched no-advection control before
 prescribing monthly interpolated inflow. `data/preview_cache.py` owns validated

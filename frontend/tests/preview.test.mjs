@@ -14,6 +14,9 @@ test("preview validates diffusivity, advection and damping without coercion",()=
   assert.throws(()=>validatePreview({...parameters,advection:1}));
   assert.throws(()=>validatePreview({...parameters,gamma_w_m2_k:41}));
   assert.equal(validatePreview(parameters),parameters);
+  assert.throws(()=>validatePreview({...parameters,obduction:true}));
+  assert.throws(()=>validatePreview({...parameters,advection:false,obduction:"yes"}));
+  assert.equal(validatePreview({...parameters,advection:false,obduction:true}).obduction,true);
 });
 test("completed preview uses selected parameters, 24 months, unchanged geometry and matched control",async()=>{
   let posted;

@@ -8,14 +8,22 @@ from .coupling import refined_month
 from .diffusion import DiffusionStepper
 
 
-def diffusion_stepper(geometry, data, gamma, kappa):
+def diffusion_stepper(geometry, data, gamma, kappa, obduction_rate=None):
     scaled = replace(
         geometry,
         matrix=geometry.matrix * kappa,
         line_matrix=geometry.line_matrix * kappa,
         conductance=geometry.conductance * kappa,
     )
-    return DiffusionStepper(scaled, data["H"], data["area"], 1025, 3990, gamma)
+    return DiffusionStepper(
+        scaled,
+        data["H"],
+        data["area"],
+        1025,
+        3990,
+        gamma,
+        additional_rate=obduction_rate,
+    )
 
 
 class MonthlyInflow:
@@ -43,8 +51,20 @@ class MonthlyInflow:
 
 
 def advance_month(
-    data, stepper, grid, state, forcing, month, gamma, previous=None, following=None
+    data,
+    stepper,
+    grid,
+    state,
+    forcing,
+    month,
+    gamma,
+    previous=None,
+    following=None,
+    *,
+    max_days=7,
 ):
+    if grid is not None and stepper.additional_rate is not None:
+        raise ValueError("Combined horizontal advection and obduction is not supported")
     month = np.datetime64(month, "M")
     start = month.astype("datetime64[s]")
     end = (month + 1).astype("datetime64[s]")
@@ -64,7 +84,7 @@ def advance_month(
         month,
         start,
         end,
-        7,
+        max_days,
         False,
     )
     if not np.isfinite(new[data["active"]]).all():

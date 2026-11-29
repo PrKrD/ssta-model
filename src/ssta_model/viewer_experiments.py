@@ -56,7 +56,12 @@ def install_experiment_routes(app, root):
                     "name": manifest["name"],
                     "manifestUrl": f"{base}/manifest.json",
                     "controlUrl": f"{base}/control/manifest.json",
-                    "coverageUrl": f"{base}/coverage.bin",
+                    "coverageUrl": f"{base}/obduction_coverage.bin"
+                    if manifest.get("parameters", {}).get("obduction")
+                    else f"{base}/coverage.bin",
+                    "obductionGammaUrl": f"{base}/obduction_gamma.bin"
+                    if manifest.get("parameters", {}).get("obduction")
+                    else None,
                 }
             )
         return {

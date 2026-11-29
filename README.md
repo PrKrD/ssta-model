@@ -19,6 +19,10 @@ An explicitly selected [fast 0.5° interactive preview](docs/interactive_sst_pre
 adds gamma, kappa and an advection switch with parameter-matched boundary controls;
 its approximate two-year sequence was available in the browser in 53.72 seconds
 with prepared caches. The native research model and default viewer are retained.
+An independent [obduction-only option](docs/obduction_only_implementation.md)
+adds implicit damping toward a zero-subsurface-anomaly reservoir. The ocean
+process selector keeps control, advection and obduction separate; their
+combination remains unsupported.
 The same API also serves explicitly selected saved MUSCL experiments and matched
 controls; see the [viewer and timestep review](docs/global_advection_visualisation_and_timestep_review.md).
 

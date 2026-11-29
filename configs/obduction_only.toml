@@ -1,0 +1,5 @@
+# Optional verified control registration; absence falls back to a new control.
+# Native physics remains unchanged; preview request parameters define the run.
+[control_reuse]
+run_id = "55fe4fae816a4600b1231ef030bc617a"
+static_validation = "runs/interactive_sst_preview/validation.json"

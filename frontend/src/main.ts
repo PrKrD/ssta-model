@@ -32,10 +32,10 @@ async function bootstrap(): Promise<() => void> {
   let selected: ExperimentLayer | "interactive" = "model";
   const times = () => selected === "interactive" ? interactive!.manifest.timestamps : comparison.manifest.timestamps;
   const labels = () => selected === "interactive" ? interactive!.manifest.frameLabels : comparison.manifest.frameLabels;
-  const isStatic = () => selected === "coverage" || (selected !== "interactive" && selected !== "response" && isDepthLayer(selected));
+  const isStatic = () => selected === "coverage" || selected === "obduction_gamma" || (selected !== "interactive" && selected !== "response" && isDepthLayer(selected));
   const getFrame = (i: number) => selected === "interactive" ? interactive!.frame(i) : experiment ? experiment.frame(i, selected) : comparison.frame(i, selected as ComparisonLayer);
   // Retain the historical SSTA limits so damping runs remain visually comparable.
-  const population = () => selected === "coverage" ? [0,0,1,1] : selected === "response" ? catalogue?.responsePopulation ?? experiment?.data.manifest.responsePopulation ?? [-1,0,1] : historical.population(selected === "interactive" ? "model" : selected);
+  const population = () => selected === "coverage" ? [0,0,1,1] : selected === "obduction_gamma" ? experiment!.data.manifest.obductionGammaPopulation! : selected === "response" ? catalogue?.responsePopulation ?? experiment?.data.manifest.responsePopulation ?? [-1,0,1] : historical.population(selected === "interactive" ? "model" : selected);
   let field = await getFrame(0);
   let index = 0;
   element("description").textContent = field.description;
@@ -62,7 +62,7 @@ async function bootstrap(): Promise<() => void> {
   });
   const status = () => {
     element("status").textContent = isStatic()
-      ? `${selected === "coverage" ? "Coverage" : "H"} is fixed · playback paused · selected month ${comparison.manifest.months[index]} preserved`
+      ? `${selected === "coverage" ? "Coverage" : selected === "obduction_gamma" ? "Obduction coefficient" : "H"} is fixed · playback paused · selected month ${comparison.manifest.months[index]} preserved`
       : `0.5° common-ocean spatial aggregates · ${grid.cells.length} cells · ${times().length} months · fixed colour limits`;
   };
   let generation = 0;
@@ -78,7 +78,7 @@ async function bootstrap(): Promise<() => void> {
       if (changedLayer) layer.setPopulation(population());
       layer.setField(field);
       element("dataset-name").textContent = field.name;
-      element("badge").textContent = experimentId.startsWith("preview_") ? "0.5° INTERACTIVE PREVIEW" : selected === "interactive" ? "INTERACTIVE DAMPING · 0.5°" : experiment ? "GLOBAL ADVECTION EXPERIMENT · 0.5°" : "SST ANOMALY MODEL · 0.5°";
+      element("badge").textContent = experiment?.obduction ? "0.5° OBDUCTION-ONLY PREVIEW" : experimentId.startsWith("preview_") ? "0.5° INTERACTIVE PREVIEW" : selected === "interactive" ? "INTERACTIVE DAMPING · 0.5°" : experiment ? "GLOBAL ADVECTION EXPERIMENT · 0.5°" : "SST ANOMALY MODEL · 0.5°";
       document.title = selected === "interactive" ? "SSTA Model · Interactive damping" : experiment ? `SSTA Model · ${experiment.entry.name}` : "SSTA Model · SST anomalies";
       if (changedLayer) controls.setType(field.colorScale, isStatic() || selected === "response");
       else legend.show(field, layer.getColorScale());
@@ -134,10 +134,14 @@ async function bootstrap(): Promise<() => void> {
   responseOption.value = "response"; responseOption.textContent = "Advection response — model − matched control";
   const coverageOption = document.createElement("option");
   coverageOption.value = "coverage"; coverageOption.textContent = "MUSCL core coverage";
+  const coefficientOption=document.createElement("option");coefficientOption.value="obduction_gamma";coefficientOption.textContent="Equivalent obduction damping γ_obd";
   const updateExperimentOptions = () => {
-    responseOption.remove(); coverageOption.remove();
+    responseOption.remove(); coverageOption.remove();coefficientOption.remove();
+    responseOption.textContent=experiment?.obduction ? "Obduction response — model − matched control" : "Advection response — model − matched control";
+    coverageOption.textContent=experiment?.obduction ? "Obduction-supported area" : "MUSCL core coverage";
     if (experiment?.control) selector.append(responseOption);
     if (experiment?.entry.coverageUrl) selector.append(coverageOption);
+    if (experiment?.entry.obductionGammaUrl) selector.append(coefficientOption);
   };
   const changeExperiment = async () => {
     playback.pause();

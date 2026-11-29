@@ -36,14 +36,18 @@ class RunRequest(BaseModel):
         default=1000.0, strict=True, ge=0, le=5000, allow_inf_nan=False
     )
     advection: bool = Field(default=True, strict=True)
+    obduction: bool = Field(default=False, strict=True)
 
     @model_validator(mode="after")
     def fixed_native(self):
         if self.mode == "damping" and self.model_fields_set & {
             "kappa_m2_s",
             "advection",
+            "obduction",
         }:
             raise ValueError("Select preview mode to adjust diffusivity/advection")
+        if self.advection and self.obduction:
+            raise ValueError("Combined advection and obduction is not supported")
         return self
 
 
@@ -71,7 +75,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
         return JSONResponse(
             status_code=422,
             content={
-                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview mode also accepts kappa_m2_s from 0 to 5000 and boolean advection; native damping mode keeps other settings fixed."
+                "detail": "Damping must be a finite number from 0 to 40 W m-2 K-1. Preview accepts kappa_m2_s from 0 to 5000 and boolean advection/obduction. Combined advection and obduction is not supported: select one or neither. Native damping mode keeps other settings fixed."
             },
         )
 
@@ -119,7 +123,12 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                 preview_execute(
                     root,
                     folder,
-                    parameters(body.gamma_w_m2_k, body.kappa_m2_s, body.advection),
+                    parameters(
+                        body.gamma_w_m2_k,
+                        body.kappa_m2_s,
+                        body.advection,
+                        body.obduction,
+                    ),
                 )
             else:
                 execute(root, folder, body.gamma_w_m2_k)
@@ -174,7 +183,11 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                 "error": None,
                 "mode": body.mode,
                 **(
-                    {"kappa_m2_s": body.kappa_m2_s, "advection": body.advection}
+                    {
+                        "kappa_m2_s": body.kappa_m2_s,
+                        "advection": body.advection,
+                        "obduction": body.obduction,
+                    }
                     if body.mode == "preview"
                     else {}
                 ),
@@ -204,7 +217,7 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
     @app.get("/api/results/{run_id}/{asset:path}")
     async def asset(run_id: str, asset: str):
         if not re.fullmatch(
-            r"(?:control/)?(?:manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin)",
+            r"(?:control/)?(?:manifest\.json|depth\.bin|coverage\.bin|obduction_coverage\.bin|obduction_gamma\.bin|frames/[0-9]{4}\.bin)",
             asset,
         ):
             raise HTTPException(404, "Unknown display asset")

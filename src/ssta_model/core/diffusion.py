@@ -19,6 +19,7 @@ class DiffusionStepper:
         maxiter=500,
         relative_limit=1e-10,
         budget_limit=1e-6,
+        additional_rate=None,
     ):
         if not (
             np.isfinite(rho)
@@ -41,6 +42,19 @@ class DiffusionStepper:
         self.relative_limit = relative_limit
         self.budget_limit = budget_limit
         self.systems = {}
+        self.additional_rate = None
+        if additional_rate is not None:
+            rate = np.array(additional_rate, dtype="f8", copy=True)
+            if rate.shape != geometry.shape or not np.all(
+                np.isfinite(rate.ravel()[geometry.active])
+                & (rate.ravel()[geometry.active] >= 0)
+            ):
+                raise ValueError(
+                    "Additional damping must be finite nonnegative s-1 on active cells"
+                )
+            rate.setflags(write=False)
+            self.additional_rate = rate
+            self.additional_mass_rate = geometry.reduce(rate, self.native_mass)
 
     def step(self, temperature, forcing, dt):
         g = self.geometry
@@ -58,6 +72,8 @@ class DiffusionStepper:
         old = g.reduce(temperature, self.native_mass) / g.mass
         source = g.reduce(forcing, self.native_area) / self.rho_cp
         diagonal = g.mass / dt + g.area * self.gamma / self.rho_cp
+        if self.additional_rate is not None:
+            diagonal = diagonal + self.additional_mass_rate
         if dt not in self.systems:
             scale = diags(1 / g.area)
             matrix = (scale @ (g.matrix + diags(diagonal)) @ scale).tocsr()
@@ -97,6 +113,8 @@ class DiffusionStepper:
             / g.area
             + self.gamma * new
         )
+        if self.additional_rate is not None:
+            residual = residual + self.rho_cp * self.additional_mass_rate * new / g.area
         denominator = np.linalg.norm(self.rho_cp * rhs)
         relative = (
             float(np.linalg.norm(residual) / denominator)

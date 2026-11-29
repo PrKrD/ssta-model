@@ -1,5 +1,10 @@
 # Interactive 0.5° SST preview
 
+This report records the original control/advection milestone. The current preview
+also offers an independent [obduction-only experiment](obduction_only_implementation.md),
+with combined advection/obduction explicitly rejected. The original cases,
+measurements and native research model are retained.
+
 ## Working workflow and measured result
 
 The existing Cesium application can now submit a **0.5° interactive preview**
