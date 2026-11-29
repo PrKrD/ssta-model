@@ -1,0 +1,229 @@
+
+> ssta-model-frontend@0.1.0 test
+> tsc --noEmit && node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: quantiles interpolate ranks, include extrema and handle empty/single populations
+ok 1 - quantiles interpolate ranks, include extrema and handle empty/single populations
+  ---
+  duration_ms: 2.239833
+  ...
+# Subtest: populations exclude missing/nonfinite values, retaining zero and negative values
+ok 2 - populations exclude missing/nonfinite values, retaining zero and negative values
+  ---
+  duration_ms: 2.43225
+  ...
+# Subtest: default ranges are independent; invalid percentile intervals fail
+ok 3 - default ranges are independent; invalid percentile intervals fail
+  ---
+  duration_ms: 0.2895
+  ...
+# Subtest: sequential square-root normalization clips and supports unsigned or signed values
+ok 4 - sequential square-root normalization clips and supports unsigned or signed values
+  ---
+  duration_ms: 0.86375
+  ...
+# Subtest: asymmetric signed data uses symmetric limits and physical zero at the midpoint
+ok 5 - asymmetric signed data uses symmetric limits and physical zero at the midpoint
+  ---
+  duration_ms: 1.056792
+  ...
+# Subtest: one-sign diverging fields use the corresponding side and preserve zero
+ok 6 - one-sign diverging fields use the corresponding side and preserve zero
+  ---
+  duration_ms: 0.598208
+  ...
+# Subtest: constant, zero and nonfinite cases produce finite colors or explicit missing values
+ok 7 - constant, zero and nonfinite cases produce finite colors or explicit missing values
+  ---
+  duration_ms: 5.584458
+  ...
+# Subtest: 574-month comparison loads and validates half-degree geography and calendar association
+ok 8 - 574-month comparison loads and validates half-degree geography and calendar association
+  ---
+  duration_ms: 89.445
+  ...
+# Subtest: switching layers preserves selected month, shares SST limits and keeps missing values
+ok 9 - switching layers preserves selected month, shares SST limits and keeps missing values
+  ---
+  duration_ms: 11.416375
+  ...
+# Subtest: monthly buffers are bounded and malformed binary files fail clearly
+ok 10 - monthly buffers are bounded and malformed binary files fail clearly
+  ---
+  duration_ms: 17.941292
+  ...
+# Subtest: injected fetch is called without a class-instance receiver
+ok 11 - injected fetch is called without a class-instance receiver
+  ---
+  duration_ms: 9.672042
+  ...
+# Subtest: fixed H is sequential, in metres and independent of the selected month
+ok 12 - fixed H is sequential, in metres and independent of the selected month
+  ---
+  duration_ms: 8.378
+  ...
+# Subtest: only the primary model, ERA5, calculated difference and static H are selectable
+ok 13 - only the primary model, ERA5, calculated difference and static H are selectable
+  ---
+  duration_ms: 11.195292
+  ...
+# Subtest: difference subtracts stored floats directly and preserves asymmetric missing operands
+ok 14 - difference subtracts stored floats directly and preserves asymmetric missing operands
+  ---
+  duration_ms: 10.08875
+  ...
+# Subtest: validates and copies geometry, metadata and physical values
+ok 15 - validates and copies geometry, metadata and physical values
+  ---
+  duration_ms: 40.967542
+  ...
+# Subtest: rejects malformed payloads, ambiguous IDs, invalid bounds and mismatched fields
+ok 16 - rejects malformed payloads, ambiguous IDs, invalid bounds and mismatched fields
+  ---
+  duration_ms: 1.70625
+  ...
+# Subtest: nonfinite values become missing, zero stays physical zero; all-missing fields are valid
+ok 17 - nonfinite values become missing, zero stays physical zero; all-missing fields are valid
+  ---
+  duration_ms: 0.683167
+  ...
+# Subtest: new values and optional timestamps can reference the same fixed grid
+ok 18 - new values and optional timestamps can reference the same fixed grid
+  ---
+  duration_ms: 0.279958
+  ...
+# Subtest: obduction response and static coefficient distinguish unsupported from zero
+ok 19 - obduction response and static coefficient distinguish unsupported from zero
+  ---
+  duration_ms: 72.897125
+  ...
+# Subtest: completed experiment retains its actual 24-month timeline and uses matched control values
+ok 20 - completed experiment retains its actual 24-month timeline and uses matched control values
+  ---
+  duration_ms: 17.391167
+  ...
+# Subtest: shifted globe geometry and missing matched control months are rejected
+ok 21 - shifted globe geometry and missing matched control months are rejected
+  ---
+  duration_ms: 4.257208
+  ...
+# Subtest: invalid catalogue and coverage fractions fail visibly
+ok 22 - invalid catalogue and coverage fractions fail visibly
+  ---
+  duration_ms: 3.017792
+  ...
+# Subtest: damping bounds preserve exact default and reject nonfinite or unsupported values
+ok 23 - damping bounds preserve exact default and reject nonfinite or unsupported values
+  ---
+  duration_ms: 2.358084
+  ...
+# Subtest: interactive manifest must match historical geometry, requested damping and 24-month calendar
+ok 24 - interactive manifest must match historical geometry, requested damping and 24-month calendar
+  ---
+  duration_ms: 12.624791
+  ...
+# Subtest: completed API run automatically loads a 24-state sequence on the existing grid
+ok 25 - completed API run automatically loads a 24-state sequence on the existing grid
+  ---
+  duration_ms: 80.295458
+  ...
+# Subtest: failed, busy and mismatched API runs surface errors rather than completed data
+ok 26 - failed, busy and mismatched API runs surface errors rather than completed data
+  ---
+  duration_ms: 12.998125
+  ...
+# Subtest: interactive frame fetches do not bind the class as native fetch's receiver
+ok 27 - interactive frame fetches do not bind the class as native fetch's receiver
+  ---
+  duration_ms: 1.261167
+  ...
+# Subtest: elapsed timing retains fractional progress across irregular browser refreshes
+ok 28 - elapsed timing retains fractional progress across irregular browser refreshes
+  ---
+  duration_ms: 2.1525
+  ...
+# Subtest: play and pause are idempotent and never accumulate animation loops
+ok 29 - play and pause are idempotent and never accumulate animation loops
+  ---
+  duration_ms: 0.291166
+  ...
+# Subtest: playback wraps while manual steps and seeks clamp and pause
+ok 30 - playback wraps while manual steps and seeks clamp and pause
+  ---
+  duration_ms: 1.391416
+  ...
+# Subtest: speed scales elapsed time without changing the frame count or paused index
+ok 31 - speed scales elapsed time without changing the frame count or paused index
+  ---
+  duration_ms: 0.372334
+  ...
+# Subtest: hidden tabs suspend scheduling and resume without catching up
+ok 32 - hidden tabs suspend scheduling and resume without catching up
+  ---
+  duration_ms: 0.215042
+  ...
+# Subtest: long stalls are discarded, not replayed as rapid advancement
+ok 33 - long stalls are discarded, not replayed as rapid advancement
+  ---
+  duration_ms: 0.152542
+  ...
+# Subtest: destroy cancels pending work; invalid counts, speeds and indices are rejected
+ok 34 - destroy cancels pending work; invalid counts, speeds and indices are rejected
+  ---
+  duration_ms: 0.868333
+  ...
+# Subtest: preview validates diffusivity, advection and damping without coercion
+ok 35 - preview validates diffusivity, advection and damping without coercion
+  ---
+  duration_ms: 1.813959
+  ...
+# Subtest: completed preview uses selected parameters, 24 months, unchanged geometry and matched control
+ok 36 - completed preview uses selected parameters, 24 months, unchanged geometry and matched control
+  ---
+  duration_ms: 40.338333
+  ...
+# Subtest: failed and mismatched preview status cannot be loaded
+ok 37 - failed and mismatched preview status cannot be loaded
+  ---
+  duration_ms: 5.341208
+  ...
+# Subtest: sequence validation rejects mismatched dimensions, metadata, grids and timestamps
+ok 38 - sequence validation rejects mismatched dimensions, metadata, grids and timestamps
+  ---
+  duration_ms: 3.902542
+  ...
+# Subtest: validated frames own immutable values; nonfinite values become missing and zero survives
+ok 39 - validated frames own immutable values; nonfinite values become missing and zero survives
+  ---
+  duration_ms: 1.083167
+  ...
+# Subtest: sequence-wide color population excludes missing values and fixes colors across time
+ok 40 - sequence-wide color population excludes missing values and fixes colors across time
+  ---
+  duration_ms: 0.796167
+  ...
+# Subtest: Static loads without any historical/monthly request, preserves zero and missing
+ok 41 - Static loads without any historical/monthly request, preserves zero and missing
+  ---
+  duration_ms: 17.451125
+  ...
+# Subtest: Static boundary validation rejects paths, invalid support, sizes and duplicate fields
+ok 42 - Static boundary validation rejects paths, invalid support, sizes and duplicate fields
+  ---
+  duration_ms: 2.233042
+  ...
+# Subtest: Static is initial mode, hides playback, and retains future playback setup
+ok 43 - Static is initial mode, hides playback, and retains future playback setup
+  ---
+  duration_ms: 13.972792
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1682.519667

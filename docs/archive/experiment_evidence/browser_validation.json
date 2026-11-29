@@ -1,0 +1,21 @@
+{
+  "static": {
+    "initial_experiments": [
+      "Static"
+    ],
+    "fields_checked": 12,
+    "playback_hidden": true,
+    "monthly_or_historical_requests": 0,
+    "picking_missing_coefficient_explained": true,
+    "original_grid_exactly_equal": true
+  },
+  "synthetic_fixture_only": {
+    "api_completion_name": "Preview 002 \u00b7 Control",
+    "monthly_states": 24,
+    "selected_last_month": "1980-12",
+    "playback_restored": true,
+    "return_to_static_hides_playback": true,
+    "temporary_history_removed": true
+  },
+  "real_scientific_smoke": "one February step for each hemisphere and control/advection/obduction; see reset_smoke.json"
+}

@@ -21,6 +21,7 @@ from ssta_model.data.obduction import CLOSURE, load_obduction, prepare_obduction
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import cache_identity
 from ssta_model.data.preview_cache import load_cached, prepare_cache
+from ssta_model.experiment_history import current_history
 from ssta_model.interactive import DEFAULT_GAMMA, validate_gamma
 from ssta_model.interactive_storage import completed_runs
 from ssta_model.physics.masked_advection import MaskedMUSCL
@@ -157,8 +158,10 @@ def reusable_control(root, data, settings, static_identity, hemisphere):
     registration = root / "configs/obduction_only.toml"
     legacy = {}
     if registration.exists():
-        legacy = tomllib.loads(registration.read_text())["control_reuse"]
+        legacy = tomllib.loads(registration.read_text()).get("control_reuse", {})
     for _, folder, state in completed_runs(root / "runs/interactive_damping"):
+        if not current_history(root, state):
+            continue
         if state.get("mode") != "preview":
             continue
         summary_path = folder / "summary.json"
@@ -271,6 +274,8 @@ def run_preview(root, folder, settings):
     }
     run_identity = identity(root, settings, manifest["identity"], stable_engine)
     for _, prior, state in completed_runs(root / "runs/interactive_damping"):
+        if not current_history(root, state):
+            continue
         if (
             prior != folder
             and state.get("mode") == "preview"
@@ -498,9 +503,9 @@ def run_preview(root, folder, settings):
 def export_preview(
     root, folder, cache, states, controls, data, weights, settings, run_identity
 ):
-    historical = json.loads(
-        (root / "frontend/public/data/era5_comparison/manifest.json").read_text()
-    )
+    from ssta_model.data.static_viewer import comparison_template
+
+    historical = comparison_template(root)
     era = np.load(cache / "era5.npy")
     denominator = np.load(cache / "display_area.npy")
     name = f"0.5° interactive preview · γ={settings['gamma_w_m2_k']:g} W m⁻² K⁻¹ · κ={settings['kappa_m2_s']:g} m²/s · advection {'on' if settings['advection'] else 'off'}"
@@ -552,7 +557,7 @@ def export_preview(
             path.write_bytes(binary)
             frames.append({"file": f"frames/{i:04d}.bin", "sha256": checksum(path)})
         shutil.copyfile(
-            root / "frontend/public/data/era5_comparison/depth.bin",
+            root / "frontend/public/data/static/depth.bin",
             destination / "depth.bin",
         )
         coverage.astype("<f4").tofile(destination / "coverage.bin")

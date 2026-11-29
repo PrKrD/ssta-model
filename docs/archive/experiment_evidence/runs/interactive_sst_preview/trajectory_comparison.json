@@ -1,0 +1,1031 @@
+{
+  "north": {
+    "integrated_months": 23,
+    "rms_over_months_K": 0.02343139262667871,
+    "december1980": {
+      "month": "1980-12",
+      "state": {
+        "rmse_K": 0.014577000528211518,
+        "maximum_difference_K": 0.20263169207289472,
+        "mean_K": -0.01155808838639957,
+        "reference_mean_K": -0.00864190468186116,
+        "variance_K2": 0.08869556688482505,
+        "reference_variance_K2": 0.08781066208551325,
+        "correlation": 0.9988568724616635
+      },
+      "response": {
+        "rmse_K": 0.015177289499696413,
+        "maximum_difference_K": 0.2023778263528637,
+        "mean_K": -0.010772384814610944,
+        "reference_mean_K": -0.006568577649292126,
+        "variance_K2": 0.006432762070688476,
+        "reference_variance_K2": 0.007047336237599021,
+        "correlation": 0.9852472861662146
+      }
+    },
+    "records": [
+      {
+        "month": "1979-02",
+        "state": {
+          "rmse_K": 0.03716463577385722,
+          "maximum_difference_K": 0.968178853392601,
+          "mean_K": -0.23984697834452115,
+          "reference_mean_K": -0.23966241617687412,
+          "variance_K2": 0.31669373954509505,
+          "reference_variance_K2": 0.3155026901978678,
+          "correlation": 0.9978170447967762
+        },
+        "response": {
+          "rmse_K": 0.03737483368825883,
+          "maximum_difference_K": 0.9472141318711207,
+          "mean_K": 0.0027436602196560366,
+          "reference_mean_K": 0.0032182345893777588,
+          "variance_K2": 0.02313771250095976,
+          "reference_variance_K2": 0.025394556894691254,
+          "correlation": 0.9722739849496574
+        }
+      },
+      {
+        "month": "1979-03",
+        "state": {
+          "rmse_K": 0.03902594534156079,
+          "maximum_difference_K": 1.0275780409574509,
+          "mean_K": -0.17873354140735478,
+          "reference_mean_K": -0.17841928555224706,
+          "variance_K2": 0.19804649976446645,
+          "reference_variance_K2": 0.19758015018315317,
+          "correlation": 0.996151291132048
+        },
+        "response": {
+          "rmse_K": 0.04139053677585596,
+          "maximum_difference_K": 0.7053109718881224,
+          "mean_K": 0.006372126882060515,
+          "reference_mean_K": 0.007556424823847184,
+          "variance_K2": 0.033643742443899435,
+          "reference_variance_K2": 0.03633170697546461,
+          "correlation": 0.9762580344521848
+        }
+      },
+      {
+        "month": "1979-04",
+        "state": {
+          "rmse_K": 0.03699956822381646,
+          "maximum_difference_K": 1.0032984912395477,
+          "mean_K": -0.1577506882483827,
+          "reference_mean_K": -0.15725341863024844,
+          "variance_K2": 0.16924222635777694,
+          "reference_variance_K2": 0.1685129845452304,
+          "correlation": 0.9959499167481874
+        },
+        "response": {
+          "rmse_K": 0.040010078523156835,
+          "maximum_difference_K": 0.5933775574618015,
+          "mean_K": 0.008973233384116,
+          "reference_mean_K": 0.010631490794186472,
+          "variance_K2": 0.033722616508262256,
+          "reference_variance_K2": 0.036386148124801954,
+          "correlation": 0.9779120254416226
+        }
+      },
+      {
+        "month": "1979-05",
+        "state": {
+          "rmse_K": 0.034128197607847785,
+          "maximum_difference_K": 0.9418068081140518,
+          "mean_K": -0.1274200769638308,
+          "reference_mean_K": -0.1267340644604022,
+          "variance_K2": 0.12612987010362917,
+          "reference_variance_K2": 0.12600874597994488,
+          "correlation": 0.9953825623667673
+        },
+        "response": {
+          "rmse_K": 0.037724002182897884,
+          "maximum_difference_K": 0.5268023334335183,
+          "mean_K": 0.010859596801380725,
+          "reference_mean_K": 0.01299485270403929,
+          "variance_K2": 0.03074103136191663,
+          "reference_variance_K2": 0.03331639170819994,
+          "correlation": 0.9786464068707625
+        }
+      },
+      {
+        "month": "1979-06",
+        "state": {
+          "rmse_K": 0.031102994830741273,
+          "maximum_difference_K": 0.8942096382379532,
+          "mean_K": -0.11626642245774407,
+          "reference_mean_K": -0.11550973805905232,
+          "variance_K2": 0.10647231167130111,
+          "reference_variance_K2": 0.10651846442035014,
+          "correlation": 0.9954607482735208
+        },
+        "response": {
+          "rmse_K": 0.03496440876346308,
+          "maximum_difference_K": 0.46267253858096746,
+          "mean_K": 0.012738929971167406,
+          "reference_mean_K": 0.015146007485504981,
+          "variance_K2": 0.027555223682445146,
+          "reference_variance_K2": 0.030088908276011808,
+          "correlation": 0.9798395883602848
+        }
+      },
+      {
+        "month": "1979-07",
+        "state": {
+          "rmse_K": 0.02825669407136949,
+          "maximum_difference_K": 0.8171401768922806,
+          "mean_K": -0.10310201656310954,
+          "reference_mean_K": -0.10225894616813087,
+          "variance_K2": 0.08096684219502082,
+          "reference_variance_K2": 0.08102195311992735,
+          "correlation": 0.9950754576617968
+        },
+        "response": {
+          "rmse_K": 0.032014224997360195,
+          "maximum_difference_K": 0.3903725440684756,
+          "mean_K": 0.014971587242689098,
+          "reference_mean_K": 0.01766445774639733,
+          "variance_K2": 0.024518367818036325,
+          "reference_variance_K2": 0.026969142235689775,
+          "correlation": 0.9813471873008658
+        }
+      },
+      {
+        "month": "1979-08",
+        "state": {
+          "rmse_K": 0.02575679250648275,
+          "maximum_difference_K": 0.7383447736501694,
+          "mean_K": -0.08854270392714812,
+          "reference_mean_K": -0.08762451478628336,
+          "variance_K2": 0.07443739454464085,
+          "reference_variance_K2": 0.07447305724399805,
+          "correlation": 0.9955505806010343
+        },
+        "response": {
+          "rmse_K": 0.029260693231020922,
+          "maximum_difference_K": 0.331161033210738,
+          "mean_K": 0.01678103502971167,
+          "reference_mean_K": 0.019691433574496573,
+          "variance_K2": 0.021477478065848207,
+          "reference_variance_K2": 0.023707492942365672,
+          "correlation": 0.9824361439406327
+        }
+      },
+      {
+        "month": "1979-09",
+        "state": {
+          "rmse_K": 0.023587345537875722,
+          "maximum_difference_K": 0.6519080549478531,
+          "mean_K": -0.07516148443283695,
+          "reference_mean_K": -0.07412403353514328,
+          "variance_K2": 0.061256973728237685,
+          "reference_variance_K2": 0.06125733604257046,
+          "correlation": 0.9954675777935893
+        },
+        "response": {
+          "rmse_K": 0.026915777957136244,
+          "maximum_difference_K": 0.27510540251460164,
+          "mean_K": 0.017893722198994703,
+          "reference_mean_K": 0.020885207481696304,
+          "variance_K2": 0.018898436699154465,
+          "reference_variance_K2": 0.02085415515500566,
+          "correlation": 0.9831914835615218
+        }
+      },
+      {
+        "month": "1979-10",
+        "state": {
+          "rmse_K": 0.021853785859373743,
+          "maximum_difference_K": 0.5640213936567307,
+          "mean_K": -0.059953432185470806,
+          "reference_mean_K": -0.05880683152682479,
+          "variance_K2": 0.05775402988180023,
+          "reference_variance_K2": 0.05762748018847248,
+          "correlation": 0.9958727864130841
+        },
+        "response": {
+          "rmse_K": 0.02488184195836474,
+          "maximum_difference_K": 0.23822272684216822,
+          "mean_K": 0.018025826435346844,
+          "reference_mean_K": 0.021252199404978404,
+          "variance_K2": 0.017089119169398693,
+          "reference_variance_K2": 0.018864802151741872,
+          "correlation": 0.9842712175931609
+        }
+      },
+      {
+        "month": "1979-11",
+        "state": {
+          "rmse_K": 0.02022743954173087,
+          "maximum_difference_K": 0.5256633162498474,
+          "mean_K": -0.06842196681097983,
+          "reference_mean_K": -0.06708837357614479,
+          "variance_K2": 0.05483882941707485,
+          "reference_variance_K2": 0.05497486544068473,
+          "correlation": 0.9962911102897829
+        },
+        "response": {
+          "rmse_K": 0.023172166664771655,
+          "maximum_difference_K": 0.21853327280414056,
+          "mean_K": 0.01840856677133168,
+          "reference_mean_K": 0.02158868505813158,
+          "variance_K2": 0.015374495968493567,
+          "reference_variance_K2": 0.01702918501021035,
+          "correlation": 0.9850265970017015
+        }
+      },
+      {
+        "month": "1979-12",
+        "state": {
+          "rmse_K": 0.018758138956880745,
+          "maximum_difference_K": 0.4777184948325157,
+          "mean_K": -0.0705567503670301,
+          "reference_mean_K": -0.06919452914578134,
+          "variance_K2": 0.04785878512213263,
+          "reference_variance_K2": 0.0483656055493853,
+          "correlation": 0.9963763631187175
+        },
+        "response": {
+          "rmse_K": 0.021569026448270582,
+          "maximum_difference_K": 0.18622996795904487,
+          "mean_K": 0.019334352683599645,
+          "reference_mean_K": 0.022599366357906506,
+          "variance_K2": 0.013613060197130662,
+          "reference_variance_K2": 0.015138320713035457,
+          "correlation": 0.9855777204701148
+        }
+      },
+      {
+        "month": "1980-01",
+        "state": {
+          "rmse_K": 0.017574498902666838,
+          "maximum_difference_K": 0.4376961439847946,
+          "mean_K": -0.06967475147177568,
+          "reference_mean_K": -0.06828614200598362,
+          "variance_K2": 0.03888532500233685,
+          "reference_variance_K2": 0.039447352692598234,
+          "correlation": 0.9961072903402898
+        },
+        "response": {
+          "rmse_K": 0.02012241672748238,
+          "maximum_difference_K": 0.16794357571247825,
+          "mean_K": 0.01981970524347184,
+          "reference_mean_K": 0.02301039722082447,
+          "variance_K2": 0.011958836325517128,
+          "reference_variance_K2": 0.01332149750633804,
+          "correlation": 0.985818996588369
+        }
+      },
+      {
+        "month": "1980-02",
+        "state": {
+          "rmse_K": 0.01752244185011145,
+          "maximum_difference_K": 0.37619055807590485,
+          "mean_K": -0.05623350519751207,
+          "reference_mean_K": -0.05470345775064482,
+          "variance_K2": 0.05085166160953685,
+          "reference_variance_K2": 0.050892424429280186,
+          "correlation": 0.9970053612552721
+        },
+        "response": {
+          "rmse_K": 0.01936296179006478,
+          "maximum_difference_K": 0.1926649553962313,
+          "mean_K": 0.018039779953515158,
+          "reference_mean_K": 0.02123549594539188,
+          "variance_K2": 0.010900035916456876,
+          "reference_variance_K2": 0.012196609017826349,
+          "correlation": 0.9857637886743114
+        }
+      },
+      {
+        "month": "1980-03",
+        "state": {
+          "rmse_K": 0.017263768824053564,
+          "maximum_difference_K": 0.36230888962745667,
+          "mean_K": -0.0551647052655411,
+          "reference_mean_K": -0.05336859746127472,
+          "variance_K2": 0.04638422250884952,
+          "reference_variance_K2": 0.04634697452306187,
+          "correlation": 0.9968208729240504
+        },
+        "response": {
+          "rmse_K": 0.01905398115043667,
+          "maximum_difference_K": 0.24305438075713565,
+          "mean_K": 0.01458713011807983,
+          "reference_mean_K": 0.017714677596073394,
+          "variance_K2": 0.010043086161994653,
+          "reference_variance_K2": 0.011316104254450902,
+          "correlation": 0.9852117913281706
+        }
+      },
+      {
+        "month": "1980-04",
+        "state": {
+          "rmse_K": 0.01716969211322129,
+          "maximum_difference_K": 0.3192857354879379,
+          "mean_K": -0.06523857847448782,
+          "reference_mean_K": -0.06314847334683275,
+          "variance_K2": 0.0549743836565349,
+          "reference_variance_K2": 0.05499963431312615,
+          "correlation": 0.9973591316503262
+        },
+        "response": {
+          "rmse_K": 0.018476100444207392,
+          "maximum_difference_K": 0.28586485978154996,
+          "mean_K": 0.011130892599742759,
+          "reference_mean_K": 0.014225794067343903,
+          "variance_K2": 0.009290021502877055,
+          "reference_variance_K2": 0.010513434930214897,
+          "correlation": 0.9851276238908128
+        }
+      },
+      {
+        "month": "1980-05",
+        "state": {
+          "rmse_K": 0.01718056663957819,
+          "maximum_difference_K": 0.30762252948998486,
+          "mean_K": -0.06657151718029286,
+          "reference_mean_K": -0.06429863961434953,
+          "variance_K2": 0.06025409027390403,
+          "reference_variance_K2": 0.0602875217950404,
+          "correlation": 0.9975941814265227
+        },
+        "response": {
+          "rmse_K": 0.01824834163970872,
+          "maximum_difference_K": 0.29676998543794464,
+          "mean_K": 0.007463806587146423,
+          "reference_mean_K": 0.010625442628906866,
+          "variance_K2": 0.008946837895275797,
+          "reference_variance_K2": 0.010156806251778883,
+          "correlation": 0.9850697443554282
+        }
+      },
+      {
+        "month": "1980-06",
+        "state": {
+          "rmse_K": 0.016300390360507226,
+          "maximum_difference_K": 0.29212649911642075,
+          "mean_K": -0.06412912425240958,
+          "reference_mean_K": -0.06178417703635601,
+          "variance_K2": 0.04736649449634996,
+          "reference_variance_K2": 0.047698148484068066,
+          "correlation": 0.9972689424274923
+        },
+        "response": {
+          "rmse_K": 0.01767297808059375,
+          "maximum_difference_K": 0.26779028552249845,
+          "mean_K": 0.004853333947517762,
+          "reference_mean_K": 0.008120070160158848,
+          "variance_K2": 0.008663863647824649,
+          "reference_variance_K2": 0.009774389976714756,
+          "correlation": 0.9854282959472782
+        }
+      },
+      {
+        "month": "1980-07",
+        "state": {
+          "rmse_K": 0.015349135286389438,
+          "maximum_difference_K": 0.27489714324474335,
+          "mean_K": -0.052850829760102434,
+          "reference_mean_K": -0.050497027325117384,
+          "variance_K2": 0.03769472369186687,
+          "reference_variance_K2": 0.03798855522630578,
+          "correlation": 0.9969677992960528
+        },
+        "response": {
+          "rmse_K": 0.01684354102502161,
+          "maximum_difference_K": 0.2355103538381247,
+          "mean_K": 0.0032312964705974384,
+          "reference_mean_K": 0.00661475784376304,
+          "variance_K2": 0.008106967736945268,
+          "reference_variance_K2": 0.009098550570487078,
+          "correlation": 0.9858146864332532
+        }
+      },
+      {
+        "month": "1980-08",
+        "state": {
+          "rmse_K": 0.014451038716110608,
+          "maximum_difference_K": 0.25935913622379303,
+          "mean_K": -0.04781397344932636,
+          "reference_mean_K": -0.04544613041942283,
+          "variance_K2": 0.027335698450288323,
+          "reference_variance_K2": 0.027484013456627245,
+          "correlation": 0.9962964792705503
+        },
+        "response": {
+          "rmse_K": 0.015938592016303203,
+          "maximum_difference_K": 0.22021298452436955,
+          "mean_K": 0.0015264578401782093,
+          "reference_mean_K": 0.005008570868749113,
+          "variance_K2": 0.007250369239547155,
+          "reference_variance_K2": 0.008126803386526736,
+          "correlation": 0.9858706176582228
+        }
+      },
+      {
+        "month": "1980-09",
+        "state": {
+          "rmse_K": 0.013441873580843264,
+          "maximum_difference_K": 0.23677349835634232,
+          "mean_K": -0.034147272267256334,
+          "reference_mean_K": -0.03174328704837681,
+          "variance_K2": 0.01774469358475138,
+          "reference_variance_K2": 0.017820275548869776,
+          "correlation": 0.9950843508815366
+        },
+        "response": {
+          "rmse_K": 0.015061703746214548,
+          "maximum_difference_K": 0.2029420630712319,
+          "mean_K": -0.00033616029629730034,
+          "reference_mean_K": 0.003356122682275293,
+          "variance_K2": 0.00619933235488072,
+          "reference_variance_K2": 0.006978463356559249,
+          "correlation": 0.9855436981030288
+        }
+      },
+      {
+        "month": "1980-10",
+        "state": {
+          "rmse_K": 0.013186727571075533,
+          "maximum_difference_K": 0.21910302340984344,
+          "mean_K": -0.03792216270840224,
+          "reference_mean_K": -0.03529481696971604,
+          "variance_K2": 0.03163871455666629,
+          "reference_variance_K2": 0.031491019999507715,
+          "correlation": 0.9973575919916629
+        },
+        "response": {
+          "rmse_K": 0.014437273078320611,
+          "maximum_difference_K": 0.20120282114710722,
+          "mean_K": -0.0025752051077336346,
+          "reference_mean_K": 0.0012048381697881208,
+          "variance_K2": 0.005554317576357262,
+          "reference_variance_K2": 0.00623137420306328,
+          "correlation": 0.9851539080116808
+        }
+      },
+      {
+        "month": "1980-11",
+        "state": {
+          "rmse_K": 0.013580835799020823,
+          "maximum_difference_K": 0.21275451181400118,
+          "mean_K": -0.03493770930842004,
+          "reference_mean_K": -0.0321304223595649,
+          "variance_K2": 0.046046513262610306,
+          "reference_variance_K2": 0.04570102393191815,
+          "correlation": 0.9980826844047291
+        },
+        "response": {
+          "rmse_K": 0.01455570934198451,
+          "maximum_difference_K": 0.21252811976960317,
+          "mean_K": -0.005861478949419807,
+          "reference_mean_K": -0.0018375331395444538,
+          "variance_K2": 0.00564444285620341,
+          "reference_variance_K2": 0.006260072108297422,
+          "correlation": 0.9848806598218065
+        }
+      },
+      {
+        "month": "1980-12",
+        "state": {
+          "rmse_K": 0.014577000528211518,
+          "maximum_difference_K": 0.20263169207289472,
+          "mean_K": -0.01155808838639957,
+          "reference_mean_K": -0.00864190468186116,
+          "variance_K2": 0.08869556688482505,
+          "reference_variance_K2": 0.08781066208551325,
+          "correlation": 0.9988568724616635
+        },
+        "response": {
+          "rmse_K": 0.015177289499696413,
+          "maximum_difference_K": 0.2023778263528637,
+          "mean_K": -0.010772384814610944,
+          "reference_mean_K": -0.006568577649292126,
+          "variance_K2": 0.006432762070688476,
+          "reference_variance_K2": 0.007047336237599021,
+          "correlation": 0.9852472861662146
+        }
+      }
+    ],
+    "active_area_m2": 88678728808929.72,
+    "display_overlap_area_m2": 87994291412184.73,
+    "volume_m3": 9075765509977040.0
+  },
+  "south": {
+    "integrated_months": 23,
+    "rms_over_months_K": 0.018642976018820548,
+    "december1980": {
+      "month": "1980-12",
+      "state": {
+        "rmse_K": 0.015040670592720892,
+        "maximum_difference_K": 0.40206658374248194,
+        "mean_K": 0.04506872869029542,
+        "reference_mean_K": 0.04424336916871041,
+        "variance_K2": 0.024140292054574398,
+        "reference_variance_K2": 0.023599291856677168,
+        "correlation": 0.9953395203138006
+      },
+      "response": {
+        "rmse_K": 0.015409104014257926,
+        "maximum_difference_K": 0.4020418809820305,
+        "mean_K": -0.009325883349307451,
+        "reference_mean_K": -0.010383336989686055,
+        "variance_K2": 0.01430252325556547,
+        "reference_variance_K2": 0.015295477946272083,
+        "correlation": 0.9925743135402779
+      }
+    },
+    "records": [
+      {
+        "month": "1979-02",
+        "state": {
+          "rmse_K": 0.02303150672518966,
+          "maximum_difference_K": 0.9450093620798035,
+          "mean_K": -0.0057395436023041126,
+          "reference_mean_K": -0.006315572491219138,
+          "variance_K2": 0.22429207032789558,
+          "reference_variance_K2": 0.22471470110752645,
+          "correlation": 0.9988197954775472
+        },
+        "response": {
+          "rmse_K": 0.019612788068941286,
+          "maximum_difference_K": 0.9334185687631738,
+          "mean_K": 8.34532275504269e-05,
+          "reference_mean_K": -0.00029494785069304383,
+          "variance_K2": 0.031505822715441764,
+          "reference_variance_K2": 0.03306373479441284,
+          "correlation": 0.9943343631683427
+        }
+      },
+      {
+        "month": "1979-03",
+        "state": {
+          "rmse_K": 0.022239375177389366,
+          "maximum_difference_K": 0.5633631959141134,
+          "mean_K": -0.0024036855785841606,
+          "reference_mean_K": -0.003392596277142829,
+          "variance_K2": 0.16684062169385988,
+          "reference_variance_K2": 0.16669319717471223,
+          "correlation": 0.9985201522977541
+        },
+        "response": {
+          "rmse_K": 0.020277468544724734,
+          "maximum_difference_K": 0.5584425140529243,
+          "mean_K": 0.0006540268384080386,
+          "reference_mean_K": -0.00021869235911041918,
+          "variance_K2": 0.03665038614077154,
+          "reference_variance_K2": 0.03796623522529538,
+          "correlation": 0.9946543696585719
+        }
+      },
+      {
+        "month": "1979-04",
+        "state": {
+          "rmse_K": 0.02160520525095505,
+          "maximum_difference_K": 0.35031611995637035,
+          "mean_K": 0.013963240111421223,
+          "reference_mean_K": 0.012672323709865109,
+          "variance_K2": 0.15522440212809585,
+          "reference_variance_K2": 0.15453096069331582,
+          "correlation": 0.9985009349866758
+        },
+        "response": {
+          "rmse_K": 0.020064489194842654,
+          "maximum_difference_K": 0.3498068991079547,
+          "mean_K": 0.001227662469485246,
+          "reference_mean_K": 0.00011123112450585543,
+          "variance_K2": 0.039624051153615905,
+          "reference_variance_K2": 0.041032313644283835,
+          "correlation": 0.9951758111794002
+        }
+      },
+      {
+        "month": "1979-05",
+        "state": {
+          "rmse_K": 0.021291865477737093,
+          "maximum_difference_K": 0.36259929315164496,
+          "mean_K": 0.02164543449263786,
+          "reference_mean_K": 0.02008023039418403,
+          "variance_K2": 0.12554120877309005,
+          "reference_variance_K2": 0.1245964809371564,
+          "correlation": 0.9982045374990901
+        },
+        "response": {
+          "rmse_K": 0.020143315329101515,
+          "maximum_difference_K": 0.3620798480220171,
+          "mean_K": 0.0019660055442808147,
+          "reference_mean_K": 0.00048477749698600783,
+          "variance_K2": 0.040608743206008796,
+          "reference_variance_K2": 0.04208127789407656,
+          "correlation": 0.9952774394527351
+        }
+      },
+      {
+        "month": "1979-06",
+        "state": {
+          "rmse_K": 0.02107227484988765,
+          "maximum_difference_K": 0.35193237097129537,
+          "mean_K": 0.018887616181517332,
+          "reference_mean_K": 0.017283499931917953,
+          "variance_K2": 0.10812987794075961,
+          "reference_variance_K2": 0.10698714722926296,
+          "correlation": 0.9979618601596443
+        },
+        "response": {
+          "rmse_K": 0.020282021727242274,
+          "maximum_difference_K": 0.351393218895473,
+          "mean_K": 0.0021837763531985573,
+          "reference_mean_K": 0.000535352230008692,
+          "variance_K2": 0.04103918117358751,
+          "reference_variance_K2": 0.042494001309608315,
+          "correlation": 0.9952589669733486
+        }
+      },
+      {
+        "month": "1979-07",
+        "state": {
+          "rmse_K": 0.021087504514509837,
+          "maximum_difference_K": 0.32797939215167743,
+          "mean_K": 0.025993405190487616,
+          "reference_mean_K": 0.024380528691671458,
+          "variance_K2": 0.10883258336953273,
+          "reference_variance_K2": 0.10728779408537147,
+          "correlation": 0.9979799609685436
+        },
+        "response": {
+          "rmse_K": 0.020547428684901014,
+          "maximum_difference_K": 0.3275453304385698,
+          "mean_K": 0.002116554643610425,
+          "reference_mean_K": 0.0005181631013064145,
+          "variance_K2": 0.04183758071857044,
+          "reference_variance_K2": 0.04327775123402195,
+          "correlation": 0.9952121968991309
+        }
+      },
+      {
+        "month": "1979-08",
+        "state": {
+          "rmse_K": 0.020866345817313336,
+          "maximum_difference_K": 0.31060281260911593,
+          "mean_K": 0.03201012191832525,
+          "reference_mean_K": 0.030296595571975803,
+          "variance_K2": 0.08951733447838042,
+          "reference_variance_K2": 0.08796904479777581,
+          "correlation": 0.9976013309539362
+        },
+        "response": {
+          "rmse_K": 0.02081986927798934,
+          "maximum_difference_K": 0.31025565713570297,
+          "mean_K": 0.0024309406722635915,
+          "reference_mean_K": 0.0006894746386526469,
+          "variance_K2": 0.04217939770283642,
+          "reference_variance_K2": 0.04359741141990541,
+          "correlation": 0.9951179138367364
+        }
+      },
+      {
+        "month": "1979-09",
+        "state": {
+          "rmse_K": 0.0202869664878271,
+          "maximum_difference_K": 0.3042430520351202,
+          "mean_K": 0.027309978460038124,
+          "reference_mean_K": 0.02550306278503129,
+          "variance_K2": 0.07711560941807262,
+          "reference_variance_K2": 0.07570087654316934,
+          "correlation": 0.9973709344044684
+        },
+        "response": {
+          "rmse_K": 0.020483226964241874,
+          "maximum_difference_K": 0.30385982219326557,
+          "mean_K": 0.0026122248817550043,
+          "reference_mean_K": 0.0006942880683564424,
+          "variance_K2": 0.04122814338525115,
+          "reference_variance_K2": 0.042620544595254946,
+          "correlation": 0.9951772903767243
+        }
+      },
+      {
+        "month": "1979-10",
+        "state": {
+          "rmse_K": 0.019621858392295136,
+          "maximum_difference_K": 0.29218587612361985,
+          "mean_K": 0.024412307621399985,
+          "reference_mean_K": 0.02258333422185224,
+          "variance_K2": 0.06418987886369701,
+          "reference_variance_K2": 0.0628707000291079,
+          "correlation": 0.9970498785005595
+        },
+        "response": {
+          "rmse_K": 0.019916144873180733,
+          "maximum_difference_K": 0.2918391935562898,
+          "mean_K": 0.0026228630636064574,
+          "reference_mean_K": 0.0006191239302653442,
+          "variance_K2": 0.039297581551577025,
+          "reference_variance_K2": 0.04064502704498982,
+          "correlation": 0.9952298837461876
+        }
+      },
+      {
+        "month": "1979-11",
+        "state": {
+          "rmse_K": 0.018951712365811273,
+          "maximum_difference_K": 0.2926232686291207,
+          "mean_K": 0.02452042241381061,
+          "reference_mean_K": 0.022677213520267407,
+          "variance_K2": 0.06390517454773723,
+          "reference_variance_K2": 0.06232327144062431,
+          "correlation": 0.9972598529419665
+        },
+        "response": {
+          "rmse_K": 0.01928659621363124,
+          "maximum_difference_K": 0.29219882015617055,
+          "mean_K": 0.0022708030543049937,
+          "reference_mean_K": 0.00026689844790982913,
+          "variance_K2": 0.03700579913983491,
+          "reference_variance_K2": 0.03825238639197764,
+          "correlation": 0.9952472786400256
+        }
+      },
+      {
+        "month": "1979-12",
+        "state": {
+          "rmse_K": 0.018605266308035686,
+          "maximum_difference_K": 0.2766137885629719,
+          "mean_K": 0.03017893687951026,
+          "reference_mean_K": 0.02833238256958665,
+          "variance_K2": 0.07543419223853981,
+          "reference_variance_K2": 0.07350814477867604,
+          "correlation": 0.997782229419602
+        },
+        "response": {
+          "rmse_K": 0.01890724777110106,
+          "maximum_difference_K": 0.276228924236392,
+          "mean_K": 0.0014977094844305153,
+          "reference_mean_K": -0.0004796882455086711,
+          "variance_K2": 0.03529942764975899,
+          "reference_variance_K2": 0.036413344329857204,
+          "correlation": 0.9951896469557786
+        }
+      },
+      {
+        "month": "1980-01",
+        "state": {
+          "rmse_K": 0.01828774891101199,
+          "maximum_difference_K": 0.2897816877654015,
+          "mean_K": 0.0336871835521259,
+          "reference_mean_K": 0.031853297659299395,
+          "variance_K2": 0.05957665849670847,
+          "reference_variance_K2": 0.05781808657811994,
+          "correlation": 0.9972916855641415
+        },
+        "response": {
+          "rmse_K": 0.018716891995912206,
+          "maximum_difference_K": 0.2887020429517001,
+          "mean_K": 0.0008033984512983509,
+          "reference_mean_K": -0.001216362677504416,
+          "variance_K2": 0.033702344954037636,
+          "reference_variance_K2": 0.034718383743374256,
+          "correlation": 0.9950492267670369
+        }
+      },
+      {
+        "month": "1980-02",
+        "state": {
+          "rmse_K": 0.017767254695325543,
+          "maximum_difference_K": 0.28765056343829115,
+          "mean_K": 0.032333625944926045,
+          "reference_mean_K": 0.030555851158665624,
+          "variance_K2": 0.050212969027118984,
+          "reference_variance_K2": 0.048597561043174,
+          "correlation": 0.9969704725873852
+        },
+        "response": {
+          "rmse_K": 0.018235218686189183,
+          "maximum_difference_K": 0.28662415963029847,
+          "mean_K": 0.00022207917707244506,
+          "reference_mean_K": -0.0018082639493049422,
+          "variance_K2": 0.03139006150979629,
+          "reference_variance_K2": 0.0323390105719903,
+          "correlation": 0.9949572301401424
+        }
+      },
+      {
+        "month": "1980-03",
+        "state": {
+          "rmse_K": 0.017438677900481266,
+          "maximum_difference_K": 0.2972339823718217,
+          "mean_K": 0.04300307171440496,
+          "reference_mean_K": 0.041192205362831885,
+          "variance_K2": 0.05493526880416423,
+          "reference_variance_K2": 0.05317775056141585,
+          "correlation": 0.9973492573799936
+        },
+        "response": {
+          "rmse_K": 0.017757683096183276,
+          "maximum_difference_K": 0.2959601112588482,
+          "mean_K": -0.000489053967357016,
+          "reference_mean_K": -0.0024552904384746925,
+          "variance_K2": 0.029717185040392637,
+          "reference_variance_K2": 0.030648198063557196,
+          "correlation": 0.9949586089393017
+        }
+      },
+      {
+        "month": "1980-04",
+        "state": {
+          "rmse_K": 0.0170139371862907,
+          "maximum_difference_K": 0.2923907852720839,
+          "mean_K": 0.0418651436740492,
+          "reference_mean_K": 0.0400727570586798,
+          "variance_K2": 0.03868571640754688,
+          "reference_variance_K2": 0.03740053241351683,
+          "correlation": 0.9963798215251602
+        },
+        "response": {
+          "rmse_K": 0.017375738814294737,
+          "maximum_difference_K": 0.2911848269209632,
+          "mean_K": -0.0010604641688157846,
+          "reference_mean_K": -0.003154817679419521,
+          "variance_K2": 0.027919286746061013,
+          "reference_variance_K2": 0.028842861308489932,
+          "correlation": 0.9948900074920053
+        }
+      },
+      {
+        "month": "1980-05",
+        "state": {
+          "rmse_K": 0.016718632061922093,
+          "maximum_difference_K": 0.26060163675061915,
+          "mean_K": 0.04005176548729682,
+          "reference_mean_K": 0.03840564286186429,
+          "variance_K2": 0.04192131553152696,
+          "reference_variance_K2": 0.04095552952568959,
+          "correlation": 0.9967277485097001
+        },
+        "response": {
+          "rmse_K": 0.016961861551006915,
+          "maximum_difference_K": 0.2595718694488884,
+          "mean_K": -0.0019455691008085849,
+          "reference_mean_K": -0.0038746853882401437,
+          "variance_K2": 0.025773445099058327,
+          "reference_variance_K2": 0.026713061206082474,
+          "correlation": 0.9947488178215017
+        }
+      },
+      {
+        "month": "1980-06",
+        "state": {
+          "rmse_K": 0.01623602173070523,
+          "maximum_difference_K": 0.23838881151835178,
+          "mean_K": 0.04060222570025922,
+          "reference_mean_K": 0.03910994354920934,
+          "variance_K2": 0.04109008051863525,
+          "reference_variance_K2": 0.040040261563090825,
+          "correlation": 0.9968617135722986
+        },
+        "response": {
+          "rmse_K": 0.01640281963550088,
+          "maximum_difference_K": 0.2382306392381104,
+          "mean_K": -0.0025122206386571544,
+          "reference_mean_K": -0.004323740125962161,
+          "variance_K2": 0.023707223234522158,
+          "reference_variance_K2": 0.024643432916461008,
+          "correlation": 0.9946897452915805
+        }
+      },
+      {
+        "month": "1980-07",
+        "state": {
+          "rmse_K": 0.01612513841657579,
+          "maximum_difference_K": 0.2448064370171973,
+          "mean_K": 0.05527521249429025,
+          "reference_mean_K": 0.05384432967338924,
+          "variance_K2": 0.036866429761999206,
+          "reference_variance_K2": 0.036125374868609,
+          "correlation": 0.9965170902270366
+        },
+        "response": {
+          "rmse_K": 0.016242995164871016,
+          "maximum_difference_K": 0.2445757212439304,
+          "mean_K": -0.0034313978603149153,
+          "reference_mean_K": -0.0051401397814373915,
+          "variance_K2": 0.021557009538256577,
+          "reference_variance_K2": 0.02247240813133993,
+          "correlation": 0.994288987007909
+        }
+      },
+      {
+        "month": "1980-08",
+        "state": {
+          "rmse_K": 0.015808047368474982,
+          "maximum_difference_K": 0.2947578133974642,
+          "mean_K": 0.055138264178847304,
+          "reference_mean_K": 0.053790205043030254,
+          "variance_K2": 0.032792996285447545,
+          "reference_variance_K2": 0.03225216291788958,
+          "correlation": 0.9962205160271106
+        },
+        "response": {
+          "rmse_K": 0.016024472712637593,
+          "maximum_difference_K": 0.29454113397813764,
+          "mean_K": -0.004575531281986551,
+          "reference_mean_K": -0.006202611309129857,
+          "variance_K2": 0.019671756138741805,
+          "reference_variance_K2": 0.020566549658022258,
+          "correlation": 0.9939299985131796
+        }
+      },
+      {
+        "month": "1980-09",
+        "state": {
+          "rmse_K": 0.01542461389500605,
+          "maximum_difference_K": 0.31806474592782213,
+          "mean_K": 0.055284862421761866,
+          "reference_mean_K": 0.0540257389773331,
+          "variance_K2": 0.0325632094998782,
+          "reference_variance_K2": 0.03183571507231959,
+          "correlation": 0.9963937460378296
+        },
+        "response": {
+          "rmse_K": 0.015620312451275462,
+          "maximum_difference_K": 0.3179493395643411,
+          "mean_K": -0.0057078694886029905,
+          "reference_mean_K": -0.007242344954275551,
+          "variance_K2": 0.018401912209201426,
+          "reference_variance_K2": 0.019295448291827638,
+          "correlation": 0.9938692446192178
+        }
+      },
+      {
+        "month": "1980-10",
+        "state": {
+          "rmse_K": 0.015308948005810976,
+          "maximum_difference_K": 0.35061225166559923,
+          "mean_K": 0.0438364875998176,
+          "reference_mean_K": 0.04271910764756127,
+          "variance_K2": 0.024592234852160264,
+          "reference_variance_K2": 0.02422021817684657,
+          "correlation": 0.9952531700624293
+        },
+        "response": {
+          "rmse_K": 0.015627036145250402,
+          "maximum_difference_K": 0.3503713536012196,
+          "mean_K": -0.006775106345207118,
+          "reference_mean_K": -0.008203632753130198,
+          "variance_K2": 0.017053626122978727,
+          "reference_variance_K2": 0.01797560352442075,
+          "correlation": 0.9934309757131707
+        }
+      },
+      {
+        "month": "1980-11",
+        "state": {
+          "rmse_K": 0.015081645056805969,
+          "maximum_difference_K": 0.37504639893173486,
+          "mean_K": 0.04628042831110728,
+          "reference_mean_K": 0.04532522503072326,
+          "variance_K2": 0.023606689510907906,
+          "reference_variance_K2": 0.023229917461186873,
+          "correlation": 0.9951953090644681
+        },
+        "response": {
+          "rmse_K": 0.015354530429296059,
+          "maximum_difference_K": 0.374952608273327,
+          "mean_K": -0.00789974201923679,
+          "reference_mean_K": -0.009175129262812214,
+          "variance_K2": 0.015581324155020863,
+          "reference_variance_K2": 0.01653751210349422,
+          "correlation": 0.9931505507165985
+        }
+      },
+      {
+        "month": "1980-12",
+        "state": {
+          "rmse_K": 0.015040670592720892,
+          "maximum_difference_K": 0.40206658374248194,
+          "mean_K": 0.04506872869029542,
+          "reference_mean_K": 0.04424336916871041,
+          "variance_K2": 0.024140292054574398,
+          "reference_variance_K2": 0.023599291856677168,
+          "correlation": 0.9953395203138006
+        },
+        "response": {
+          "rmse_K": 0.015409104014257926,
+          "maximum_difference_K": 0.4020418809820305,
+          "mean_K": -0.009325883349307451,
+          "reference_mean_K": -0.010383336989686055,
+          "variance_K2": 0.01430252325556547,
+          "reference_variance_K2": 0.015295477946272083,
+          "correlation": 0.9925743135402779
+        }
+      }
+    ],
+    "active_area_m2": 139528335904947.61,
+    "display_overlap_area_m2": 138996148871851.33,
+    "volume_m3": 1.9762373293034932e+16
+  },
+  "interpretation": "Trajectory comparison includes spatial resolution, stricter preview core and different control-conditioned inflow. Same gamma/kappa, forcing, fixed H source, initialization month and seven-day coupling; not an isolated spatial error estimate.",
+  "run_bytes": 111802761,
+  "cache_bytes": 65433459
+}

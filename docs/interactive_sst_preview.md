@@ -1,5 +1,11 @@
 # Interactive 0.5° SST preview
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 This report records the original control/advection milestone. The current preview
 also offers an independent [obduction-only experiment](obduction_only_implementation.md),
 with combined advection/obduction explicitly rejected. The original cases,
@@ -155,7 +161,7 @@ control, and applied coverage is zero. No second model integration is needed.
 
 ## Static and result caching
 
-The ignored static cache under [interactive_sst_preview/](../runs/interactive_sst_preview/)
+The ignored static cache under [interactive_sst_preview/](archive/experiment_evidence/runs/interactive_sst_preview)
 contains coordinates, masks/fractions, volume-consistent H, wet area, regression
 maps, PCs, initialization, supported transports, unit-κ diffusion connectivity,
 display overlap matrices and matching ERA5 display states. Static preparation
@@ -360,7 +366,7 @@ uses saved native references and the optional local C compiler available here.
 
 Generated validation, actual-input parameter checks, full-trajectory comparison,
 browser timing/screenshots, cache-hit record and test logs are under
-[interactive_sst_preview/](../runs/interactive_sst_preview/). The tracked
+[interactive_sst_preview/](archive/experiment_evidence/runs/interactive_sst_preview). The tracked
 [validation driver](../src/ssta_model/analysis/preview_validation.py) and tests
 cover parameter validation/sensitivity, scientific operator reuse, area/heat
 consistency, spherical overlap, cyclic seams, missing support, month endpoints,

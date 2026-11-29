@@ -1,0 +1,70 @@
+{
+  "results": [
+    {
+      "width": 731,
+      "height": 507,
+      "dpr": 2,
+      "sidebar": {
+        "left": 20,
+        "top": 20,
+        "right": 340,
+        "bottom": 457,
+        "width": 320,
+        "height": 437
+      },
+      "globe": {
+        "left": 340,
+        "top": 0,
+        "right": 731,
+        "bottom": 507,
+        "width": 391,
+        "height": 507
+      },
+      "canvas": {
+        "left": 340,
+        "top": 0,
+        "right": 731,
+        "bottom": 507,
+        "width": 391,
+        "height": 507
+      },
+      "mode": "grid",
+      "windowWidth": 731,
+      "zoom": 1,
+      "file": "extra-731x507-dpr-2.png"
+    },
+    {
+      "width": 1440,
+      "height": 390,
+      "dpr": 1,
+      "sidebar": {
+        "left": 20,
+        "top": 20,
+        "right": 340,
+        "bottom": 340,
+        "width": 320,
+        "height": 320
+      },
+      "globe": {
+        "left": 340,
+        "top": 0,
+        "right": 1440,
+        "bottom": 390,
+        "width": 1100,
+        "height": 390
+      },
+      "canvas": {
+        "left": 340,
+        "top": 0,
+        "right": 1440,
+        "bottom": 390,
+        "width": 1100,
+        "height": 390
+      },
+      "mode": "grid",
+      "windowWidth": 1440,
+      "zoom": 1,
+      "file": "extra-1440x390-dpr-1.png"
+    }
+  ]
+}

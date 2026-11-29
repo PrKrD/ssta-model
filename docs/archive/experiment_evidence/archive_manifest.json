@@ -1,0 +1,3662 @@
+[
+  {
+    "path": "runs/advection_MC_benchmarks/synthetic.json",
+    "bytes": 13181,
+    "archive": "docs/archive/experiment_evidence/runs/advection_MC_benchmarks/synthetic.json",
+    "sha256": "54ada86682175c3b78a17f5a28fe9191ae4c580fc1a4374d05a48263fe22d681"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/A0.json",
+    "bytes": 10883,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/A0.json",
+    "sha256": "9aa17c01e1d8bc7a93fdbe3a2138ebf30a30f9e9d946d771fc174029d9a1c5e2"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/A0_weekly_split.json",
+    "bytes": 10900,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/A0_weekly_split.json",
+    "sha256": "871436fc10fbaa37c8e9d7c299329fea8d12cde02950b423b9a85ca4f6fa3ff6"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/A1.json",
+    "bytes": 12741,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/A1.json",
+    "sha256": "68af39761063c79f5fddd344fcc765445b84389e9e8205794d0b8e55642ba105"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/A_refined_time.json",
+    "bytes": 12867,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/A_refined_time.json",
+    "sha256": "0591dba42ed9ba83b70b8f473feae213ae68d81e4909a922c3051463359dfdd2"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/B1.json",
+    "bytes": 13130,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/B1.json",
+    "sha256": "28eb2f26512d9e36c853b4fecb79d2bbf69a95cc8a21f262f4e51f6c269d21a9"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/B2.json",
+    "bytes": 12941,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/B2.json",
+    "sha256": "12878834f69a53b529147fc55c4468d16ebe27b245d1a7f9bae865e5d4382d87"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/B_halfday.json",
+    "bytes": 12938,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/B_halfday.json",
+    "sha256": "e1ef7bf64df06f21eae62ea0227282ace96e2ea17924f43279751209971a8119"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/C1.json",
+    "bytes": 12764,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/C1.json",
+    "sha256": "e45e355b7f19934f561c725a68d1389ab0e633192bb829495b03403e2fef7484"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/C_held_boundary.json",
+    "bytes": 12822,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/C_held_boundary.json",
+    "sha256": "ef9e6611f16bf7202a130defd9de756ccb1520cf55d78ff8e51f1d87c87c5cc4"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/C_refined_advection.json",
+    "bytes": 12872,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/C_refined_advection.json",
+    "sha256": "a8882e34cd2009ab19c5350b6935bd41f9951b516248ad3d12bf3643bcccbe6f"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/C_reverse.json",
+    "bytes": 12811,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/C_reverse.json",
+    "sha256": "81ce3969c2d84fbd58ce3d3a6f0080cb3e9a4c760593cf30b16ceb6be4f9a46b"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/C_weekly_split.json",
+    "bytes": 12899,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/C_weekly_split.json",
+    "sha256": "646f32d3216d632e73ebb1c0ae0fe29c2048358fb7e0dce333358bfc11269144"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/comparison.json",
+    "bytes": 346059,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/comparison.json",
+    "sha256": "71669943a4449007f398c318e242818a95e7e5037802673ea7045085f8bf9ad2"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/completion.json",
+    "bytes": 628,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/completion.json",
+    "sha256": "e878103f394ad3d86f24662fb6d7985fbfd94cccac81fd04160e1c4437a2c9cd"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/convergence_runtime.png",
+    "bytes": 93594,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/convergence_runtime.png",
+    "sha256": "07dc32006fe36fdcf5c344bd63b657e4b3940cd6daa1d14144d3d29946449ff9"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/A0.json",
+    "bytes": 10882,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/A0.json",
+    "sha256": "fe8e5fb1dd810ac7494dcc2d0a98e56feda37f219e13a2888e5d9b9708fe7a0c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/A0_weekly_split.json",
+    "bytes": 10901,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/A0_weekly_split.json",
+    "sha256": "c09a34773af898e82d069c1456206e4ee5cc7ad6b0a56d26f6b5fae88424c9b0"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/A1.json",
+    "bytes": 12740,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/A1.json",
+    "sha256": "80b607274f1117ad24637d98c0dd83054221160f4438492fb15c9d1214351174"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/A_refined_time.json",
+    "bytes": 12865,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/A_refined_time.json",
+    "sha256": "1de54c64adc52e3366539b311aaee871a06ce7b5800617adf763187217ca1300"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/B1.json",
+    "bytes": 13130,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/B1.json",
+    "sha256": "fc47497b93066e9e79c7c0d35d23d664b7841c0af4dd874e06d5cc526588d73f"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/B2.json",
+    "bytes": 12941,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/B2.json",
+    "sha256": "fe025b9b638e2e948fb946753679b37d1c88fcb75f8a22cff34172a5539e050b"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/B_halfday.json",
+    "bytes": 12939,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/B_halfday.json",
+    "sha256": "f05a275e7e463c9ed35088176e6c757bc1dff623fc1a27560e20073c226b936d"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/C1.json",
+    "bytes": 12764,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/C1.json",
+    "sha256": "7d166943e98027ec31dacee23464af79b538da965bdfe0befdcaede96676314f"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/C_held_boundary.json",
+    "bytes": 12821,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/C_held_boundary.json",
+    "sha256": "28882ac8e7fec1aa0f8485dbb540bc7fbda3a6f62aeb479c9643a62eacd3309d"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/C_refined_advection.json",
+    "bytes": 12872,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/C_refined_advection.json",
+    "sha256": "b7c7ddba8fb183de4cf6de0f0c941d4c859920ff9b09aae6a6bb4a72a478cfd2"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/C_reverse.json",
+    "bytes": 12811,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/C_reverse.json",
+    "sha256": "64c1a24525389b2e67a45dc68c4a7fef8a6dea2249488318024d90a2fb62f8f0"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/C_weekly_split.json",
+    "bytes": 12900,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/C_weekly_split.json",
+    "sha256": "aa351d3f3df487fa5bb0f9454435d13649438958b97f1343f12721930b2bbfdb"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/comparison.json",
+    "bytes": 457040,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/comparison.json",
+    "sha256": "ce05d288abcae5609f70c51b642dd2d18d551952edd5b170e79a2af6d279b200"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/completion.json",
+    "bytes": 628,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/completion.json",
+    "sha256": "e878103f394ad3d86f24662fb6d7985fbfd94cccac81fd04160e1c4437a2c9cd"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/convergence_runtime.png",
+    "bytes": 94489,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/convergence_runtime.png",
+    "sha256": "59876586b38bb8b96c490d7733db4b4b161c60cb46d747872884dacfc430cf40"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/metadata.json",
+    "bytes": 6219,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/metadata.json",
+    "sha256": "3f899572b82c1eb5361e4a61c91c219836421d0eda9ef98e7aed75bf404f9bec"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/pytest.log",
+    "bytes": 681,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/pytest.log",
+    "sha256": "b60e111621f3fb73fde888b4481c1a08b4ef6c32530ac4e8762e971c510af4bd"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/real_geometry_constant_checks.json",
+    "bytes": 1979,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/real_geometry_constant_checks.json",
+    "sha256": "f1d95732373ff1c003669cf0bb2322ecd6a7bc8f6c90989a4dcdb0c9691d05fb"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/regional_SST.png",
+    "bytes": 171912,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/regional_SST.png",
+    "sha256": "9d9f8153c4003513780995915da5983c5e5b694e511d974c4f882a06a5194460"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/scheme_differences.png",
+    "bytes": 183197,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/scheme_differences.png",
+    "sha256": "38206cb180c227721a17e8e5ac12d86c87893206b0aa23cd119a8576cf2c97df"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/skill_variance_boundaries.png",
+    "bytes": 241431,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/skill_variance_boundaries.png",
+    "sha256": "debaee1eaf3e66acde3072a3a0290b771764af9487f66026005db6f157004731"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/synthetic.json",
+    "bytes": 13176,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic.json",
+    "sha256": "fcbfb268e751d28000cd11b4417cc74bc575acc626ed9a975c1f48ac6d3f9612"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final/synthetic_translation.png",
+    "bytes": 128945,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png",
+    "sha256": "c5a2c7b9eb56a2449ed7e5936f6a2683fb3901df51a3c244ec2bc2a8d150586c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/final_execution.log",
+    "bytes": 381,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final_execution.log",
+    "sha256": "4a8e35e2cac08cbabef5ba91e139106fab1304204a1710346b6c40d70390b84a"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/metadata.json",
+    "bytes": 6219,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/metadata.json",
+    "sha256": "90bd76ec2f0ce4bc3c7d1f6a0e31426b3338089940c4c250eab7d7e0a4a2e26a"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/pytest.log",
+    "bytes": 933,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/pytest.log",
+    "sha256": "cf0788688b5ed760f465568aa4120e553f44d419596fcc2fe6439746bcaf0d80"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/real_geometry_constant_checks.json",
+    "bytes": 1979,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/real_geometry_constant_checks.json",
+    "sha256": "f1d95732373ff1c003669cf0bb2322ecd6a7bc8f6c90989a4dcdb0c9691d05fb"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/regional_SST.png",
+    "bytes": 171912,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/regional_SST.png",
+    "sha256": "9d9f8153c4003513780995915da5983c5e5b694e511d974c4f882a06a5194460"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/scheme_differences.png",
+    "bytes": 183197,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/scheme_differences.png",
+    "sha256": "38206cb180c227721a17e8e5ac12d86c87893206b0aa23cd119a8576cf2c97df"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/skill_variance_boundaries.png",
+    "bytes": 239728,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/skill_variance_boundaries.png",
+    "sha256": "a1aa9825339387db2e67a164ffed1293e1bb74a88ac46ed6bb0c2932d7b27853"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/synthetic.json",
+    "bytes": 13182,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/synthetic.json",
+    "sha256": "771c06aa8ae98da732234af7abbbd0b3659a0bce4af1e208729ac300487b6887"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/synthetic_translation.png",
+    "bytes": 128945,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png",
+    "sha256": "c5a2c7b9eb56a2449ed7e5936f6a2683fb3901df51a3c244ec2bc2a8d150586c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/A0.json",
+    "bytes": 10883,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/A0.json",
+    "sha256": "286395722a2e8aeffcdf33a704040aeb7b2329b0e8e85fb7f343438bcd453fd7"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/A0_weekly_split.json",
+    "bytes": 10901,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/A0_weekly_split.json",
+    "sha256": "1c0f73fc9de3cdd9dd48fcd0dcc8535245f0b4ff94ed8a37bf745f53342ebf6d"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/A1.json",
+    "bytes": 12740,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/A1.json",
+    "sha256": "f3e2f3d1101847abc022a33586fbe338f954bd987b60a9b0765efa10abb798a6"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/A_refined_time.json",
+    "bytes": 12865,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/A_refined_time.json",
+    "sha256": "bcbfac71c402f64c02fc6abc5e4669d755a0730d5250ba3ae2739521384f100c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/B1.json",
+    "bytes": 13129,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/B1.json",
+    "sha256": "716e637f2e8e45cfd6173ff7289150cb81e9c585107876418aaf2ac0348d2be6"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/B2.json",
+    "bytes": 12941,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/B2.json",
+    "sha256": "512d29da9a6300c4fb477b07dc2f36b5f4052c535cd7248b50cb86ad1f517f09"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/B_halfday.json",
+    "bytes": 12938,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/B_halfday.json",
+    "sha256": "67d3e655b113809aa263b4a47292af4728876af4a671b43327bb759292bea719"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/C1.json",
+    "bytes": 12763,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/C1.json",
+    "sha256": "06c6474ca1199b4af9c113ece74a22b7984798048f5ecf8dfb56038c9afde38c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/C_held_boundary.json",
+    "bytes": 12820,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/C_held_boundary.json",
+    "sha256": "93f7276fd5db800d57476811347f03b96f5b590150d4e07dd7b5edbef626d6e4"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/C_refined_advection.json",
+    "bytes": 12871,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/C_refined_advection.json",
+    "sha256": "8cfef721542211b8e11b0239ca38525517baba6c479a0ad6b6d43b337ff743b8"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/C_reverse.json",
+    "bytes": 12811,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/C_reverse.json",
+    "sha256": "2d723de6e52978d7fa0bf6f90c382462465350fe48d71a759c5b3a802eb85819"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/C_weekly_split.json",
+    "bytes": 12900,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/C_weekly_split.json",
+    "sha256": "63789207271db40c0603f9d1596ac08e6bb1798f6a9308a3ac44ffba56d6243d"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/comparison.json",
+    "bytes": 457036,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/comparison.json",
+    "sha256": "6c518067156f5af06416419825afc2e51b5a5e7f7a647718bdd08f9e882a7923"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/completion.json",
+    "bytes": 628,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/completion.json",
+    "sha256": "e878103f394ad3d86f24662fb6d7985fbfd94cccac81fd04160e1c4437a2c9cd"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/convergence_runtime.png",
+    "bytes": 94266,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/convergence_runtime.png",
+    "sha256": "4d03aa102bfd3665b5e1bfbda8fc46c178ce0a18554790936659a8bc4a8e2293"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/metadata.json",
+    "bytes": 6219,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/metadata.json",
+    "sha256": "05d8f3c7134efc07fa89d09bea4f3f54bf20095a42c43fc2487acbcfdf1b3f7f"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/pytest.log",
+    "bytes": 682,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/pytest.log",
+    "sha256": "0afded7a1642762edb7d74e1a54b119ee1fb92d74ba43a4eae3f74fa03328d0b"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/real_geometry_constant_checks.json",
+    "bytes": 1979,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/real_geometry_constant_checks.json",
+    "sha256": "f1d95732373ff1c003669cf0bb2322ecd6a7bc8f6c90989a4dcdb0c9691d05fb"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/regional_SST.png",
+    "bytes": 174624,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/regional_SST.png",
+    "sha256": "f02770cc0b8a7ab64ef71a1b96582efdfb0cf5d482b7c6d480cd19a71cae156c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/scheme_differences.png",
+    "bytes": 182457,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/scheme_differences.png",
+    "sha256": "18b771ef2b4c1fe71b6060f8325f11edd15c190d3d81edc125e284bc5c044b17"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/skill_variance_boundaries.png",
+    "bytes": 260535,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/skill_variance_boundaries.png",
+    "sha256": "d52e7e6b71855b950d8f98833a0e44624ae518981219ad4938f5479f105586fc"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/synthetic.json",
+    "bytes": 13180,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/synthetic.json",
+    "sha256": "9beb1de8aee4c409406897aac32af7394b1a5d7f103cd0e60f2c9460d8c825d9"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/synthetic_translation.png",
+    "bytes": 128945,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png",
+    "sha256": "c5a2c7b9eb56a2449ed7e5936f6a2683fb3901df51a3c244ec2bc2a8d150586c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated/validation.json",
+    "bytes": 501,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/validation.json",
+    "sha256": "0d77f05c5c47387aaf22dd227356387366a88aac4ebd3e7e6d6487363e805ff0"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated_execution.log",
+    "bytes": 381,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final_execution.log",
+    "sha256": "4a8e35e2cac08cbabef5ba91e139106fab1304204a1710346b6c40d70390b84a"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated_pytest.log",
+    "bytes": 682,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/validated/pytest.log",
+    "sha256": "0afded7a1642762edb7d74e1a54b119ee1fb92d74ba43a4eae3f74fa03328d0b"
+  },
+  {
+    "path": "runs/advection_scheme_comparison/validated_ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/A0.json",
+    "bytes": 10649,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/A0.json",
+    "sha256": "fea87317a4cbddaaa46c1e46adc9f9f306ce801c971ffd6e66fd9abbe2afc331"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/A0_weekly_split.json",
+    "bytes": 10668,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/A0_weekly_split.json",
+    "sha256": "2eb44745f9c39ded0d516a110af833d0800c64dd40507b49f13199d07dcee89d"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/A1.json",
+    "bytes": 12509,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/A1.json",
+    "sha256": "91a9225870a2c4e6547e7b8269b2e063dbcd26ff66564bf2916a7b08bd5544b0"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/B1.json",
+    "bytes": 12526,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/B1.json",
+    "sha256": "3c1f40320748ab9a2fb9b6540539f01789be55bd48cd4f7a5bffe1f72cb9f3a3"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/B2.json",
+    "bytes": 12617,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/B2.json",
+    "sha256": "4604cefa92edde7e5ddc860154dd73552fca905c38da723dedecd4fdb36c8dec"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/C1.json",
+    "bytes": 12569,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/C1.json",
+    "sha256": "c4b38efcf06a747e32bcf353273f5b239ff2fc9e3382e386b6a0c730462b3326"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/C_held_boundary.json",
+    "bytes": 12591,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/C_held_boundary.json",
+    "sha256": "fbee8b4a17a7112983b28d96ae771a6ba7016b93865477d8a05b6a4a9c8d2ebb"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/C_refined_advection.json",
+    "bytes": 12648,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/C_refined_advection.json",
+    "sha256": "727847563c47b7c4ce284873a12c653e12ff1a8a2afd008416a8628a047f4384"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/C_reverse.json",
+    "bytes": 12559,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/C_reverse.json",
+    "sha256": "ae05410b3363eeaa2cb3470dc47ced4ad23c54c016104464500ca9ea767a1f77"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/C_weekly_split.json",
+    "bytes": 12663,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/C_weekly_split.json",
+    "sha256": "8fad82963a336e01bd060f576faf2c6c488648a910269a3f84111739df80210c"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/comparison.json",
+    "bytes": 284920,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/comparison.json",
+    "sha256": "a649c86fc2b573f2669e9157eb28e1700ec0ff9ae8f30a99f2ec0ff390b4c742"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/completion.json",
+    "bytes": 589,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/completion.json",
+    "sha256": "dc82c09d6ad25d1824c05afa31df7cc2c68fa534f628eced080610275781a2b4"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/metadata.json",
+    "bytes": 4991,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/metadata.json",
+    "sha256": "f90f4b0655183a471db4e809ea3f34561eee81cdf5a0456aac662c8e17b5dc55"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/regional_SST.png",
+    "bytes": 171770,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/regional_SST.png",
+    "sha256": "f25d0c789c4d5b1efc5163d2961e965e7d424d68b3a890a4c273c00c5051f669"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/scheme_differences.png",
+    "bytes": 182739,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/scheme_differences.png",
+    "sha256": "752a160472ad7638bc9cfdd448624ab655dfd69009af10b1fadc4caaf47f1c25"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/skill_variance_boundaries.png",
+    "bytes": 238341,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/skill_variance_boundaries.png",
+    "sha256": "c19df840206bec0c61c3930d5af80451af368302aadbed8fda81d4fe495582a9"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/synthetic.json",
+    "bytes": 12924,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/synthetic.json",
+    "sha256": "074debe2e768d530692bd6297ef9081b79b37bb91430978d3f5ca3082a01dbdf"
+  },
+  {
+    "path": "runs/advection_scheme_comparison_development/synthetic_translation.png",
+    "bytes": 130805,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison_development/synthetic_translation.png",
+    "sha256": "902d9c1a558738113293a2f710544602b34473e431f0fc45ce5a97c5becc6b1d"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/README.md",
+    "bytes": 1047,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/README.md",
+    "sha256": "621148e785cb8882a1e1f1e3b1a2a8a1e50efa4c4ca98d3ef72189e31289fb48"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/h_rebuild_reproducibility/diagnostics/report.md",
+    "bytes": 5248,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/h_rebuild_reproducibility/diagnostics/report.md",
+    "sha256": "8e8587487ce7f7834a71656b42294878a5f2ddd82fa5ef99b6af7710a6fd3d23"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/h_rebuild_reproducibility/diagnostics/summary.json",
+    "bytes": 8482,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/h_rebuild_reproducibility/diagnostics/summary.json",
+    "sha256": "8d15caa48985a870049925a5eb8188f302889c9e90e69c112da3191ded1076bc"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/configuration.json",
+    "bytes": 1048,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/configuration.json",
+    "sha256": "eed0d8ef1f9ba5799bf2c5104b287e2a19b91f3d620092bc7e74bceaa163867a"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/north_monthly.csv",
+    "bytes": 1102,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/north_monthly.csv",
+    "sha256": "0fc4d94572ec89ff2777078fdbe3449ad241141fd0d4e232ca9a8b3cc301918d"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/provenance.json",
+    "bytes": 7611,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/provenance.json",
+    "sha256": "0d45dd7a0923a76a563f5ae499947b05413d5a443a3e84e3788a98868391b301"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/south_monthly.csv",
+    "bytes": 1102,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/south_monthly.csv",
+    "sha256": "fc02b61a6a419a80fc3f549942c6212574000acb1a7675ecac11bcca09276dca"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/summary.json",
+    "bytes": 8964,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/summary.json",
+    "sha256": "4e4b2c0231e98c8347c069552abeb21e403a15ca4bfd50f2ac590c01000039c6"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/configuration.json",
+    "bytes": 990,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/configuration.json",
+    "sha256": "8c9db6d827726f2f7a98503ef549bba8a5f30765dc33b2548b217a3ecc741db6"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/north_monthly.csv",
+    "bytes": 1107,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/north_monthly.csv",
+    "sha256": "cb0aa2df3be55641ec795e8d41b5e87ec75993be36712d0095b18ef4fe71b535"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/provenance.json",
+    "bytes": 6077,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/provenance.json",
+    "sha256": "0623729011b2ada9c1ed69cf69759082e165fff84d1ac6c1b5fc2f4d062bfde6"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/south_monthly.csv",
+    "bytes": 1099,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/south_monthly.csv",
+    "sha256": "d9eb3e12d7e5ce14f467c4b4d7d7a8bfafd96d48479d7c3a7a5a47923d3d7fa5"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/summary.json",
+    "bytes": 8901,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_diffusion_check/summary.json",
+    "sha256": "9bbcf7f633eb5d661dd9c41cac2d2ebf1b9d1d8730a10718d9ae47d4694e755a"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/display_export_report.json",
+    "bytes": 713,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/display_export_report.json",
+    "sha256": "955e455d99d3111cc039b382e1e3136ea53673ec7b382213279974185f4df902"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/hemispheric_means.png",
+    "bytes": 200820,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/hemispheric_means.png",
+    "sha256": "3bcdd0569bcb64baea51e4b7eb05f59c4515cd8b80d68f957d3be08ac6738906"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/independent_numerical_audit.json",
+    "bytes": 587,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/independent_numerical_audit.json",
+    "sha256": "546d4b2f951f7e9bacf848a08847bc13eda6bc3841fa1387e4396d554516c905"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/initial_boundary_audit.json",
+    "bytes": 869,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/initial_boundary_audit.json",
+    "sha256": "da419e11fd78bb9a3f6649508bdaab1653fd5802308f5a698bfb169859932133"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/maps_1980-05.png",
+    "bytes": 711189,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/maps_1980-05.png",
+    "sha256": "3e8a4c00e8e4cdc984aeb2fb5f667da857cee9fcb5c98c5b9a386a55c7412b3e"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/north_monthly.csv",
+    "bytes": 334544,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/north_monthly.csv",
+    "sha256": "dd7b15d8b82f8d66497e2e0cce9a8087ed31d348525bcd2aa34d89aff08e5641"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/pattern_correlation.png",
+    "bytes": 233139,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/pattern_correlation.png",
+    "sha256": "8f5209a805a299c0732b01cf6ea087e9d3f06d1730b166c8ed05870aa0880f95"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/regional_monthly.csv",
+    "bytes": 1713656,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/regional_monthly.csv",
+    "sha256": "a97690b09524051a40b8a869a5bb5c4c78f1230e0403b4a27fbcf018f6447830"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/regional_time_series.png",
+    "bytes": 506109,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/regional_time_series.png",
+    "sha256": "aa65518fc093c33ed6059089d50976a2067f7c67f8a2104c31e870ea77d69eb1"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/report.md",
+    "bytes": 7366,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/report.md",
+    "sha256": "7d31dd3b258e36cf94334244d8c319e46e224eba6ff5378c92db8f7b6dfe387d"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/source_extreme_checks.json",
+    "bytes": 1285,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/source_extreme_checks.json",
+    "sha256": "664ac3a74a4d1c94a1f65bb2b3262d900e9322a36e20f6d83d90c9cd951d2021"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/south_monthly.csv",
+    "bytes": 336410,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/south_monthly.csv",
+    "sha256": "4c6187291cec2400d8a7388a314a18acf31e12b3c4365215bc948e473b735d5e"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/summary.json",
+    "bytes": 6712,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/summary.json",
+    "sha256": "631f2085baf2a574d8765a05eb96ac9d7e5feac5dd8171d4ca34bb5c9433dd52"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/temporal_variability.png",
+    "bytes": 397096,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/comparison/temporal_variability.png",
+    "sha256": "cad5572572018d65a9feb4053b091d43403ea646e9343eb486231396de638712"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/configuration.json",
+    "bytes": 820,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/configuration.json",
+    "sha256": "d3f57e23154d2c7d7add62e81fcdf59d8252dc63a710d04b5f9cff330ded3e17"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/north_monthly.csv",
+    "bytes": 153023,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/north_monthly.csv",
+    "sha256": "8cdc6eb48bbb260d559afe43e5062c967eb7b6068ce1cbac6a4d75ea3a03b680"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/provenance.json",
+    "bytes": 5172,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/provenance.json",
+    "sha256": "b75cde5dd41d1ef99ad96f52f50715528ac203bf9152a972442a69fad56fb8b5"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/south_monthly.csv",
+    "bytes": 153622,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/south_monthly.csv",
+    "sha256": "7486d819f3b00cab7dfef4ebad834330b94985d5b1e6d9237bcb3b2d6a034a03"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/summary.json",
+    "bytes": 794517,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_era5_initialised/summary.json",
+    "sha256": "22ff7d58769101b1e8d76b9b429839de4b44ef9c24bfe1125301f177c6174f0c"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/conservation_verification.json",
+    "bytes": 719,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/conservation_verification.json",
+    "sha256": "fbd919a3a32c7d26bc3d75f9fe558a668e48a87fc29035d335598a2a3bbd246c"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/controlled_hemispheric_series.png",
+    "bytes": 216244,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/controlled_hemispheric_series.png",
+    "sha256": "2de6080d85ff6ccc4db455dd74d53f842169108e47e369d9c6d74a22c2c2c14f"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/controlled_regional_series.png",
+    "bytes": 616572,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/controlled_regional_series.png",
+    "sha256": "a4e8818079f78eef7331f78cbb442d559010006a05aac98d5193b949b7c11e75"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/controlled_temporal_variability.png",
+    "bytes": 478321,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/controlled_temporal_variability.png",
+    "sha256": "c32d3ed3ce7ce2768bad1d2ab63d82d861924a945b0ba5e5de7d64fd435e3276"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/diffusion_comparison_1980-05.png",
+    "bytes": 1012832,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/diffusion_comparison_1980-05.png",
+    "sha256": "6762f3320d4e05300b8908ee600a28961406425aaff1f8b3908baa1557f93ea7"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/diffusion_summary.json",
+    "bytes": 2659,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/diffusion_summary.json",
+    "sha256": "2371327f3b86c2af8dd5aa1517be52b511e4b070eef7ea9aea86f96377b8a0c3"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/display_export_report.json",
+    "bytes": 1285,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/display_export_report.json",
+    "sha256": "9c0afce9652c2e68e0ef73cc34aefce7b9400746262c8893b1ec0e24de4cee6d"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/fixed_H_native.png",
+    "bytes": 194776,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/fixed_H_native.png",
+    "sha256": "df08a53031c07984bf885f18be07fae49e4cc7a10dd682076112df10f0273061"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/hemispheric_means.png",
+    "bytes": 201004,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/hemispheric_means.png",
+    "sha256": "362f39f9fc85d3d37c65d10c124355b17897ea12ecc221fd34d7f4e5a65ad169"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/maps_1980-05.png",
+    "bytes": 605775,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/maps_1980-05.png",
+    "sha256": "64be23633e01abcc47541739376bdf68ee7c941eb8d173f9314f53af9cc0cdb8"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/north_diffusion_effect.csv",
+    "bytes": 75507,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/north_diffusion_effect.csv",
+    "sha256": "2e3df2e5eaa320ceb1aa2fff2b95ab9e6b9e1ad6c975a7130764697833948469"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/north_monthly.csv",
+    "bytes": 334827,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/north_monthly.csv",
+    "sha256": "fdc9522d86982a21e90e9119f802d9854e708b597e345c524ec16efcd677d7e6"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/pattern_correlation.png",
+    "bytes": 237287,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/pattern_correlation.png",
+    "sha256": "de37d6f05eaab85e7a1416a7c221a938c582b8e010563baf7e57e73a61a4e108"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/preservation_audit.json",
+    "bytes": 1309,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/preservation_audit.json",
+    "sha256": "4f9d91434adc756ead4d9b547439ed22b0c69f2ce36d68039a2f430f22b448f7"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/regional_monthly.csv",
+    "bytes": 1715572,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/regional_monthly.csv",
+    "sha256": "f53bba56377988eee3951d61c35c2289ddb85da69742b85acde9369d4d65e7d3"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/regional_time_series.png",
+    "bytes": 506238,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/regional_time_series.png",
+    "sha256": "5bfa4ea3d2245a2fb50cfe2778cc3e18e54689bef176bc01119aa0c84abcae93"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/report.md",
+    "bytes": 10862,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/report.md",
+    "sha256": "917e93b2438c871013ee2bcc35c4b1238dccc4bae1fc9ec66e23c06091018892"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/south_diffusion_effect.csv",
+    "bytes": 76400,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/south_diffusion_effect.csv",
+    "sha256": "3971e5ce4d860b76043087e9fe5a2812e1b98eec56eac357a85c55238af35d88"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/south_monthly.csv",
+    "bytes": 336808,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/south_monthly.csv",
+    "sha256": "e922cbb3767100dfcc220c329f7e12f38738387597d6895d70592f61271ad18c"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/static_H_audit.json",
+    "bytes": 174,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/static_H_audit.json",
+    "sha256": "99ebaafa08bfb6fe968f077d4a013399d9bf2b3e07ccf1d2f358a4d60e60bc6e"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/summary.json",
+    "bytes": 6709,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/summary.json",
+    "sha256": "c3eed87e59fe9a3fbd3f11f43caa869ffadffea3f485e47050a9222804e55abf"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/temporal_variability.png",
+    "bytes": 329711,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/comparison/temporal_variability.png",
+    "sha256": "c26fac961cc6e419327f0adba91341c52e905760e76f3085d78e3fc654153cfc"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/configuration.json",
+    "bytes": 989,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/configuration.json",
+    "sha256": "d3ccb333f6b3ebd1f62c1e7b73d6f022e521b70418500d2d78dbe3951e7d0d47"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/north_monthly.csv",
+    "bytes": 167701,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/north_monthly.csv",
+    "sha256": "429cf976220579d19727204bc4ec374835026e7fc0076764b1e7ed4292192cf0"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/provenance.json",
+    "bytes": 6076,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/provenance.json",
+    "sha256": "8a1d97988eff4975c906fb0c9b42b937631180416a95faf93432ed3464c2090c"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/south_monthly.csv",
+    "bytes": 168316,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/south_monthly.csv",
+    "sha256": "471bf3672323dec42ea5ef8c48d91a14e0575b3aeb9500f0a0eadf82aafc56dc"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/summary.json",
+    "bytes": 905914,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_with_diffusion/summary.json",
+    "sha256": "96b5c1ab26abf7c48142b886cea383b46c93e14fb65fc37d0044a4322a649f09"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/verification_configs/bilinear_h_check.toml",
+    "bytes": 673,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/verification_configs/bilinear_h_check.toml",
+    "sha256": "679d38664a68dbbd7450862644a119fcdfcb592ce9c0ff1ea89572b50079ec0f"
+  },
+  {
+    "path": "runs/archived_historical_sensitivity/verification_configs/diffusion_check_config.toml",
+    "bytes": 629,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/verification_configs/diffusion_check_config.toml",
+    "sha256": "2e9dc3b3f1a7c651260e16ab09229a721054ed7c516e942e6329db1f3f4cc824"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/advection_coverage_CFL.png",
+    "bytes": 317962,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/advection_coverage_CFL.png",
+    "sha256": "9abdd00809bdec2604cd19791259cabc59dc7a28d73fc1e3b41b26e382239fe6"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/audit.json",
+    "bytes": 57235,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/audit.json",
+    "sha256": "c8722a8d020f9643b7d60f52337df24931855703f0b46a7fd04c81e99a1bb9ad"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/boundary_sensitivity_extremes.png",
+    "bytes": 557422,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/boundary_sensitivity_extremes.png",
+    "sha256": "9aed4b518f9f6b03315a237d75cb42b05b0ad1e87fd877d61143177835146583"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/mean_velocity_CFL.png",
+    "bytes": 692929,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/mean_velocity_CFL.png",
+    "sha256": "ef66aee667d5d53529e611ab397ef3561fcebdedb9d2bfcb69b2793b9e151d8a"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/obduction_hotspots.png",
+    "bytes": 548026,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/obduction_hotspots.png",
+    "sha256": "8ed293a5e97a791c173e151fc23b840c465a27f5d3f856dd164f12e71e28c76e"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/pytest.log",
+    "bytes": 681,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/pytest.log",
+    "sha256": "571826af67e1cd1a84706f896b39f6317e263a8d8249f2436260f01f5d6fe98e"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/circulation_physical_sensitivity_audit/subduction_decomposition.png",
+    "bytes": 781515,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/subduction_decomposition.png",
+    "sha256": "9d59420b4bd8d23fe028ebd13ab791ccbd0edc18362a90bc8bf34c7f5f0d95ec"
+  },
+  {
+    "path": "runs/circulation_reconstruction/ekman_masks.png",
+    "bytes": 766640,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/ekman_masks.png",
+    "sha256": "5b8debec8825e0c6cca930688067fb5b6d93ef8ae9c412a175c114ebf08bc500"
+  },
+  {
+    "path": "runs/circulation_reconstruction/extra_checks.json",
+    "bytes": 7264,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/extra_checks.json",
+    "sha256": "bb185b7b2859a75b7a34fab7dcdcb43f148ce2e805efae46563940cf92d84835"
+  },
+  {
+    "path": "runs/circulation_reconstruction/extra_checks.log",
+    "bytes": 7265,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/extra_checks.log",
+    "sha256": "de1bc140a2b2e388314fd60b81621e8b4026f32b6b0451ec2d6d22174b696c5b"
+  },
+  {
+    "path": "runs/circulation_reconstruction/pytest.log",
+    "bytes": 680,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/pytest.log",
+    "sha256": "32b506d9503514f0abf8d72fb54ef6cba7a5b248177b69a4b646f71251b6fa60"
+  },
+  {
+    "path": "runs/circulation_reconstruction/reconstruct.log",
+    "bytes": 5449,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/reconstruct.log",
+    "sha256": "37d9edf25ffe6199020cbb473ce0393d7095556aebd85987834305e0d0ccc3af"
+  },
+  {
+    "path": "runs/circulation_reconstruction/reconstruction.json",
+    "bytes": 36803,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/reconstruction.json",
+    "sha256": "64fa06b51f243899c6b1c3d23c04e8e818c0aefafa549ad32590e1433d40d573"
+  },
+  {
+    "path": "runs/circulation_reconstruction/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/circulation_reconstruction/source_checks.json",
+    "bytes": 5041,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/source_checks.json",
+    "sha256": "f88d217fb150384ca266dcf883ad05e18620566c7268a607faf5c8e6466ef820"
+  },
+  {
+    "path": "runs/circulation_reconstruction/stress_checks.json",
+    "bytes": 20602,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/stress_checks.json",
+    "sha256": "79a6fd5ff10d57152e66280d3ecc2b92c366fc69bfdce48ec0391a870fa68644"
+  },
+  {
+    "path": "runs/circulation_reconstruction/stress_checks.log",
+    "bytes": 21377,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/stress_checks.log",
+    "sha256": "6a19425b617a7686d6857fce2c9ad43f752edc5a57cb12c898217ba37353850f"
+  },
+  {
+    "path": "runs/circulation_reconstruction/stress_discrepancies.png",
+    "bytes": 1196241,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/stress_discrepancies.png",
+    "sha256": "898730b91010855162bd8d4482a3e6804a76c21c43aedb92521adb0e3b5e3c03"
+  },
+  {
+    "path": "runs/circulation_reconstruction/subduction_fields.png",
+    "bytes": 855379,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_reconstruction/subduction_fields.png",
+    "sha256": "1e43b137b27fd860de7a2fb637a06f1b467a21301b9acbdd9c037a3764ff3f0d"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/differences__new.png",
+    "bytes": 1269773,
+    "archive": "docs/archive/experiment_evidence/runs/eof_wind_stress_investigation/differences__new.png",
+    "sha256": "0a4e9664579b572a0c9690f782a43d04909c6e9e91696bac2e3dc20a378e698f"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/differences_old.png",
+    "bytes": 1474299,
+    "archive": "docs/archive/experiment_evidence/runs/eof_wind_stress_investigation/differences_old.png",
+    "sha256": "a99b8e5cd314bce1fc1fe007460125f22928fd785a84878f727e2ffb1527021b"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/investigation.json",
+    "bytes": 95972,
+    "archive": "docs/archive/experiment_evidence/runs/eof_wind_stress_investigation/investigation.json",
+    "sha256": "af183bbdce19d946d10dcbd7d21c605d1ca9d80892700b5570e1fa67426b451d"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/matched_year_fingerprints.json",
+    "bytes": 1282,
+    "archive": "docs/archive/experiment_evidence/runs/eof_wind_stress_investigation/matched_year_fingerprints.json",
+    "sha256": "20586bb6e1a803bcd15ac7711960755a9680bfc53bfd5fb359014df70ad2d396"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/pytest.log",
+    "bytes": 680,
+    "archive": "docs/archive/experiment_evidence/runs/eof_wind_stress_investigation/pytest.log",
+    "sha256": "a173fc620c02c20caaf1f3172ff83ffcb55a66bb4542d50b0c5cadefb70b75f8"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/eof_wind_stress_investigation/run.log",
+    "bytes": 138,
+    "archive": "docs/archive/experiment_evidence/runs/eof_wind_stress_investigation/run.log",
+    "sha256": "6346a0483ef0c8101c1ef5266543a2cd83ccd8e3d10e3a226d73ae9a4d56c246"
+  },
+  {
+    "path": "runs/era5_mean_stress_verification/pytest.log",
+    "bytes": 681,
+    "archive": "docs/archive/experiment_evidence/runs/era5_mean_stress_verification/pytest.log",
+    "sha256": "f0883011e29040c3314be3f571ca405a3a224fefe32fa9496d1a1af4b405f460"
+  },
+  {
+    "path": "runs/era5_mean_stress_verification/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/era5_mean_stress_verification/run.log",
+    "bytes": 142,
+    "archive": "docs/archive/experiment_evidence/runs/era5_mean_stress_verification/run.log",
+    "sha256": "2ca07465c7a3983c68798594e10dbc3aa08e11bb4b588337870a8ec009877f59"
+  },
+  {
+    "path": "runs/era5_mean_stress_verification/source_difference_statistics.json",
+    "bytes": 2301,
+    "archive": "docs/archive/experiment_evidence/runs/era5_mean_stress_verification/source_difference_statistics.json",
+    "sha256": "c4d113a65a0199bddbd45e94025c0c79d5f99ae1b9af6984fb0596862d88685e"
+  },
+  {
+    "path": "runs/era5_mean_stress_verification/source_differences.png",
+    "bytes": 1240797,
+    "archive": "docs/archive/experiment_evidence/runs/era5_mean_stress_verification/source_differences.png",
+    "sha256": "4517b23c1951d1b87d3d383533e57bfb462fed7d268dde8f5a32cc5aaaa9bbfc"
+  },
+  {
+    "path": "runs/era5_mean_stress_verification/verification.json",
+    "bytes": 27177,
+    "archive": "docs/archive/experiment_evidence/runs/era5_mean_stress_verification/verification.json",
+    "sha256": "da3c49c647fffffc20ceab232f9f3b7177f6d1746e0c3f445edaef9fbb678791"
+  },
+  {
+    "path": "runs/frontend_layout/after-700.png",
+    "bytes": 339032,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/after-700.png",
+    "sha256": "38943218a570a9ec252550bd38478a2351d61f2a5f48ffb2762c4be059997c53"
+  },
+  {
+    "path": "runs/frontend_layout/before-700.png",
+    "bytes": 436915,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/before-700.png",
+    "sha256": "25d7b51fbfa4cc429470dbd3c46b4335a27519596f8a8e7fdf17bf4760065220"
+  },
+  {
+    "path": "runs/frontend_layout/before.json",
+    "bytes": 330,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/before.json",
+    "sha256": "bb35c4207b47ab4d01b3a69840e9e284b9d3a7c1437c3a3953f3cf594162f200"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/AmountExtractionHeuristicRegexes/4/_metadata/verified_contents.json",
+    "bytes": 1770,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/AmountExtractionHeuristicRegexes/4/_metadata/verified_contents.json",
+    "sha256": "7b6a0e35b924a1a8ec78a59d4d5ead7cb73fcfe03d946c3a4a70ba17f81ade03"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/AmountExtractionHeuristicRegexes/4/manifest.json",
+    "bytes": 94,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/AmountExtractionHeuristicRegexes/4/manifest.json",
+    "sha256": "95a2b0748baee70740ff2d5da78f98b5a29950562f989591f0b0b5bf13354b85"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/AutofillStates/2025.6.13.84507/_metadata/verified_contents.json",
+    "bytes": 23261,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/AutofillStates/2025.6.13.84507/_metadata/verified_contents.json",
+    "sha256": "a8a863c1077270cf6cf712cc818e4b9cd9d9102ceb441860f0da4b9b062d479c"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/AutofillStates/2025.6.13.84507/manifest.json",
+    "bytes": 97,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/AutofillStates/2025.6.13.84507/manifest.json",
+    "sha256": "d42f3640c57d4324e6882ca1c746d770b7796121811697547c51a697894de3a4"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/CertificateRevocation/10940/_metadata/verified_contents.json",
+    "bytes": 1512,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/CertificateRevocation/10940/_metadata/verified_contents.json",
+    "sha256": "4e1302ea90375b9d881ef6263ac576ad666d1c9ea53625b109ddf3cdd4c5e56e"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/CertificateRevocation/10940/manifest.json",
+    "bytes": 96,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/CertificateRevocation/10940/manifest.json",
+    "sha256": "50ba12fad5cfe5b4e7062905be4322c9f4af5ade8e6088a2c83029bdd49430c6"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/_metadata/verified_contents.json",
+    "bytes": 1888,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/_metadata/verified_contents.json",
+    "sha256": "190e7106ca110dab0e5ccebd9e65235a5bcad4d569a602887c5b7e02585eaad3"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/cookie-readiness-list.json",
+    "bytes": 2,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/cookie-readiness-list.json",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/manifest.json",
+    "bytes": 91,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/manifest.json",
+    "sha256": "b93c301d5b6839ddef85de114f974bd26285658dda5f3bdc6411af440f549311"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/Crowd Deny/2026.11.16.121/_metadata/verified_contents.json",
+    "bytes": 1769,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/Crowd Deny/2026.11.16.121/_metadata/verified_contents.json",
+    "sha256": "0df5bc3cc2639ccd7abad9b96f9e39a416a5be8acfa87a9040d69267970fe2a2"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/Crowd Deny/2026.11.16.121/manifest.json",
+    "bytes": 110,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/Crowd Deny/2026.11.16.121/manifest.json",
+    "sha256": "e87c5ca9428e04dc91965318feee5092230e11b308f8086ce4bea8ba7ea26840"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/FileTypePolicies/159.0.8152.0/_metadata/verified_contents.json",
+    "bytes": 1439,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/FileTypePolicies/159.0.8152.0/_metadata/verified_contents.json",
+    "sha256": "458b170313ed54cadad3b98c498a334766f807677ac6e3ca74630dc65604c42e"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/FileTypePolicies/159.0.8152.0/manifest.json",
+    "bytes": 86,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/FileTypePolicies/159.0.8152.0/manifest.json",
+    "sha256": "93290e8a28aac0c0c025bb667a534a74dfb7132507627d1087d063f961034ade"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/Fingerprinting Protection Filter/Unindexed Rules/2025.8.20.0/_metadata/verified_contents.json",
+    "bytes": 1872,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/Fingerprinting Protection Filter/Unindexed Rules/2025.8.20.0/_metadata/verified_contents.json",
+    "sha256": "8edcebee6d1d403d3a4763222c1055ee3da13b889cbc9916ed85f60ef00ead77"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/Fingerprinting Protection Filter/Unindexed Rules/2025.8.20.0/manifest.json",
+    "bytes": 130,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/Fingerprinting Protection Filter/Unindexed Rules/2025.8.20.0/manifest.json",
+    "sha256": "dc84312581d722d9ff0fe44027bb005711ac1f607184fde0618a61952320020b"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/FirstPartySetsPreloaded/2025.7.24.0/_metadata/verified_contents.json",
+    "bytes": 1864,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/FirstPartySetsPreloaded/2025.7.24.0/_metadata/verified_contents.json",
+    "sha256": "0f5b3149363c15968328183021af8ca49f6e3c7b0343d1c10866befff0b59698"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/FirstPartySetsPreloaded/2025.7.24.0/manifest.json",
+    "bytes": 85,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/FirstPartySetsPreloaded/2025.7.24.0/manifest.json",
+    "sha256": "2d905d7b28b1afd313753d14f6a916a2e56ec4c1316bfa43046b09214ceb6090"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/FirstPartySetsPreloaded/2025.7.24.0/sets.json",
+    "bytes": 10367,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/FirstPartySetsPreloaded/2025.7.24.0/sets.json",
+    "sha256": "baa0872250e769c30b6b7a8a1b2028eaf6af35113e47efd8f0b4ccfb98a52a32"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/HistorySearch/6.7431.9692/_metadata/verified_contents.json",
+    "bytes": 1805,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/HistorySearch/6.7431.9692/_metadata/verified_contents.json",
+    "sha256": "a6edbead87c0d10ca54f31d719232d4766ecd85247c639097d68777812203bbb"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/HistorySearch/6.7431.9692/manifest.json",
+    "bytes": 111,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/HistorySearch/6.7431.9692/manifest.json",
+    "sha256": "b61f963ecec53f776fbe7b5e4c8cc9dd8c7235be24496fc18577d5836dfcb93b"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/MEIPreload/1.1.0.3/_metadata/verified_contents.json",
+    "bytes": 1766,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/MEIPreload/1.1.0.3/_metadata/verified_contents.json",
+    "sha256": "48264eccb505f5c0eb1e0d8ddabf79e4fd664018dce8f65642e0052fbeeba6ad"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/MEIPreload/1.1.0.3/manifest.json",
+    "bytes": 202,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/MEIPreload/1.1.0.3/manifest.json",
+    "sha256": "8bd59f33a6e286c7e7352dfaebc9b03cea4e0e959a8ebb2f04b69bd92e107dc1"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/MaskedDomainListPreloaded/2023.7.28.10/_metadata/verified_contents.json",
+    "bytes": 1862,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/MaskedDomainListPreloaded/2023.7.28.10/_metadata/verified_contents.json",
+    "sha256": "52e0d6322e514d2f01e151037966fa225414be53cbf4dda7284bab2d751cc6bb"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/MaskedDomainListPreloaded/2023.7.28.10/manifest.json",
+    "bytes": 88,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/MaskedDomainListPreloaded/2023.7.28.10/manifest.json",
+    "sha256": "1456d18b5c9e070a1c5fec30730b0e9e2d8ef6b28e9fd2d749dc47489d4f673f"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OnDeviceHeadSuggestModel/20251024.824731831.14/_metadata/verified_contents.json",
+    "bytes": 1796,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OnDeviceHeadSuggestModel/20251024.824731831.14/_metadata/verified_contents.json",
+    "sha256": "0a6f808ce53b8a1cde91094ee1848c81e250ee6c6a20163aee45556bde05611a"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OnDeviceHeadSuggestModel/20251024.824731831.14/manifest.json",
+    "bytes": 108,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OnDeviceHeadSuggestModel/20251024.824731831.14/manifest.json",
+    "sha256": "ee0a23c03475947150fde6f5e028572be1527fe9e01b101f7a1c1ac735007d5c"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OpenCookieDatabase/2024.10.17.0/_metadata/verified_contents.json",
+    "bytes": 1886,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OpenCookieDatabase/2024.10.17.0/_metadata/verified_contents.json",
+    "sha256": "053b41dccf556baa0d8f1e4541674c0bcdefa8c24513a2d943ac85347761b56b"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OpenCookieDatabase/2024.10.17.0/manifest.json",
+    "bytes": 90,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OpenCookieDatabase/2024.10.17.0/manifest.json",
+    "sha256": "a8183dd7c49597bf5054d4321d6e313dd691cfb16505ee4e85b3a6b8e713cc22"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OpenCookieDatabase/2024.10.17.0/open_cookie_database.json",
+    "bytes": 1102280,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OpenCookieDatabase/2024.10.17.0/open_cookie_database.json",
+    "sha256": "44515488d2a3c8217af068f61a7446fdf1f1181274d3ecca6288288441f82ac0"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OptimizationHints/786/_metadata/verified_contents.json",
+    "bytes": 1766,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OptimizationHints/786/_metadata/verified_contents.json",
+    "sha256": "d9a837d3f926f779448d3a7fb5091dcff13d8599d9a8c49d8281714a955fc058"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/OptimizationHints/786/manifest.json",
+    "bytes": 108,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/OptimizationHints/786/manifest.json",
+    "sha256": "f60ee235ea3bf6be89f11fb53af207e1209f34c26fe60a35c312887205e1f53b"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/PKIMetadata/1849/_metadata/verified_contents.json",
+    "bytes": 2080,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/PKIMetadata/1849/_metadata/verified_contents.json",
+    "sha256": "4966d72006b079e22d4b1196b157c8b2f402cb152b010b1df5a541d468b04631"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/PKIMetadata/1849/manifest.json",
+    "bytes": 73,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/PKIMetadata/1849/manifest.json",
+    "sha256": "59c818615bc22377f9402347adf491be2a79289413688b30c71607f816fb8b76"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/PlusAddressBlocklist/3/_metadata/verified_contents.json",
+    "bytes": 1769,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/PlusAddressBlocklist/3/_metadata/verified_contents.json",
+    "sha256": "4188a52e69b2e63a4b4a4195581d9501b4a911a64793e9f2af40fa82680fb21f"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/PlusAddressBlocklist/3/manifest.json",
+    "bytes": 77,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/PlusAddressBlocklist/3/manifest.json",
+    "sha256": "7433acca2644864698a2c8c313abf0dc6a987f6cfa2f0534bc812f5c0213147c"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/PrivacySandboxAttestationsPreloaded/2025.6.16.0/_metadata/verified_contents.json",
+    "bytes": 1792,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/PrivacySandboxAttestationsPreloaded/2025.6.16.0/_metadata/verified_contents.json",
+    "sha256": "4f896d521814dde03612898bde4d8280e7c978d1c5ecbd3309dd2e62b15be3fe"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/PrivacySandboxAttestationsPreloaded/2025.6.16.0/manifest.json",
+    "bytes": 97,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/PrivacySandboxAttestationsPreloaded/2025.6.16.0/manifest.json",
+    "sha256": "335b1566f2a398f764be95e60ea16352e087262dfffa2616576bb22947d7e4bc"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/ProbabilisticRevealTokenRegistry/2025.8.19.0/_metadata/verified_contents.json",
+    "bytes": 1873,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/ProbabilisticRevealTokenRegistry/2025.8.19.0/_metadata/verified_contents.json",
+    "sha256": "cfeb985b75b255ded96808ede014b603392be8ae68c5bf66826a40f1dd936d97"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/ProbabilisticRevealTokenRegistry/2025.8.19.0/manifest.json",
+    "bytes": 96,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/ProbabilisticRevealTokenRegistry/2025.8.19.0/manifest.json",
+    "sha256": "89d1a79a7889b80e20c6ca2d261fe6049df59870a77f510bf3c7791bf6ca2053"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/ProbabilisticRevealTokenRegistry/2025.8.19.0/prt_domains.json",
+    "bytes": 2,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/CookieReadinessList/2024.11.26.0/cookie-readiness-list.json",
+    "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/SSLErrorAssistant/7/_metadata/verified_contents.json",
+    "bytes": 1765,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/SSLErrorAssistant/7/_metadata/verified_contents.json",
+    "sha256": "a0bc246e8e160a9bb32fa60f4e7a04d148a17125f426509466031e07731fdf81"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/SSLErrorAssistant/7/manifest.json",
+    "bytes": 76,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/SSLErrorAssistant/7/manifest.json",
+    "sha256": "20b91160e2611d3159ad82857323febc906457756678ab73f305c3a1e399d18d"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/SafetyTips/3092/_metadata/verified_contents.json",
+    "bytes": 1758,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/SafetyTips/3092/_metadata/verified_contents.json",
+    "sha256": "dbe2b9633a846ea9cc53415961df61c97e3c0b39fa92c4374dba9437e48c6947"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/SafetyTips/3092/manifest.json",
+    "bytes": 72,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/SafetyTips/3092/manifest.json",
+    "sha256": "a408d874f731da9fd242aca690324d2fa05a2b80ee0744e49543dd514a1cb07f"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/Subresource Filter/Unindexed Rules/9.74.0/_metadata/verified_contents.json",
+    "bytes": 1529,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/Subresource Filter/Unindexed Rules/9.74.0/_metadata/verified_contents.json",
+    "sha256": "202523db816ad0ae2bae8b907c6bdb2b4f5baf08e188794229d392c99f8c18cb"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/Subresource Filter/Unindexed Rules/9.74.0/manifest.json",
+    "bytes": 114,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/Subresource Filter/Unindexed Rules/9.74.0/manifest.json",
+    "sha256": "117bae838c4346480bb1cefd639670f66694a8c7fea1edd904dcf76f9b9e3b2f"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/TrustTokenKeyCommitments/2026.10.12.1/_metadata/verified_contents.json",
+    "bytes": 1865,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/TrustTokenKeyCommitments/2026.10.12.1/_metadata/verified_contents.json",
+    "sha256": "c9e76a313bb06d9d761611d7cb8c2ab8de59eb9959b77458138630dacebaeb0e"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/TrustTokenKeyCommitments/2026.10.12.1/keys.json",
+    "bytes": 3590,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/TrustTokenKeyCommitments/2026.10.12.1/keys.json",
+    "sha256": "b0724d5592e6441a840c6622d7ad51caad2564a3746e563ce1f1bbde30944b2b"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/TrustTokenKeyCommitments/2026.10.12.1/manifest.json",
+    "bytes": 80,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/TrustTokenKeyCommitments/2026.10.12.1/manifest.json",
+    "sha256": "abe933f0db95b1a75786da21de82feb5270ffa7ae072270923da2437710d93ba"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/ZxcvbnData/3/_metadata/verified_contents.json",
+    "bytes": 2437,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/ZxcvbnData/3/_metadata/verified_contents.json",
+    "sha256": "5d6bcb37f239a11bcdeebf2960594eb2c26af18244572c07412f7af4a975c168"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/ZxcvbnData/3/manifest.json",
+    "bytes": 69,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/ZxcvbnData/3/manifest.json",
+    "sha256": "aeb364b60303212808fac02eb490ee5b054ae843ce084376e5981ef8767e5198"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/component_crx_cache/metadata.json",
+    "bytes": 2892,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/component_crx_cache/metadata.json",
+    "sha256": "d287d1cae90873a0f6abeabf3250495b9869dc43eec331b6f83ed32e3d7c02fb"
+  },
+  {
+    "path": "runs/frontend_layout/chrome-profile/extensions_crx_cache/metadata.json",
+    "bytes": 13,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/extensions_crx_cache/metadata.json",
+    "sha256": "2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f"
+  },
+  {
+    "path": "runs/frontend_layout/contact-sheet.png",
+    "bytes": 1648690,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/contact-sheet.png",
+    "sha256": "a10328568ece72ecd3f947a9088f2947638d66c2270ce53ec36f3ebbff6e2d9e"
+  },
+  {
+    "path": "runs/frontend_layout/extra-1440x390-dpr-1.png",
+    "bytes": 429482,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/extra-1440x390-dpr-1.png",
+    "sha256": "9d15f4cafad77b93328907569ff1fe5f91a4fd3586670981214f745eb8d44e2f"
+  },
+  {
+    "path": "runs/frontend_layout/extra-731x507-dpr-2.png",
+    "bytes": 374206,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/extra-731x507-dpr-2.png",
+    "sha256": "4a4d63270ca6ae8ec2434bb9221bf871b9056b675b0a3879f591193113ca8d68"
+  },
+  {
+    "path": "runs/frontend_layout/extra.json",
+    "bytes": 1308,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/extra.json",
+    "sha256": "0ea2b93fa2acbab3783bbf7f918254918b8ab758f4a6ff5fe3308081c6d672cc"
+  },
+  {
+    "path": "runs/frontend_layout/interaction.png",
+    "bytes": 731935,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/interaction.png",
+    "sha256": "edd0c7d96b8a0049256039c30a11cd2391cfc6ca86ce22f80ea7a33d97908ac9"
+  },
+  {
+    "path": "runs/frontend_layout/interactions.json",
+    "bytes": 1167,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/interactions.json",
+    "sha256": "d3ee6f8f8f78c487d1b9d91aa7a4f3ba28e860b51d93a557ef6a82d960325ba4"
+  },
+  {
+    "path": "runs/frontend_layout/matrix-profile/component_crx_cache/metadata.json",
+    "bytes": 13,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/extensions_crx_cache/metadata.json",
+    "sha256": "2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f"
+  },
+  {
+    "path": "runs/frontend_layout/matrix-profile/extensions_crx_cache/metadata.json",
+    "bytes": 13,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/extensions_crx_cache/metadata.json",
+    "sha256": "2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f"
+  },
+  {
+    "path": "runs/frontend_layout/matrix.json",
+    "bytes": 13454,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/matrix.json",
+    "sha256": "6896384f239d7d4d032f92e2c1e2cd43c65991fc1ad48268369e5ed9196ab3f1"
+  },
+  {
+    "path": "runs/frontend_layout/native-zoom.png",
+    "bytes": 429339,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/native-zoom.png",
+    "sha256": "a97558b475a550fd4eb74939462703d150e4257d5f504265987f59025c2f047b"
+  },
+  {
+    "path": "runs/frontend_layout/rendered_validation.json",
+    "bytes": 19631,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/rendered_validation.json",
+    "sha256": "9afb86b3cd03996958f33bc2eb556739cc2fcfffc635f689a8490e1dbbcdb03e"
+  },
+  {
+    "path": "runs/frontend_layout/report.md",
+    "bytes": 4311,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/report.md",
+    "sha256": "1b2506fe41f36ac19ba83cd00e05c155cdb0ed55a482f09af4927521ec218a47"
+  },
+  {
+    "path": "runs/frontend_layout/test-profile/component_crx_cache/metadata.json",
+    "bytes": 13,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/extensions_crx_cache/metadata.json",
+    "sha256": "2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f"
+  },
+  {
+    "path": "runs/frontend_layout/test-profile/extensions_crx_cache/metadata.json",
+    "bytes": 13,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/chrome-profile/extensions_crx_cache/metadata.json",
+    "sha256": "2771d13c637c267132afff9db67537bef95708534b79ae8d954254c4e64e4e0f"
+  },
+  {
+    "path": "runs/frontend_layout/width-1024-zoom-100.png",
+    "bytes": 608230,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-1024-zoom-100.png",
+    "sha256": "b4312915559716997ac3aa6c5c81dbeca6400184d661880dfa39aa5da5216378"
+  },
+  {
+    "path": "runs/frontend_layout/width-1024-zoom-125.png",
+    "bytes": 495502,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-1024-zoom-125.png",
+    "sha256": "85e4dfb4f39a97ad824fd9148425144495cf93ca3b56538085bcbd3957373683"
+  },
+  {
+    "path": "runs/frontend_layout/width-1024-zoom-150.png",
+    "bytes": 381269,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-1024-zoom-150.png",
+    "sha256": "45b97f4f3c7cd8a251d7c10bc1c747a6d2188451d57be8f0b5ef341a2993f1d2"
+  },
+  {
+    "path": "runs/frontend_layout/width-1440-zoom-100.png",
+    "bytes": 797407,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-1440-zoom-100.png",
+    "sha256": "7de23aef35ff3703d587aff17b48e95292b4d70d5a7f13039001f275eb90734e"
+  },
+  {
+    "path": "runs/frontend_layout/width-1440-zoom-125.png",
+    "bytes": 643835,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-1440-zoom-125.png",
+    "sha256": "9291a26d3ceee3d2ffbe8f5bc1d7abf7abe299429c8683cfeba3796e24901d1f"
+  },
+  {
+    "path": "runs/frontend_layout/width-1440-zoom-150.png",
+    "bytes": 503974,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-1440-zoom-150.png",
+    "sha256": "b5ab35ac83ba6e0c63e0b98980eebc9fc8cc9db90010f4689400d06ad80e9eac"
+  },
+  {
+    "path": "runs/frontend_layout/width-390-zoom-100.png",
+    "bytes": 324402,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-390-zoom-100.png",
+    "sha256": "4d7e5787252e62a2c791e6f21354b55420fdfdf76c57fd8139deba97bf12561d"
+  },
+  {
+    "path": "runs/frontend_layout/width-390-zoom-125.png",
+    "bytes": 261573,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-390-zoom-125.png",
+    "sha256": "290250f5bd74263569f89cd31ed86df3dffb9dc00089d4f45443b17a100251af"
+  },
+  {
+    "path": "runs/frontend_layout/width-390-zoom-150.png",
+    "bytes": 199949,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-390-zoom-150.png",
+    "sha256": "4c09ff15291bfb620d4b59b46c66a7671417691db951fcccfe6404501e7383e4"
+  },
+  {
+    "path": "runs/frontend_layout/width-700-zoom-100.png",
+    "bytes": 440840,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-700-zoom-100.png",
+    "sha256": "1ada56f5686dfa4c723b9a8cb11c2f09f73bf91e732f8b9f2c0cc2e6edad5082"
+  },
+  {
+    "path": "runs/frontend_layout/width-700-zoom-125.png",
+    "bytes": 419173,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-700-zoom-125.png",
+    "sha256": "1a79154af3d0e51774dcd3a0cf3ec68ea8978739b8a5b295dab45951bc553522"
+  },
+  {
+    "path": "runs/frontend_layout/width-700-zoom-150.png",
+    "bytes": 334127,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-700-zoom-150.png",
+    "sha256": "3649fb020145bef7848321f1544b0e77e2bdc04d731fcca6a7d5b1fc759cd915"
+  },
+  {
+    "path": "runs/frontend_layout/width-800-zoom-100.png",
+    "bytes": 509553,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-800-zoom-100.png",
+    "sha256": "39e139b035a55c408131edcb971851c17ec6563c4c3817a0f2a10cd112a30318"
+  },
+  {
+    "path": "runs/frontend_layout/width-800-zoom-125.png",
+    "bytes": 387850,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-800-zoom-125.png",
+    "sha256": "10001f6eb910a0d735dd640ed51de53b876f2a0bf9af9300514e4811128a4d47"
+  },
+  {
+    "path": "runs/frontend_layout/width-800-zoom-150.png",
+    "bytes": 366269,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-800-zoom-150.png",
+    "sha256": "763f3a766899e2edd4c0d78409de6616c8350e3daced255c3589abc86285bfcb"
+  },
+  {
+    "path": "runs/frontend_layout/width-900-zoom-100.png",
+    "bytes": 560150,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-900-zoom-100.png",
+    "sha256": "50128acce54a4895926f8b4cdc5aa88d1a2af70533d92820dfd6ce51b8aca297"
+  },
+  {
+    "path": "runs/frontend_layout/width-900-zoom-125.png",
+    "bytes": 444866,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-900-zoom-125.png",
+    "sha256": "8ea0910a05a69ea3e182fbf6c874dd9b96e3b3da2c487f6988c0b0e1dd618d54"
+  },
+  {
+    "path": "runs/frontend_layout/width-900-zoom-150.png",
+    "bytes": 392565,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/width-900-zoom-150.png",
+    "sha256": "a509e95ca4eb046acea62cf2cfb09ce8830d70a89fd05bb55b3c393fc1ac8be7"
+  },
+  {
+    "path": "runs/frontend_layout/zoom-extension/manifest.json",
+    "bytes": 95,
+    "archive": "docs/archive/experiment_evidence/runs/frontend_layout/zoom-extension/manifest.json",
+    "sha256": "19abd2308bc8d9f0455e734aefa0e991cb867cb56a6b43e281d567ad3194eed1"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/configuration.json",
+    "bytes": 1125,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/configuration.json",
+    "sha256": "3e5828ea3343ac412fe4ca82452e58d06332eabab220ff13003de4fd04abf2d7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/cost.json",
+    "bytes": 73,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/cost.json",
+    "sha256": "42538c13ec80f4eb2b90ce065198e54e279105d7c2bc34073adc86ef3c0dd83e"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/display/export_report.json",
+    "bytes": 1245,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/display/export_report.json",
+    "sha256": "42b2415b0b5555de421818988846c2f6a1c2e031a7b30a2f2bd704c48ad51c92"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/north_monthly.csv",
+    "bytes": 10362,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/north_monthly.csv",
+    "sha256": "4a4d4734af735a59fde6526661b1edb21e0fa91cfe161bd59913927791f8477d"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/provenance.json",
+    "bytes": 10622,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/provenance.json",
+    "sha256": "64cb2db373f915c69a5f4671b862fd9d75fe94b6348b97952aa91a136ec540d0"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/south_monthly.csv",
+    "bytes": 10326,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/south_monthly.csv",
+    "sha256": "456f75d216989206b39ec439e844d3e6af00d4c7c4a5fa47e9dbd8196a8d3bdc"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A/summary.json",
+    "bytes": 76435,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A/summary.json",
+    "sha256": "4fd575a5465e5efdcf5fcca57e90a9c6918fe2ff8539f835727b7dbb9f80dbab"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/A.toml",
+    "bytes": 722,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/A.toml",
+    "sha256": "a817c75a68bfddda8438edf98bd6280dd416ccbd276c182658c9b5398005d4db"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/configuration.json",
+    "bytes": 1393,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/configuration.json",
+    "sha256": "e6cbdb9a382042f78f9ae8be50effb1213a91f4d7da0e17f71ed3bc64476ac86"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "bytes": 609,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "sha256": "25c33caa020dde4ef1151c3c4cf7011b08f5b31cbca1501981a7e6060b899db4"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/north_monthly.csv",
+    "bytes": 12690,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_monthly.csv",
+    "sha256": "795d22c395341f72695cc3955e727c06ed6d6fda723ded437600f963454156f5"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/provenance.json",
+    "bytes": 10898,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/provenance.json",
+    "sha256": "a3ddcc3e6de820e275751efbf5a98c8196fdcccd271f543f96371fbf4b455b66"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "bytes": 611,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "sha256": "fb4c139a0a75be1bb60b07da9ddf0e5d2dfb5f2cd54cb5af4f4076a76b9c5fe7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B/summary.json",
+    "bytes": 41685,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/summary.json",
+    "sha256": "7eba10daac4fdf8a43c60859d7ec84e97b85e81938830be4af6693f0512ebaa0"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B.log",
+    "bytes": 3647,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B.log",
+    "sha256": "27e2ead2d6d1d794656e3909f2fb860b78617dbf41e5337498f80917709bcc2a"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/B.toml",
+    "bytes": 900,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B.toml",
+    "sha256": "e9669363db286962ceeba16c71a8bd63c0baad70a73c0b43a475a5c2a2571c30"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/configuration.json",
+    "bytes": 1393,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/C/configuration.json",
+    "sha256": "95d47074c147a1aba40bcfae76aa0c0afce8ba8ef80a02a502892dd077d072ec"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/north_advection_coverage.json",
+    "bytes": 609,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "sha256": "25c33caa020dde4ef1151c3c4cf7011b08f5b31cbca1501981a7e6060b899db4"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/north_monthly.csv",
+    "bytes": 12708,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/C/north_monthly.csv",
+    "sha256": "9ef94cea35bf6571b32fa8fa2015dd7f58ca5e30d8e0a07292d598e1e1af8e0e"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/provenance.json",
+    "bytes": 10898,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/C/provenance.json",
+    "sha256": "6a0b13d9cac754473939729bc9ddc76408ba7696f01265f922c9f813482f5c29"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/south_advection_coverage.json",
+    "bytes": 611,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "sha256": "fb4c139a0a75be1bb60b07da9ddf0e5d2dfb5f2cd54cb5af4f4076a76b9c5fe7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C/summary.json",
+    "bytes": 41709,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/C/summary.json",
+    "sha256": "b0bbed294cdbb410d13302c92f3ab59dceecd04ec02c9e89d6512bb659ae89e5"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C.log",
+    "bytes": 3597,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/C.log",
+    "sha256": "a62b6aeb6aa1474645abef6e7ebe0a21fbb02376835b9b2e5f8422e7bef101bc"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/C.toml",
+    "bytes": 900,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/C.toml",
+    "sha256": "4d3b57237e938ce4d6651cd6c95e08e63c2e3361f0a0f26e90e4d30362a3af44"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day/pilot.json",
+    "bytes": 2572,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/pilot.json",
+    "sha256": "a81100c0dec3d565816788bf356ad4b09f397d010f1e735352bfd0cd6cbab6d7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/3day_launch.log",
+    "bytes": 465,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day_launch.log",
+    "sha256": "fc78bfc818004ef4e2d1b84cf5d8d68cd6e29adb3f726dbd132ee88b1987e5ad"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/configuration.json",
+    "bytes": 1125,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/configuration.json",
+    "sha256": "f4d881f9483826b4484ff3287191101c3cc5b9a532da43725a3feede3bb75d07"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/cost.json",
+    "bytes": 73,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/cost.json",
+    "sha256": "2df02fca10b3e68a4cfff47e3c7733930f5f3f9c4849d1897e7e0b8c3fcf16c3"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/display/export_report.json",
+    "bytes": 1245,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/display/export_report.json",
+    "sha256": "44dfd3c457564c7bd56102d66734ea16a583b3ca6bc0ebf0114dd32ecdf4fa55"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/north_monthly.csv",
+    "bytes": 10192,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/north_monthly.csv",
+    "sha256": "872d4125b9056804a8d89ed4dcdd60bf9c79a0050c0c48e050e867af04943ece"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/provenance.json",
+    "bytes": 10380,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/provenance.json",
+    "sha256": "179e96916dc8d89c83cb3b10a686ff6f0668ef2907fabc016f390b6c760fa2a3"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/south_monthly.csv",
+    "bytes": 10168,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/south_monthly.csv",
+    "sha256": "bbe1cba1dbc71481dac149b49785d6250e003d089396f7e2939fe5d3eab040e3"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A/summary.json",
+    "bytes": 76090,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A/summary.json",
+    "sha256": "082226e7b349716be426ce39ddda7a2ebdbdae4fd7c04eab49306c429b8d7b6f"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/A.toml",
+    "bytes": 722,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/A.toml",
+    "sha256": "cb99456e323aad1b9cea20c1e03322f7f049a783c966b8c18abd83b3e6116270"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/configuration.json",
+    "bytes": 1393,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/configuration.json",
+    "sha256": "8f4e40bd3c30c80ae6d7a9a1f2f20ddcd8591c16c973beb203446aa127cb2b0a"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/cost.json",
+    "bytes": 73,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/cost.json",
+    "sha256": "f36ce4559359ea125f2c6749c4a2f57af689dae5d501129838fe5b05273cb3d9"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/display/export_report.json",
+    "bytes": 1245,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/display/export_report.json",
+    "sha256": "f066bd3e41d96635e313f0b5b68c5b2563cc03b0cde27aa6375fe45aa31333d5"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/north_advection_coverage.json",
+    "bytes": 609,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "sha256": "25c33caa020dde4ef1151c3c4cf7011b08f5b31cbca1501981a7e6060b899db4"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/north_monthly.csv",
+    "bytes": 12574,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/north_monthly.csv",
+    "sha256": "9ebd33f3d302f20553a2831e5459117a54b40cf423b46be69e957aea0ab20c1d"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/provenance.json",
+    "bytes": 10656,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/provenance.json",
+    "sha256": "eb4f1f5910a5b89096ec84e9c4f2ec65ed303d7544a29af7bb3da0cfe377462e"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/south_advection_coverage.json",
+    "bytes": 611,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "sha256": "fb4c139a0a75be1bb60b07da9ddf0e5d2dfb5f2cd54cb5af4f4076a76b9c5fe7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/south_monthly.csv",
+    "bytes": 12559,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/south_monthly.csv",
+    "sha256": "16e333d5803547a11bec454bda21c445ff7cf2d31e5600703ec9efea5a39c5b3"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B/summary.json",
+    "bytes": 81445,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B/summary.json",
+    "sha256": "bcdb95486b2175ec2f6e46d4cd6f397d868d84919ba419ce56ef1b19e68f0eec"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B.log",
+    "bytes": 1426,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B.log",
+    "sha256": "15a3f39a95a281ded08456eaf6e72eedcde59a5d8e7d9b4ed5f96e0b4eb9f9d2"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/B.toml",
+    "bytes": 900,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B.toml",
+    "sha256": "f3a16b23c418a98a5a41e75a4bb89f4a9a9ef002c2add53ac084eab175e21110"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/configuration.json",
+    "bytes": 1393,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/configuration.json",
+    "sha256": "0d4beae46bf172aa09c348694f8f21435fffe4b90426740545a71390a8388598"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/cost.json",
+    "bytes": 73,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/cost.json",
+    "sha256": "342621d3b3f9145a850040e0dd8299f2b94c45ec1e978b224d66996790d503c9"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/display/export_report.json",
+    "bytes": 1245,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/display/export_report.json",
+    "sha256": "34637ed1df927199324988c9f6a4b9e16477eeadabbfa49758ca36018cf4d2ae"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/north_advection_coverage.json",
+    "bytes": 609,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "sha256": "25c33caa020dde4ef1151c3c4cf7011b08f5b31cbca1501981a7e6060b899db4"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/north_monthly.csv",
+    "bytes": 12582,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/north_monthly.csv",
+    "sha256": "0ce429b74be49863df171bfe75df0eb03bd9056e6a2a76e6eecfde6efe71e8c0"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/provenance.json",
+    "bytes": 10656,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/provenance.json",
+    "sha256": "dab8e9dcdf88bf07387601353d48644b9553b48b700f3891df026e6bc5e1de35"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/south_advection_coverage.json",
+    "bytes": 611,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "sha256": "fb4c139a0a75be1bb60b07da9ddf0e5d2dfb5f2cd54cb5af4f4076a76b9c5fe7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/south_monthly.csv",
+    "bytes": 12560,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/south_monthly.csv",
+    "sha256": "5aeeb97cf28b9ef8624643112b49a0bb26fed4b9072934ad41d4dbdd95f96b9e"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C/summary.json",
+    "bytes": 81451,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C/summary.json",
+    "sha256": "4740b860ac7b3dc618245d63de4154ce8343363e9cdca9b889108d0806ec4958"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C.log",
+    "bytes": 1426,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/B.log",
+    "sha256": "15a3f39a95a281ded08456eaf6e72eedcde59a5d8e7d9b4ed5f96e0b4eb9f9d2"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/C.toml",
+    "bytes": 900,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/C.toml",
+    "sha256": "90a222acb1886635767d7775f4095f426fbe426b6cd7365b683ac780dabe6e64"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/SST_and_differences.png",
+    "bytes": 694683,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/SST_and_differences.png",
+    "sha256": "700396a217bc2c0d6a82cd3e9412cf5b4223063d792f9c9423aa3b0c3c25574a"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/coverage.png",
+    "bytes": 418179,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/coverage.png",
+    "sha256": "228a544611498add8e95f2b409136061d3424a3684c1ef8ada16f8d18b03fd21"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/diagnostics.json",
+    "bytes": 666684,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/diagnostics.json",
+    "sha256": "accdbab7669640565e56507d3c9364d37e7e55dbd5b3cfc249d0a2e1fd3d340c"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/monthly_skill_and_splitting.png",
+    "bytes": 236771,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/monthly_skill_and_splitting.png",
+    "sha256": "7c23ddda4e9aa914a1be4f886e36bcd191edad847e543f9b104d51c846004706"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day/pilot.json",
+    "bytes": 2572,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/pilot.json",
+    "sha256": "a81100c0dec3d565816788bf356ad4b09f397d010f1e735352bfd0cd6cbab6d7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/7day_launch.log",
+    "bytes": 216,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day_launch.log",
+    "sha256": "64bc2cb13222a8ce067519b4a0212e18970223c3428a00acb0e40365afb83a7e"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/finalise.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/pytest.log",
+    "bytes": 762,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/pytest.log",
+    "sha256": "8405826ed7c81aca7f85694ac7bcfcf1b2cc5a7e8ea22b06a3d1b7dfdca39d38"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/ruff_format.log",
+    "bytes": 27,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/ruff_format.log",
+    "sha256": "00a7f07f2dd4a1459bd76952c6f781e7b70e6fa643c75909fde50a665b52b5f6"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/storage_initial.json",
+    "bytes": 14849,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/storage_initial.json",
+    "sha256": "ad794b59f778d392e6598ffa350eacc253f4d7700c6843f7c37868831e1ba9c7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/three_day_decision.json",
+    "bytes": 339,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/three_day_decision.json",
+    "sha256": "d270ba1feaf8cb09c82f1a86df837047cf24bb28900ecab2ec0f2f648eff05d2"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/browser_validation.json",
+    "bytes": 1342,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/browser_validation.json",
+    "sha256": "4efc9a5f69e832943b7a6ff91efb7eac3c43ae79fd4f8fb9b96643935eb9e4a8"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/browser_validation.log",
+    "bytes": 338,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/browser_validation.log",
+    "sha256": "8b57662b02434ee0c0d65d3e55e7f445069daa1f15234a83cf8708569b48cba7"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/coverage.png",
+    "bytes": 588627,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/coverage.png",
+    "sha256": "8f713ff538c263d055860ba65a2ef9eb386c76d24e413541bd20d1dcebea87bb"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/pilot_B_Dec1980.png",
+    "bytes": 590470,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/pilot_B_Dec1980.png",
+    "sha256": "faecfaec08e697035fa00c209a690c7243e33d679de15b63eaee425582789a2d"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/pilot_response.png",
+    "bytes": 619369,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/pilot_response.png",
+    "sha256": "4b32991436ca73f8a1a437938fc0ceb5d5b1f74fc2a448f9f59bc0e147da5b96"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/response_population.json",
+    "bytes": 58840,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/response_population.json",
+    "sha256": "127ccc97c99543b097a864b7b09b0343bbf48aac2ddfc9b32623d4c4884c7182"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/validated_coverage.png",
+    "bytes": 656466,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_coverage.png",
+    "sha256": "58f3a2e1e6978089770afc76ee12ad0f1503903d2938fbb780f8db6d3e585b44"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/validated_pilot_B.png",
+    "bytes": 689967,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_pilot_B.png",
+    "sha256": "4358b545897d271da697ef010e1e9c92b8250835b084d994061e9925cb4925c8"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/validated_response.png",
+    "bytes": 702433,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_response.png",
+    "sha256": "e6fddfec124dadc55de1a6e5d7189faef3021f7926b8fbd5f20ad5472a260914"
+  },
+  {
+    "path": "runs/global_advection_timestep_review/viewer/validation.json",
+    "bytes": 239,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validation.json",
+    "sha256": "a40d28b26e43b1dd53cde716f56b7fbb4599addc83dadbc5b167a40134f67cb4"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/configuration.json",
+    "bytes": 1067,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A/configuration.json",
+    "sha256": "2546f5a992bd9f9282d3618443f5b20a74a11b2f7091d3363306cd4d9786da43"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/cost.json",
+    "bytes": 73,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A/cost.json",
+    "sha256": "4a7ec863c8a8f94fc62ae4cb240c9bb9356438ca0f27d8a11ab013cce1237912"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/north_monthly.csv",
+    "bytes": 6931,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A/north_monthly.csv",
+    "sha256": "1fdf000bd3a364b0a62529d605af41453d73acb55e4ac4b2a26b76fc8ad9c6ab"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/provenance.json",
+    "bytes": 9733,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A/provenance.json",
+    "sha256": "33e9982357b93008ec71ca21d43de1758a937784b3ab75f8c8b4ec3cdbe163c8"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/south_monthly.csv",
+    "bytes": 6917,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A/south_monthly.csv",
+    "sha256": "ad09a86a8058b10ceb9463b9fa321eec185f3f1cb90981d52c67c58fa58923a8"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A/summary.json",
+    "bytes": 40431,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A/summary.json",
+    "sha256": "3c1eae03066a8242420ff6299d9430739eef5fbd2687151f61b1d22931e5021d"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/A.toml",
+    "bytes": 678,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/A.toml",
+    "sha256": "c103f3570a803523545b92d6b65dd48643a9e3168d1965e175f95f7ffb872a15"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/configuration.json",
+    "bytes": 1335,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/configuration.json",
+    "sha256": "05b1a7a8efced7fba9dd1c8a536a39b4424ed3bb8b82f0ead886c408bfa7d041"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/cost.json",
+    "bytes": 72,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/cost.json",
+    "sha256": "96054c26205c56fb9c7a3ff723d4e0980aff504f36451c1dd227c6a5dc209328"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/display/export_report.json",
+    "bytes": 1227,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/display/export_report.json",
+    "sha256": "4479e4c9db803c42cb1ec6fac632136c3d2b1f92df6867c92320dcc7aea7f13e"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/north_advection_coverage.json",
+    "bytes": 609,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "sha256": "25c33caa020dde4ef1151c3c4cf7011b08f5b31cbca1501981a7e6060b899db4"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/north_monthly.csv",
+    "bytes": 12119,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/north_monthly.csv",
+    "sha256": "5def2c52bb82c9917f8df86032616e127f3e7551e3253641b397912bedc0716a"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/provenance.json",
+    "bytes": 10009,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/provenance.json",
+    "sha256": "68d0d674d41d1a735ccddb108f69059404eeff7791e1431ce58e66a17e833dcc"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/south_advection_coverage.json",
+    "bytes": 611,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "sha256": "fb4c139a0a75be1bb60b07da9ddf0e5d2dfb5f2cd54cb5af4f4076a76b9c5fe7"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/south_monthly.csv",
+    "bytes": 12122,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/south_monthly.csv",
+    "sha256": "fe1109960dd4b1da86a97c1e884addaca1214d9e3d412f74041ace0ef9c6c826"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B/summary.json",
+    "bytes": 74578,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B/summary.json",
+    "sha256": "fa4d2d4a9321390f0139c75c8d6f83bdc17673220cf88306c6eab0673453db35"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B.log",
+    "bytes": 1426,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B.log",
+    "sha256": "f6d67fc4eb1f63b79c7cf5751676a70ecd318358e99ca0ab7de8e1980d31a69c"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/B.toml",
+    "bytes": 856,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B.toml",
+    "sha256": "0d66ede3204cc36127830d486c2b4ce1b17d3d295dcbe74cd1f652bf25ea639b"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/configuration.json",
+    "bytes": 1335,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C/configuration.json",
+    "sha256": "b4397b0c93389a9c417a866d551a9c5bc6d1aecc229ac1a2acd4cda18ac5329e"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/cost.json",
+    "bytes": 74,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C/cost.json",
+    "sha256": "17bc98aa2ab3eb0abe8b882da094745687604b7a0da8973faf7b9cdf3ad98bbb"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/north_advection_coverage.json",
+    "bytes": 609,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/north_advection_coverage.json",
+    "sha256": "25c33caa020dde4ef1151c3c4cf7011b08f5b31cbca1501981a7e6060b899db4"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/north_monthly.csv",
+    "bytes": 12157,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C/north_monthly.csv",
+    "sha256": "e395ac6fd4f93f735bc88fec176e3f9dc0853af44ba8084eceeec3138ad442b4"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/provenance.json",
+    "bytes": 10009,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C/provenance.json",
+    "sha256": "8e22473fa587eeab8049b814b3c2961f521dff721c175fac8fbd34d430bf375c"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/south_advection_coverage.json",
+    "bytes": 611,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/B/south_advection_coverage.json",
+    "sha256": "fb4c139a0a75be1bb60b07da9ddf0e5d2dfb5f2cd54cb5af4f4076a76b9c5fe7"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/south_monthly.csv",
+    "bytes": 12097,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C/south_monthly.csv",
+    "sha256": "54543f39c6e0cea45d3cb1248a105c6200fea8a0f9b1418b8be0420a5fdf75d9"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C/summary.json",
+    "bytes": 74609,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C/summary.json",
+    "sha256": "81591123a9d38750654c4c208c9e7b71b5e7327e610ff02a0b5524a938e52773"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C.log",
+    "bytes": 1426,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/B.log",
+    "sha256": "f6d67fc4eb1f63b79c7cf5751676a70ecd318358e99ca0ab7de8e1980d31a69c"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/C.toml",
+    "bytes": 856,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/C.toml",
+    "sha256": "08ee8d3bf8408644cc46505984502d97ca563706685ffb0efc852519b7805576"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/SST_and_differences.png",
+    "bytes": 774288,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/SST_and_differences.png",
+    "sha256": "2f2f4531a8323921efb3d630a57be6d2ba551a39c3f09e028a43122464ae8b23"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/analysis.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/boundary_subset/C1.json",
+    "bytes": 12696,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/boundary_subset/C1.json",
+    "sha256": "1e743b7eb9dce18844fe760504b7013d6969b2cb0d3494b478863d22c1197061"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/boundary_subset/C_held_boundary.json",
+    "bytes": 12755,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/boundary_subset/C_held_boundary.json",
+    "sha256": "a0285e208dc33e08942aa53e3e8afd92eaa50dff6e268ca2154aab262e10f7f0"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/boundary_subset/boundary_sensitivity.json",
+    "bytes": 3906,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/boundary_subset/boundary_sensitivity.json",
+    "sha256": "93d08fe281b4e03ce0bfa3c3779046e3f7786ee63ec5611987f07e0d90ebcdbf"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/boundary_subset/metadata.json",
+    "bytes": 6219,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/boundary_subset/metadata.json",
+    "sha256": "9cf2b88539ae88eb9b08aed032562e5eb1aad9e07e03ed0624d06d9dcd28ac5c"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/boundary_subset/real_geometry_constant_checks.json",
+    "bytes": 1979,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/real_geometry_constant_checks.json",
+    "sha256": "f1d95732373ff1c003669cf0bb2322ecd6a7bc8f6c90989a4dcdb0c9691d05fb"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/control_recovery.json",
+    "bytes": 180,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/control_recovery.json",
+    "sha256": "468287f72c12881f65d6375cf48f51245abc583f67880f76b4121a6481886315"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/coverage.png",
+    "bytes": 418179,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/7day/coverage.png",
+    "sha256": "228a544611498add8e95f2b409136061d3424a3684c1ef8ada16f8d18b03fd21"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/diagnostics.json",
+    "bytes": 665965,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/diagnostics.json",
+    "sha256": "d6fd381878c65fe1af44d14013e25cb886d98c52d33dc736655ad9d6a238bb89"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/final_validation.json",
+    "bytes": 497,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/final_validation.json",
+    "sha256": "61ab18dae405f0d2697e2f2994e6fb5b96141e3a20d98f5a07b1a3031d3cb2c2"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/mask_validation.json",
+    "bytes": 483,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/mask_validation.json",
+    "sha256": "04e25ebfe0e555090df511993778e678ca2594280874d09af0b7c70b6df19fab"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/monthly_skill_and_splitting.png",
+    "bytes": 248568,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/monthly_skill_and_splitting.png",
+    "sha256": "a7a1424b924caab0bc3f79ebbe9ebdfee1b4cec1be394cdae650da5180777d5a"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/pilot.json",
+    "bytes": 2572,
+    "archive": "docs/archive/experiment_evidence/runs/global_advection_timestep_review/3day/pilot.json",
+    "sha256": "a81100c0dec3d565816788bf356ad4b09f397d010f1e735352bfd0cd6cbab6d7"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/pytest.log",
+    "bytes": 762,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/pytest.log",
+    "sha256": "37a0acd3422027fbb5b40d3379abb9826f90624fa82950a0ffeec2127478895d"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/global_muscl_advection_pilot/ruff_format.log",
+    "bytes": 27,
+    "archive": "docs/archive/experiment_evidence/runs/global_muscl_advection_pilot/ruff_format.log",
+    "sha256": "a70f7dd4dea92217153fb5f41f49b47f586ab31ecae1d696942f53ccf1180f9e"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/candidate_minus_baseline_H.png",
+    "bytes": 496569,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/candidate_minus_baseline_H.png",
+    "sha256": "f2ef0c68ba4d439f91be9c48fc72369fe520a534d5cbb714d4ca27f101de7e5f"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/global_H_comparison.png",
+    "bytes": 757256,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/global_H_comparison.png",
+    "sha256": "a53a6dc213e5637862b462ee8cdc93672b1590493437e45a97d96ebe22efef0c"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/independent_validation.json",
+    "bytes": 587,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/independent_validation.json",
+    "sha256": "96b6c9550fb38c849655a383c09ee5609aa78a0204a7e508d37b3898b0300366"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/north_atlantic_H_detail.png",
+    "bytes": 369601,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/north_atlantic_H_detail.png",
+    "sha256": "60ed57726596762c358f88c24054fdfa97bc4bb317a7ddac5288f97947296ead"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/report.md",
+    "bytes": 7339,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/report.md",
+    "sha256": "daa5ad036d4186f9e612755856182824e3941f1d50889251fcdd30f08aeac74c"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/summary.json",
+    "bytes": 7796,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/summary.json",
+    "sha256": "c480fc1efd4b225c126b4a7671ef270675e268c347232afb9ed9a09cecb8194f"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/unavailable_H_in_era5_ocean.png",
+    "bytes": 93249,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/unavailable_H_in_era5_ocean.png",
+    "sha256": "417aa6493351ee9982c1a5fe7000963ab3bf43acddc409995d888c3dc074034a"
+  },
+  {
+    "path": "runs/h_era5_bilinear_candidate/unsupported_era5_cells.csv",
+    "bytes": 116078,
+    "archive": "docs/archive/experiment_evidence/runs/h_era5_bilinear_candidate/unsupported_era5_cells.csv",
+    "sha256": "1d926515419683cb13cfea58afb7ed054566779c49e3b61e4f5b02fedb12b795"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/global_H_comparison.png",
+    "bytes": 753609,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/global_H_comparison.png",
+    "sha256": "9aa536640912463e3a4d0447802fc3ea5e442b0b0ec91a7309118176b4f4ee34"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/mask_comparison.png",
+    "bytes": 189830,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/mask_comparison.png",
+    "sha256": "e971f0e09af9c346425b28cd967ed3779527b90281a5ed6149b799809133abf0"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/north_atlantic_H_detail.png",
+    "bytes": 362290,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/north_atlantic_H_detail.png",
+    "sha256": "850f71998e3e1fd40d7636d3ab3a51f8ff7c1dd365e988612e4f40e8b3039f27"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/north_atlantic_mask_detail.png",
+    "bytes": 158594,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/north_atlantic_mask_detail.png",
+    "sha256": "b9f5a06e749940e8677aff227d6b4683075657b7d00b65eb8fcf7c37ec07c09a"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/old_method_parity.json",
+    "bytes": 404,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/old_method_parity.json",
+    "sha256": "2c51f9507d0d3852f5883fcc7a95503f83a5a7ce7849466f8725826d4c294bee"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/report.md",
+    "bytes": 6834,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/report.md",
+    "sha256": "a134a73c885d24118d1c885bfead3928180c9b069e18af6866ee47668cc35467"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/reproducibility_audit.json",
+    "bytes": 240,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/reproducibility_audit.json",
+    "sha256": "4f5bc35ae2840269027c7acae12022a23d0ea7f4aef17c9f4bb6bc2b7bb69d07"
+  },
+  {
+    "path": "runs/h_rebuild_comparison/summary.json",
+    "bytes": 8060,
+    "archive": "docs/archive/experiment_evidence/runs/h_rebuild_comparison/summary.json",
+    "sha256": "e98dd9bd9225498d5296ce9b6731b2689bdab3d5ab6fdc881f16f43497c1d242"
+  },
+  {
+    "path": "runs/historical_retirement/completion.json",
+    "bytes": 364,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/completion.json",
+    "sha256": "43d0e01972cd6891ce045224f133dd5217b9d0c6cc10ef4ddc8e48fb95aa9302"
+  },
+  {
+    "path": "runs/historical_retirement/desktop.png",
+    "bytes": 388946,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/desktop.png",
+    "sha256": "3032050178d1e81111ced5b6e4cd7929f3449bc0396477453e194b6ef65ee137"
+  },
+  {
+    "path": "runs/historical_retirement/export_validation.json",
+    "bytes": 346,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/export_validation.json",
+    "sha256": "a7b76c40a71ae3c0857572b4c17930b3bbf6889c0d2441d8f58ef4cc729d6a80"
+  },
+  {
+    "path": "runs/historical_retirement/old_manifest_provenance.json",
+    "bytes": 10566,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/old_manifest_provenance.json",
+    "sha256": "ea0aeaf65664b8847ac769c815c51397e2b6352d1469f57b1e68909b3cff39dc"
+  },
+  {
+    "path": "runs/historical_retirement/post_removal_api_validation.json",
+    "bytes": 185,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/post_removal_api_validation.json",
+    "sha256": "984202e7715bcbbad98a7057b1065aaca435c3f7cff242df82c9d47fa8ecf6cd"
+  },
+  {
+    "path": "runs/historical_retirement/preservation_and_api.json",
+    "bytes": 279,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/preservation_and_api.json",
+    "sha256": "25cc42187ce9f7c4cd1c3a7a17402dbc6ed27f276890fbd20635f0dd3f953d44"
+  },
+  {
+    "path": "runs/historical_retirement/removed.json",
+    "bytes": 166930,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/removed.json",
+    "sha256": "f779a70c6cc2605e84015eb19d4343cc172a38220b817ddbced86f819f7e966a"
+  },
+  {
+    "path": "runs/historical_retirement/retirement_plan.json",
+    "bytes": 158721,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/retirement_plan.json",
+    "sha256": "39ff3ca205c46f2e4dd84edb46d53ba49cef52761c9595a3124f14109632f95b"
+  },
+  {
+    "path": "runs/historical_retirement/scientific_records.json",
+    "bytes": 1032971,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/scientific_records.json",
+    "sha256": "8a6739e6256c8c4df528360f94427b46066bfee8e9d788482420b0140e90f056"
+  },
+  {
+    "path": "runs/historical_retirement/storage_summary.json",
+    "bytes": 318,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/storage_summary.json",
+    "sha256": "107e723b00d75d87770afce76ed7b8fa03ffc2b267f320ac6829737016ef1397"
+  },
+  {
+    "path": "runs/historical_retirement/validation_build_removal.json",
+    "bytes": 90164,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/validation_build_removal.json",
+    "sha256": "6147c49ea420a6329cf03bf1914204fc0af624198a2f150715cda328d519acc5"
+  },
+  {
+    "path": "runs/historical_retirement/viewer.png",
+    "bytes": 359377,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/viewer.png",
+    "sha256": "1671b478f62df004b2767665510277a5a46cbd8dac06c4bce1f4721173f0bff4"
+  },
+  {
+    "path": "runs/historical_retirement/workspace_measurement.json",
+    "bytes": 170,
+    "archive": "docs/archive/experiment_evidence/runs/historical_retirement/workspace_measurement.json",
+    "sha256": "6a54dcc36655bcec4322e945bb4695561ef37d35b36967c3d87b751eddff986c"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/H_controlled_hemispheric_series.png",
+    "bytes": 220906,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/H_controlled_hemispheric_series.png",
+    "sha256": "e8b4a938098555c1a3eaee89f817dbc7d9c6073886de28c20dda87fa8c30c8d6"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/H_controlled_regional_series.png",
+    "bytes": 898921,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/H_controlled_regional_series.png",
+    "sha256": "0d176656db30393514d996adfe16cec95bc7c6b61c298bdd2f295b34ff2a8714"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/H_controlled_temporal_variability.png",
+    "bytes": 453498,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/H_controlled_temporal_variability.png",
+    "sha256": "911f9065a3033a97782ab1a015933a5d9fef6a8a3d50ebfb918f88daf97f03ff"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/actual_diffusion_verification.json",
+    "bytes": 641,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/actual_diffusion_verification.json",
+    "sha256": "f9eaf0895a362c0e2810cffe72a2afce68a7809117e649e6df56a51c16291f8c"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/display_export_report.json",
+    "bytes": 1829,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/display_export_report.json",
+    "sha256": "163ce679cb581c255c1db34adfe860f009a22c36914b33443a056ae48e9faa1e"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/final_H_effect.png",
+    "bytes": 244663,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/final_H_effect.png",
+    "sha256": "c8109e30d5f10646c154261745865a0f85721e049a708eeb31f01c7f27f97790"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/global_H_SST_comparison_1980-05.png",
+    "bytes": 894363,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/global_H_SST_comparison_1980-05.png",
+    "sha256": "0c5c050e257f81c878495daea3698ead37eda8ed308ad20d3a96a0fa92d02264"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/h_sensitivity_summary.json",
+    "bytes": 9602,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/h_sensitivity_summary.json",
+    "sha256": "174df1e3d177c974d775ddc3ee1b3a2e82c4e5dffa23f36ea33f49df2aa6b20f"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/hemispheric_means.png",
+    "bytes": 200879,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/hemispheric_means.png",
+    "sha256": "4b090813e61cad2d464089f6dd6c5759bd216a0f994804fd93864f1e5cee8764"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/maps_1980-05.png",
+    "bytes": 605322,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/maps_1980-05.png",
+    "sha256": "5e9eb66d2ebc2e8c09b7f04af66129ab4f6e71fa0a099a74322f064c71938f41"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/north_H_effect.csv",
+    "bytes": 77867,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/north_H_effect.csv",
+    "sha256": "d482f4a8501920c960efe6e06a7bdd6e1a6b3f4c0205594b1d2a94c530cdc8dc"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/north_atlantic_H_SST_detail_1980-05.png",
+    "bytes": 437295,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/north_atlantic_H_SST_detail_1980-05.png",
+    "sha256": "fb175edb9fef6cd2f6b877af60f6cbac55082f01ae70cd17ebde2d0301758a49"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/north_monthly.csv",
+    "bytes": 334812,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/north_monthly.csv",
+    "sha256": "8b35d1bcd838998da9b0c2a88b97a2b9e6cc94a140a4976643feeba449042902"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/pattern_correlation.png",
+    "bytes": 237533,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/pattern_correlation.png",
+    "sha256": "9a38ff6ead2c4b23f26ff1b41a4c0bb038cd498dd773622ffcf065401a086207"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/preservation_audit.json",
+    "bytes": 1630,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/preservation_audit.json",
+    "sha256": "d87a82fd08469554da820801a8178843dd320c88d231231cfea7bc1df2f0e08a"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/regional_monthly.csv",
+    "bytes": 1715578,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/regional_monthly.csv",
+    "sha256": "3f8eb3fe1457b2ba11a6a5ce93cc6e3cee95c6cc0279d75cbc489264d2485468"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/regional_time_series.png",
+    "bytes": 506100,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/regional_time_series.png",
+    "sha256": "22d870be831906465ecdc6b73b0e97847c8d5cdf1ab1ab0862f22dfebfd6c9f8"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/report.md",
+    "bytes": 12879,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/report.md",
+    "sha256": "53ce87227fadce0e7871f4c19a051088c01a25e3f9461d607935819305796f3c"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_Labrador_Sea.csv",
+    "bytes": 39710,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_Labrador_Sea.csv",
+    "sha256": "7259c90baadaf5e9eb4c5e6a84f4a755d542a79444ea494a0aefdbeada666bec"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_North_Atlantic.csv",
+    "bytes": 40582,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_North_Atlantic.csv",
+    "sha256": "401beff5b997d378eb9f684570d54f52a9ba9c520cf497b02d3ef45106ab0181"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_North_Pacific.csv",
+    "bytes": 40658,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_North_Pacific.csv",
+    "sha256": "83ca0ee2e953f85adee6b23526f07eca39e0f8683d66a1d87dccf77f0c8a0c8c"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_South_Atlantic.csv",
+    "bytes": 40914,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_South_Atlantic.csv",
+    "sha256": "a2859d8657349cfd6f82583e26fc62fe8aec343823208909ae392cce1bf40f23"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_South_Pacific.csv",
+    "bytes": 40989,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_South_Pacific.csv",
+    "sha256": "a0faf846eceef5c3ad7065f21399c7c6f5905bfb57c1f7ede68ca4635dd44e79"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_Southern_Indian_Ocean.csv",
+    "bytes": 40830,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_Southern_Indian_Ocean.csv",
+    "sha256": "0e307a044d50eecd6352678ac8dcb62eeab39852cc0e24477ed8a37addd22804"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_Subpolar_North_Atlantic.csv",
+    "bytes": 39988,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_Subpolar_North_Atlantic.csv",
+    "sha256": "f979cea2fc280cdb4e2fca335cf2a47a2754800092a60f18b60dab714a975f83"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_north.csv",
+    "bytes": 41027,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_north.csv",
+    "sha256": "5d4642de47d406ecb59570b758dbc4bd09562eb068be5e99a1ee38a4b7366241"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/series_south.csv",
+    "bytes": 41438,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/series_south.csv",
+    "sha256": "5dde678f43951899578e051fedb3f321ee51f0a89a50a69f7717eb1ac99192d9"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/solver_source_audit.json",
+    "bytes": 409,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/solver_source_audit.json",
+    "sha256": "6730560d80b77423861007b12b1fb73e9cac5d24f48ee1275ba6866ffb35813e"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/south_H_effect.csv",
+    "bytes": 78639,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/south_H_effect.csv",
+    "sha256": "9b0efdf5256b11e8d1662a3303a8fdd1ca66fccefed75e8694cbced9e459828b"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/south_monthly.csv",
+    "bytes": 336742,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/south_monthly.csv",
+    "sha256": "38d0d01965134bf3aeef3dc7078dfe0f40abcd61bf6344563386562606e91208"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/summary.json",
+    "bytes": 6697,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/summary.json",
+    "sha256": "455e2fc50eb3902389cd0b791c4fd0319f355a700483220ccdbb3f4e1a9d9f1a"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/comparison/temporal_variability.png",
+    "bytes": 329422,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/comparison/temporal_variability.png",
+    "sha256": "cb9c525bdc96154ab67a39008b02ed6eb1f4cb96ebd30d503ee2355b280999f2"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/configuration.json",
+    "bytes": 1042,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/configuration.json",
+    "sha256": "80c9fe04fcba8d692d1bcc25d8c9d19ca73cf9edfe7b9d0e394f21f4b1a88dd9"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/north_monthly.csv",
+    "bytes": 167747,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/north_monthly.csv",
+    "sha256": "08482362327e2abff0ede4514a8bda61b1434be863651031ce6530485f6e72c6"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/provenance.json",
+    "bytes": 7605,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/provenance.json",
+    "sha256": "a6fdd664aef5401883fb57166cac559e61c206f387d7ef599ec9af7f0e7cc3c9"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/south_monthly.csv",
+    "bytes": 168271,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/south_monthly.csv",
+    "sha256": "9703c869dd9c9b6142fd73799d84ed5eae8b162f9457111be2c7c2861e9b534f"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/summary.json",
+    "bytes": 905975,
+    "archive": "docs/archive/experiment_evidence/runs/historical_surface_flux_bilinear_h/summary.json",
+    "sha256": "923459d968482d98fa9cb723eaedaf561c275be2fe0beb4256399cda3ff95824"
+  },
+  {
+    "path": "runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/integrity.json",
+    "bytes": 5821,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/integrity.json",
+    "sha256": "b87cbf11d5a4d20418ab25d52040c818ce6233816ffe194fa7b0bba06d898442"
+  },
+  {
+    "path": "runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/request.json",
+    "bytes": 442,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/request.json",
+    "sha256": "00a7c09bcd7ef61154df34a6720d5203f9bcda93c5276e949e8d6c7aae157763"
+  },
+  {
+    "path": "runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/state.json",
+    "bytes": 411,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/state.json",
+    "sha256": "0277e1a76828b6de3efe282c4ff8cf78c8adebcf212afc71dbc4d50461365514"
+  },
+  {
+    "path": "runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/summary.json",
+    "bytes": 91353,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/summary.json",
+    "sha256": "3c6c3097731efd3afc796fa88adc02b69917916c1881ce4957975ba1729c9089"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/configuration.json",
+    "bytes": 1037,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/configuration.json",
+    "sha256": "52ecbae00075f8fd337ab39fb9de2a10957a37425acb240d4028972586123684"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/north_monthly.csv",
+    "bytes": 6921,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/north_monthly.csv",
+    "sha256": "f16399be4d62e2d20da09699409e3fd896e5cafdcd3ebd40a36a1b23e87f56d0"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/provenance.json",
+    "bytes": 8031,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/provenance.json",
+    "sha256": "d602e527351c21e546a8911d1cf95aa6aef2b7cd6f820082e145ffd578555847"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/south_monthly.csv",
+    "bytes": 6870,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/south_monthly.csv",
+    "sha256": "b548b7294a05e6843ca52ab2eec62b3e439306990c98c5928cfe69f8a2039424"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/summary.json",
+    "bytes": 40333,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/summary.json",
+    "sha256": "9df7279676e6e4c57c8786ceb56556a455fe644a043c2d72a18fb7cb03154dea"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/request.toml",
+    "bytes": 696,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/request.toml",
+    "sha256": "c3239ed2558057119c6d900022b524001e8061273671d5f263ed20bae76b3e6e"
+  },
+  {
+    "path": "runs/interactive_damping/5708f1643cd4409299801faec589ceb9/state.json",
+    "bytes": 159,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/state.json",
+    "sha256": "424c4b12f90845ad9bffcbf713e2cacca53fc7732cbc0c765a2213d4dc451e49"
+  },
+  {
+    "path": "runs/interactive_damping/5a39b570607c4560a59400da439eaa08/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/interactive_damping/5a39b570607c4560a59400da439eaa08/integrity.json",
+    "bytes": 6255,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5a39b570607c4560a59400da439eaa08/integrity.json",
+    "sha256": "4ed1259d68c8fb9f4cac37a25d59e40db7c272ba615ce3639100948310701f4b"
+  },
+  {
+    "path": "runs/interactive_damping/5a39b570607c4560a59400da439eaa08/request.json",
+    "bytes": 562,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5a39b570607c4560a59400da439eaa08/request.json",
+    "sha256": "3b0495311aeca11ef9753c728b64cfe9cf647627a3bd27a137a477c12792f7c1"
+  },
+  {
+    "path": "runs/interactive_damping/5a39b570607c4560a59400da439eaa08/state.json",
+    "bytes": 446,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5a39b570607c4560a59400da439eaa08/state.json",
+    "sha256": "4a8dc131031621946ff53739f54eb4937b4187a1d0f88010a7cefb4bca737eb1"
+  },
+  {
+    "path": "runs/interactive_damping/5a39b570607c4560a59400da439eaa08/summary.json",
+    "bytes": 109414,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5a39b570607c4560a59400da439eaa08/summary.json",
+    "sha256": "6d1085543597fe21d5d6e75be77fcce52b87ee553edf4fc55d929660a6800a0e"
+  },
+  {
+    "path": "runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/integrity.json",
+    "bytes": 5821,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/integrity.json",
+    "sha256": "b87cbf11d5a4d20418ab25d52040c818ce6233816ffe194fa7b0bba06d898442"
+  },
+  {
+    "path": "runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/request.json",
+    "bytes": 442,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/55fe4fae816a4600b1231ef030bc617a/request.json",
+    "sha256": "00a7c09bcd7ef61154df34a6720d5203f9bcda93c5276e949e8d6c7aae157763"
+  },
+  {
+    "path": "runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/state.json",
+    "bytes": 274,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/state.json",
+    "sha256": "c0633a6a89ef0b3b63368872936bf3885d403cd65693001ee286b238cf7bf196"
+  },
+  {
+    "path": "runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/summary.json",
+    "bytes": 773,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/a020132a14ab4e1497556bae6a9e53c5/summary.json",
+    "sha256": "fc5cf500907a10a5db2db650080d7c93b3ae1ab71bbdc362a33fb88ae730aea6"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/configuration.json",
+    "bytes": 1037,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/configuration.json",
+    "sha256": "56f3a0efcbf97189001c27a0f09f9295aa73db4c15c3c98c45306a8ab95e2d4c"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/north_monthly.csv",
+    "bytes": 6921,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/north_monthly.csv",
+    "sha256": "f16399be4d62e2d20da09699409e3fd896e5cafdcd3ebd40a36a1b23e87f56d0"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/provenance.json",
+    "bytes": 8147,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/provenance.json",
+    "sha256": "6bd209ad4c3194ab99830801b1c5393806b130e752984b481caf5700b702bd04"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/south_monthly.csv",
+    "bytes": 6870,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/south_monthly.csv",
+    "sha256": "b548b7294a05e6843ca52ab2eec62b3e439306990c98c5928cfe69f8a2039424"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/summary.json",
+    "bytes": 40333,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/model/summary.json",
+    "sha256": "3c7b8a141da6320a1b0cabebbaea520afa020fb7f083c5842ac885792a5f8e57"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/request.toml",
+    "bytes": 696,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/request.toml",
+    "sha256": "8d60d7e72e468d8a5131491c9bd70e9bfb55fd989d4285fd90a7388316c0730c"
+  },
+  {
+    "path": "runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/state.json",
+    "bytes": 159,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/d355debd6b174595a04cbad80e4cd971/state.json",
+    "sha256": "be2133f8e22880422c5c61962eddd10cd5ef103a023346f9f05ba11fbab5a7d7"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/execution.log",
+    "bytes": 0,
+    "archive": "docs/archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/execution.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/configuration.json",
+    "bytes": 1037,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/configuration.json",
+    "sha256": "608bbfbb09794bcb086d5f5d67d0689f2dee458442ce572294b9b508bd0ba5e9"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/north_monthly.csv",
+    "bytes": 6921,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/north_monthly.csv",
+    "sha256": "f16399be4d62e2d20da09699409e3fd896e5cafdcd3ebd40a36a1b23e87f56d0"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/preprocessing_manifest.json",
+    "bytes": 104640,
+    "archive": "docs/archive/experiment_evidence/runs/archived_historical_sensitivity/historical_surface_flux_bilinear_h_check/preprocessing_manifest.json",
+    "sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/provenance.json",
+    "bytes": 8147,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/provenance.json",
+    "sha256": "5b4457117517165de0f3e5e43d31dc99147e997f8294ef71145106a848465236"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/south_monthly.csv",
+    "bytes": 6870,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/5708f1643cd4409299801faec589ceb9/model/south_monthly.csv",
+    "sha256": "b548b7294a05e6843ca52ab2eec62b3e439306990c98c5928cfe69f8a2039424"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/summary.json",
+    "bytes": 40332,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/model/summary.json",
+    "sha256": "54f50d503360713e9d9f29ebc3898c1acb8fb0bd9ba68287f86c987f41e0039e"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/request.toml",
+    "bytes": 696,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/request.toml",
+    "sha256": "1f04f4e3001a7951e4aefef57f0e4c19172ff6b91a34b09ae57ed6f790ad653d"
+  },
+  {
+    "path": "runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/state.json",
+    "bytes": 159,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/e7d9cff2b1ab47b99af5aad1a5b948f8/state.json",
+    "sha256": "a85f2d000be37cb53523030d7964800a54dbd628b455ea2d52fde3b4da9d237f"
+  },
+  {
+    "path": "runs/interactive_damping/report.md",
+    "bytes": 4339,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/report.md",
+    "sha256": "3f4128d8e39826c83602dd89c77471776718fcb7eb5957a8ddf946bd93d73f59"
+  },
+  {
+    "path": "runs/interactive_damping/verification.json",
+    "bytes": 771,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_damping/verification.json",
+    "sha256": "e3bdbf1d0ca42c0278f3ce5a7c30bc9fc7420e7af8499eeefac82f9683808b15"
+  },
+  {
+    "path": "runs/interactive_sst_preview/browser_checks.json",
+    "bytes": 488,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/browser_checks.json",
+    "sha256": "a98242b6ab6e654ac0616501da5e3796bc1851d35069b229ae8f86d32264dc4a"
+  },
+  {
+    "path": "runs/interactive_sst_preview/browser_timing.json",
+    "bytes": 339,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/browser_timing.json",
+    "sha256": "101b278ab31a436053e46e98b3ad42ab1805c69c0d77804a7b68fa78c40c8b5e"
+  },
+  {
+    "path": "runs/interactive_sst_preview/cache/5cfe116a885595d5ab15a5ba6b9f511bc5431d6d68986d342e48afe47dac02b3/manifest.json",
+    "bytes": 2959,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/cache/5cfe116a885595d5ab15a5ba6b9f511bc5431d6d68986d342e48afe47dac02b3/manifest.json",
+    "sha256": "04ff54b1b2aa4c5a8e1659189e2c3676e28b0f77bcec35d37f089036c299515a"
+  },
+  {
+    "path": "runs/interactive_sst_preview/cache/index.json",
+    "bytes": 1467,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/cache/index.json",
+    "sha256": "506b5deef490a240f4797e702513b9042fac47ab8c7cd0d9295fb21bc02e4e69"
+  },
+  {
+    "path": "runs/interactive_sst_preview/cache_hit.json",
+    "bytes": 1201,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/cache_hit.json",
+    "sha256": "6595b1aecad4167dfe606675e3a7f383febc1a517f436249a22e2c738bed52b9"
+  },
+  {
+    "path": "runs/interactive_sst_preview/coverage.png",
+    "bytes": 676344,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/coverage.png",
+    "sha256": "80dc129636247375b843dbfd44b999510c28bdabefade598084b8a683af46dbd"
+  },
+  {
+    "path": "runs/interactive_sst_preview/december_model.png",
+    "bytes": 694744,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/december_model.png",
+    "sha256": "82645d6378a0c4efe2b46220b4c7dcf84ef8f5af0772cbca2c96d4c6ea885cd1"
+  },
+  {
+    "path": "runs/interactive_sst_preview/default_globe.png",
+    "bytes": 740161,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/default_globe.png",
+    "sha256": "99ce2cc1697a500342c893493582644819fae73bf1b55db4da877d6aa4ef3758"
+  },
+  {
+    "path": "runs/interactive_sst_preview/default_run.json",
+    "bytes": 95664,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/default_run.json",
+    "sha256": "a65fb4cc4b0d35a2aa8086ce6190360104d988b529e6c94241782a38a9b4b4b2"
+  },
+  {
+    "path": "runs/interactive_sst_preview/frontend-build.log",
+    "bytes": 779,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/frontend-build.log",
+    "sha256": "bc74a11ce02aac18835aaaf05b9413090eff953b5925699009b7b371e1c2cb4f"
+  },
+  {
+    "path": "runs/interactive_sst_preview/frontend-tests.log",
+    "bytes": 8240,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/frontend-tests.log",
+    "sha256": "1459737e3b319150c43bae88035e4598a96886cbf72b90edc8ee94446ffd7cdb"
+  },
+  {
+    "path": "runs/interactive_sst_preview/parameter_checks.json",
+    "bytes": 13604,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/parameter_checks.json",
+    "sha256": "c809cf34243f4e00ba4405d970e8c568199aa856001548937ff2a2a9c3284123"
+  },
+  {
+    "path": "runs/interactive_sst_preview/python-tests.log",
+    "bytes": 762,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/python-tests.log",
+    "sha256": "3bfd831c3077eaba23fba10be295ed343ed21e7effa41508ec86d401db6e4be6"
+  },
+  {
+    "path": "runs/interactive_sst_preview/trajectory_comparison.json",
+    "bytes": 38262,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/trajectory_comparison.json",
+    "sha256": "b41cd64154199bf99433198eceaef6fc1ace2c754e0167f73c7a03b1578fac76"
+  },
+  {
+    "path": "runs/interactive_sst_preview/validation.json",
+    "bytes": 18633,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/validation.json",
+    "sha256": "621fd993bdc3164563b9c8f19c84d5c41a0de4d1ffa00b816d9fa85bd2abc606"
+  },
+  {
+    "path": "runs/interactive_sst_preview/validation.log",
+    "bytes": 213,
+    "archive": "docs/archive/experiment_evidence/runs/interactive_sst_preview/validation.log",
+    "sha256": "55d120f58a03985e9b3581c29fbb1d907e04b2a66aae5a041e0f31a865a05980"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/circulation_fields.png",
+    "bytes": 1417533,
+    "archive": "docs/archive/experiment_evidence/runs/mean_circulation_preparation/circulation_fields.png",
+    "sha256": "f0667f31cea420c328f2af03bc4b71db3185313aec664465ffde6acd74661db5"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/completion_validation.json",
+    "bytes": 1112,
+    "archive": "docs/archive/experiment_evidence/runs/mean_circulation_preparation/completion_validation.json",
+    "sha256": "6eb0512e6074a951ece2519deb96b65d8d8ca1679a615cb86257db0c98184504"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/coverage_and_damping.png",
+    "bytes": 362088,
+    "archive": "docs/archive/experiment_evidence/runs/mean_circulation_preparation/coverage_and_damping.png",
+    "sha256": "30e7581d3a2bafe9f1811f242454635ad51f6a75b5508e06fcf568a438454e8f"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/diagnostics.json",
+    "bytes": 28143,
+    "archive": "docs/archive/experiment_evidence/runs/mean_circulation_preparation/diagnostics.json",
+    "sha256": "cef8d0145a2c8a752a750d452ab31765992a8e1c74c019f8401ec5387390ddc5"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/histograms.png",
+    "bytes": 63013,
+    "archive": "docs/archive/experiment_evidence/runs/mean_circulation_preparation/histograms.png",
+    "sha256": "bf3adeadf512682a1f68712429cb71aff477c2f4a18f797649172b118917f1bc"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/pytest.log",
+    "bytes": 681,
+    "archive": "docs/archive/experiment_evidence/runs/mean_circulation_preparation/pytest.log",
+    "sha256": "09cca339dd0397f9439df69f71fa4a5bbebcf6bec7b091f3ad133d480772d1da"
+  },
+  {
+    "path": "runs/mean_circulation_preparation/ruff.log",
+    "bytes": 19,
+    "archive": "docs/archive/experiment_evidence/runs/advection_scheme_comparison/final/ruff.log",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "path": "runs/obduction_only_validation/aggregation_conservation.json",
+    "bytes": 332,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/aggregation_conservation.json",
+    "sha256": "c0f7f2ce176571fc594633d4c3afda0f6ecb7cf6b3cb8b6c9a4616241c7b033d"
+  },
+  {
+    "path": "runs/obduction_only_validation/analysis.log",
+    "bytes": 1195,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/analysis.log",
+    "sha256": "ca397065ea90788a0a809447ec7b5782a3a59ad5ae1448317204f89c6d828d1a"
+  },
+  {
+    "path": "runs/obduction_only_validation/browser_timing.json",
+    "bytes": 410,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/browser_timing.json",
+    "sha256": "3b5eb9c5c70fef62a1a975d4f6c7ff9a258f332dbce26a22846ee700d15d9811"
+  },
+  {
+    "path": "runs/obduction_only_validation/cache/d6d987367712a80a919bc3019c50bf9644ff6cdb75f325008402003a2e3cec51/manifest.json",
+    "bytes": 645,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/cache/d6d987367712a80a919bc3019c50bf9644ff6cdb75f325008402003a2e3cec51/manifest.json",
+    "sha256": "abd819aad2001f190a8e7c416fb32ada36e6f93d4580c54d64b805f7eaf9509a"
+  },
+  {
+    "path": "runs/obduction_only_validation/coefficient_audit.json",
+    "bytes": 32321,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/coefficient_audit.json",
+    "sha256": "6ddf1e086a4c00c76c89e0c0a7444100e9cf688f7a7a4aa88c76a7ec6f027d4e"
+  },
+  {
+    "path": "runs/obduction_only_validation/coefficient_audit.log",
+    "bytes": 189,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/coefficient_audit.log",
+    "sha256": "ab2579e85058de4baaca174a99f7f456321a034eb818fc1e1e036d47c720f983"
+  },
+  {
+    "path": "runs/obduction_only_validation/coefficient_support.png",
+    "bytes": 389035,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/coefficient_support.png",
+    "sha256": "7de92f6b4b981acf56948caa7808e4eb67e9ed4200b64455cc007ad323b500bf"
+  },
+  {
+    "path": "runs/obduction_only_validation/comparison.json",
+    "bytes": 867144,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/comparison.json",
+    "sha256": "c57674f7de7d120330cc9695ebb9008fe5b1a14bd06dd2c5aa846fca6a606c0f"
+  },
+  {
+    "path": "runs/obduction_only_validation/december_sst_response.png",
+    "bytes": 547694,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/december_sst_response.png",
+    "sha256": "92e072bd583f9138edeedb3b443a2dc5770aafb69f0d731259699242de6ff723"
+  },
+  {
+    "path": "runs/obduction_only_validation/default_run.json",
+    "bytes": 114524,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/default_run.json",
+    "sha256": "13f0268d6922e3b4d1d08cbbe5b256c67060ecbea20b57cb4ba0c4851ee34cc8"
+  },
+  {
+    "path": "runs/obduction_only_validation/frontend-build.log",
+    "bytes": 779,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/frontend-build.log",
+    "sha256": "5ca00f1d10f4525ef32283c62e82e13d04c3a8ebad59c15d4f6474a154e391b0"
+  },
+  {
+    "path": "runs/obduction_only_validation/frontend-tests.log",
+    "bytes": 8457,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/frontend-tests.log",
+    "sha256": "cb6e505bbce8029fc089b9a42502b26d72efbb5a76225355bc9adde58c0f6b2b"
+  },
+  {
+    "path": "runs/obduction_only_validation/provenance.json",
+    "bytes": 4214,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/provenance.json",
+    "sha256": "14c3f400e5fcbfe63a9524f3d78b3985f49f5d952e1e8a5a2e552162afc6f3f5"
+  },
+  {
+    "path": "runs/obduction_only_validation/python-tests.log",
+    "bytes": 762,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/python-tests.log",
+    "sha256": "ce77661978835e1d46f35bf76225376d316250b9c5b0bcfa0d508ad8ccbf1e95"
+  },
+  {
+    "path": "runs/obduction_only_validation/viewer_coefficient.png",
+    "bytes": 619768,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/viewer_coefficient.png",
+    "sha256": "23dd4e72b7e40631f01c2a9f0c0f6f1489c4a0a2a1a58dc2ce400c10a3236ed0"
+  },
+  {
+    "path": "runs/obduction_only_validation/viewer_response.png",
+    "bytes": 639016,
+    "archive": "docs/archive/experiment_evidence/runs/obduction_only_validation/viewer_response.png",
+    "sha256": "ed4506fbd8059bab611fd90614e46861fdef9c18a512fee7f062b227b405d0cf"
+  },
+  {
+    "path": "runs/partner_circulation_audit/additional_identities.json",
+    "bytes": 511,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/additional_identities.json",
+    "sha256": "e2db5bf1ae32a78ebc3598a33adcd7b1fdb1d3e2e62990bcacb76291bffb54c1"
+  },
+  {
+    "path": "runs/partner_circulation_audit/consistency.json",
+    "bytes": 48232,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/consistency.json",
+    "sha256": "b779d8aabc546921360b4f68d05d39528b9a5355561bcb2389547089acc50124"
+  },
+  {
+    "path": "runs/partner_circulation_audit/extratropical_checks.json",
+    "bytes": 1226,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/extratropical_checks.json",
+    "sha256": "78c39fbf8d68a4ce838168495af57be7be5893944bf11e292ff9d7e283ec24fd"
+  },
+  {
+    "path": "runs/partner_circulation_audit/final_checks.json",
+    "bytes": 2418,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/final_checks.json",
+    "sha256": "cae414e83214839f527659208d30dc1ae5f02c5e33ff49a9922d8bfd7b5c953a"
+  },
+  {
+    "path": "runs/partner_circulation_audit/grid_checks.json",
+    "bytes": 39299,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/grid_checks.json",
+    "sha256": "eba85d4d4034006ef9f48bfe71b69fcbd8fb20bcbdd74d01ed9fc7b2d91b5da8"
+  },
+  {
+    "path": "runs/partner_circulation_audit/inventory.json",
+    "bytes": 379778,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/inventory.json",
+    "sha256": "1dfcb0945c942a0acfe1d56b8867bd74c07c6e06048e35f2a3e5cc0a11df6407"
+  },
+  {
+    "path": "runs/partner_circulation_audit/physical_fields.png",
+    "bytes": 1199987,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/physical_fields.png",
+    "sha256": "60c0ad67cb3dd1e9931c1d16743f225ee29cc7118d73e3b22030b48b0da5f6c4"
+  },
+  {
+    "path": "runs/partner_circulation_audit/support_masks.png",
+    "bytes": 215070,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/support_masks.png",
+    "sha256": "a73e261d3ddb0c91dae65a3fcd09f09419e86fa644ab78ec3b69a31f218e12f0"
+  },
+  {
+    "path": "runs/partner_circulation_audit/verification.json",
+    "bytes": 267,
+    "archive": "docs/archive/experiment_evidence/runs/partner_circulation_audit/verification.json",
+    "sha256": "0e025d5afce1c8be9bd595def5ab4084f3b0028a55468b9c595d79a802af0640"
+  },
+  {
+    "path": "runs/repository_cleanup/build_removal_plan.json",
+    "bytes": 239645,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/build_removal_plan.json",
+    "sha256": "d77c09040a6d627f9efeeb8bd95ab1194f37494d120510d447658dda8c80a321"
+  },
+  {
+    "path": "runs/repository_cleanup/desktop.png",
+    "bytes": 665354,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/desktop.png",
+    "sha256": "310fbd8ebe993a7b227624c28278c2862cd73ac5cfe57f153bddd3fd700ba98b"
+  },
+  {
+    "path": "runs/repository_cleanup/desktop1440.png",
+    "bytes": 665354,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/desktop.png",
+    "sha256": "310fbd8ebe993a7b227624c28278c2862cd73ac5cfe57f153bddd3fd700ba98b"
+  },
+  {
+    "path": "runs/repository_cleanup/interactive.png",
+    "bytes": 702170,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/interactive.png",
+    "sha256": "93f8aede7f35a8477f4e9aa9201dc08a24c51aa1ca819745b167178c0bf122ce"
+  },
+  {
+    "path": "runs/repository_cleanup/interactive_before.json",
+    "bytes": 3473,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/interactive_before.json",
+    "sha256": "5df23302e5351bd256137792655a2730feffc5f3bb497044b19349e5426e3ff2"
+  },
+  {
+    "path": "runs/repository_cleanup/protected_sha256.json",
+    "bytes": 4232,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/protected_sha256.json",
+    "sha256": "7d98cfa0b5ded4fc94b96c85c8889986b20042ee08f0df88a0eafdd6f64b9b98"
+  },
+  {
+    "path": "runs/repository_cleanup/removal_plan.json",
+    "bytes": 7256,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/removal_plan.json",
+    "sha256": "2d6f743065ae3eed51a47c0f0d4ebfeb0436e45349a6af8b0338ec016c4469d1"
+  },
+  {
+    "path": "runs/repository_cleanup/removals.json",
+    "bytes": 246899,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/removals.json",
+    "sha256": "422f431a8ebafedaf7f289cff86943e0bde175224fbd147ef5dd6273e0248773"
+  },
+  {
+    "path": "runs/repository_cleanup/scientific_preservation.json",
+    "bytes": 448,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/scientific_preservation.json",
+    "sha256": "6661008b9505a87ffa2878ecfb2a0d01a6cc75b3bd182b414489b363d8267ad9"
+  },
+  {
+    "path": "runs/repository_cleanup/storage_summary.json",
+    "bytes": 298,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/storage_summary.json",
+    "sha256": "f5666883be4c2187618b1dfdbca7d6bdbe8f57e62afe958f49bfe80fb543ba8d"
+  },
+  {
+    "path": "runs/repository_cleanup/tooltip.png",
+    "bytes": 716654,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/tooltip.png",
+    "sha256": "20decb752347a90bd6f9f4a09f8b8726f620509e9dea9d9654b0ba88b44b51bf"
+  },
+  {
+    "path": "runs/repository_cleanup/workspace_measurement.json",
+    "bytes": 219,
+    "archive": "docs/archive/experiment_evidence/runs/repository_cleanup/workspace_measurement.json",
+    "sha256": "22d303895138344e429d9914df4e147d7413c94b2df89a2095b0140a7ea59abb"
+  },
+  {
+    "path": "runs/sst_performance_study/benchmarks.log",
+    "bytes": 6781,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/benchmarks.log",
+    "sha256": "ef931e171181f0e880d370b6c4f2227eafa5a03ed081658e743cb105ffca18ad"
+  },
+  {
+    "path": "runs/sst_performance_study/c_kernel_comparison.json",
+    "bytes": 715,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/c_kernel_comparison.json",
+    "sha256": "9fe73efe3a1d1e336b52f1ec701905f9dd615f1246e33516c40106f6c499c0a7"
+  },
+  {
+    "path": "runs/sst_performance_study/cleanup_manifest.json",
+    "bytes": 154,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/cleanup_manifest.json",
+    "sha256": "37538cbaaa56c8d793df875e12151301e00657e76f8b24bfbda42ff4d8d808af"
+  },
+  {
+    "path": "runs/sst_performance_study/factor1_c_7/metrics.json",
+    "bytes": 13227,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/factor1_c_7/metrics.json",
+    "sha256": "e427fbb95fa2d2463a2cfb28308fc505808a02fe9a0a2cfe0d1fb253d2680722"
+  },
+  {
+    "path": "runs/sst_performance_study/factor1_c_monthly/metrics.json",
+    "bytes": 8496,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/factor1_c_monthly/metrics.json",
+    "sha256": "fc150f649cea599a417d1bec091d3ee385d14c197628cd29d4dff4949ed171ad"
+  },
+  {
+    "path": "runs/sst_performance_study/factor1_numpy_monthly/metrics.json",
+    "bytes": 7842,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/factor1_numpy_monthly/metrics.json",
+    "sha256": "dd3a8652c7a553bebb58db2adcfba5015c3d596a6ca360697183fa5a07bcb6f4"
+  },
+  {
+    "path": "runs/sst_performance_study/factor2_c_monthly/metrics.json",
+    "bytes": 16726,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/factor2_c_monthly/metrics.json",
+    "sha256": "39e04c328c830a3d357d75f1acce536ad206efd3dd2d6020b164521075fe17b9"
+  },
+  {
+    "path": "runs/sst_performance_study/factor4_c_7/metrics.json",
+    "bytes": 21197,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/factor4_c_7/metrics.json",
+    "sha256": "89c0b60b462498b3f420050d41dc088a808c268b23b756e9c06b4316f3887d93"
+  },
+  {
+    "path": "runs/sst_performance_study/factor4_c_monthly/metrics.json",
+    "bytes": 16739,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/factor4_c_monthly/metrics.json",
+    "sha256": "a8e4affe9d33c164496fc0db242705f863fa7eeec97c5d8747a1561056034524"
+  },
+  {
+    "path": "runs/sst_performance_study/input_manifest.json",
+    "bytes": 2179,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/input_manifest.json",
+    "sha256": "2e84c1fb9abf3683b59d92e3272033ac92f0ae4569d8c1ca2a045da29befc85d"
+  },
+  {
+    "path": "runs/sst_performance_study/kernel_comparison.json",
+    "bytes": 368,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/kernel_comparison.json",
+    "sha256": "cb4da6f6cd572fc46dcb06f10bedd302932baa22b10425118eca77575ce2e7b6"
+  },
+  {
+    "path": "runs/sst_performance_study/original.json",
+    "bytes": 2040,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/original.json",
+    "sha256": "ec6bb38bfef5b863301e572f2f2449b55ec726db412f2bf19e65cbd4a3ae6a23"
+  },
+  {
+    "path": "runs/sst_performance_study/rejected_fine_latitude_metric/factor2_c_monthly/metrics.json",
+    "bytes": 8790,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/rejected_fine_latitude_metric/factor2_c_monthly/metrics.json",
+    "sha256": "b8163d43255b7c6f11076a04d61f81e23f0f6c3c5dcb88833e65d42a7a1e08c1"
+  },
+  {
+    "path": "runs/sst_performance_study/rejected_fine_latitude_metric/factor4_c_7/metrics.json",
+    "bytes": 13258,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/rejected_fine_latitude_metric/factor4_c_7/metrics.json",
+    "sha256": "859be4a5e81799c387be9dfd0a4f447c38b7874281f7a0966b5f5345011a6dea"
+  },
+  {
+    "path": "runs/sst_performance_study/rejected_fine_latitude_metric/factor4_c_monthly/metrics.json",
+    "bytes": 8793,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/rejected_fine_latitude_metric/factor4_c_monthly/metrics.json",
+    "sha256": "5a3fd1b0e1e7485b843092448735ec63af303a8c3756d9291d0602d68a1df1cd"
+  },
+  {
+    "path": "runs/sst_performance_study/rejected_unscaled_diffusion/factor2_c_monthly/metrics.json",
+    "bytes": 8795,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/rejected_unscaled_diffusion/factor2_c_monthly/metrics.json",
+    "sha256": "80eb22065f78d97f5a70c084a99277d60cd191e878de172a1b2185f403578979"
+  },
+  {
+    "path": "runs/sst_performance_study/rejected_unscaled_diffusion/factor4_c_7/metrics.json",
+    "bytes": 13256,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/rejected_unscaled_diffusion/factor4_c_7/metrics.json",
+    "sha256": "96b18bf4d39663199dd11fa5535e2719ed155a92e31c113bad1202e5aa034ee3"
+  },
+  {
+    "path": "runs/sst_performance_study/rejected_unscaled_diffusion/factor4_c_monthly/metrics.json",
+    "bytes": 8796,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/rejected_unscaled_diffusion/factor4_c_monthly/metrics.json",
+    "sha256": "64c3f9cbe862e3dd7c4608a7909998b0486b42958770a3d80f1d3edebb4220dc"
+  },
+  {
+    "path": "runs/sst_performance_study/summary.json",
+    "bytes": 91171,
+    "archive": "docs/archive/experiment_evidence/runs/sst_performance_study/summary.json",
+    "sha256": "c0b650863b88776f312775c78a6900241095a753921168ff594a9245cfea49e2"
+  },
+  {
+    "path": "frontend/public/data/era5_comparison/export_report.json",
+    "bytes": 1237,
+    "archive": "docs/archive/experiment_evidence/frontend/public/data/era5_comparison/export_report.json",
+    "sha256": "31bed0604a22214616284220a448ec665ef20fc9104876784131057cb0722c38"
+  }
+]

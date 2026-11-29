@@ -1,0 +1,6 @@
+{
+  "pilot_frames_valid": 24,
+  "grid_matches_baseline": true,
+  "coverage": "native core area / active ocean area within each 0.5 degree tile",
+  "baseline_reference": "monthly pilot control is bitwise equal to original baseline prefix"
+}

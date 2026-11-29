@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SSTA Model · SST anomalies</title>
+    <title>SSTA Model · Static</title>
   </head>
   <body>
     <main id="app">
       <div id="globe" aria-label="Interactive numerical field globe"></div>
       <aside class="panel" aria-label="Field information and color controls">
         <p id="badge" class="badge">LOADING DATASET</p>
-        <h1 id="dataset-name">SST anomaly model</h1>
+        <h1 id="dataset-name">Static scientific datasets</h1>
         <label class="control">Experiment
           <select id="experiment" aria-label="Experiment">
-            <option value="baseline">Historical no-advection baseline</option>
+            <option value="static">Static</option>
           </select>
         </label>
         <label id="comparison-control" class="control" hidden>Dataset
@@ -25,6 +25,7 @@
           </select>
         </label>
         <p id="description"></p>
+        <p id="experiment-metadata" class="help"></p>
         <p class="help">Drag to rotate · scroll to zoom · hover or tap a cell</p>
         <section id="damping" aria-label="Interactive damping experiment"></section>
         <section id="playback" aria-label="Playback controls"></section>

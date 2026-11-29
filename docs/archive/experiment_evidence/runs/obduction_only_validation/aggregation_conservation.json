@@ -1,0 +1,12 @@
+{
+  "north": {
+    "fine_retained_V_lambda_m3_s": 191482135.6524083,
+    "coarse_V_lambda_m3_s": 191482135.65240833,
+    "relative_error": 1.5564022349215158e-16
+  },
+  "south": {
+    "fine_retained_V_lambda_m3_s": 508358946.35962945,
+    "coarse_V_lambda_m3_s": 508358946.3596294,
+    "relative_error": 1.1724913115471047e-16
+  }
+}

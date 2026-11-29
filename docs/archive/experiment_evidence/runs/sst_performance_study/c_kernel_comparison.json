@@ -1,0 +1,29 @@
+{
+  "compilation": {
+    "identity": "265024e9e7eec506f4d2012d4b2e012bcc9e7e38f9ed889f1169fcdbd7a3e37f",
+    "compiled": true,
+    "compile_load_seconds": 1.5881443750113249,
+    "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+    "flags": [
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib",
+      "-fPIC"
+    ]
+  },
+  "north": {
+    "rhs_seconds": {
+      "numpy": 0.006857733428478241,
+      "c": 0.0026043498888611793
+    },
+    "maximum_rate_difference_K_s": 1.6940658945086007e-21
+  },
+  "south": {
+    "rhs_seconds": {
+      "numpy": 0.018036941811442376,
+      "c": 0.005610708147287369
+    },
+    "maximum_rate_difference_K_s": 8.470329472543003e-22
+  }
+}

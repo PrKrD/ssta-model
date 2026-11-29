@@ -1,0 +1,246 @@
+[
+  {
+    "path": "runs/h_rebuild_reproducibility/diagnostics/north_atlantic_mask_detail.png",
+    "category": "Obsolete generated outputs",
+    "bytes": 158594,
+    "allocated": 159744,
+    "reason": "Identical SHA-256 to retained runs/h_rebuild_comparison/north_atlantic_mask_detail.png"
+  },
+  {
+    "path": "runs/h_rebuild_reproducibility/diagnostics/north_atlantic_H_detail.png",
+    "category": "Obsolete generated outputs",
+    "bytes": 362290,
+    "allocated": 364544,
+    "reason": "Identical SHA-256 to retained runs/h_rebuild_comparison/north_atlantic_H_detail.png"
+  },
+  {
+    "path": "runs/h_rebuild_reproducibility/diagnostics/global_H_comparison.png",
+    "category": "Obsolete generated outputs",
+    "bytes": 753609,
+    "allocated": 753664,
+    "reason": "Identical SHA-256 to retained runs/h_rebuild_comparison/global_H_comparison.png"
+  },
+  {
+    "path": "runs/h_rebuild_reproducibility/diagnostics/mask_comparison.png",
+    "category": "Obsolete generated outputs",
+    "bytes": 189830,
+    "allocated": 192512,
+    "reason": "Identical SHA-256 to retained runs/h_rebuild_comparison/mask_comparison.png"
+  },
+  {
+    "path": ".DS_Store",
+    "bytes": 10244,
+    "allocated": 12288,
+    "mtime": 1795813498.7561758,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "frontend/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4905968,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "frontend/dist/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813202.425423,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "frontend/node_modules/.DS_Store",
+    "bytes": 18436,
+    "allocated": 20480,
+    "mtime": 1795210893.1450317,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "frontend/public/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813202.4230838,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "frontend/src/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4825587,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".pytest_cache/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4875927,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".ruff_cache/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4801266,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "tests/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.483678,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".venv/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4734256,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".venv/lib/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4813693,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".venv/lib/python3.11/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4705205,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".venv/lib/python3.11/site-packages/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795735353.3389115,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".github/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4790356,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": ".git/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4749663,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "data/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795744570.4724717,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "runs/.DS_Store",
+    "bytes": 14340,
+    "allocated": 16384,
+    "mtime": 1795813493.7488906,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "runs/historical_surface_flux_era5_initialised/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795735353.350485,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "runs/historical_surface_flux_bilinear_h/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813202.4216228,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "runs/interactive_damping/.DS_Store",
+    "bytes": 8196,
+    "allocated": 12288,
+    "mtime": 1795813404.6823132,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "runs/interactive_damping/f8dc1c2efdd84bd0ae0f0af2e3e14d96/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813477.469261,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "runs/historical_surface_flux_with_diffusion/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795735353.3486233,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "src/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4684188,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  },
+  {
+    "path": "src/ssta_model/.DS_Store",
+    "bytes": 6148,
+    "allocated": 8192,
+    "mtime": 1795813207.4667575,
+    "tracked": false,
+    "category": "Other safe cleanup",
+    "reason": "Finder metadata, never application/scientific input"
+  }
+]

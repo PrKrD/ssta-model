@@ -1,0 +1,13 @@
+{
+  "identity": "31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f",
+  "specification": {
+    "closure": "zero-subsurface-anomaly; max(-Su,0)/H; complete-active-child-support-v1",
+    "static": "431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645",
+    "circulation_sha256": "75491b510183ea102b00a9e60b0a2473c32eaae6f344f34ef63f2bba90c21bfd",
+    "code": "8b2634b796c75905079fe80fd20e988782ff85d2bddfc78c69ee03616e1631e9"
+  },
+  "products": {
+    "north.npz": "4517a6d0a3be82616e47b83af534e002df1e0dc035352e47d003669829cf2eac",
+    "south.npz": "a2c0e9e61cc1054f186362c79f94f5ff551d4fb6f93194c07c407901dd7b20ba"
+  }
+}

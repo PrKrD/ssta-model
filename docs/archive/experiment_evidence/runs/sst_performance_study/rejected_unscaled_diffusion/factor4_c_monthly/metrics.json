@@ -1,0 +1,247 @@
+{
+  "factor": 4,
+  "engine": "c",
+  "maximum_coupling_days": 0,
+  "compilation": {
+    "identity": "265024e9e7eec506f4d2012d4b2e012bcc9e7e38f9ed889f1169fcdbd7a3e37f",
+    "compiled": false,
+    "compile_load_seconds": 0.0016624582931399345,
+    "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+    "flags": [
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-dynamiclib",
+      "-fPIC"
+    ]
+  },
+  "hemispheres": {
+    "north": {
+      "seconds": {
+        "input_cache_read": 0.22846258338540792,
+        "input_preparation_geometry": 0.4928308753296733,
+        "forcing": 0.00013145897537469864,
+        "surface_diffusion": 0.026189999654889107,
+        "advection": 0.049713834188878536,
+        "matched_control": 0.0,
+        "monthly_output": 0.023625584319233894
+      },
+      "metrics": {
+        "active": {
+          "rmse_K": 0.0905247281073716,
+          "maximum_difference_K": 1.8395353417408862,
+          "mean_K": -0.24068688453825363,
+          "reference_mean_K": -0.23975666879803914,
+          "variance_K2": 0.28360614664654615,
+          "reference_variance_K2": 0.31393054986148944,
+          "correlation": 0.9875597989992259
+        },
+        "active_response": {
+          "rmse_K": 0.08110678081737613,
+          "maximum_difference_K": 1.6468913197761228,
+          "mean_K": 0.0013713965437577714,
+          "reference_mean_K": 0.0016646551425676807,
+          "variance_K2": 0.008044647150880714,
+          "reference_variance_K2": 0.017577851971767037,
+          "correlation": 0.8007520370662022
+        },
+        "core": {
+          "rmse_K": 0.08238195547201375,
+          "maximum_difference_K": 1.8395353417408862,
+          "mean_K": -0.28981733943904997,
+          "reference_mean_K": -0.28854155756712785,
+          "variance_K2": 0.2535247906081028,
+          "reference_variance_K2": 0.28221696489116244,
+          "correlation": 0.9887540309614019
+        },
+        "core_response": {
+          "rmse_K": 0.08171561390023495,
+          "maximum_difference_K": 1.6468913197761228,
+          "mean_K": 0.002565286321607129,
+          "reference_mean_K": 0.0034517195821192094,
+          "variance_K2": 0.015044972410338212,
+          "reference_variance_K2": 0.027246068656473173,
+          "correlation": 0.8795242855447528
+        },
+        "boundary": {
+          "rmse_K": 0.09905552886117636,
+          "maximum_difference_K": 1.6736482287064223,
+          "mean_K": -0.18425174513571096,
+          "reference_mean_K": -0.18371847407787517,
+          "variance_K2": 0.312202370363351,
+          "reference_variance_K2": 0.3444851939270557,
+          "correlation": 0.9862512449182782
+        },
+        "boundary_response": {
+          "rmse_K": 0.08040173755808973,
+          "maximum_difference_K": 1.4949829411595843,
+          "mean_K": 0.0,
+          "reference_mean_K": -0.00038810889088283286,
+          "variance_K2": 0.0,
+          "reference_variance_K2": 0.006464288773848754,
+          "correlation": null
+        }
+      },
+      "active_cells": 15921,
+      "core_cells": 5138,
+      "active_area_m2": 88678728808929.72,
+      "core_area_m2": 47407457471339.51,
+      "native_core_area_m2": 58641901573219.86,
+      "volume_m3": 9075765509977038.0,
+      "initial_content_K_m3": -2487964001446301.5,
+      "final_content_K_m3": -2354861808026643.0,
+      "advection": [
+        {
+          "substeps": 109,
+          "dt_seconds": 22194.495412844037,
+          "max_inward_CFL": 0.12670469899568876,
+          "max_absolute_face_CFL": 0.24817737124087122,
+          "external_outward_K_m3": 19627723985911.082,
+          "divergence_correction_K_m3": 15754310310806.75,
+          "content_change_K_m3": -3873413675104.2656,
+          "budget_residual_K_m3": 0.06640625,
+          "relative_budget_residual": 1.8541868520187602e-16,
+          "minimum": -2.199152110286775,
+          "maximum": 3.1526966705215473
+        }
+      ],
+      "diffusion": [
+        {
+          "solver_iterations": 26,
+          "solver_relative_residual": 4.36495482575135e-13,
+          "maximum_budget_residual_w_m2": 2.185029046586351e-09
+        }
+      ],
+      "output_bytes": 758409
+    },
+    "south": {
+      "seconds": {
+        "input_cache_read": 0.2688724584877491,
+        "input_preparation_geometry": 0.562499625608325,
+        "forcing": 0.00018837489187717438,
+        "surface_diffusion": 0.02969704195857048,
+        "advection": 0.09896991681307554,
+        "matched_control": 0.0,
+        "monthly_output": 0.009959917515516281
+      },
+      "metrics": {
+        "active": {
+          "rmse_K": 0.07517467140721709,
+          "maximum_difference_K": 1.4283091746698253,
+          "mean_K": -0.005562928072584615,
+          "reference_mean_K": -0.006629887586071591,
+          "variance_K2": 0.20828149628535556,
+          "reference_variance_K2": 0.2258246415941443,
+          "correlation": 0.9877914658030462
+        },
+        "active_response": {
+          "rmse_K": 0.08204264195341156,
+          "maximum_difference_K": 2.1207579386887883,
+          "mean_K": 5.225717226489072e-05,
+          "reference_mean_K": -0.0005873067359040036,
+          "variance_K2": 0.012906337493882234,
+          "reference_variance_K2": 0.028085351282576464,
+          "correlation": 0.8997666717183772
+        },
+        "core": {
+          "rmse_K": 0.07511670977600092,
+          "maximum_difference_K": 1.4283091746698253,
+          "mean_K": 0.011665433164888425,
+          "reference_mean_K": 0.012806824485707927,
+          "variance_K2": 0.23355334681396356,
+          "reference_variance_K2": 0.25296906009690906,
+          "correlation": 0.9891930184595622
+        },
+        "core_response": {
+          "rmse_K": 0.08576585572561002,
+          "maximum_difference_K": 2.1207579386887883,
+          "mean_K": 7.02298957195492e-05,
+          "reference_mean_K": 0.00026393924798659364,
+          "variance_K2": 0.01734519169468083,
+          "reference_variance_K2": 0.036054900748488036,
+          "correlation": 0.920607751700832
+        },
+        "boundary": {
+          "rmse_K": 0.07534294631165847,
+          "maximum_difference_K": 1.160899311319247,
+          "mean_K": -0.055655805943856974,
+          "reference_mean_K": -0.06314372721424198,
+          "variance_K2": 0.1314291968619008,
+          "reference_variance_K2": 0.14260775401872883,
+          "correlation": 0.9803059805433842
+        },
+        "boundary_response": {
+          "rmse_K": 0.07010260872862359,
+          "maximum_difference_K": 1.690530424654947,
+          "mean_K": 0.0,
+          "reference_mean_K": -0.003062374475759292,
+          "variance_K2": 0.0,
+          "reference_variance_K2": 0.004904997613128709,
+          "correlation": null
+        }
+      },
+      "active_cells": 17522,
+      "core_cells": 11621,
+      "active_area_m2": 139528335904947.62,
+      "core_area_m2": 103821260312489.55,
+      "native_core_area_m2": 116677504995295.98,
+      "volume_m3": 1.9762373293034932e+16,
+      "initial_content_K_m3": 1326665255081650.8,
+      "final_content_K_m3": 1291396635210151.2,
+      "advection": [
+        {
+          "substeps": 117,
+          "dt_seconds": 20676.923076923078,
+          "max_inward_CFL": 0.12331218636315483,
+          "max_absolute_face_CFL": 0.2490338400484966,
+          "external_outward_K_m3": 11136186390351.236,
+          "divergence_correction_K_m3": 6542919799105.047,
+          "content_change_K_m3": -4593266591246.184,
+          "budget_residual_K_m3": 0.005859375,
+          "relative_budget_residual": 4.616595569648396e-18,
+          "minimum": -1.977390056673627,
+          "maximum": 1.4609433256444222
+        }
+      ],
+      "diffusion": [
+        {
+          "solver_iterations": 26,
+          "solver_relative_residual": 3.8942533466707646e-13,
+          "maximum_budget_residual_w_m2": 1.9391652728018016e-09
+        }
+      ],
+      "output_bytes": 758409
+    }
+  },
+  "total_seconds": 1.878533000126481,
+  "peak_rss_bytes_macos": 519127040,
+  "cache_specification": {
+    "parameters": {
+      "rho_kg_m3": 1025.0,
+      "cp_j_kg_k": 3990.0,
+      "kappa_m2_s": 1000.0
+    },
+    "surface_damping": {
+      "configuration": "/Users/keisha/Desktop/ssta-model/configs/surface_damping.toml",
+      "gamma_w_m2_k": 16.072239642825945
+    },
+    "physics": {
+      "surface_forcing": true,
+      "surface_damping": true,
+      "horizontal_diffusion": true
+    },
+    "solver": {
+      "rtol": 1e-12,
+      "maxiter": 500,
+      "relative_limit": 1e-10,
+      "budget_limit": 1e-06
+    },
+    "factor": 4,
+    "engine": "c",
+    "days": 0,
+    "month": "1979-02",
+    "cfl": 0.25,
+    "boundary": "original baseline monthly linear interpolation"
+  },
+  "configuration_identity": "de5115a889397dcbb96f07a9ac5409050478400f3878c4c337885753546679c9"
+}

@@ -3,22 +3,30 @@
 Reusable calculations live in `ssta_model`; scripts are thin. Existing processed
 scientific inputs and all tracked experiment configurations remain available.
 
-## Active primary model and viewer
+## Current Static viewer and retired experiments
 
-The default historical runner configuration is
-[bilinear H with diffusion](../configs/historical_surface_flux_bilinear_h.toml).
-The existing `runs/historical_surface_flux_bilinear_h/` is complete and preserved;
-do not rerun integration for display. Export from its saved outputs and processed
-ERA5/H only:
+Build fixed fields without integrating any model:
 
 ```sh
+python experiments/export_static_viewer.py
+```
+
+Static needs retained processed H and circulation, not historical SST results.
+The [history reset](../docs/experiment_reset_and_static_viewer.md) retired old
+generated cubes and display exports; [compact evidence](../docs/archive/experiment_evidence/README.md)
+is permanent. The default historical configuration remains
+[bilinear H with diffusion](../configs/historical_surface_flux_bilinear_h.toml).
+The following commands intentionally regenerate retired scientific outputs;
+**they are not viewer launch steps**:
+
+```sh
+python experiments/run_historical_surface_flux.py --config configs/historical_surface_flux_bilinear_h.toml
 python experiments/export_historical_viewer.py
 ```
 
-The destination defaults to `frontend/public/data/era5_comparison/` and must not
-exist. Use `--destination runs/historical_display_next` to prepare a replacement
-for validation before swapping assets. No H, forcing or ERA5 preparation occurs.
-See [viewer contract](../frontend/README.md) and [retirement](../docs/historical_retirement.md).
+Regenerate that baseline before legacy prescribed-inflow global pilots,
+regional comparisons or native performance/reference validation. Current fast
+previews calculate matched controls directly and need none of these results.
 
 To reproduce a scientific integration deliberately, choose a new output directory
 in a copy of the tracked configuration, then run:
@@ -47,8 +55,8 @@ before considering a longer experiment.
 Original containing-cell H with and without diffusion are retired from local
 native storage and the active viewer. Their configurations and all numerical
 implementations remain reproducible. Summaries, model–ERA5 metrics, monthly CSVs,
-provenance and unique scientific figures are archived locally under
-`runs/archived_historical_sensitivity/`. [Recorded conclusions](../docs/historical_retirement.md)
+provenance and unique scientific figures are archived permanently under
+`docs/archive/experiment_evidence/runs/archived_historical_sensitivity/`. [Recorded conclusions](../docs/historical_retirement.md)
 explain their limitations. Short completed check outputs were also retired after
 preserving validation records.
 

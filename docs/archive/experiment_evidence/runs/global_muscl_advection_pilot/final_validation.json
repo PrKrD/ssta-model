@@ -1,0 +1,16 @@
+{
+  "all_three_cases_complete": true,
+  "runtime_recorded_source_hashes_match": {
+    "A": true,
+    "B": true,
+    "C": true
+  },
+  "display_format_matches_current": true,
+  "display_grid_matches_current": true,
+  "display_months": 24,
+  "display_cells": 128762,
+  "display_all_frame_hashes_and_lengths_valid": true,
+  "initial_model_ERA5_aggregates_identical": true,
+  "base_commit": "29636d464874226450b1a29610c95e90939f0f12",
+  "completed_commit": "fd7fae4738b8e616668de57681b775219662e934"
+}

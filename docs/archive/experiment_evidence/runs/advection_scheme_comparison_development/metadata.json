@@ -1,0 +1,140 @@
+{
+  "selection": {
+    "north": -51.0,
+    "south": -56.0,
+    "west": 170.5,
+    "east": 190.5,
+    "interior_cells": 1701,
+    "halo_cells": 2,
+    "candidate_count": 717,
+    "criterion": "minimum squared latitude/longitude centre displacement, longitude scaled by cos(-52.5\u00b0), then north/west lexical tie break",
+    "requested_patch_unsupported_halo_cells": 34
+  },
+  "pilot_config": {
+    "inputs": {
+      "baseline_config": "configs/historical_surface_flux_bilinear_h.toml",
+      "circulation": "data/processed/mean_circulation_era5_1979_2025.nc"
+    },
+    "experiment": {
+      "start_month": "1979-01",
+      "end_month": "1980-12",
+      "requested_north": -50.0,
+      "requested_south": -55.0,
+      "requested_west": 170.0,
+      "requested_east": 190.0,
+      "halo_cells": 2,
+      "assessment_buffer_cells": 3
+    },
+    "numerics": {
+      "explicit_inward_cfl": 0.8,
+      "muscl_absolute_face_cfl": 0.25,
+      "implicit_short_step_days": 1.0,
+      "principal_split": "surface_diffusion_then_advection",
+      "diffusion_boundary": "zero normal diffusive flux on regional edges for all cases",
+      "advection_boundary": "baseline monthly trajectory, linear time/space interpolation, prescribed inflow, interior donor outflow"
+    }
+  },
+  "baseline_config": {
+    "experiment": {
+      "name": "historical_surface_flux_bilinear_h",
+      "start_month": "1979-01",
+      "end_month": "2026-10"
+    },
+    "physics": {
+      "surface_forcing": true,
+      "surface_damping": true,
+      "horizontal_diffusion": true
+    },
+    "parameters": {
+      "rho_kg_m3": 1025.0,
+      "cp_j_kg_k": 3990.0,
+      "kappa_m2_s": 1000.0
+    },
+    "initial_conditions": {
+      "kind": "era5",
+      "month": "1979-01",
+      "directory": "/Users/keisha/Desktop/ssta-model/data/processed",
+      "temperature_anomaly_k": 0.0
+    },
+    "surface_damping": {
+      "configuration": "/Users/keisha/Desktop/ssta-model/configs/surface_damping.toml",
+      "gamma_w_m2_k": 16.072239642825945
+    },
+    "inputs": {
+      "directory": "/Users/keisha/Desktop/ssta-model/data/processed"
+    },
+    "solver": {
+      "rtol": 1e-12,
+      "maxiter": 500,
+      "relative_limit": 1e-10,
+      "budget_limit": 1e-06
+    },
+    "output": {
+      "directory": "/Users/keisha/Desktop/ssta-model/runs/historical_surface_flux_bilinear_h"
+    },
+    "mixed_layer_depth": {
+      "variant": "era5_bilinear"
+    }
+  },
+  "input_fingerprints": {
+    "configs/advection_scheme_pilot.toml": {
+      "bytes": 777,
+      "sha256": "016708119d9ba8984e2359013fa02059d930e827a468ed85cf4cd6dd274faadb"
+    },
+    "data/processed/mean_circulation_era5_1979_2025.nc": {
+      "bytes": 53090675,
+      "sha256": "75491b510183ea102b00a9e60b0a2473c32eaae6f344f34ef63f2bba90c21bfd"
+    },
+    "data/processed/mean_circulation_era5_1979_2025.manifest.json": {
+      "bytes": 53527,
+      "sha256": "af13230482b467216dc43a9834a4c5611a7dfb7c69673fcc1a562c3b10ab0afa"
+    },
+    "/Users/keisha/Desktop/ssta-model/runs/historical_surface_flux_bilinear_h/south_sst.nc": {
+      "bytes": 469057927,
+      "sha256": "cdd798ba7aa18269286157ca2ab3c40ac57faa975783c3ed7d1f0c30d764cbfb"
+    },
+    "configs/historical_surface_flux_bilinear_h.toml": {
+      "bytes": 667,
+      "sha256": "2e2f4f58f46ee2539cce2e68bfb78c553fa82b5fbc59d97a0a16f80bbdd867a4"
+    },
+    "/Users/keisha/Desktop/ssta-model/configs/surface_damping.toml": {
+      "bytes": 322,
+      "sha256": "291066a53fc579ea8158a064070781ceb6427da3399f1c047d073d2cf2ddedfa"
+    },
+    "/Users/keisha/Desktop/ssta-model/data/processed/south_pcs.nc": {
+      "bytes": 71812,
+      "sha256": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7"
+    },
+    "/Users/keisha/Desktop/ssta-model/data/processed/south_regression.nc": {
+      "bytes": 22500887,
+      "sha256": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e"
+    },
+    "/Users/keisha/Desktop/ssta-model/data/processed/south_surface_h_era5_bilinear.nc": {
+      "bytes": 875959,
+      "sha256": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432"
+    },
+    "/Users/keisha/Desktop/ssta-model/data/processed/south_era5_ssta.nc": {
+      "bytes": 870820393,
+      "sha256": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7"
+    },
+    "/Users/keisha/Desktop/ssta-model/data/processed/era5_ocean_mask.nc": {
+      "bytes": 802486,
+      "sha256": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5"
+    }
+  },
+  "boundary_source": "/Users/keisha/Desktop/ssta-model/runs/historical_surface_flux_bilinear_h/south_sst.nc",
+  "boundary_precision": "existing float32 monthly baseline SST, float64 initial state; no observational inflow",
+  "initial_state_time": "1979-02-01T00:00:00",
+  "last_state_time": "1981-01-01T00:00:00",
+  "physical_parameters": {
+    "rho_kg_m3": 1025.0,
+    "cp_j_kg_k": 3990.0,
+    "kappa_m2_s": 1000.0,
+    "gamma": 16.072239642825945
+  },
+  "halo_shape": [
+    25,
+    85
+  ],
+  "assessment_cells": 1125
+}

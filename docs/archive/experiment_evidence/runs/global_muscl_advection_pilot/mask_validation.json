@@ -1,0 +1,20 @@
+{
+  "north": {
+    "regions": 33,
+    "smallest": 1,
+    "interior4_cells": 89031,
+    "interior4_km2": 51003435.94502438,
+    "core_km2": 58641901.57321986,
+    "parent_km2": 88678728.80892971
+  },
+  "south": {
+    "regions": 2,
+    "smallest": 1,
+    "interior4_cells": 194451,
+    "interior4_km2": 108353271.771911,
+    "core_km2": 116677504.99529599,
+    "parent_km2": 139528335.90494758
+  },
+  "global_core_area_fraction": 0.7682470601351836,
+  "all_B_C_masks_identical": true
+}

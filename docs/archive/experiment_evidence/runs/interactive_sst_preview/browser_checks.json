@@ -1,0 +1,21 @@
+{
+  "run_id": "55fe4fae816a4600b1231ef030bc617a",
+  "auto_loaded": true,
+  "playback_advanced_to": "1979-11",
+  "last_month": "1980-12",
+  "last_timestamp": "1981-01-01T00:00:00Z",
+  "model_era5_depth_response_coverage_loaded": true,
+  "coverage_pauses_timeline": true,
+  "picked_cell": {
+    "latitude": 35.25,
+    "longitude": 15.25,
+    "january_K": -0.74064,
+    "december_K": -0.087737
+  },
+  "canvas_css_bounds": {
+    "x": 340,
+    "y": 0,
+    "width": 408,
+    "height": 795
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "tau_x": {
+    "matched_mean_anomaly_max": 0.004770124863691383,
+    "matched_mean_anomaly_rms": 0.00028303856328142036,
+    "correction_rms": 0.00031483926066668753,
+    "old": {
+      "common": 686392,
+      "mean": 0.0011751847674166397,
+      "rms": 0.004058603644386871,
+      "max_absolute": 0.18563994526548938,
+      "correlation": 0.3561066205380528,
+      "exact_on_common": false
+    },
+    "_new": {
+      "common": 686392,
+      "mean": 0.00019865643755531784,
+      "rms": 0.003042240666753846,
+      "max_absolute": 0.04553429727903202,
+      "correlation": 0.17253215213755707,
+      "exact_on_common": false
+    }
+  },
+  "tau_y": {
+    "matched_mean_anomaly_max": 0.0038010991182207063,
+    "matched_mean_anomaly_rms": 0.00015439939997585633,
+    "correction_rms": 0.00017591367809331631,
+    "old": {
+      "common": 686392,
+      "mean": -0.00017195009223896994,
+      "rms": 0.0026880895216705044,
+      "max_absolute": 0.05662378370416887,
+      "correlation": 0.3084398700334882,
+      "exact_on_common": false
+    },
+    "_new": {
+      "common": 686392,
+      "mean": -0.0001390725948631191,
+      "rms": 0.002079466431300346,
+      "max_absolute": 0.04642593314014179,
+      "correlation": 0.36593014952546843,
+      "exact_on_common": false
+    }
+  }
+}

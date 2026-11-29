@@ -1,0 +1,8 @@
+{
+  "all_15_input_files_unchanged_in_bytes_size_and_mtime": true,
+  "ekman_reconstruction_exact": true,
+  "total_subtraction_exact": true,
+  "duplicated_comparison_detected": true,
+  "old_raw_pumping_reconstruction_exact": true,
+  "report_local_links_resolve": true
+}

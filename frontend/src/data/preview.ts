@@ -1,5 +1,5 @@
 import { ExperimentData, type ExperimentEntry } from "./experiments";
-import type { ComparisonData } from "./comparison";
+import type { GeometryReference } from "./experiments";
 import { validateGamma } from "./interactive";
 
 export interface PreviewParameters { gamma_w_m2_k: number; kappa_m2_s: number; advection: boolean; obduction?: boolean }
@@ -14,7 +14,7 @@ async function json(response: Response): Promise<Record<string, unknown>> {
   if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : `Preview API error (${response.status}).`);
   return body;
 }
-export async function runPreview(p: PreviewParameters, baseline: ComparisonData, onStatus: (status: string)=>void, signal: AbortSignal,
+export async function runPreview(p: PreviewParameters, baseline: GeometryReference, onStatus: (status: string)=>void, signal: AbortSignal,
   fetcher: typeof fetch = fetch, wait: ()=>Promise<void> = ()=>new Promise(resolve=>setTimeout(resolve,1000))): Promise<ExperimentData> {
   validatePreview(p);
   const started = await json(await fetcher("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"preview",...p}),signal}));
@@ -33,7 +33,7 @@ export async function runPreview(p: PreviewParameters, baseline: ComparisonData,
   const result = await json(await fetcher(`/api/results/${id}`,{signal}));
   if (result.dataset_url !== `/api/results/${id}/manifest.json`) throw new Error("Invalid preview dataset URL.");
   onStatus("Loading completed 0.5° preview…");
-  const name = `0.5° interactive preview · γ=${Number(p.gamma_w_m2_k.toPrecision(6))} · κ=${p.kappa_m2_s} · ${p.obduction ? "obduction only" : p.advection ? "advection only" : "control"}`;
+  const name = typeof result.name === "string" ? result.name : `0.5° interactive preview · γ=${Number(p.gamma_w_m2_k.toPrecision(6))} · κ=${p.kappa_m2_s} · ${p.obduction ? "obduction only" : p.advection ? "advection only" : "control"}`;
   const entry: ExperimentEntry = {id:`preview_${id}`,name,manifestUrl:String(result.dataset_url),controlUrl:`/api/results/${id}/control/manifest.json`,coverageUrl:`/api/results/${id}/${p.obduction ? "obduction_coverage" : "coverage"}.bin`,obductionGammaUrl:p.obduction ? `/api/results/${id}/obduction_gamma.bin` : null};
   const data = await ExperimentData.load(entry,baseline,(input,init)=>fetcher(input,{...init,signal}));
   const manifest = data.data.manifest as typeof data.data.manifest & {parameters:PreviewParameters};

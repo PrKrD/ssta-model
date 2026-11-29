@@ -8,30 +8,29 @@ and January 1979 ERA5 SSTA initialisation. This is retrospective comparison,
 not independent forecast validation. The primary run omits advection, subduction,
 seasonal H and stochastic forcing. A separate, explicitly enabled
 [two-year MUSCL pilot](docs/global_muscl_advection_pilot.md) tests partial-coverage
-advection on the same global grid without replacing the primary run or viewer.
+advection on the same global grid. Its generated results have since been
+retired through the documented history reset.
 
-Science remains at native 0.25° resolution. The 0.5° Cesium application displays
-**Model SSTA**, **ERA5 SSTA**, **Difference — Model − ERA5**, and fixed
-**Mixed-layer depth H**, with monthly playback and physical-value tooltips.
-An optional local API adds 24-month [interactive damping](docs/interactive_damping.md)
-experiments using one gamma control and five-completed-run retention.
-An explicitly selected [fast 0.5° interactive preview](docs/interactive_sst_preview.md)
-adds gamma, kappa and an advection switch with parameter-matched boundary controls;
-its approximate two-year sequence was available in the browser in 53.72 seconds
-with prepared caches. The native research model and default viewer are retained.
-An independent [obduction-only option](docs/obduction_only_implementation.md)
-adds implicit damping toward a zero-subsurface-anomaly reservoir. The ocean
-process selector keeps control, advection and obduction separate; their
-combination remains unsupported.
-The same API also serves explicitly selected saved MUSCL experiments and matched
-controls; see the [viewer and timestep review](docs/global_advection_visualisation_and_timestep_review.md).
+The Cesium application opens in **Static**, a permanent collection of fixed H,
+model-domain, circulation, MUSCL and obduction diagnostics. No historical
+simulation or monthly anomaly file is loaded by Static. The native research grid
+remains 0.25°; existing 0.5° display geometry is unchanged.
+
+The optional local API generates new [fast previews](docs/interactive_sst_preview.md)
+with gamma, kappa and mutually exclusive control/advection/obduction. Validated
+completions appear as `Preview 001 · Advection` and similar concise names, with
+24 monthly states, ERA5 comparisons and a parameter-matched control. Combined
+advection and obduction remains unsupported. The [history reset report](docs/experiment_reset_and_static_viewer.md)
+documents the retired results, preserved evidence and reproduction prerequisites.
 
 ## Start locally
 
-Use Python 3.11+ and Node.js 22+, with existing ignored scientific/display inputs:
+Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in
+`data/processed/`:
 
 ```sh
 python -m pip install -e ".[dev,api,visualization]"
+python experiments/export_static_viewer.py
 python -m uvicorn ssta_model.api:app --reload
 ```
 
@@ -43,24 +42,18 @@ npm ci
 npm run dev
 ```
 
-Historical viewing works without the API. To generate missing display assets
-from the preserved `runs/historical_surface_flux_bilinear_h/` and processed ERA5/H:
-
-```sh
-python experiments/export_historical_viewer.py
-```
-
-The exporter does not integrate the model and refuses an existing destination;
-see [replacement procedure and display contract](frontend/README.md).
+Open the Vite URL (normally http://127.0.0.1:5173/). Static works without the API.
+To simulate, choose the ocean process, gamma and kappa, then **Run Simulation**.
+Cold-cache preparation/compilation can add time. The application retains five
+disposable completed runs; Static is outside retention.
 
 ## Science and reproducibility
 
 The [primary configuration](configs/historical_surface_flux_bilinear_h.toml) is
-also the historical runner's default. The existing complete primary run is
-preserved; do not overwrite or rerun it merely to view results. Original-H
-no-diffusion/diffusion experiments are retired from local native storage and the
-viewer, with [summaries, figures and reproduction guidance](docs/historical_retirement.md)
-preserved. Their tracked configurations and numerical implementations remain.
+also the historical runner's default. Generated historical and pilot results were retired in the explicit history reset.
+Their [metrics, figures, hashes and definitions](docs/archive/experiment_evidence/README.md)
+remain available. Rebuild the historical baseline before invoking legacy
+baseline-conditioned pilots; Static and current previews do not require it.
 
 The backward-Euler finite-volume solver uses harmonic face depths, spherical
 geometry, periodic longitude, no-flux inactive boundaries and the existing

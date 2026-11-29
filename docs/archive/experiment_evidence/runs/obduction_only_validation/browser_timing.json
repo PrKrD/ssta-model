@@ -1,0 +1,13 @@
+{
+  "run_id": "5a39b570607c4560a59400da439eaa08",
+  "post_start_ms": 22576.400000572205,
+  "first_frame_response_end_ms": 40701.300000190735,
+  "request_to_first_frame_seconds": 18.12489999961853,
+  "automatic_rendering_verified": true,
+  "coefficient_support_response_and_advection_switch_verified": true,
+  "december_tooltip": {
+    "latitude": 35.25,
+    "longitude": 15.25,
+    "response_K": 0.010955
+  }
+}

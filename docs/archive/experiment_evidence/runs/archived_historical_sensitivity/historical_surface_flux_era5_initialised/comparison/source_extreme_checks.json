@@ -1,0 +1,50 @@
+[
+  {
+    "hemisphere": "north",
+    "extreme": "minimum",
+    "month": "2016-07",
+    "latitude": 53.0,
+    "longitude": 141.25,
+    "ssta_k": -13.733133518949444,
+    "source_sst_k": 271.469482421875,
+    "climatology_k": 285.20261594082444,
+    "independent_reference_k": 285.20261594082444,
+    "identity_error_k": 0.0
+  },
+  {
+    "hemisphere": "north",
+    "extreme": "maximum",
+    "month": "2025-08",
+    "latitude": 66.5,
+    "longitude": 72.0,
+    "ssta_k": 14.262861535904278,
+    "source_sst_k": 290.837158203125,
+    "climatology_k": 276.5742966672207,
+    "independent_reference_k": 276.5742966672207,
+    "identity_error_k": 0.0
+  },
+  {
+    "hemisphere": "south",
+    "extreme": "minimum",
+    "month": "2020-09",
+    "latitude": -36.75,
+    "longitude": 307.0,
+    "ssta_k": -6.430082280585111,
+    "source_sst_k": 281.1865234375,
+    "climatology_k": 287.6166057180851,
+    "independent_reference_k": 287.6166057180851,
+    "identity_error_k": 0.0
+  },
+  {
+    "hemisphere": "south",
+    "extreme": "maximum",
+    "month": "2017-06",
+    "latitude": -40.25,
+    "longitude": 305.25,
+    "ssta_k": 8.55615234375,
+    "source_sst_k": 291.25830078125,
+    "climatology_k": 282.7021484375,
+    "independent_reference_k": 282.7021484375,
+    "identity_error_k": 0.0
+  }
+]

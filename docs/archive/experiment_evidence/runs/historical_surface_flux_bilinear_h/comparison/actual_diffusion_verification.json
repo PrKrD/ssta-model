@@ -1,0 +1,20 @@
+{
+  "north": {
+    "L1_scaled_relative_heat_drift": 1.8774147735996e-14,
+    "uniform_max_error_k": 5.437872374614017e-13,
+    "matrix_symmetric": true,
+    "no_new_extrema": true,
+    "solver_iterations": 52,
+    "solver_relative_residual": 6.747746490155871e-13,
+    "maximum_budget_residual_w_m2": 2.5444991453507484e-09
+  },
+  "south": {
+    "L1_scaled_relative_heat_drift": 1.0770346074225054e-14,
+    "uniform_max_error_k": 0.0,
+    "matrix_symmetric": true,
+    "no_new_extrema": true,
+    "solver_iterations": 52,
+    "solver_relative_residual": 7.602779199000673e-13,
+    "maximum_budget_residual_w_m2": 3.870108422660596e-09
+  }
+}

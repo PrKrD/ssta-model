@@ -74,9 +74,9 @@ class AdvectionStepper:
         )
         self.core = geometry["core"]
         self.valid = valid
-        self.baseline = xr.open_dataset(
-            Path(options["baseline_directory"]) / f"{hemisphere}_sst.nc"
-        )
+        baseline_path = Path(options["baseline_directory"]) / f"{hemisphere}_sst.nc"
+        require_saved_baseline(baseline_path)
+        self.baseline = xr.open_dataset(baseline_path)
         try:
             baseline = self.baseline
             if (
@@ -243,3 +243,14 @@ class AdvectionStepper:
             self._offset = 0.0
         self.elapsed += perf_counter() - wall
         return new, {"advection_" + k: v for k, v in info.items()}
+
+
+def require_saved_baseline(path):
+    """Legacy prescribed inflow must be explicitly regenerated after retirement."""
+    if not Path(path).is_file():
+        raise FileNotFoundError(
+            f"Retired/missing prescribed baseline: {path}. "
+            "Regenerate with python experiments/run_historical_surface_flux.py "
+            "--config configs/historical_surface_flux_bilinear_h.toml before "
+            "running legacy global pilots. Static and current previews do not need it."
+        )

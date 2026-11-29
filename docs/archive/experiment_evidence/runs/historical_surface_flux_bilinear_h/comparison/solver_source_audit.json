@@ -1,0 +1,11 @@
+{
+  "historical_sha256": "627f0507ddd9c46ecd5bcbc488636e1cd68e087f95734039395dbca052b34cfb",
+  "current_sha256": "51aca5692d3f5d628772106b0e687e2215ea18efeaa6e3107b39cc665a644959",
+  "exact_original_recovered": true,
+  "removed_blocks": {
+    "SPD_parameter_validation": true,
+    "state_shape_validation": true,
+    "state_float64_conversion": true
+  },
+  "numerical_solve_and_budget_code_unchanged": true
+}

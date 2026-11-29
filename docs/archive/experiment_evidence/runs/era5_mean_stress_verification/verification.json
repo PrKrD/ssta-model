@@ -1,0 +1,877 @@
+{
+  "input_fingerprints": {
+    "data/temp/Combined_H_Velocity.npz": {
+      "bytes": 2466176,
+      "sha256": "d50c5be999bb58f359fd69754e0d0d5cb8f6c45bdcda5628339bcd52264431b0"
+    },
+    "data/temp/era5_land_sea_mask.nc": {
+      "bytes": 780600,
+      "sha256": "b1601f0513d08d61b5e0054a12028c11768dd0681ceb061804a4467530ae8ccd"
+    },
+    "data/temp/holte_H_corrected.npz": {
+      "bytes": 877260,
+      "sha256": "ace107a47366ad2a66a615ac187e2702d2533fa1e17411862679a2146cbf6e95"
+    },
+    "data/temp/ekman_pumping_new.py": {
+      "bytes": 2788,
+      "sha256": "c6337775c9a76bcd871f619efcccd577eb224402d3b31c1bbaabe171b386286c"
+    },
+    "data/temp/combine_subduction.py": {
+      "bytes": 3496,
+      "sha256": "065af8498a00822fde742dd9bed62e05e5e633324f51039a4abe2ef243a3fa04"
+    },
+    "data/temp/total_subduction.npz": {
+      "bytes": 3310938,
+      "sha256": "4275e7eb8a965401f2ef64f484bc04040fca1a3f6cd47cd850e949946fdcacf5"
+    },
+    "data/temp/holte_H.npz": {
+      "bytes": 228450,
+      "sha256": "16948086388dbeca1d7197fa1abb090ad5d283961359d4da0d1a43287dcb71b9"
+    },
+    "data/temp/holte_geostrophic_comparison.npz": {
+      "bytes": 3347852,
+      "sha256": "42e520009af43a2a299a4ff0ba188f8b72a7c70ff3f663e2b0ea76af24647405"
+    },
+    "data/temp/Geostrophic_Subduction.npz": {
+      "bytes": 3347183,
+      "sha256": "5522039739276c83349f2a9ec6d74f49f5981c36168dd65942beffd3c706180c"
+    },
+    "data/temp/ekman_pumping_ocean.npz": {
+      "bytes": 8090793,
+      "sha256": "90d142a13904650925747f1a7a83b2be2a680a28d7eaf2341e5985eecccbb66c"
+    },
+    "data/temp/ekman_pumping.npz": {
+      "bytes": 13166828,
+      "sha256": "1f767a460c1a5ae3b644025d501f0f45f3bf44bae0dff6b06f0c6cd5a9c300a9"
+    },
+    "data/temp/mean_wind_stress_new.npz": {
+      "bytes": 16630132,
+      "sha256": "b240bb3fc0f6aebafabb90d2409dac977b8c2fbc48aebf9615803a11fbe994f7"
+    },
+    "data/temp/ekman_pumping_new.npz": {
+      "bytes": 8090352,
+      "sha256": "0f480224dd55b642c8af90acb011cc76e55d227ee248e135b8f7347f5e98f0e0"
+    },
+    "data/temp/mean_wind_stress.npz": {
+      "bytes": 16630132,
+      "sha256": "204abc8369e45ecac316782dcbaf8616b46c75791dc233a12bbbd2be5fef65df"
+    },
+    "data/temp/Geostrophic_Velocity.npz": {
+      "bytes": 2713546,
+      "sha256": "07c731f984722b4a3d6b4619b03821a8f91134cc478d3232f9d844c3164f397a"
+    },
+    "docs/era5_wind_stress.nc": {
+      "bytes": 570338406,
+      "sha256": "c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b"
+    },
+    "docs/era5_mean_wind_stress.nc": {
+      "bytes": 571743076,
+      "sha256": "aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471"
+    },
+    "data/processed/era5_ocean_mask.nc": {
+      "bytes": 802486,
+      "sha256": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5"
+    },
+    "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/circulation.py": {
+      "bytes": 10667,
+      "sha256": "a1eb18fec143409782b0e1dd604159a5b3158072a771534436fc56b3bb330162"
+    },
+    "/Users/keisha/Desktop/globetest/backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc": {
+      "bytes": 3770364858,
+      "sha256": "7da8a41a9e3878db7abb221e9039e89436cd915d7afe02950146faa5340e8144"
+    },
+    "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/mean_stress_verification.py": {
+      "bytes": 11869,
+      "sha256": "320ed0d337f4d832bab9a6780038ce8cbaa8821dfb16a5371513cf1309f59400"
+    }
+  },
+  "sources": {
+    "old": {
+      "dimensions": {
+        "valid_time": 192,
+        "latitude": 721,
+        "longitude": 1440
+      },
+      "attributes": {
+        "GRIB_centre": "ecmf",
+        "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
+        "GRIB_subCentre": 0,
+        "Conventions": "CF-1.7",
+        "institution": "European Centre for Medium-Range Weather Forecasts",
+        "history": "2026-10-25T15:50 GRIB to CDM+CF via cfgrib-0.9.15.1/ecCodes-2.48.2 with {\"source\": \"tmp0xx4qnwd/data.grib\", \"filter_by_keys\": {\"stream\": [\"moda\"], \"stepType\": [\"avgua\"]}, \"encode_cf\": [\"parameter\", \"time\", \"geography\", \"vertical\"]}"
+      },
+      "time_first": "2005-01-01T00:00:00.000000000",
+      "time_last": "2020-12-01T00:00:00.000000000",
+      "expver": [
+        "0001"
+      ],
+      "variables": {
+        "iews": {
+          "attributes": {
+            "GRIB_paramId": 229,
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": 1038240,
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": 1,
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": 0,
+            "GRIB_NV": 0,
+            "GRIB_Nx": 1440,
+            "GRIB_Ny": 721,
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "iews",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": 0.25,
+            "GRIB_iScansNegatively": 0,
+            "GRIB_jDirectionIncrementInDegrees": 0.25,
+            "GRIB_jPointsAreConsecutive": 0,
+            "GRIB_jScansPositively": 0,
+            "GRIB_latitudeOfFirstGridPointInDegrees": 90.0,
+            "GRIB_latitudeOfLastGridPointInDegrees": -90.0,
+            "GRIB_longitudeOfFirstGridPointInDegrees": 0.0,
+            "GRIB_longitudeOfLastGridPointInDegrees": 359.75,
+            "GRIB_missingValue": 3.4028234663852886e+38,
+            "GRIB_name": "Instantaneous eastward turbulent surface stress",
+            "GRIB_shortName": "iews",
+            "GRIB_totalNumber": 0,
+            "GRIB_units": "N m**-2",
+            "long_name": "Instantaneous eastward turbulent surface stress",
+            "units": "N m**-2",
+            "standard_name": "unknown",
+            "GRIB_surface": 0.0
+          },
+          "dims": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float32",
+          "missing": 0,
+          "infinite": 0,
+          "finite": 199342080,
+          "min": -5.358020782470703,
+          "max": 5.18780517578125
+        },
+        "inss": {
+          "attributes": {
+            "GRIB_paramId": 230,
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": 1038240,
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": 1,
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": 0,
+            "GRIB_NV": 0,
+            "GRIB_Nx": 1440,
+            "GRIB_Ny": 721,
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "inss",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": 0.25,
+            "GRIB_iScansNegatively": 0,
+            "GRIB_jDirectionIncrementInDegrees": 0.25,
+            "GRIB_jPointsAreConsecutive": 0,
+            "GRIB_jScansPositively": 0,
+            "GRIB_latitudeOfFirstGridPointInDegrees": 90.0,
+            "GRIB_latitudeOfLastGridPointInDegrees": -90.0,
+            "GRIB_longitudeOfFirstGridPointInDegrees": 0.0,
+            "GRIB_longitudeOfLastGridPointInDegrees": 359.75,
+            "GRIB_missingValue": 3.4028234663852886e+38,
+            "GRIB_name": "Instantaneous northward turbulent surface stress",
+            "GRIB_shortName": "inss",
+            "GRIB_totalNumber": 0,
+            "GRIB_units": "N m**-2",
+            "long_name": "Instantaneous northward turbulent surface stress",
+            "units": "N m**-2",
+            "standard_name": "unknown",
+            "GRIB_surface": 0.0
+          },
+          "dims": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float32",
+          "missing": 0,
+          "infinite": 0,
+          "finite": 199342080,
+          "min": -3.202117919921875,
+          "max": 3.611147880554199
+        }
+      }
+    },
+    "new": {
+      "dimensions": {
+        "valid_time": 192,
+        "latitude": 721,
+        "longitude": 1440
+      },
+      "attributes": {
+        "GRIB_centre": "ecmf",
+        "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
+        "GRIB_subCentre": 0,
+        "Conventions": "CF-1.7",
+        "institution": "European Centre for Medium-Range Weather Forecasts",
+        "history": "2026-10-26T22:51 GRIB to CDM+CF via cfgrib-0.9.15.1/ecCodes-2.48.2 with {\"source\": \"tmpm0j4m8s_/data.grib\", \"filter_by_keys\": {\"stream\": [\"moda\"], \"stepType\": [\"avgad\"]}, \"encode_cf\": [\"parameter\", \"time\", \"geography\", \"vertical\"]}"
+      },
+      "time_first": "2005-01-01T06:00:00.000000000",
+      "time_last": "2020-12-01T06:00:00.000000000",
+      "expver": [
+        "0001"
+      ],
+      "variables": {
+        "avg_iews": {
+          "attributes": {
+            "GRIB_paramId": 235041,
+            "GRIB_dataType": "fc",
+            "GRIB_numberOfPoints": 1038240,
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": 1,
+            "GRIB_stepType": "avgad",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": 0,
+            "GRIB_NV": 0,
+            "GRIB_Nx": 1440,
+            "GRIB_Ny": 721,
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "avg_iews",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": 0.25,
+            "GRIB_iScansNegatively": 0,
+            "GRIB_jDirectionIncrementInDegrees": 0.25,
+            "GRIB_jPointsAreConsecutive": 0,
+            "GRIB_jScansPositively": 0,
+            "GRIB_latitudeOfFirstGridPointInDegrees": 90.0,
+            "GRIB_latitudeOfLastGridPointInDegrees": -90.0,
+            "GRIB_longitudeOfFirstGridPointInDegrees": 0.0,
+            "GRIB_longitudeOfLastGridPointInDegrees": 359.75,
+            "GRIB_missingValue": 3.4028234663852886e+38,
+            "GRIB_name": "Time-mean eastward turbulent surface stress",
+            "GRIB_shortName": "avg_iews",
+            "GRIB_totalNumber": 0,
+            "GRIB_units": "N m**-2",
+            "long_name": "Time-mean eastward turbulent surface stress",
+            "units": "N m**-2",
+            "standard_name": "unknown",
+            "GRIB_surface": 0.0
+          },
+          "dims": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float32",
+          "missing": 0,
+          "infinite": 0,
+          "finite": 199342080,
+          "min": -5.529245376586914,
+          "max": 5.168835639953613
+        },
+        "avg_inss": {
+          "attributes": {
+            "GRIB_paramId": 235042,
+            "GRIB_dataType": "fc",
+            "GRIB_numberOfPoints": 1038240,
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": 1,
+            "GRIB_stepType": "avgad",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": 0,
+            "GRIB_NV": 0,
+            "GRIB_Nx": 1440,
+            "GRIB_Ny": 721,
+            "GRIB_cfName": "unknown",
+            "GRIB_cfVarName": "avg_inss",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": 0.25,
+            "GRIB_iScansNegatively": 0,
+            "GRIB_jDirectionIncrementInDegrees": 0.25,
+            "GRIB_jPointsAreConsecutive": 0,
+            "GRIB_jScansPositively": 0,
+            "GRIB_latitudeOfFirstGridPointInDegrees": 90.0,
+            "GRIB_latitudeOfLastGridPointInDegrees": -90.0,
+            "GRIB_longitudeOfFirstGridPointInDegrees": 0.0,
+            "GRIB_longitudeOfLastGridPointInDegrees": 359.75,
+            "GRIB_missingValue": 3.4028234663852886e+38,
+            "GRIB_name": "Time-mean northward turbulent surface stress",
+            "GRIB_shortName": "avg_inss",
+            "GRIB_totalNumber": 0,
+            "GRIB_units": "N m**-2",
+            "long_name": "Time-mean northward turbulent surface stress",
+            "units": "N m**-2",
+            "standard_name": "unknown",
+            "GRIB_surface": 0.0
+          },
+          "dims": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float32",
+          "missing": 0,
+          "infinite": 0,
+          "finite": 199342080,
+          "min": -3.2055349349975586,
+          "max": 3.658453941345215
+        }
+      }
+    }
+  },
+  "means": {
+    "old": {
+      "tau_x": {
+        "equal64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          }
+        },
+        "equal32": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 7.238725426542876e-09,
+            "rms": 1.8763142082075725e-08,
+            "max_absolute": 5.712111790234786e-07,
+            "correlation": 0.9999999999999922,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 6.550878199029732e-09,
+            "rms": 1.685097038159341e-08,
+            "max_absolute": 2.1358331048215717e-07,
+            "correlation": 0.9999999999999897,
+            "exact_on_common": false
+          }
+        },
+        "days64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": -9.83618051864858e-06,
+            "rms": 0.0002140612275027313,
+            "max_absolute": 0.005321433462972647,
+            "correlation": 0.9999974730818906,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 2.655761736244819e-06,
+            "rms": 0.0001524897553203283,
+            "max_absolute": 0.0023330327156551034,
+            "correlation": 0.9999980647327265,
+            "exact_on_common": false
+          }
+        }
+      },
+      "tau_y": {
+        "equal64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          }
+        },
+        "equal32": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": -1.7575784279104939e-09,
+            "rms": 1.227285437972031e-08,
+            "max_absolute": 5.016724269335526e-07,
+            "correlation": 0.9999999999999807,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": -4.373027990676592e-10,
+            "rms": 4.075284631400919e-09,
+            "max_absolute": 4.3213367462158203e-07,
+            "correlation": 0.9999999999999927,
+            "exact_on_common": false
+          }
+        },
+        "days64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 2.16600082478365e-05,
+            "rms": 0.00017388082065942535,
+            "max_absolute": 0.005629876341663564,
+            "correlation": 0.9999958033259191,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 2.9744005652937542e-05,
+            "rms": 0.000108945034268863,
+            "max_absolute": 0.002898584431691331,
+            "correlation": 0.9999939111691751,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "new": {
+      "tau_x": {
+        "equal64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          }
+        },
+        "equal32": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 6.648119101106546e-09,
+            "rms": 1.8007267246693035e-08,
+            "max_absolute": 7.897615432739258e-07,
+            "correlation": 0.9999999999999859,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 6.7449817629050095e-09,
+            "rms": 1.5558691170138626e-08,
+            "max_absolute": 3.2285849260738075e-07,
+            "correlation": 0.9999999999999918,
+            "exact_on_common": false
+          }
+        },
+        "days64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": -9.198221839254188e-06,
+            "rms": 0.0002212468437188379,
+            "max_absolute": 0.005467464373504871,
+            "correlation": 0.9999974392216006,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 3.7324728340440747e-06,
+            "rms": 0.0001620160763619985,
+            "max_absolute": 0.002285018767256286,
+            "correlation": 0.999998034389954,
+            "exact_on_common": false
+          }
+        }
+      },
+      "tau_y": {
+        "equal64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 1.0,
+            "exact_on_common": true
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 0.0,
+            "rms": 0.0,
+            "max_absolute": 0.0,
+            "correlation": 0.9999999999999999,
+            "exact_on_common": true
+          }
+        },
+        "equal32": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 9.906040280391674e-10,
+            "rms": 1.138120137784717e-08,
+            "max_absolute": 3.5762786865234375e-07,
+            "correlation": 0.9999999999999833,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 1.872620334256961e-11,
+            "rms": 3.491480526087536e-09,
+            "max_absolute": 1.7881393432617188e-07,
+            "correlation": 0.9999999999999943,
+            "exact_on_common": false
+          }
+        },
+        "days64": {
+          "finite_a": 1038240,
+          "finite_b": 1038240,
+          "a_only": 0,
+          "b_only": 0,
+          "global": {
+            "common": 1038240,
+            "mean": 2.333358843135306e-05,
+            "rms": 0.00017855156903263304,
+            "max_absolute": 0.005683047897109161,
+            "correlation": 0.9999956520138108,
+            "exact_on_common": false
+          },
+          "ocean": {
+            "common": 686392,
+            "mean": 3.191682271524316e-05,
+            "rms": 0.00011472225610941536,
+            "max_absolute": 0.002862579931876774,
+            "correlation": 0.9999937524701479,
+            "exact_on_common": false
+          }
+        }
+      }
+    }
+  },
+  "ekman": {
+    "old": {
+      "strict_vs_archive": {
+        "finite_a": 528377,
+        "finite_b": 528377,
+        "a_only": 0,
+        "b_only": 0,
+        "global": {
+          "common": 528377,
+          "mean": 7.627223489263077e-26,
+          "rms": 5.737612318597731e-23,
+          "max_absolute": 6.776263578034403e-21,
+          "correlation": 1.0,
+          "exact_on_common": false
+        },
+        "ocean": {
+          "common": 528377,
+          "mean": 7.627223489263077e-26,
+          "rms": 5.737612318597731e-23,
+          "max_absolute": 6.776263578034403e-21,
+          "correlation": 1.0,
+          "exact_on_common": false
+        }
+      },
+      "reference_vs_strict": {
+        "finite_a": 550892,
+        "finite_b": 528377,
+        "a_only": 22515,
+        "b_only": 0,
+        "global": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        },
+        "ocean": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        }
+      },
+      "annual_vs_archive": {
+        "finite_a": 528377,
+        "finite_b": 528377,
+        "a_only": 0,
+        "b_only": 0,
+        "global": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        },
+        "ocean": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        }
+      }
+    },
+    "new": {
+      "strict_vs_archive": {
+        "finite_a": 528377,
+        "finite_b": 528377,
+        "a_only": 0,
+        "b_only": 0,
+        "global": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        },
+        "ocean": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        }
+      },
+      "reference_vs_strict": {
+        "finite_a": 550892,
+        "finite_b": 528377,
+        "a_only": 22515,
+        "b_only": 0,
+        "global": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        },
+        "ocean": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        }
+      },
+      "annual_vs_archive": {
+        "finite_a": 528377,
+        "finite_b": 528377,
+        "a_only": 0,
+        "b_only": 0,
+        "global": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        },
+        "ocean": {
+          "common": 528377,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max_absolute": 0.0,
+          "correlation": 1.0,
+          "exact_on_common": true
+        }
+      }
+    }
+  },
+  "source_difference_vs_archive_difference": {
+    "tau_x": {
+      "finite_a": 1038240,
+      "finite_b": 1038240,
+      "a_only": 0,
+      "b_only": 0,
+      "global": {
+        "common": 1038240,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      },
+      "ocean": {
+        "common": 686392,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      }
+    },
+    "tau_y": {
+      "finite_a": 1038240,
+      "finite_b": 1038240,
+      "a_only": 0,
+      "b_only": 0,
+      "global": {
+        "common": 1038240,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      },
+      "ocean": {
+        "common": 686392,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 0.9999999999999999,
+        "exact_on_common": true
+      }
+    }
+  },
+  "source_differences": {
+    "tau_x": {
+      "finite_a": 1038240,
+      "finite_b": 1038240,
+      "a_only": 0,
+      "b_only": 0,
+      "global": {
+        "common": 1038240,
+        "mean": 0.0006739611342023455,
+        "rms": 0.006123432699408579,
+        "max_absolute": 0.344020813703537,
+        "correlation": 0.9983569124523959,
+        "exact_on_common": false
+      },
+      "ocean": {
+        "common": 686392,
+        "mean": 0.0009765283298613219,
+        "rms": 0.004610081060497142,
+        "max_absolute": 0.19027071197827655,
+        "correlation": 0.9997842053351949,
+        "exact_on_common": false
+      }
+    },
+    "tau_y": {
+      "finite_a": 1038240,
+      "finite_b": 1038240,
+      "a_only": 0,
+      "b_only": 0,
+      "global": {
+        "common": 1038240,
+        "mean": 9.560765470924208e-05,
+        "rms": 0.00448598110345992,
+        "max_absolute": 0.5715159028768539,
+        "correlation": 0.9972136832717685,
+        "exact_on_common": false
+      },
+      "ocean": {
+        "common": 686392,
+        "mean": -3.2877497375850924e-05,
+        "rms": 0.001875281141430247,
+        "max_absolute": 0.04935823380947113,
+        "correlation": 0.9988023972971999,
+        "exact_on_common": false
+      }
+    }
+  },
+  "earlier_source_tile_comparison": {
+    "avg_iews": {
+      "finite_a": 3072,
+      "finite_b": 3072,
+      "a_only": 0,
+      "b_only": 0,
+      "global": {
+        "common": 3072,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      },
+      "ocean": {
+        "common": 3072,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      }
+    },
+    "avg_inss": {
+      "finite_a": 3072,
+      "finite_b": 3072,
+      "a_only": 0,
+      "b_only": 0,
+      "global": {
+        "common": 3072,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      },
+      "ocean": {
+        "common": 3072,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max_absolute": 0.0,
+        "correlation": 1.0,
+        "exact_on_common": true
+      }
+    }
+  },
+  "inputs_unchanged": true
+}

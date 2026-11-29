@@ -1,0 +1,2417 @@
+{
+  "schema_version": 2,
+  "pipeline": "ssta_model.data.prepare",
+  "originals": {
+    "mask": {
+      "original_filename": "ERA5 land\u2013sea mask.nc",
+      "bytes": 66951813,
+      "sha256": "f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff",
+      "dimensions": {
+        "valid_time": 574,
+        "latitude": 721,
+        "longitude": 1440
+      },
+      "variables": {
+        "lsm": {
+          "dimensions": [
+            "valid_time",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float32",
+          "attributes": {
+            "GRIB_paramId": 172,
+            "GRIB_dataType": "an",
+            "GRIB_numberOfPoints": 1038240,
+            "GRIB_typeOfLevel": "surface",
+            "GRIB_stepUnits": 1,
+            "GRIB_stepType": "avgua",
+            "GRIB_gridType": "regular_ll",
+            "GRIB_uvRelativeToGrid": 0,
+            "GRIB_NV": 0,
+            "GRIB_Nx": 1440,
+            "GRIB_Ny": 721,
+            "GRIB_cfName": "land_binary_mask",
+            "GRIB_cfVarName": "lsm",
+            "GRIB_gridDefinitionDescription": "Latitude/Longitude Grid",
+            "GRIB_iDirectionIncrementInDegrees": 0.25,
+            "GRIB_iScansNegatively": 0,
+            "GRIB_jDirectionIncrementInDegrees": 0.25,
+            "GRIB_jPointsAreConsecutive": 0,
+            "GRIB_jScansPositively": 0,
+            "GRIB_latitudeOfFirstGridPointInDegrees": 90.0,
+            "GRIB_latitudeOfLastGridPointInDegrees": -90.0,
+            "GRIB_longitudeOfFirstGridPointInDegrees": 0.0,
+            "GRIB_longitudeOfLastGridPointInDegrees": 359.75,
+            "GRIB_missingValue": 3.4028234663852886e+38,
+            "GRIB_name": "Land-sea mask",
+            "GRIB_shortName": "lsm",
+            "GRIB_totalNumber": 0,
+            "GRIB_units": "(0 - 1)",
+            "long_name": "Land-sea mask",
+            "units": "(0 - 1)",
+            "standard_name": "land_binary_mask",
+            "GRIB_surface": 0.0
+          }
+        }
+      },
+      "coordinates": {
+        "number": {
+          "dimensions": [],
+          "dtype": "int64",
+          "attributes": {
+            "long_name": "ensemble member numerical id",
+            "units": "1",
+            "standard_name": "realization"
+          },
+          "first": "0",
+          "last": "0"
+        },
+        "valid_time": {
+          "dimensions": [
+            "valid_time"
+          ],
+          "dtype": "datetime64[ns]",
+          "attributes": {
+            "long_name": "time",
+            "standard_name": "time"
+          },
+          "first": "1979-01-01T00:00:00.000000000",
+          "last": "2026-10-01T00:00:00.000000000",
+          "ordering": "increasing",
+          "minimum": "1979-01-01T00:00:00.000000000",
+          "maximum": "2026-10-01T00:00:00.000000000"
+        },
+        "latitude": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_north",
+            "standard_name": "latitude",
+            "long_name": "latitude",
+            "stored_direction": "decreasing"
+          },
+          "first": "90.0",
+          "last": "-90.0",
+          "ordering": "decreasing",
+          "minimum": "-90.0",
+          "maximum": "90.0",
+          "spacing": -0.25
+        },
+        "longitude": {
+          "dimensions": [
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_east",
+            "standard_name": "longitude",
+            "long_name": "longitude"
+          },
+          "first": "0.0",
+          "last": "359.75",
+          "ordering": "increasing",
+          "minimum": "0.0",
+          "maximum": "359.75",
+          "spacing": 0.25
+        },
+        "expver": {
+          "dimensions": [
+            "valid_time"
+          ],
+          "dtype": "<U4",
+          "attributes": {},
+          "first": "0001",
+          "last": "0005"
+        }
+      },
+      "attributes": {
+        "GRIB_centre": "ecmf",
+        "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
+        "GRIB_subCentre": 0,
+        "Conventions": "CF-1.7",
+        "institution": "European Centre for Medium-Range Weather Forecasts",
+        "history": "2026-11-12T07:17 GRIB to CDM+CF via cfgrib-0.9.15.1/ecCodes-2.48.2 with {\"source\": \"tmpntjf61oi/data.grib\", \"filter_by_keys\": {\"stream\": [\"moda\"], \"stepType\": [\"avgua\"]}, \"encode_cf\": [\"parameter\", \"time\", \"geography\", \"vertical\"]}"
+      }
+    },
+    "depth": {
+      "original_filename": "Mixed-layer depth.nc",
+      "bytes": 6355080,
+      "sha256": "295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481",
+      "dimensions": {
+        "lat": 180,
+        "lon": 360,
+        "time": 12
+      },
+      "variables": {
+        "mask": {
+          "dimensions": [
+            "lat",
+            "lon"
+          ],
+          "dtype": "int16",
+          "attributes": {
+            "long_name": "=0 on land, =1 on ocean, made from bilinear interpolation of etopo2 on a 0.1 degree grid (i.e. equivalent to etopo6)"
+          }
+        },
+        "n_obs": {
+          "dimensions": [
+            "time",
+            "lat",
+            "lon"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "long_name": "Number of in situ observations per meshbox and per month = number of profiles (or casts) with a MLD value per meshbox",
+            "unit": "n/a",
+            "valid_min": 0,
+            "valid_max": 27760
+          }
+        },
+        "mld_dr003": {
+          "dimensions": [
+            "time",
+            "lat",
+            "lon"
+          ],
+          "dtype": "float32",
+          "attributes": {
+            "long_name": "Mixed Layer Depth (MLD) estimated through a threshold value of surface potential density equals to +0.03 kg/m3 with reference to the surface value taken at 10 m depth",
+            "unit": "m",
+            "valid_min": 10.010000228881836,
+            "valid_max": 1221.1849365234375
+          }
+        }
+      },
+      "coordinates": {
+        "lon": {
+          "dimensions": [
+            "lon"
+          ],
+          "dtype": "float32",
+          "attributes": {
+            "long_name": "longitude",
+            "unit": "degrees_east"
+          },
+          "first": "-179.5",
+          "last": "179.5",
+          "ordering": "increasing",
+          "minimum": "-179.5",
+          "maximum": "179.5",
+          "spacing": 1.0
+        },
+        "lat": {
+          "dimensions": [
+            "lat"
+          ],
+          "dtype": "float32",
+          "attributes": {
+            "long_name": "latitude",
+            "unit": "degrees_north"
+          },
+          "first": "-89.5",
+          "last": "89.5",
+          "ordering": "increasing",
+          "minimum": "-89.5",
+          "maximum": "89.5",
+          "spacing": 1.0
+        },
+        "time": {
+          "dimensions": [
+            "time"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "climatology": "monthly climatology based on profiles available between 1970-1-1 and 2021-12-31 (time coordinates centered in middle of each month)",
+            "unit": "days since 1-1-1 0:0:0"
+          },
+          "first": "14",
+          "last": "348",
+          "ordering": "increasing",
+          "minimum": "14",
+          "maximum": "348",
+          "spacing": null
+        }
+      },
+      "attributes": {
+        "title": "Monthly climatology of the oceanic Mixed Layer Depth (MLD) (mld_dr003_ref10m.nc, v2023)",
+        "institution": "LOPS laboratory (IFREMER, Univ. of Brest, CNRS, IRD), Brest, France",
+        "source": "This MLD climatology is generated by monthly mapping (OI/kriging) of MLD estimations from individual ocean casts/profiles measuring pressure/depth, temperature and salinity, and coming from the ARGO program (argo.ucsd.edu ; argo.net), and from the NOAA NCEI World Ocean Database (www.ncei.noaa.gov/products/world-ocean-database): CTD, APB (sea mammals), OSD (bottles), MRB (moored buoys including e.g. TAO array), GLD (gliders), UOR (undulating ocean recorder, e.g. seasor), DRB (drifting buoys, including e.g. Ice Tethered Profilers). Original L3 file timestamp: Tue Jul 11 18:48:39 2023",
+        "references": "DOI of this dataset along with a description: https://doi.org/10.17882/91774 (= SEANOE data publication: https://www.seanoe.org/data/00806/91774/). See also the associated MLD climatology webpage for other related information/datasets at: https://www.umr-lops.fr/en/Data/MLD",
+        "Timestamp": "Wed Jul 12 19:30:42 2023"
+      }
+    },
+    "north_regression": {
+      "original_filename": "NH heat-flux regression.nc",
+      "bytes": 162416702,
+      "sha256": "b4df85cd0eab6c60dafaddfffd68aee93c51255dfad7ef347a183f1e358417ac",
+      "dimensions": {
+        "mode": 12,
+        "latitude": 721,
+        "longitude": 1440,
+        "retained_modes": 4,
+        "month": 12
+      },
+      "variables": {
+        "coefficient": {
+          "dimensions": [
+            "mode",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2 per EOF-training PC SD"
+          }
+        },
+        "intercept": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "r_squared": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "rmse": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "residual_mean_square": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "residual_sample_variance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "reconstruction_variance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "target_variance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "target_mean": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "nested_r_squared": {
+          "dimensions": [
+            "retained_modes",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "nested_rmse": {
+          "dimensions": [
+            "retained_modes",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "constant_target": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "valid_sample_count": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "finite_sample_count": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "ocean_mask": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "land_fraction": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "monthly_climatology": {
+          "dimensions": [
+            "month",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        }
+      },
+      "coordinates": {
+        "latitude": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_north"
+          },
+          "first": "90.0",
+          "last": "-90.0",
+          "ordering": "decreasing",
+          "minimum": "-90.0",
+          "maximum": "90.0",
+          "spacing": -0.25
+        },
+        "longitude": {
+          "dimensions": [
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_east"
+          },
+          "first": "0.0",
+          "last": "359.75",
+          "ordering": "increasing",
+          "minimum": "0.0",
+          "maximum": "359.75",
+          "spacing": 0.25
+        },
+        "mode": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "retained_modes": {
+          "dimensions": [
+            "retained_modes"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": null
+        },
+        "month": {
+          "dimensions": [
+            "month"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        }
+      },
+      "attributes": {
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "n_samples": 574,
+        "input_metadata": "../../reports/metadata.json",
+        "predictor_diagnostics": "{\"north\": {\"means\": [6.653601401934736e-17, 1.648893952078303e-16, 6.885703776420832e-17, -6.382815298367625e-17, 5.430228469747608e-17, 1.1566434995223757e-16, -1.3964826198246744e-16, 4.2938939279927656e-17, -1.8442467839374333e-16, 1.886073566006282e-16, -7.388592254474038e-17, 5.531773258585275e-17], \"sample_variance\": [0.9999999999999992, 1.0, 1.000000000000002, 1.0000000000000007, 1.0000000000000009, 1.0000000000000004, 1.0, 1.0000000000000007, 0.9999999999999996, 0.9999999999999996, 1.0, 1.0], \"correlation\": [[1.0, 5.2701686334736945e-17, 6.2001983923219874e-18, 5.053161689742423e-16, 1.8600595176965975e-17, 4.340138874625395e-17, -5.890188472705895e-17, 6.200198392321991e-17, 1.240039678464399e-17, 1.0385332307139341e-16, -1.2400396784643987e-17, -3.022596716256972e-17], [5.2701686334736945e-17, 1.0, -2.7900892765448934e-17, 3.0845987001801897e-16, -1.085034718656348e-17, -6.820218231554189e-17, -9.920317427715186e-17, 6.20019839232199e-18, -1.705054557888548e-17, 7.827750470306516e-17, -3.720119035393195e-17, 8.370267829634688e-17], [6.2001983923219874e-18, -2.7900892765448934e-17, 1.0, -4.185133914817338e-17, -6.742715751650156e-17, 3.069098204199382e-16, -4.960158713857588e-17, 0.0, 4.824529374025546e-17, -6.417205336053256e-16, 5.580178553089787e-17, 9.300297588482978e-17], [5.053161689742423e-16, 3.0845987001801897e-16, -4.185133914817338e-17, 1.0, -4.3401388746253906e-17, 2.1700694373126957e-16, -1.9840634855430367e-16, -1.3737314562988404e-16, -1.2942914143972156e-16, 6.200198392321991e-17, 3.100099196160995e-18, -5.115163673665642e-17], [1.8600595176965975e-17, -1.085034718656348e-17, -6.742715751650156e-17, -4.3401388746253906e-17, 1.0, -5.425173593281739e-17, 2.635084316736845e-17, -7.130228151170285e-17, -3.33260663587307e-17, 1.9375619976006217e-16, -3.410109115777094e-17, 1.9995639815238413e-16], [4.340138874625395e-17, -6.820218231554189e-17, 3.069098204199382e-16, 2.1700694373126957e-16, -5.425173593281739e-17, 1.0, -7.750247990402487e-19, 4.582334124325469e-17, -2.1700694373126968e-17, 5.967690952609916e-17, 0.0, 2.3250743971207464e-17], [-5.890188472705895e-17, -9.920317427715186e-17, -4.960158713857588e-17, -1.9840634855430367e-16, 2.635084316736845e-17, -7.750247990402487e-19, 1.0, -1.767056541811767e-16, 5.347671113377719e-17, 1.0385332307139337e-16, -7.207730631074315e-17, -2.3250743971207467e-17], [6.200198392321991e-17, 6.20019839232199e-18, 0.0, -1.3737314562988404e-16, -7.130228151170285e-17, 4.582334124325469e-17, -1.767056541811767e-16, 1.0, 3.720119035393195e-17, 1.7554311698261637e-16, -1.4260456302340577e-16, -1.5190486061188876e-16], [1.240039678464399e-17, -1.705054557888548e-17, 4.824529374025546e-17, -1.2942914143972156e-16, -3.33260663587307e-17, -2.1700694373126968e-17, 5.347671113377719e-17, 3.720119035393195e-17, 1.0, 4.030128955009296e-17, 2.387076381043967e-16, -7.278269997549464e-17], [1.0385332307139341e-16, 7.827750470306516e-17, -6.417205336053256e-16, 6.200198392321991e-17, 1.9375619976006217e-16, 5.967690952609916e-17, 1.0385332307139337e-16, 1.7554311698261637e-16, 4.030128955009296e-17, 1.0, -1.2865411664068135e-16, -2.4800793569287968e-17], [-1.2400396784643987e-17, -3.720119035393195e-17, 5.580178553089787e-17, 3.100099196160995e-18, -3.410109115777094e-17, 0.0, -7.207730631074315e-17, -1.4260456302340577e-16, 2.387076381043967e-16, -1.2865411664068135e-16, 1.0, -1.4841724901620765e-16], [-3.022596716256972e-17, 8.370267829634688e-17, 9.300297588482978e-17, -5.115163673665642e-17, 1.9995639815238413e-16, 2.3250743971207464e-17, -2.3250743971207467e-17, -1.5190486061188876e-16, -7.278269997549464e-17, -2.4800793569287968e-17, -1.4841724901620765e-16, 1.0]], \"gram\": [[572.9999999999995, 3.019806626980426e-14, 3.552713678800501e-15, 2.8954616482224083e-13, 1.0658141036401503e-14, 2.4868995751603507e-14, -3.375077994860476e-14, 3.552713678800501e-14, 7.105427357601002e-15, 5.950795411990839e-14, -7.105427357601002e-15, -1.7319479184152442e-14], [3.019806626980426e-14, 573.0, -1.5987211554602254e-14, 1.7674750552032492e-13, -6.217248937900877e-15, -3.907985046680551e-14, -5.684341886080802e-14, 3.552713678800501e-15, -9.769962616701378e-15, 4.4853010194856324e-14, -2.1316282072803006e-14, 4.796163466380676e-14], [3.552713678800501e-15, -1.5987211554602254e-14, 573.0000000000011, -2.398081733190338e-14, -3.863576125695545e-14, 1.758593271006248e-13, -2.842170943040401e-14, 0.0, 2.7644553313166398e-14, -3.6770586575585185e-13, 3.197442310920451e-14, 5.3290705182007514e-14], [2.8954616482224083e-13, 1.7674750552032492e-13, -2.398081733190338e-14, 573.0000000000003, -2.4868995751603507e-14, 1.2434497875801753e-13, -1.1368683772161603e-13, -7.87148124459236e-14, -7.416289804496046e-14, 3.552713678800501e-14, 1.7763568394002505e-15, -2.930988785010413e-14], [1.0658141036401503e-14, -6.217248937900877e-15, -3.863576125695545e-14, -2.4868995751603507e-14, 573.0000000000005, -3.108624468950438e-14, 1.509903313490213e-14, -4.085620730620576e-14, -1.9095836023552692e-14, 1.1102230246251565e-13, -1.9539925233402755e-14, 1.1457501614131615e-13], [2.4868995751603507e-14, -3.907985046680551e-14, 1.758593271006248e-13, 1.2434497875801753e-13, -3.108624468950438e-14, 573.0000000000002, -4.440892098500626e-16, 2.6256774532384952e-14, -1.2434497875801753e-14, 3.419486915845482e-14, 0.0, 1.3322676295501878e-14], [-3.375077994860476e-14, -5.684341886080802e-14, -2.842170943040401e-14, -1.1368683772161603e-13, 1.509903313490213e-14, -4.440892098500626e-16, 573.0, -1.0125233984581428e-13, 3.064215547965432e-14, 5.950795411990839e-14, -4.1300296516055823e-14, -1.3322676295501878e-14], [3.552713678800501e-14, 3.552713678800501e-15, 0.0, -7.87148124459236e-14, -4.085620730620576e-14, 2.6256774532384952e-14, -1.0125233984581428e-13, 573.0000000000003, 2.1316282072803006e-14, 1.0058620603103918e-13, -8.171241461241152e-14, -8.704148513061227e-14], [7.105427357601002e-15, -9.769962616701378e-15, 2.7644553313166398e-14, -7.416289804496046e-14, -1.9095836023552692e-14, -1.2434497875801753e-14, 3.064215547965432e-14, 2.1316282072803006e-14, 572.9999999999998, 2.3092638912203256e-14, 1.3677947663381929e-13, -4.170448708595842e-14], [5.950795411990839e-14, 4.4853010194856324e-14, -3.6770586575585185e-13, 3.552713678800501e-14, 1.1102230246251565e-13, 3.419486915845482e-14, 5.950795411990839e-14, 1.0058620603103918e-13, 2.3092638912203256e-14, 572.9999999999998, -7.37188088351104e-14, -1.4210854715202004e-14], [-7.105427357601002e-15, -2.1316282072803006e-14, 3.197442310920451e-14, 1.7763568394002505e-15, -1.9539925233402755e-14, 0.0, -4.1300296516055823e-14, -8.171241461241152e-14, 1.3677947663381929e-13, -7.37188088351104e-14, 573.0, -8.504308368628699e-14], [-1.7319479184152442e-14, 4.796163466380676e-14, 5.3290705182007514e-14, -2.930988785010413e-14, 1.1457501614131615e-13, 1.3322676295501878e-14, -1.3322676295501878e-14, -8.704148513061227e-14, -4.170448708595842e-14, -1.4210854715202004e-14, -8.504308368628699e-14, 573.0]], \"maximum_offdiagonal_correlation\": 6.417205336053256e-16, \"orthogonal\": true, \"rank\": 12, \"condition_number\": 1.0000000000000016, \"singular_values\": [23.937418407171673, 23.93741840717167, 23.937418407171663, 23.93741840717166, 23.937418407171652, 23.937418407171652, 23.93741840717165, 23.93741840717165, 23.93741840717165, 23.93741840717164, 23.93741840717164, 23.937418407171638]}, \"south\": {\"means\": [3.558903075453463e-17, 6.344131569286608e-17, 2.0270274038452337e-16, 1.6401901130350746e-16, 1.996080420580421e-16, 6.721297927826514e-17, 2.67497986595225e-16, -1.4235612301813853e-16, -2.449405370748576e-16, 1.9225813353264906e-16, -1.4612778660353758e-16, 2.0076855393047256e-16], \"sample_variance\": [1.0, 0.9999999999999992, 0.9999999999999988, 1.0000000000000004, 0.9999999999999996, 1.0000000000000004, 1.0000000000000004, 1.0, 1.0000000000000009, 1.0000000000000007, 0.9999999999999996, 0.9999999999999998], \"correlation\": [[1.0, -1.5500495980804984e-17, 1.240039678464399e-17, 6.20019839232199e-17, -6.200198392321992e-18, 8.060257910018587e-17, 2.6350843167368457e-17, -1.3330426543492282e-16, -7.285233110978337e-17, 3.4876115956811194e-17, -7.440238070786391e-17, -6.200198392321991e-18], [-1.5500495980804984e-17, 1.0, -6.338249684651042e-16, -6.200198392321992e-18, -1.162537198560374e-16, -1.7050545578885478e-16, 9.300297588482989e-17, 4.960158713857595e-17, 7.011703850848314e-17, -7.44023807078639e-17, 4.0301289550092964e-17, 1.333042654349229e-16], [1.240039678464399e-17, -6.338249684651042e-16, 1.0, -5.076412433713632e-16, -1.9065610056390138e-16, 1.4105451342532536e-16, -1.7360555498501582e-16, -1.7670565418117686e-16, -6.975223191362241e-17, -3.100099196160996e-17, 1.9530624935814288e-16, -2.883092252429728e-16], [6.20019839232199e-17, -6.200198392321992e-18, -5.076412433713632e-16, 1.0, -1.5810505900421077e-16, -1.7050545578885468e-16, -7.440238070786386e-17, 5.58017855308979e-17, -1.2555401744452026e-16, 1.8600595176965962e-17, 1.8600595176965975e-17, -6.742715751650165e-17], [-6.200198392321992e-18, -1.162537198560374e-16, -1.9065610056390138e-16, -1.5810505900421077e-16, 1.0, -5.239167641512083e-16, 2.976095228314556e-16, 2.294073405159137e-16, 7.285233110978338e-17, -1.3252924063588255e-16, -1.1470367025795688e-16, 1.2942914143972159e-16], [8.060257910018587e-17, -1.7050545578885478e-16, 1.4105451342532536e-16, -1.7050545578885468e-16, -5.239167641512083e-16, 1.0, 9.858315443791963e-16, -2.480079356928796e-17, 4.340138874625391e-17, -1.488047614157277e-16, -6.97522319136224e-18, -3.720119035393195e-17], [2.6350843167368457e-17, 9.300297588482989e-17, -1.7360555498501582e-16, -7.440238070786386e-17, 2.976095228314556e-16, 9.858315443791963e-16, 1.0, 2.526580844871211e-16, 1.7980575337733763e-16, -1.7980575337733763e-16, 5.773934752849855e-17, -2.3250743971207467e-16], [-1.3330426543492282e-16, 4.960158713857595e-17, -1.7670565418117686e-16, 5.58017855308979e-17, 2.294073405159137e-16, -2.480079356928796e-17, 2.526580844871211e-16, 1.0, -2.945094236352945e-16, 4.309137882663783e-16, 1.4880476141572782e-16, 1.5500495980804978e-16], [-7.285233110978337e-17, 7.011703850848314e-17, -6.975223191362241e-17, -1.2555401744452026e-16, 7.285233110978338e-17, 4.340138874625391e-17, 1.7980575337733763e-16, -2.945094236352945e-16, 1.0, -3.100099196160993e-18, -2.6040833247752356e-16, -3.4101091157770946e-16], [3.4876115956811194e-17, -7.44023807078639e-17, -3.100099196160996e-17, 1.8600595176965962e-17, -1.3252924063588255e-16, -1.488047614157277e-16, -1.7980575337733763e-16, 4.309137882663783e-16, -3.100099196160993e-18, 1.0, -2.627334068746444e-16, 2.6040833247752356e-16], [-7.440238070786391e-17, 4.0301289550092964e-17, 1.9530624935814288e-16, 1.8600595176965975e-17, -1.1470367025795688e-16, -6.97522319136224e-18, 5.773934752849855e-17, 1.4880476141572782e-16, -2.6040833247752356e-16, -2.627334068746444e-16, 1.0, -8.49427179748113e-16], [-6.200198392321991e-18, 1.333042654349229e-16, -2.883092252429728e-16, -6.742715751650165e-17, 1.2942914143972159e-16, -3.720119035393195e-17, -2.3250743971207467e-16, 1.5500495980804978e-16, -3.4101091157770946e-16, 2.6040833247752356e-16, -8.49427179748113e-16, 1.0]], \"gram\": [[573.0, -8.881784197001252e-15, 7.105427357601002e-15, 3.552713678800501e-14, -3.552713678800501e-15, 4.618527782440651e-14, 1.509903313490213e-14, -7.638334409421077e-14, -4.1744385725905886e-14, 1.9984014443252818e-14, -4.263256414560601e-14, -3.552713678800501e-15], [-8.881784197001252e-15, 572.9999999999995, -3.6318170693050433e-13, -3.552713678800501e-15, -6.661338147750939e-14, -9.769962616701378e-14, 5.3290705182007514e-14, 2.842170943040401e-14, 4.017706306536084e-14, -4.263256414560601e-14, 2.3092638912203256e-14, 7.638334409421077e-14], [7.105427357601002e-15, -3.6318170693050433e-13, 572.9999999999993, -2.90878432451791e-13, -1.092459456231154e-13, 8.08242361927114e-14, -9.947598300641403e-14, -1.0125233984581428e-13, -3.9968028886505635e-14, -1.7763568394002505e-14, 1.1191048088221578e-13, -1.652011860642233e-13], [3.552713678800501e-14, -3.552713678800501e-15, -2.90878432451791e-13, 573.0000000000002, -9.059419880941277e-14, -9.769962616701378e-14, -4.263256414560601e-14, 3.197442310920451e-14, -7.194245199571014e-14, 1.0658141036401503e-14, 1.0658141036401503e-14, -3.863576125695545e-14], [-3.552713678800501e-15, -6.661338147750939e-14, -1.092459456231154e-13, -9.059419880941277e-14, 572.9999999999998, -3.0020430585864233e-13, 1.7053025658242404e-13, 1.3145040611561853e-13, 4.1744385725905886e-14, -7.593925488436071e-14, -6.572520305780927e-14, 7.416289804496046e-14], [4.618527782440651e-14, -9.769962616701378e-14, 8.08242361927114e-14, -9.769962616701378e-14, -3.0020430585864233e-13, 573.0000000000002, 5.648814749292796e-13, -1.4210854715202004e-14, 2.4868995751603507e-14, -8.526512829121202e-14, -3.9968028886505635e-15, -2.1316282072803006e-14], [1.509903313490213e-14, 5.3290705182007514e-14, -9.947598300641403e-14, -4.263256414560601e-14, 1.7053025658242404e-13, 5.648814749292796e-13, 573.0000000000002, 1.4477308241112041e-13, 1.0302869668521453e-13, -1.0302869668521453e-13, 3.3084646133829665e-14, -1.3322676295501878e-13], [-7.638334409421077e-14, 2.842170943040401e-14, -1.0125233984581428e-13, 3.197442310920451e-14, 1.3145040611561853e-13, -1.4210854715202004e-14, 1.4477308241112041e-13, 573.0, -1.687538997430238e-13, 2.469136006766348e-13, 8.526512829121202e-14, 8.881784197001252e-14], [-4.1744385725905886e-14, 4.017706306536084e-14, -3.9968028886505635e-14, -7.194245199571014e-14, 4.1744385725905886e-14, 2.4868995751603507e-14, 1.0302869668521453e-13, -1.687538997430238e-13, 573.0000000000005, -1.7763568394002505e-15, -1.4921397450962104e-13, -1.9539925233402755e-13], [1.9984014443252818e-14, -4.263256414560601e-14, -1.7763568394002505e-14, 1.0658141036401503e-14, -7.593925488436071e-14, -8.526512829121202e-14, -1.0302869668521453e-13, 2.469136006766348e-13, -1.7763568394002505e-15, 573.0000000000003, -1.5054624213917123e-13, 1.4921397450962104e-13], [-4.263256414560601e-14, 2.3092638912203256e-14, 1.1191048088221578e-13, 1.0658141036401503e-14, -6.572520305780927e-14, -3.9968028886505635e-15, 3.3084646133829665e-14, 8.526512829121202e-14, -1.4921397450962104e-13, -1.5054624213917123e-13, 572.9999999999998, -4.867217739956686e-13], [-3.552713678800501e-15, 7.638334409421077e-14, -1.652011860642233e-13, -3.863576125695545e-14, 7.416289804496046e-14, -2.1316282072803006e-14, -1.3322676295501878e-13, 8.881784197001252e-14, -1.9539925233402755e-13, 1.4921397450962104e-13, -4.867217739956686e-13, 572.9999999999999]], \"maximum_offdiagonal_correlation\": 9.858315443791963e-16, \"orthogonal\": true, \"rank\": 12, \"condition_number\": 1.0000000000000007, \"singular_values\": [23.937418407171656, 23.937418407171656, 23.937418407171656, 23.937418407171656, 23.93741840717165, 23.93741840717165, 23.93741840717165, 23.937418407171645, 23.937418407171645, 23.937418407171645, 23.937418407171645, 23.937418407171638]}}",
+        "native_resolution_primary": 1,
+        "hemisphere": "north",
+        "target": "turbulent",
+        "method": "joint",
+        "heat_positive": "downward",
+        "stress_positive": "eastward/northward",
+        "pc_scaling": "original EOF-training sample SD; regression-sample centring only",
+        "missing_policy": "fixed common months; exclude temporally incomplete cells",
+        "sea_ice": "retained; these are surface fluxes at ocean locations, including ice",
+        "numerical_dtype": "float64",
+        "pilot": 0
+      }
+    },
+    "north_pc": {
+      "original_filename": "Northern Hemisphere PCs.nc",
+      "bytes": 94141663,
+      "sha256": "677410c744331b5d5c8cae4ba3f7411cfe611b495fb3ae986cb8846d2e6a812d",
+      "dimensions": {
+        "mode": 12,
+        "latitude": 281,
+        "longitude": 1440,
+        "month": 12,
+        "time": 574,
+        "lag": 25
+      },
+      "variables": {
+        "weighted_eof": {
+          "dimensions": [
+            "mode",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "regression_map": {
+          "dimensions": [
+            "mode",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa",
+            "description": "hPa per one sample-SD PC anomaly"
+          }
+        },
+        "monthly_climatology": {
+          "dimensions": [
+            "month",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa"
+          }
+        },
+        "pc": {
+          "dimensions": [
+            "time",
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa"
+          }
+        },
+        "standardized_pc": {
+          "dimensions": [
+            "time",
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1",
+            "ddof": 1
+          }
+        },
+        "latitude_weight": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "eigenvalue": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa2"
+          }
+        },
+        "explained_variance_percent": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "cumulative_variance_percent": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "acf": {
+          "dimensions": [
+            "lag",
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "lag_one_acf": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "first_efold_crossing_months": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "effective_sample_size_heuristic": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "north_error_iid": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "north_error_adjusted_heuristic": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "next_eigenvalue": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "separated_from_next_heuristic": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int8",
+          "attributes": {}
+        }
+      },
+      "coordinates": {
+        "number": {
+          "dimensions": [],
+          "dtype": "int64",
+          "attributes": {
+            "long_name": "ensemble member numerical id",
+            "units": "1",
+            "standard_name": "realization"
+          },
+          "first": "0",
+          "last": "0"
+        },
+        "time": {
+          "dimensions": [
+            "time"
+          ],
+          "dtype": "datetime64[ns]",
+          "attributes": {
+            "long_name": "time",
+            "standard_name": "time"
+          },
+          "first": "1979-01-01T00:00:00.000000000",
+          "last": "2026-10-01T00:00:00.000000000",
+          "ordering": "increasing",
+          "minimum": "1979-01-01T00:00:00.000000000",
+          "maximum": "2026-10-01T00:00:00.000000000"
+        },
+        "expver": {
+          "dimensions": [
+            "time"
+          ],
+          "dtype": "<U4",
+          "attributes": {},
+          "first": "0001",
+          "last": "0005"
+        },
+        "latitude": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_north",
+            "standard_name": "latitude",
+            "long_name": "latitude",
+            "stored_direction": "decreasing"
+          },
+          "first": "20.0",
+          "last": "90.0",
+          "ordering": "increasing",
+          "minimum": "20.0",
+          "maximum": "90.0",
+          "spacing": 0.25
+        },
+        "longitude": {
+          "dimensions": [
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_east",
+            "standard_name": "longitude",
+            "long_name": "longitude"
+          },
+          "first": "0.0",
+          "last": "359.75",
+          "ordering": "increasing",
+          "minimum": "0.0",
+          "maximum": "359.75",
+          "spacing": 0.25
+        },
+        "mode": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int64",
+          "attributes": {},
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "month": {
+          "dimensions": [
+            "month"
+          ],
+          "dtype": "int64",
+          "attributes": {},
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "lag": {
+          "dimensions": [
+            "lag"
+          ],
+          "dtype": "int64",
+          "attributes": {},
+          "first": "0",
+          "last": "24",
+          "ordering": "increasing",
+          "minimum": "0",
+          "maximum": "24",
+          "spacing": 1.0
+        }
+      },
+      "attributes": {
+        "solver": "exact spatially streamed temporal Gram eigendecomposition",
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "n_samples": 574,
+        "detrended": 0,
+        "total_weighted_variance_hpa2": 2547535.37792269,
+        "estimated_working_array_bytes": 2668907680,
+        "anomalies": "independent monthly climatology for this analysis period",
+        "weighting": "sqrt(cos(latitude)); covariance, no cell standardisation",
+        "missing_policy": "fail on any missing cell or missing/repeated month",
+        "expver_policy": "combine complementary versions; fail if finite overlap differs >0.001 hPa",
+        "north_diagnostic": "heuristic; positive-sequence ACF truncated at configured lag; neighbour error uses current mode effective N; no significance claim",
+        "block_latitudes": 64,
+        "analysis_command": "[\"scripts/analyse_mslp_eof.py\", \"--input\", \"data/2374cdda86a09cf96f159388ce2d78e1.nc\", \"--n-modes\", \"12\", \"--block-latitudes\", \"64\", \"--output-dir\", \"diagnostics/mslp_eof_12\", \"--index-data-dir\", \"diagnostics/mslp_eof/reference_indices\"]",
+        "hemisphere": "north",
+        "source_variable": "msl",
+        "source_files": "[{\"path\": \"/Users/keisha/Desktop/globetest/backend/data/2374cdda86a09cf96f159388ce2d78e1.nc\", \"bytes\": 1331086913, \"mtime_ns\": 1793946935036482969}]",
+        "native_resolution_primary": 1,
+        "pc1_sign_convention": "positive AO/SAM: area-weighted 65\u201390 degree cap minus 35\u201355 degree midlatitude regression loading is negative; no reference-index fitting",
+        "pc1_sign_multiplier_from_initial": -1,
+        "higher_mode_sign_convention": "largest absolute regression loading positive"
+      }
+    },
+    "south_regression": {
+      "original_filename": "SH heat-flux regression.nc",
+      "bytes": 162227716,
+      "sha256": "ca1942dd725986a6f3d8667134419fb3ef2a57c23d6c150c66d43aa9f370c334",
+      "dimensions": {
+        "mode": 12,
+        "latitude": 721,
+        "longitude": 1440,
+        "retained_modes": 4,
+        "month": 12
+      },
+      "variables": {
+        "coefficient": {
+          "dimensions": [
+            "mode",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2 per EOF-training PC SD"
+          }
+        },
+        "intercept": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "r_squared": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "rmse": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "residual_mean_square": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "residual_sample_variance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "reconstruction_variance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "target_variance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "(W m-2)2"
+          }
+        },
+        "target_mean": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "nested_r_squared": {
+          "dimensions": [
+            "retained_modes",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "nested_rmse": {
+          "dimensions": [
+            "retained_modes",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        },
+        "constant_target": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "valid_sample_count": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "finite_sample_count": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "ocean_mask": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "land_fraction": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "monthly_climatology": {
+          "dimensions": [
+            "month",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2"
+          }
+        }
+      },
+      "coordinates": {
+        "latitude": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_north"
+          },
+          "first": "90.0",
+          "last": "-90.0",
+          "ordering": "decreasing",
+          "minimum": "-90.0",
+          "maximum": "90.0",
+          "spacing": -0.25
+        },
+        "longitude": {
+          "dimensions": [
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_east"
+          },
+          "first": "0.0",
+          "last": "359.75",
+          "ordering": "increasing",
+          "minimum": "0.0",
+          "maximum": "359.75",
+          "spacing": 0.25
+        },
+        "mode": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "retained_modes": {
+          "dimensions": [
+            "retained_modes"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": null
+        },
+        "month": {
+          "dimensions": [
+            "month"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        }
+      },
+      "attributes": {
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "n_samples": 574,
+        "input_metadata": "../../reports/metadata.json",
+        "predictor_diagnostics": "{\"north\": {\"means\": [6.653601401934736e-17, 1.648893952078303e-16, 6.885703776420832e-17, -6.382815298367625e-17, 5.430228469747608e-17, 1.1566434995223757e-16, -1.3964826198246744e-16, 4.2938939279927656e-17, -1.8442467839374333e-16, 1.886073566006282e-16, -7.388592254474038e-17, 5.531773258585275e-17], \"sample_variance\": [0.9999999999999992, 1.0, 1.000000000000002, 1.0000000000000007, 1.0000000000000009, 1.0000000000000004, 1.0, 1.0000000000000007, 0.9999999999999996, 0.9999999999999996, 1.0, 1.0], \"correlation\": [[1.0, 5.2701686334736945e-17, 6.2001983923219874e-18, 5.053161689742423e-16, 1.8600595176965975e-17, 4.340138874625395e-17, -5.890188472705895e-17, 6.200198392321991e-17, 1.240039678464399e-17, 1.0385332307139341e-16, -1.2400396784643987e-17, -3.022596716256972e-17], [5.2701686334736945e-17, 1.0, -2.7900892765448934e-17, 3.0845987001801897e-16, -1.085034718656348e-17, -6.820218231554189e-17, -9.920317427715186e-17, 6.20019839232199e-18, -1.705054557888548e-17, 7.827750470306516e-17, -3.720119035393195e-17, 8.370267829634688e-17], [6.2001983923219874e-18, -2.7900892765448934e-17, 1.0, -4.185133914817338e-17, -6.742715751650156e-17, 3.069098204199382e-16, -4.960158713857588e-17, 0.0, 4.824529374025546e-17, -6.417205336053256e-16, 5.580178553089787e-17, 9.300297588482978e-17], [5.053161689742423e-16, 3.0845987001801897e-16, -4.185133914817338e-17, 1.0, -4.3401388746253906e-17, 2.1700694373126957e-16, -1.9840634855430367e-16, -1.3737314562988404e-16, -1.2942914143972156e-16, 6.200198392321991e-17, 3.100099196160995e-18, -5.115163673665642e-17], [1.8600595176965975e-17, -1.085034718656348e-17, -6.742715751650156e-17, -4.3401388746253906e-17, 1.0, -5.425173593281739e-17, 2.635084316736845e-17, -7.130228151170285e-17, -3.33260663587307e-17, 1.9375619976006217e-16, -3.410109115777094e-17, 1.9995639815238413e-16], [4.340138874625395e-17, -6.820218231554189e-17, 3.069098204199382e-16, 2.1700694373126957e-16, -5.425173593281739e-17, 1.0, -7.750247990402487e-19, 4.582334124325469e-17, -2.1700694373126968e-17, 5.967690952609916e-17, 0.0, 2.3250743971207464e-17], [-5.890188472705895e-17, -9.920317427715186e-17, -4.960158713857588e-17, -1.9840634855430367e-16, 2.635084316736845e-17, -7.750247990402487e-19, 1.0, -1.767056541811767e-16, 5.347671113377719e-17, 1.0385332307139337e-16, -7.207730631074315e-17, -2.3250743971207467e-17], [6.200198392321991e-17, 6.20019839232199e-18, 0.0, -1.3737314562988404e-16, -7.130228151170285e-17, 4.582334124325469e-17, -1.767056541811767e-16, 1.0, 3.720119035393195e-17, 1.7554311698261637e-16, -1.4260456302340577e-16, -1.5190486061188876e-16], [1.240039678464399e-17, -1.705054557888548e-17, 4.824529374025546e-17, -1.2942914143972156e-16, -3.33260663587307e-17, -2.1700694373126968e-17, 5.347671113377719e-17, 3.720119035393195e-17, 1.0, 4.030128955009296e-17, 2.387076381043967e-16, -7.278269997549464e-17], [1.0385332307139341e-16, 7.827750470306516e-17, -6.417205336053256e-16, 6.200198392321991e-17, 1.9375619976006217e-16, 5.967690952609916e-17, 1.0385332307139337e-16, 1.7554311698261637e-16, 4.030128955009296e-17, 1.0, -1.2865411664068135e-16, -2.4800793569287968e-17], [-1.2400396784643987e-17, -3.720119035393195e-17, 5.580178553089787e-17, 3.100099196160995e-18, -3.410109115777094e-17, 0.0, -7.207730631074315e-17, -1.4260456302340577e-16, 2.387076381043967e-16, -1.2865411664068135e-16, 1.0, -1.4841724901620765e-16], [-3.022596716256972e-17, 8.370267829634688e-17, 9.300297588482978e-17, -5.115163673665642e-17, 1.9995639815238413e-16, 2.3250743971207464e-17, -2.3250743971207467e-17, -1.5190486061188876e-16, -7.278269997549464e-17, -2.4800793569287968e-17, -1.4841724901620765e-16, 1.0]], \"gram\": [[572.9999999999995, 3.019806626980426e-14, 3.552713678800501e-15, 2.8954616482224083e-13, 1.0658141036401503e-14, 2.4868995751603507e-14, -3.375077994860476e-14, 3.552713678800501e-14, 7.105427357601002e-15, 5.950795411990839e-14, -7.105427357601002e-15, -1.7319479184152442e-14], [3.019806626980426e-14, 573.0, -1.5987211554602254e-14, 1.7674750552032492e-13, -6.217248937900877e-15, -3.907985046680551e-14, -5.684341886080802e-14, 3.552713678800501e-15, -9.769962616701378e-15, 4.4853010194856324e-14, -2.1316282072803006e-14, 4.796163466380676e-14], [3.552713678800501e-15, -1.5987211554602254e-14, 573.0000000000011, -2.398081733190338e-14, -3.863576125695545e-14, 1.758593271006248e-13, -2.842170943040401e-14, 0.0, 2.7644553313166398e-14, -3.6770586575585185e-13, 3.197442310920451e-14, 5.3290705182007514e-14], [2.8954616482224083e-13, 1.7674750552032492e-13, -2.398081733190338e-14, 573.0000000000003, -2.4868995751603507e-14, 1.2434497875801753e-13, -1.1368683772161603e-13, -7.87148124459236e-14, -7.416289804496046e-14, 3.552713678800501e-14, 1.7763568394002505e-15, -2.930988785010413e-14], [1.0658141036401503e-14, -6.217248937900877e-15, -3.863576125695545e-14, -2.4868995751603507e-14, 573.0000000000005, -3.108624468950438e-14, 1.509903313490213e-14, -4.085620730620576e-14, -1.9095836023552692e-14, 1.1102230246251565e-13, -1.9539925233402755e-14, 1.1457501614131615e-13], [2.4868995751603507e-14, -3.907985046680551e-14, 1.758593271006248e-13, 1.2434497875801753e-13, -3.108624468950438e-14, 573.0000000000002, -4.440892098500626e-16, 2.6256774532384952e-14, -1.2434497875801753e-14, 3.419486915845482e-14, 0.0, 1.3322676295501878e-14], [-3.375077994860476e-14, -5.684341886080802e-14, -2.842170943040401e-14, -1.1368683772161603e-13, 1.509903313490213e-14, -4.440892098500626e-16, 573.0, -1.0125233984581428e-13, 3.064215547965432e-14, 5.950795411990839e-14, -4.1300296516055823e-14, -1.3322676295501878e-14], [3.552713678800501e-14, 3.552713678800501e-15, 0.0, -7.87148124459236e-14, -4.085620730620576e-14, 2.6256774532384952e-14, -1.0125233984581428e-13, 573.0000000000003, 2.1316282072803006e-14, 1.0058620603103918e-13, -8.171241461241152e-14, -8.704148513061227e-14], [7.105427357601002e-15, -9.769962616701378e-15, 2.7644553313166398e-14, -7.416289804496046e-14, -1.9095836023552692e-14, -1.2434497875801753e-14, 3.064215547965432e-14, 2.1316282072803006e-14, 572.9999999999998, 2.3092638912203256e-14, 1.3677947663381929e-13, -4.170448708595842e-14], [5.950795411990839e-14, 4.4853010194856324e-14, -3.6770586575585185e-13, 3.552713678800501e-14, 1.1102230246251565e-13, 3.419486915845482e-14, 5.950795411990839e-14, 1.0058620603103918e-13, 2.3092638912203256e-14, 572.9999999999998, -7.37188088351104e-14, -1.4210854715202004e-14], [-7.105427357601002e-15, -2.1316282072803006e-14, 3.197442310920451e-14, 1.7763568394002505e-15, -1.9539925233402755e-14, 0.0, -4.1300296516055823e-14, -8.171241461241152e-14, 1.3677947663381929e-13, -7.37188088351104e-14, 573.0, -8.504308368628699e-14], [-1.7319479184152442e-14, 4.796163466380676e-14, 5.3290705182007514e-14, -2.930988785010413e-14, 1.1457501614131615e-13, 1.3322676295501878e-14, -1.3322676295501878e-14, -8.704148513061227e-14, -4.170448708595842e-14, -1.4210854715202004e-14, -8.504308368628699e-14, 573.0]], \"maximum_offdiagonal_correlation\": 6.417205336053256e-16, \"orthogonal\": true, \"rank\": 12, \"condition_number\": 1.0000000000000016, \"singular_values\": [23.937418407171673, 23.93741840717167, 23.937418407171663, 23.93741840717166, 23.937418407171652, 23.937418407171652, 23.93741840717165, 23.93741840717165, 23.93741840717165, 23.93741840717164, 23.93741840717164, 23.937418407171638]}, \"south\": {\"means\": [3.558903075453463e-17, 6.344131569286608e-17, 2.0270274038452337e-16, 1.6401901130350746e-16, 1.996080420580421e-16, 6.721297927826514e-17, 2.67497986595225e-16, -1.4235612301813853e-16, -2.449405370748576e-16, 1.9225813353264906e-16, -1.4612778660353758e-16, 2.0076855393047256e-16], \"sample_variance\": [1.0, 0.9999999999999992, 0.9999999999999988, 1.0000000000000004, 0.9999999999999996, 1.0000000000000004, 1.0000000000000004, 1.0, 1.0000000000000009, 1.0000000000000007, 0.9999999999999996, 0.9999999999999998], \"correlation\": [[1.0, -1.5500495980804984e-17, 1.240039678464399e-17, 6.20019839232199e-17, -6.200198392321992e-18, 8.060257910018587e-17, 2.6350843167368457e-17, -1.3330426543492282e-16, -7.285233110978337e-17, 3.4876115956811194e-17, -7.440238070786391e-17, -6.200198392321991e-18], [-1.5500495980804984e-17, 1.0, -6.338249684651042e-16, -6.200198392321992e-18, -1.162537198560374e-16, -1.7050545578885478e-16, 9.300297588482989e-17, 4.960158713857595e-17, 7.011703850848314e-17, -7.44023807078639e-17, 4.0301289550092964e-17, 1.333042654349229e-16], [1.240039678464399e-17, -6.338249684651042e-16, 1.0, -5.076412433713632e-16, -1.9065610056390138e-16, 1.4105451342532536e-16, -1.7360555498501582e-16, -1.7670565418117686e-16, -6.975223191362241e-17, -3.100099196160996e-17, 1.9530624935814288e-16, -2.883092252429728e-16], [6.20019839232199e-17, -6.200198392321992e-18, -5.076412433713632e-16, 1.0, -1.5810505900421077e-16, -1.7050545578885468e-16, -7.440238070786386e-17, 5.58017855308979e-17, -1.2555401744452026e-16, 1.8600595176965962e-17, 1.8600595176965975e-17, -6.742715751650165e-17], [-6.200198392321992e-18, -1.162537198560374e-16, -1.9065610056390138e-16, -1.5810505900421077e-16, 1.0, -5.239167641512083e-16, 2.976095228314556e-16, 2.294073405159137e-16, 7.285233110978338e-17, -1.3252924063588255e-16, -1.1470367025795688e-16, 1.2942914143972159e-16], [8.060257910018587e-17, -1.7050545578885478e-16, 1.4105451342532536e-16, -1.7050545578885468e-16, -5.239167641512083e-16, 1.0, 9.858315443791963e-16, -2.480079356928796e-17, 4.340138874625391e-17, -1.488047614157277e-16, -6.97522319136224e-18, -3.720119035393195e-17], [2.6350843167368457e-17, 9.300297588482989e-17, -1.7360555498501582e-16, -7.440238070786386e-17, 2.976095228314556e-16, 9.858315443791963e-16, 1.0, 2.526580844871211e-16, 1.7980575337733763e-16, -1.7980575337733763e-16, 5.773934752849855e-17, -2.3250743971207467e-16], [-1.3330426543492282e-16, 4.960158713857595e-17, -1.7670565418117686e-16, 5.58017855308979e-17, 2.294073405159137e-16, -2.480079356928796e-17, 2.526580844871211e-16, 1.0, -2.945094236352945e-16, 4.309137882663783e-16, 1.4880476141572782e-16, 1.5500495980804978e-16], [-7.285233110978337e-17, 7.011703850848314e-17, -6.975223191362241e-17, -1.2555401744452026e-16, 7.285233110978338e-17, 4.340138874625391e-17, 1.7980575337733763e-16, -2.945094236352945e-16, 1.0, -3.100099196160993e-18, -2.6040833247752356e-16, -3.4101091157770946e-16], [3.4876115956811194e-17, -7.44023807078639e-17, -3.100099196160996e-17, 1.8600595176965962e-17, -1.3252924063588255e-16, -1.488047614157277e-16, -1.7980575337733763e-16, 4.309137882663783e-16, -3.100099196160993e-18, 1.0, -2.627334068746444e-16, 2.6040833247752356e-16], [-7.440238070786391e-17, 4.0301289550092964e-17, 1.9530624935814288e-16, 1.8600595176965975e-17, -1.1470367025795688e-16, -6.97522319136224e-18, 5.773934752849855e-17, 1.4880476141572782e-16, -2.6040833247752356e-16, -2.627334068746444e-16, 1.0, -8.49427179748113e-16], [-6.200198392321991e-18, 1.333042654349229e-16, -2.883092252429728e-16, -6.742715751650165e-17, 1.2942914143972159e-16, -3.720119035393195e-17, -2.3250743971207467e-16, 1.5500495980804978e-16, -3.4101091157770946e-16, 2.6040833247752356e-16, -8.49427179748113e-16, 1.0]], \"gram\": [[573.0, -8.881784197001252e-15, 7.105427357601002e-15, 3.552713678800501e-14, -3.552713678800501e-15, 4.618527782440651e-14, 1.509903313490213e-14, -7.638334409421077e-14, -4.1744385725905886e-14, 1.9984014443252818e-14, -4.263256414560601e-14, -3.552713678800501e-15], [-8.881784197001252e-15, 572.9999999999995, -3.6318170693050433e-13, -3.552713678800501e-15, -6.661338147750939e-14, -9.769962616701378e-14, 5.3290705182007514e-14, 2.842170943040401e-14, 4.017706306536084e-14, -4.263256414560601e-14, 2.3092638912203256e-14, 7.638334409421077e-14], [7.105427357601002e-15, -3.6318170693050433e-13, 572.9999999999993, -2.90878432451791e-13, -1.092459456231154e-13, 8.08242361927114e-14, -9.947598300641403e-14, -1.0125233984581428e-13, -3.9968028886505635e-14, -1.7763568394002505e-14, 1.1191048088221578e-13, -1.652011860642233e-13], [3.552713678800501e-14, -3.552713678800501e-15, -2.90878432451791e-13, 573.0000000000002, -9.059419880941277e-14, -9.769962616701378e-14, -4.263256414560601e-14, 3.197442310920451e-14, -7.194245199571014e-14, 1.0658141036401503e-14, 1.0658141036401503e-14, -3.863576125695545e-14], [-3.552713678800501e-15, -6.661338147750939e-14, -1.092459456231154e-13, -9.059419880941277e-14, 572.9999999999998, -3.0020430585864233e-13, 1.7053025658242404e-13, 1.3145040611561853e-13, 4.1744385725905886e-14, -7.593925488436071e-14, -6.572520305780927e-14, 7.416289804496046e-14], [4.618527782440651e-14, -9.769962616701378e-14, 8.08242361927114e-14, -9.769962616701378e-14, -3.0020430585864233e-13, 573.0000000000002, 5.648814749292796e-13, -1.4210854715202004e-14, 2.4868995751603507e-14, -8.526512829121202e-14, -3.9968028886505635e-15, -2.1316282072803006e-14], [1.509903313490213e-14, 5.3290705182007514e-14, -9.947598300641403e-14, -4.263256414560601e-14, 1.7053025658242404e-13, 5.648814749292796e-13, 573.0000000000002, 1.4477308241112041e-13, 1.0302869668521453e-13, -1.0302869668521453e-13, 3.3084646133829665e-14, -1.3322676295501878e-13], [-7.638334409421077e-14, 2.842170943040401e-14, -1.0125233984581428e-13, 3.197442310920451e-14, 1.3145040611561853e-13, -1.4210854715202004e-14, 1.4477308241112041e-13, 573.0, -1.687538997430238e-13, 2.469136006766348e-13, 8.526512829121202e-14, 8.881784197001252e-14], [-4.1744385725905886e-14, 4.017706306536084e-14, -3.9968028886505635e-14, -7.194245199571014e-14, 4.1744385725905886e-14, 2.4868995751603507e-14, 1.0302869668521453e-13, -1.687538997430238e-13, 573.0000000000005, -1.7763568394002505e-15, -1.4921397450962104e-13, -1.9539925233402755e-13], [1.9984014443252818e-14, -4.263256414560601e-14, -1.7763568394002505e-14, 1.0658141036401503e-14, -7.593925488436071e-14, -8.526512829121202e-14, -1.0302869668521453e-13, 2.469136006766348e-13, -1.7763568394002505e-15, 573.0000000000003, -1.5054624213917123e-13, 1.4921397450962104e-13], [-4.263256414560601e-14, 2.3092638912203256e-14, 1.1191048088221578e-13, 1.0658141036401503e-14, -6.572520305780927e-14, -3.9968028886505635e-15, 3.3084646133829665e-14, 8.526512829121202e-14, -1.4921397450962104e-13, -1.5054624213917123e-13, 572.9999999999998, -4.867217739956686e-13], [-3.552713678800501e-15, 7.638334409421077e-14, -1.652011860642233e-13, -3.863576125695545e-14, 7.416289804496046e-14, -2.1316282072803006e-14, -1.3322676295501878e-13, 8.881784197001252e-14, -1.9539925233402755e-13, 1.4921397450962104e-13, -4.867217739956686e-13, 572.9999999999999]], \"maximum_offdiagonal_correlation\": 9.858315443791963e-16, \"orthogonal\": true, \"rank\": 12, \"condition_number\": 1.0000000000000007, \"singular_values\": [23.937418407171656, 23.937418407171656, 23.937418407171656, 23.937418407171656, 23.93741840717165, 23.93741840717165, 23.93741840717165, 23.937418407171645, 23.937418407171645, 23.937418407171645, 23.937418407171645, 23.937418407171638]}}",
+        "native_resolution_primary": 1,
+        "hemisphere": "south",
+        "target": "turbulent",
+        "method": "joint",
+        "heat_positive": "downward",
+        "stress_positive": "eastward/northward",
+        "pc_scaling": "original EOF-training sample SD; regression-sample centring only",
+        "missing_policy": "fixed common months; exclude temporally incomplete cells",
+        "sea_ice": "retained; these are surface fluxes at ocean locations, including ice",
+        "numerical_dtype": "float64",
+        "pilot": 0
+      }
+    },
+    "south_pc": {
+      "original_filename": "Southern Hemisphere PCs.nc",
+      "bytes": 94173590,
+      "sha256": "e9aa465369b15585322d6cab19ade8533f0f6f77913cd67516ffa4d82545dd90",
+      "dimensions": {
+        "mode": 12,
+        "latitude": 281,
+        "longitude": 1440,
+        "month": 12,
+        "time": 574,
+        "lag": 25
+      },
+      "variables": {
+        "weighted_eof": {
+          "dimensions": [
+            "mode",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "regression_map": {
+          "dimensions": [
+            "mode",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa",
+            "description": "hPa per one sample-SD PC anomaly"
+          }
+        },
+        "monthly_climatology": {
+          "dimensions": [
+            "month",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa"
+          }
+        },
+        "pc": {
+          "dimensions": [
+            "time",
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa"
+          }
+        },
+        "standardized_pc": {
+          "dimensions": [
+            "time",
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1",
+            "ddof": 1
+          }
+        },
+        "latitude_weight": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "eigenvalue": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "hPa2"
+          }
+        },
+        "explained_variance_percent": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "cumulative_variance_percent": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "acf": {
+          "dimensions": [
+            "lag",
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "lag_one_acf": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "first_efold_crossing_months": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "effective_sample_size_heuristic": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "north_error_iid": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "north_error_adjusted_heuristic": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "next_eigenvalue": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "float64",
+          "attributes": {}
+        },
+        "separated_from_next_heuristic": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int8",
+          "attributes": {}
+        }
+      },
+      "coordinates": {
+        "number": {
+          "dimensions": [],
+          "dtype": "int64",
+          "attributes": {
+            "long_name": "ensemble member numerical id",
+            "units": "1",
+            "standard_name": "realization"
+          },
+          "first": "0",
+          "last": "0"
+        },
+        "time": {
+          "dimensions": [
+            "time"
+          ],
+          "dtype": "datetime64[ns]",
+          "attributes": {
+            "long_name": "time",
+            "standard_name": "time"
+          },
+          "first": "1979-01-01T00:00:00.000000000",
+          "last": "2026-10-01T00:00:00.000000000",
+          "ordering": "increasing",
+          "minimum": "1979-01-01T00:00:00.000000000",
+          "maximum": "2026-10-01T00:00:00.000000000"
+        },
+        "expver": {
+          "dimensions": [
+            "time"
+          ],
+          "dtype": "<U4",
+          "attributes": {},
+          "first": "0001",
+          "last": "0005"
+        },
+        "latitude": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_north",
+            "standard_name": "latitude",
+            "long_name": "latitude",
+            "stored_direction": "decreasing"
+          },
+          "first": "-90.0",
+          "last": "-20.0",
+          "ordering": "increasing",
+          "minimum": "-90.0",
+          "maximum": "-20.0",
+          "spacing": 0.25
+        },
+        "longitude": {
+          "dimensions": [
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_east",
+            "standard_name": "longitude",
+            "long_name": "longitude"
+          },
+          "first": "0.0",
+          "last": "359.75",
+          "ordering": "increasing",
+          "minimum": "0.0",
+          "maximum": "359.75",
+          "spacing": 0.25
+        },
+        "mode": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int64",
+          "attributes": {},
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "month": {
+          "dimensions": [
+            "month"
+          ],
+          "dtype": "int64",
+          "attributes": {},
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "lag": {
+          "dimensions": [
+            "lag"
+          ],
+          "dtype": "int64",
+          "attributes": {},
+          "first": "0",
+          "last": "24",
+          "ordering": "increasing",
+          "minimum": "0",
+          "maximum": "24",
+          "spacing": 1.0
+        }
+      },
+      "attributes": {
+        "solver": "exact spatially streamed temporal Gram eigendecomposition",
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "n_samples": 574,
+        "detrended": 0,
+        "total_weighted_variance_hpa2": 2988895.839256699,
+        "estimated_working_array_bytes": 2668907680,
+        "anomalies": "independent monthly climatology for this analysis period",
+        "weighting": "sqrt(cos(latitude)); covariance, no cell standardisation",
+        "missing_policy": "fail on any missing cell or missing/repeated month",
+        "expver_policy": "combine complementary versions; fail if finite overlap differs >0.001 hPa",
+        "north_diagnostic": "heuristic; positive-sequence ACF truncated at configured lag; neighbour error uses current mode effective N; no significance claim",
+        "block_latitudes": 64,
+        "analysis_command": "[\"scripts/analyse_mslp_eof.py\", \"--input\", \"data/2374cdda86a09cf96f159388ce2d78e1.nc\", \"--n-modes\", \"12\", \"--block-latitudes\", \"64\", \"--output-dir\", \"diagnostics/mslp_eof_12\", \"--index-data-dir\", \"diagnostics/mslp_eof/reference_indices\"]",
+        "hemisphere": "south",
+        "source_variable": "msl",
+        "source_files": "[{\"path\": \"/Users/keisha/Desktop/globetest/backend/data/2374cdda86a09cf96f159388ce2d78e1.nc\", \"bytes\": 1331086913, \"mtime_ns\": 1793946935036482969}]",
+        "native_resolution_primary": 1,
+        "pc1_sign_convention": "positive AO/SAM: area-weighted 65\u201390 degree cap minus 35\u201355 degree midlatitude regression loading is negative; no reference-index fitting",
+        "pc1_sign_multiplier_from_initial": -1,
+        "higher_mode_sign_convention": "largest absolute regression loading positive"
+      }
+    },
+    "damping": {
+      "original_filename": "SST damping.nc",
+      "bytes": 321906537,
+      "sha256": "fd7a8e2c9d8e77d1ce0311060c317de94cea56373f2287fdf1fcf5f6fa3d9489",
+      "dimensions": {
+        "case": 4,
+        "lag": 3,
+        "target": 3,
+        "latitude": 721,
+        "longitude": 1440,
+        "mode": 12,
+        "retained_modes": 4,
+        "month": 12
+      },
+      "variables": {
+        "gamma": {
+          "dimensions": [
+            "case",
+            "lag",
+            "target",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "W m-2 K-1"
+          }
+        },
+        "numerator": {
+          "dimensions": [
+            "case",
+            "lag",
+            "target",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "K W m-2"
+          }
+        },
+        "denominator": {
+          "dimensions": [
+            "case",
+            "lag",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "K2"
+          }
+        },
+        "sst_correlation": {
+          "dimensions": [
+            "case",
+            "lag",
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "original_ocean": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "open_water": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "reliable": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "lag_stable": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "weak_sst": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "weak_or_nonpositive_covariance": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "negative": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "large": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        },
+        "lag_sensitive": {
+          "dimensions": [
+            "latitude",
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "1"
+          }
+        }
+      },
+      "coordinates": {
+        "latitude": {
+          "dimensions": [
+            "latitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_north"
+          },
+          "first": "90.0",
+          "last": "-90.0",
+          "ordering": "decreasing",
+          "minimum": "-90.0",
+          "maximum": "90.0",
+          "spacing": -0.25
+        },
+        "longitude": {
+          "dimensions": [
+            "longitude"
+          ],
+          "dtype": "float64",
+          "attributes": {
+            "units": "degrees_east"
+          },
+          "first": "0.0",
+          "last": "359.75",
+          "ordering": "increasing",
+          "minimum": "0.0",
+          "maximum": "359.75",
+          "spacing": 0.25
+        },
+        "mode": {
+          "dimensions": [
+            "mode"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "retained_modes": {
+          "dimensions": [
+            "retained_modes"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": null
+        },
+        "month": {
+          "dimensions": [
+            "month"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "units": "1"
+          },
+          "first": "1",
+          "last": "12",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "12",
+          "spacing": 1.0
+        },
+        "case": {
+          "dimensions": [
+            "case"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "labels": "primary detrended enso_control enso_removed"
+          },
+          "first": "0",
+          "last": "3",
+          "ordering": "increasing",
+          "minimum": "0",
+          "maximum": "3",
+          "spacing": 1.0
+        },
+        "lag": {
+          "dimensions": [
+            "lag"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "labels": "1 2 3"
+          },
+          "first": "1",
+          "last": "3",
+          "ordering": "increasing",
+          "minimum": "1",
+          "maximum": "3",
+          "spacing": 1.0
+        },
+        "target": {
+          "dimensions": [
+            "target"
+          ],
+          "dtype": "int32",
+          "attributes": {
+            "labels": "turbulent net radiation"
+          },
+          "first": "0",
+          "last": "2",
+          "ordering": "increasing",
+          "minimum": "0",
+          "maximum": "2",
+          "spacing": 1.0
+        }
+      },
+      "attributes": {
+        "case_labels": "[\"primary\", \"detrended\", \"enso_control\", \"enso_removed\"]",
+        "target_labels": "[\"turbulent\", \"net\", \"radiation\"]",
+        "sample_counts": "[571, 571, 570, 570]",
+        "convention": "SST leads flux at positive lag; gamma=-cov(Tlead,Q)/cov(Tlead,T)"
+      }
+    }
+  },
+  "products": [
+    {
+      "filename": "era5_ocean_mask.nc",
+      "bytes": 802486,
+      "sha256": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+      "dimensions": {
+        "latitude": 721,
+        "longitude": 1440
+      },
+      "variables": [
+        "land_fraction",
+        "ocean"
+      ],
+      "sources": {
+        "ERA5 land\u2013sea mask.nc": "f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "classification_months_verified": 574,
+        "snapshot_time": "1979-01-01T00:00:00.000000000",
+        "maximum_fraction_change": 1.1920928955078125e-07,
+        "policy": "First native fraction snapshot; all monthly classifications verified identical",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"ERA5 land\\u2013sea mask.nc\": \"f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "latitude": {
+          "first": "90.0",
+          "last": "-90.0"
+        },
+        "longitude": {
+          "first": "0.0",
+          "last": "359.75"
+        }
+      }
+    },
+    {
+      "filename": "north_pcs.nc",
+      "bytes": 71870,
+      "sha256": "17b35ef84747a383f1f44e80cc0c01261129908433260e1f47def7e9f9273e04",
+      "dimensions": {
+        "time": 574,
+        "mode": 12
+      },
+      "variables": [
+        "standardized_pc"
+      ],
+      "sources": {
+        "Northern Hemisphere PCs.nc": "677410c744331b5d5c8cae4ba3f7411cfe611b495fb3ae986cb8846d2e6a812d"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "solver": "exact spatially streamed temporal Gram eigendecomposition",
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "n_samples": 574,
+        "detrended": 0,
+        "anomalies": "independent monthly climatology for this analysis period",
+        "weighting": "sqrt(cos(latitude)); covariance, no cell standardisation",
+        "hemisphere": "north",
+        "source_variable": "msl",
+        "pc1_sign_convention": "positive AO/SAM: area-weighted 65\u201390 degree cap minus 35\u201355 degree midlatitude regression loading is negative; no reference-index fitting",
+        "pc1_sign_multiplier_from_initial": -1,
+        "higher_mode_sign_convention": "largest absolute regression loading positive",
+        "normalization": "Original EOF-training sample SD, ddof=1; unchanged",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"Northern Hemisphere PCs.nc\": \"677410c744331b5d5c8cae4ba3f7411cfe611b495fb3ae986cb8846d2e6a812d\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "time": {
+          "first": "1979-01-01T00:00:00.000000000",
+          "last": "2026-10-01T00:00:00.000000000"
+        },
+        "mode": {
+          "first": "1",
+          "last": "12"
+        }
+      }
+    },
+    {
+      "filename": "north_regression.nc",
+      "bytes": 19769300,
+      "sha256": "25422307ff37f569e5f9fe55924cdb7b9e2e669cdf9abf57c646fb512e90e474",
+      "dimensions": {
+        "latitude": 281,
+        "longitude": 1440,
+        "mode": 12
+      },
+      "variables": [
+        "coefficient"
+      ],
+      "sources": {
+        "NH heat-flux regression.nc": "b4df85cd0eab6c60dafaddfffd68aee93c51255dfad7ef347a183f1e358417ac"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "hemisphere": "north",
+        "target": "raw latent-plus-sensible turbulent anomalies",
+        "method": "joint year-round regression",
+        "heat_positive": "downward",
+        "forcing_units": "W m-2",
+        "forcing": "sum(coefficient * standardized_pc, mode)",
+        "intercept_policy": "Omitted intentionally; retained only in untouched raw source",
+        "sst_feedback_adjustment": "none",
+        "pc_scaling": "original EOF-training sample SD; regression-sample centring only",
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"NH heat-flux regression.nc\": \"b4df85cd0eab6c60dafaddfffd68aee93c51255dfad7ef347a183f1e358417ac\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "latitude": {
+          "first": "90.0",
+          "last": "20.0"
+        },
+        "longitude": {
+          "first": "0.0",
+          "last": "359.75"
+        },
+        "mode": {
+          "first": "1",
+          "last": "12"
+        }
+      }
+    },
+    {
+      "filename": "north_surface.nc",
+      "bytes": 272498,
+      "sha256": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+      "dimensions": {
+        "latitude": 281,
+        "longitude": 1440
+      },
+      "variables": [
+        "H",
+        "valid_month_count",
+        "source_ocean",
+        "source_n_obs_min",
+        "source_n_obs_total",
+        "source_latitude",
+        "source_longitude",
+        "input_valid"
+      ],
+      "sources": {
+        "ERA5 land\u2013sea mask.nc": "f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff",
+        "Mixed-layer depth.nc": "295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481",
+        "NH heat-flux regression.nc": "b4df85cd0eab6c60dafaddfffd68aee93c51255dfad7ef347a183f1e358417ac"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "depth_regridding": "Containing 1\u00b0 cell; periodic longitude; N/E edge ties; no interpolation, smoothing or valid-neighbour search; source and ERA5 ocean masks required",
+        "source_ocean_cells": 45327,
+        "source_positive_monthly_values": 540106,
+        "source_valid_H_cells": 45327,
+        "source_climatology": "monthly climatology based on profiles available between 1970-1-1 and 2021-12-31 (time coordinates centered in middle of each month)",
+        "source_identity": "Monthly climatology of the oceanic Mixed Layer Depth (MLD) (mld_dr003_ref10m.nc, v2023)",
+        "hemisphere": "north",
+        "damping_mode": "constant",
+        "damping_parameter": "surface_damping.gamma_w_m2_k",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"ERA5 land\\u2013sea mask.nc\": \"f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff\", \"Mixed-layer depth.nc\": \"295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481\", \"NH heat-flux regression.nc\": \"b4df85cd0eab6c60dafaddfffd68aee93c51255dfad7ef347a183f1e358417ac\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "latitude": {
+          "first": "90.0",
+          "last": "20.0"
+        },
+        "longitude": {
+          "first": "0.0",
+          "last": "359.75"
+        }
+      }
+    },
+    {
+      "filename": "south_pcs.nc",
+      "bytes": 71812,
+      "sha256": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7",
+      "dimensions": {
+        "time": 574,
+        "mode": 12
+      },
+      "variables": [
+        "standardized_pc"
+      ],
+      "sources": {
+        "Southern Hemisphere PCs.nc": "e9aa465369b15585322d6cab19ade8533f0f6f77913cd67516ffa4d82545dd90"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "solver": "exact spatially streamed temporal Gram eigendecomposition",
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "n_samples": 574,
+        "detrended": 0,
+        "anomalies": "independent monthly climatology for this analysis period",
+        "weighting": "sqrt(cos(latitude)); covariance, no cell standardisation",
+        "hemisphere": "south",
+        "source_variable": "msl",
+        "pc1_sign_convention": "positive AO/SAM: area-weighted 65\u201390 degree cap minus 35\u201355 degree midlatitude regression loading is negative; no reference-index fitting",
+        "pc1_sign_multiplier_from_initial": -1,
+        "higher_mode_sign_convention": "largest absolute regression loading positive",
+        "normalization": "Original EOF-training sample SD, ddof=1; unchanged",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"Southern Hemisphere PCs.nc\": \"e9aa465369b15585322d6cab19ade8533f0f6f77913cd67516ffa4d82545dd90\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "time": {
+          "first": "1979-01-01T00:00:00.000000000",
+          "last": "2026-10-01T00:00:00.000000000"
+        },
+        "mode": {
+          "first": "1",
+          "last": "12"
+        }
+      }
+    },
+    {
+      "filename": "south_regression.nc",
+      "bytes": 22500887,
+      "sha256": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e",
+      "dimensions": {
+        "latitude": 281,
+        "longitude": 1440,
+        "mode": 12
+      },
+      "variables": [
+        "coefficient"
+      ],
+      "sources": {
+        "SH heat-flux regression.nc": "ca1942dd725986a6f3d8667134419fb3ef2a57c23d6c150c66d43aa9f370c334"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "hemisphere": "south",
+        "target": "raw latent-plus-sensible turbulent anomalies",
+        "method": "joint year-round regression",
+        "heat_positive": "downward",
+        "forcing_units": "W m-2",
+        "forcing": "sum(coefficient * standardized_pc, mode)",
+        "intercept_policy": "Omitted intentionally; retained only in untouched raw source",
+        "sst_feedback_adjustment": "none",
+        "pc_scaling": "original EOF-training sample SD; regression-sample centring only",
+        "first_month": "1979-01",
+        "last_month": "2026-10",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"SH heat-flux regression.nc\": \"ca1942dd725986a6f3d8667134419fb3ef2a57c23d6c150c66d43aa9f370c334\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "latitude": {
+          "first": "-20.0",
+          "last": "-90.0"
+        },
+        "longitude": {
+          "first": "0.0",
+          "last": "359.75"
+        },
+        "mode": {
+          "first": "1",
+          "last": "12"
+        }
+      }
+    },
+    {
+      "filename": "south_surface.nc",
+      "bytes": 248518,
+      "sha256": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f",
+      "dimensions": {
+        "latitude": 281,
+        "longitude": 1440
+      },
+      "variables": [
+        "H",
+        "valid_month_count",
+        "source_ocean",
+        "source_n_obs_min",
+        "source_n_obs_total",
+        "source_latitude",
+        "source_longitude",
+        "input_valid"
+      ],
+      "sources": {
+        "ERA5 land\u2013sea mask.nc": "f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff",
+        "Mixed-layer depth.nc": "295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481",
+        "SH heat-flux regression.nc": "ca1942dd725986a6f3d8667134419fb3ef2a57c23d6c150c66d43aa9f370c334"
+      },
+      "compression": "NetCDF4 zlib level 4, shuffle; spatial chunks 64\u00d7240, one mode per chunk; PCs 120\u00d712",
+      "precision": "Lossless original scientific floats; binary flags encoded as int8 with -127 missing",
+      "maximum_roundtrip_absolute_error": 0.0,
+      "maximum_roundtrip_relative_error": 0.0,
+      "selection": {
+        "depth_regridding": "Containing 1\u00b0 cell; periodic longitude; N/E edge ties; no interpolation, smoothing or valid-neighbour search; source and ERA5 ocean masks required",
+        "source_ocean_cells": 45327,
+        "source_positive_monthly_values": 540106,
+        "source_valid_H_cells": 45327,
+        "source_climatology": "monthly climatology based on profiles available between 1970-1-1 and 2021-12-31 (time coordinates centered in middle of each month)",
+        "source_identity": "Monthly climatology of the oceanic Mixed Layer Depth (MLD) (mld_dr003_ref10m.nc, v2023)",
+        "hemisphere": "south",
+        "damping_mode": "constant",
+        "damping_parameter": "surface_damping.gamma_w_m2_k",
+        "prepared_by": "ssta_model.data.prepare",
+        "source_sha256": "{\"ERA5 land\\u2013sea mask.nc\": \"f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff\", \"Mixed-layer depth.nc\": \"295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481\", \"SH heat-flux regression.nc\": \"ca1942dd725986a6f3d8667134419fb3ef2a57c23d6c150c66d43aa9f370c334\"}",
+        "precision_policy": "Original scientific float dtypes; no rounding or float64-to-float32 conversion"
+      },
+      "coordinates": {
+        "latitude": {
+          "first": "-20.0",
+          "last": "-90.0"
+        },
+        "longitude": {
+          "first": "0.0",
+          "last": "359.75"
+        }
+      }
+    }
+  ],
+  "hemispheres": {
+    "north": {
+      "coverage": {
+        "domain_cells": 404640,
+        "ocean_cells": 235868,
+        "H_valid_ocean": 233977,
+        "coefficient_valid_ocean": 235868,
+        "active_cells": 233977,
+        "ocean_area_m2": 90270537130551.34,
+        "active_area_m2": 89306839213773.11,
+        "active_ocean_area_fraction": 0.9893243360745211,
+        "H_distribution_ocean": {
+          "finite": 233977,
+          "missing": 1891,
+          "minimum": 10.256661415100098,
+          "median": 66.03521728515625,
+          "maximum": 1221.1849365234375,
+          "abs_p95": 243.5633087158203
+        }
+      },
+      "previous_spatial_damping_coverage": {
+        "domain_cells": 404640,
+        "ocean_cells": 235868,
+        "H_valid_ocean": 233977,
+        "H_partial_month_coverage_ocean": 9015,
+        "coefficient_valid_ocean": 235868,
+        "damping_finite_ocean": 118976,
+        "damping_positive_ocean": 117327,
+        "damping_nonpositive_ocean": 1649,
+        "damping_missing_ocean": 116892,
+        "damping_finite_unreliable_ocean": 2379,
+        "available_intersection": 118480,
+        "reliable_intersection": 116242,
+        "positive_reliable_intersection": 114599,
+        "damping_distribution_ocean": {
+          "finite": 118976,
+          "missing": 116892,
+          "minimum": -7.10466056139957,
+          "median": 13.82829908366553,
+          "maximum": 56.17795541085376,
+          "abs_p95": 25.412431259476442
+        },
+        "H_distribution_ocean": {
+          "finite": 233977,
+          "missing": 1891,
+          "minimum": 10.256661415100098,
+          "median": 66.03521728515625,
+          "maximum": 1221.1849365234375,
+          "abs_p95": 243.5633087158203
+        },
+        "source_flags_ocean": {
+          "original_ocean": {
+            "true": 235868,
+            "missing": 0
+          },
+          "open_water": {
+            "true": 118976,
+            "missing": 0
+          },
+          "reliable": {
+            "true": 116597,
+            "missing": 116892
+          },
+          "lag_stable": {
+            "true": 107927,
+            "missing": 116892
+          },
+          "weak_sst": {
+            "true": 0,
+            "missing": 116892
+          },
+          "weak_or_nonpositive_covariance": {
+            "true": 2379,
+            "missing": 116892
+          },
+          "negative": {
+            "true": 1815,
+            "missing": 116892
+          },
+          "large": {
+            "true": 52,
+            "missing": 116892
+          },
+          "lag_sensitive": {
+            "true": 9528,
+            "missing": 116892
+          }
+        },
+        "available_area_m2": 69723214840304.62,
+        "available_ocean_area_fraction": 0.7723806355496621,
+        "reliable_area_m2": 68317001224800.32,
+        "positive_reliable_area_m2": 67813713434443.79
+      },
+      "forcing": {
+        "units": "W m-2",
+        "positive": "downward",
+        "intercept": {
+          "finite": 235868,
+          "missing": 0,
+          "minimum": -1.2641038211876783e-13,
+          "median": 1.1757265799070735e-16,
+          "maximum": 1.0110012205705836e-13,
+          "abs_p95": 9.121204758752244e-15
+        },
+        "without_intercept_temporal_mean": {
+          "finite": 235868,
+          "missing": 0,
+          "minimum": -7.314629635236514e-15,
+          "median": -4.545549387459645e-17,
+          "maximum": 9.115071497878588e-15,
+          "abs_p95": 3.953423513101929e-15
+        },
+        "fitted_temporal_mean": {
+          "finite": 235868,
+          "missing": 0,
+          "minimum": -1.1972768885490747e-13,
+          "median": 9.28409497944384e-18,
+          "maximum": 1.0791832004105494e-13,
+          "abs_p95": 8.385820106453533e-15
+        },
+        "sample_reconstruction_max_error": 0.0,
+        "sample_temporal_mean_roundoff": 2.2095342339716175e-15,
+        "sample_cells": 32,
+        "offset_policy": "Model minus fitted reconstruction = -original intercept at every time; no new intercept or PC centring applied"
+      },
+      "pc_max_abs_mean": 1.886073566006282e-16,
+      "pc_sample_sd_min": 0.9999999999999992,
+      "pc_sample_sd_max": 1.0000000000000004
+    },
+    "south": {
+      "coverage": {
+        "domain_cells": 404640,
+        "ocean_cells": 275174,
+        "H_valid_ocean": 275134,
+        "coefficient_valid_ocean": 275174,
+        "active_cells": 275134,
+        "ocean_area_m2": 139748815379801.81,
+        "active_area_m2": 139722958716369.69,
+        "active_ocean_area_fraction": 0.9998149775841616,
+        "H_distribution_ocean": {
+          "finite": 275134,
+          "missing": 40,
+          "minimum": 21.150711059570312,
+          "median": 126.53279113769531,
+          "maximum": 569.4957885742188,
+          "abs_p95": 327.31103515625
+        }
+      },
+      "previous_spatial_damping_coverage": {
+        "domain_cells": 404640,
+        "ocean_cells": 275174,
+        "H_valid_ocean": 275134,
+        "H_partial_month_coverage_ocean": 200,
+        "coefficient_valid_ocean": 275174,
+        "damping_finite_ocean": 197553,
+        "damping_positive_ocean": 197530,
+        "damping_nonpositive_ocean": 23,
+        "damping_missing_ocean": 77621,
+        "damping_finite_unreliable_ocean": 9273,
+        "available_intersection": 197519,
+        "reliable_intersection": 188279,
+        "positive_reliable_intersection": 188256,
+        "damping_distribution_ocean": {
+          "finite": 197553,
+          "missing": 77621,
+          "minimum": -1.1317779725588502,
+          "median": 16.43104152679888,
+          "maximum": 41.25082061261283,
+          "abs_p95": 26.960826677926505
+        },
+        "H_distribution_ocean": {
+          "finite": 275134,
+          "missing": 40,
+          "minimum": 21.150711059570312,
+          "median": 126.53279113769531,
+          "maximum": 569.4957885742188,
+          "abs_p95": 327.31103515625
+        },
+        "source_flags_ocean": {
+          "original_ocean": {
+            "true": 275174,
+            "missing": 0
+          },
+          "open_water": {
+            "true": 197553,
+            "missing": 0
+          },
+          "reliable": {
+            "true": 188280,
+            "missing": 77621
+          },
+          "lag_stable": {
+            "true": 181353,
+            "missing": 77621
+          },
+          "weak_sst": {
+            "true": 0,
+            "missing": 77621
+          },
+          "weak_or_nonpositive_covariance": {
+            "true": 9273,
+            "missing": 77621
+          },
+          "negative": {
+            "true": 32,
+            "missing": 77621
+          },
+          "large": {
+            "true": 29,
+            "missing": 77621
+          },
+          "lag_sensitive": {
+            "true": 10399,
+            "missing": 77621
+          }
+        },
+        "available_area_m2": 114458639390591.95,
+        "available_ocean_area_fraction": 0.8190311959319471,
+        "reliable_area_m2": 108787279794245.52,
+        "positive_reliable_area_m2": 108776756498614.66
+      },
+      "forcing": {
+        "units": "W m-2",
+        "positive": "downward",
+        "intercept": {
+          "finite": 275174,
+          "missing": 0,
+          "minimum": -8.090632272245934e-14,
+          "median": 9.781790458154171e-17,
+          "maximum": 1.1224508308963911e-13,
+          "abs_p95": 8.699123093063174e-15
+        },
+        "without_intercept_temporal_mean": {
+          "finite": 275174,
+          "missing": 0,
+          "minimum": -7.089052873483802e-15,
+          "median": -2.3954465471602003e-16,
+          "maximum": 9.221594009988129e-15,
+          "abs_p95": 4.259303411353929e-15
+        },
+        "fitted_temporal_mean": {
+          "finite": 275174,
+          "missing": 0,
+          "minimum": -8.14029447797634e-14,
+          "median": 0.0,
+          "maximum": 1.0680422864352168e-13,
+          "abs_p95": 7.873995686982556e-15
+        },
+        "sample_reconstruction_max_error": 0.0,
+        "sample_temporal_mean_roundoff": 1.371606183849566e-15,
+        "sample_cells": 32,
+        "offset_policy": "Model minus fitted reconstruction = -original intercept at every time; no new intercept or PC centring applied"
+      },
+      "pc_max_abs_mean": 2.67497986595225e-16,
+      "pc_sample_sd_min": 0.9999999999999992,
+      "pc_sample_sd_max": 1.0000000000000004
+    }
+  },
+  "environment": {
+    "python": "3.11.6",
+    "netcdf_c": "4.9.3-development",
+    "hdf5": "1.12.2",
+    "numpy": "1.26.4",
+    "xarray": "2026.9.0",
+    "netCDF4": "1.6.5"
+  },
+  "pipeline_source_sha256": {
+    "model_inputs.py": "52078d352f7aa35fd615fe5c8ba654383c47fb85d2f4d6ee9898e4af3eb8bb94",
+    "prepare.py": "fe9e13b9e094defd05f923e908544d1ec46e953ac7590d810011ef34a5564c1d"
+  },
+  "git_revision_at_preparation": "879f99d683fb3374f19e17464f711d20e1ac96ad",
+  "git_working_tree_dirty": false,
+  "mask": {
+    "classification_months_verified": 574,
+    "snapshot_time": "1979-01-01T00:00:00.000000000",
+    "maximum_fraction_change": 1.1920928955078125e-07,
+    "policy": "First native fraction snapshot; all monthly classifications verified identical"
+  },
+  "surface_damping": {
+    "mode": "constant",
+    "units": "W m-2 K-1",
+    "gamma_w_m2_k": 16.072239642825945,
+    "estimation": {
+      "global": {
+        "units": "W m-2 K-1",
+        "area_weighted_mean": 16.072239642825945,
+        "unweighted_mean": 15.573568026857052,
+        "unweighted_median": 15.204810134230474,
+        "minimum": 6.775340884239374e-05,
+        "maximum": 56.17795541085376,
+        "unweighted_percentiles": {
+          "1": 3.2405072903910503,
+          "5": 6.392671775842393,
+          "25": 11.349852782266593,
+          "50": 15.204810134230474,
+          "75": 19.3565004117431,
+          "95": 25.823677302065292,
+          "99": 31.09829143037387
+        },
+        "sample_cells": 303211,
+        "sample_area_m2": 176800671645477.84,
+        "eligible_ocean_cells": 511042,
+        "eligible_ocean_area_m2": 230019352510353.16,
+        "sample_ocean_area_fraction": 0.7686338984782598
+      },
+      "hemispheres": {
+        "north": {
+          "units": "W m-2 K-1",
+          "area_weighted_mean": 15.055858706827632,
+          "unweighted_mean": 14.447703326750647,
+          "unweighted_median": 13.848443147560893,
+          "minimum": 6.775340884239374e-05,
+          "maximum": 56.17795541085376,
+          "unweighted_percentiles": {
+            "1": 2.0161892737260834,
+            "5": 5.554815860713093,
+            "25": 10.546574753016163,
+            "50": 13.848443147560893,
+            "75": 17.744789170463456,
+            "95": 25.023091998676676,
+            "99": 32.62914879244523
+          },
+          "sample_cells": 114954,
+          "sample_area_m2": 68023267001765.48,
+          "eligible_ocean_cells": 235868,
+          "eligible_ocean_area_m2": 90270537130551.34,
+          "sample_ocean_area_fraction": 0.7535489337278303
+        },
+        "south": {
+          "units": "W m-2 K-1",
+          "area_weighted_mean": 16.707827079494137,
+          "unweighted_mean": 16.261046584021102,
+          "unweighted_median": 16.07668799566796,
+          "minimum": 0.07768395316256416,
+          "maximum": 41.25082061261283,
+          "unweighted_percentiles": {
+            "1": 4.576937581471916,
+            "5": 6.829626635243057,
+            "25": 12.141200886099268,
+            "50": 16.07668799566796,
+            "75": 20.213530895909066,
+            "95": 26.160748559483174,
+            "99": 30.436974065753923
+          },
+          "sample_cells": 188257,
+          "sample_area_m2": 108777404643712.4,
+          "eligible_ocean_cells": 275174,
+          "eligible_ocean_area_m2": 139748815379801.81,
+          "sample_ocean_area_fraction": 0.7783780087729762
+        }
+      },
+      "sphere_radius_m": 6371229.0,
+      "area_method": "R\u00b2 \u00d7 longitude width (radians) \u00d7 |sin(north)-sin(south)|; midpoint bounds; periodic longitude; polar clipping",
+      "radius_reference": "https://confluence.ecmwf.int/pages/viewpage.action?pageId=78296363",
+      "radius_note": "ECMWF/IFS sphere used as an explicit convention, not inferred from NetCDF; radius cancels from means/fractions",
+      "selection": "ERA5 ocean (lsm<0.5), centre latitude >=20N or <=20S, finite gamma>0, source reliable==1; primary/lag1/turbulent; no H, beta or additional sea-ice selection",
+      "interpretation": "Provisional globally uniform effective damping from incomplete extratropical estimates; not a validated physical constant",
+      "source_filename": "SST damping.nc",
+      "source_sha256": "fd7a8e2c9d8e77d1ce0311060c317de94cea56373f2287fdf1fcf5f6fa3d9489",
+      "ocean_mask_source_sha256": "f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff",
+      "case": "primary",
+      "lag_months": 1,
+      "target": "turbulent",
+      "code_revision": "879f99d683fb3374f19e17464f711d20e1ac96ad",
+      "pipeline_source_sha256": {
+        "model_inputs.py": "52078d352f7aa35fd615fe5c8ba654383c47fb85d2f4d6ee9898e4af3eb8bb94",
+        "prepare.py": "fe9e13b9e094defd05f923e908544d1ec46e953ac7590d810011ef34a5564c1d"
+      },
+      "processed_spatial_reference": {
+        "source_sha256": "fd7a8e2c9d8e77d1ce0311060c317de94cea56373f2287fdf1fcf5f6fa3d9489",
+        "product_sha256": {
+          "north": "3fef6b56f308b2f989becbce0f2cb5e609beaa46c60d7a63ee8573003c6fa1bc",
+          "south": "c880cf16229a8460100fdcc67a70df1a3a11b2e766e6bb3530c590a4a836885d"
+        },
+        "gamma_and_reliable_equal_raw_selection": true,
+        "area_weighted_mean": 16.072239642825945,
+        "ocean_mask_source_sha256": "f7a277648c5a3e22b91cb82efeeddc7ed18bab2c7a4d2b089e87312547c810ff"
+      }
+    },
+    "configuration": {
+      "filename": "configs/surface_damping.toml",
+      "bytes": 322,
+      "sha256": "291066a53fc579ea8158a064070781ceb6427da3399f1c047d073d2cf2ddedfa"
+    }
+  },
+  "global_simulation_coverage": {
+    "active_cells": 509111,
+    "ocean_cells": 511042,
+    "active_area_m2": 229029797930142.8,
+    "ocean_area_m2": 230019352510353.16,
+    "active_ocean_area_fraction": 0.995697950761922
+  },
+  "totals": {
+    "original_bytes": 908173101,
+    "processed_netcdf_bytes": 43737371,
+    "working_set_reduction_percent": 95.18402703715401,
+    "raw_bytes_deleted": 0
+  }
+}

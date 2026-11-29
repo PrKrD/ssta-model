@@ -1,0 +1,237 @@
+{
+  "status": "complete",
+  "configuration": {
+    "experiment": {
+      "name": "historical_surface_flux_with_diffusion",
+      "start_month": "1979-01",
+      "end_month": "1979-04"
+    },
+    "physics": {
+      "surface_forcing": true,
+      "surface_damping": true,
+      "horizontal_diffusion": true
+    },
+    "parameters": {
+      "rho_kg_m3": 1025.0,
+      "cp_j_kg_k": 3990.0,
+      "kappa_m2_s": 1000.0
+    },
+    "initial_conditions": {
+      "kind": "era5",
+      "month": "1979-01",
+      "directory": "/Users/keisha/Desktop/ssta-model/data/processed",
+      "temperature_anomaly_k": 0.0
+    },
+    "surface_damping": {
+      "configuration": "/Users/keisha/Desktop/ssta-model/configs/surface_damping.toml",
+      "gamma_w_m2_k": 16.072239642825945
+    },
+    "inputs": {
+      "directory": "/Users/keisha/Desktop/ssta-model/data/processed"
+    },
+    "solver": {
+      "rtol": 1e-12,
+      "maxiter": 500,
+      "relative_limit": 1e-10,
+      "budget_limit": 1e-06
+    },
+    "output": {
+      "directory": "/Users/keisha/Desktop/ssta-model/runs/historical_surface_flux_diffusion_check"
+    }
+  },
+  "hemispheres": {
+    "north": {
+      "active_cells": 232211,
+      "first_integrated_month": "1979-02",
+      "initialization_month": "1979-01",
+      "monthly_steps": 3,
+      "diffusion_dofs": 230772,
+      "maximum_solver_iterations": 50,
+      "mean_solver_iterations": 49.0,
+      "maximum_solver_relative_residual": 9.81031058554522e-13,
+      "minimum_k": -2.842468530793438,
+      "maximum_k": 3.7545365712601484,
+      "final_spatial_std_k": 0.3872220606558039,
+      "final": {
+        "forcing_month": "1979-04",
+        "time_end_utc": "1979-05-01T00:00:00Z",
+        "dt_seconds": 2592000.0,
+        "minimum_k": -1.8939192449267233,
+        "maximum_k": 2.2548582977128593,
+        "area_weighted_mean_k": -0.16680240139000962,
+        "spatial_std_k": 0.3872220606558039,
+        "p1_k": -1.3567581274826077,
+        "p5_k": -0.9090945087218669,
+        "p50_k": -0.00858129510980673,
+        "p95_k": 0.3774544864896718,
+        "p99_k": 0.7882202909591608,
+        "active_nonfinite": 0,
+        "maximum_budget_residual_w_m2": 1.7348713576836872e-09,
+        "maximum_output_error_k": 1.1269083488585352e-07,
+        "solver_iterations": 47,
+        "solver_relative_residual": 9.81031058554522e-13
+      },
+      "maximum_budget_residual_w_m2": 3.2171847408335452e-09,
+      "maximum_output_error_k": 1.1917043707398989e-07,
+      "active_nonfinite": 0,
+      "output_bytes": 3265621,
+      "output_sha256": "f23b5b4951e66cc6933ab263a31e33c5bf72254e15e22aba1d813c298e6fc69a",
+      "monthly": [
+        {
+          "forcing_month": "1979-02",
+          "time_end_utc": "1979-03-01T00:00:00Z",
+          "dt_seconds": 2419200.0,
+          "minimum_k": -2.842468530793438,
+          "maximum_k": 3.7545365712601484,
+          "area_weighted_mean_k": -0.24121868921839926,
+          "spatial_std_k": 0.5150437477219583,
+          "p1_k": -1.8464650067402453,
+          "p5_k": -1.187204281855732,
+          "p50_k": -0.019733636763411676,
+          "p95_k": 0.4308355576014405,
+          "p99_k": 0.9290648055011108,
+          "active_nonfinite": 0,
+          "maximum_budget_residual_w_m2": 3.2171847408335452e-09,
+          "maximum_output_error_k": 1.1917043707398989e-07,
+          "solver_iterations": 50,
+          "solver_relative_residual": 6.009765335133059e-13
+        },
+        {
+          "forcing_month": "1979-03",
+          "time_end_utc": "1979-04-01T00:00:00Z",
+          "dt_seconds": 2678400.0,
+          "minimum_k": -2.219750802643655,
+          "maximum_k": 2.9284760542812216,
+          "area_weighted_mean_k": -0.18564570406648565,
+          "spatial_std_k": 0.41558112213190784,
+          "p1_k": -1.4920841425734301,
+          "p5_k": -0.9574109053705799,
+          "p50_k": -0.011970790906556703,
+          "p95_k": 0.39421337104525445,
+          "p99_k": 0.7780452097179915,
+          "active_nonfinite": 0,
+          "maximum_budget_residual_w_m2": 2.7925017853647205e-09,
+          "maximum_output_error_k": 1.1913127417884084e-07,
+          "solver_iterations": 50,
+          "solver_relative_residual": 9.085814618601704e-13
+        },
+        {
+          "forcing_month": "1979-04",
+          "time_end_utc": "1979-05-01T00:00:00Z",
+          "dt_seconds": 2592000.0,
+          "minimum_k": -1.8939192449267233,
+          "maximum_k": 2.2548582977128593,
+          "area_weighted_mean_k": -0.16680240139000962,
+          "spatial_std_k": 0.3872220606558039,
+          "p1_k": -1.3567581274826077,
+          "p5_k": -0.9090945087218669,
+          "p50_k": -0.00858129510980673,
+          "p95_k": 0.3774544864896718,
+          "p99_k": 0.7882202909591608,
+          "active_nonfinite": 0,
+          "maximum_budget_residual_w_m2": 1.7348713576836872e-09,
+          "maximum_output_error_k": 1.1269083488585352e-07,
+          "solver_iterations": 47,
+          "solver_relative_residual": 9.81031058554522e-13
+        }
+      ]
+    },
+    "south": {
+      "active_cells": 274670,
+      "first_integrated_month": "1979-02",
+      "initialization_month": "1979-01",
+      "monthly_steps": 3,
+      "diffusion_dofs": 274670,
+      "maximum_solver_iterations": 50,
+      "mean_solver_iterations": 49.0,
+      "maximum_solver_relative_residual": 8.766231780245723e-13,
+      "minimum_k": -2.521517342569092,
+      "maximum_k": 1.811552034203172,
+      "final_spatial_std_k": 0.39356033935203494,
+      "final": {
+        "forcing_month": "1979-04",
+        "time_end_utc": "1979-05-01T00:00:00Z",
+        "dt_seconds": 2592000.0,
+        "minimum_k": -1.6901148478345267,
+        "maximum_k": 1.3934353322193882,
+        "area_weighted_mean_k": 0.011887077839796744,
+        "spatial_std_k": 0.39356033935203494,
+        "p1_k": -0.9145024399245915,
+        "p5_k": -0.6360819469040138,
+        "p50_k": 0.04232928268285082,
+        "p95_k": 0.6432644976437811,
+        "p99_k": 1.0071210477546777,
+        "active_nonfinite": 0,
+        "maximum_budget_residual_w_m2": 3.3177673941509056e-09,
+        "maximum_output_error_k": 5.960079385580741e-08,
+        "solver_iterations": 48,
+        "solver_relative_residual": 7.04467585276758e-13
+      },
+      "maximum_budget_residual_w_m2": 4.0410292889703214e-09,
+      "maximum_output_error_k": 1.190694742803089e-07,
+      "active_nonfinite": 0,
+      "output_bytes": 4125013,
+      "output_sha256": "88b98aaa2d37aa125536aa4d5816e4077e28738760fbdee9a05cff5b068d1453",
+      "monthly": [
+        {
+          "forcing_month": "1979-02",
+          "time_end_utc": "1979-03-01T00:00:00Z",
+          "dt_seconds": 2419200.0,
+          "minimum_k": -2.521517342569092,
+          "maximum_k": 1.811552034203172,
+          "area_weighted_mean_k": -0.006066693205389017,
+          "spatial_std_k": 0.4675208981632816,
+          "p1_k": -1.1379482020418472,
+          "p5_k": -0.7495572202832045,
+          "p50_k": 0.029690583273652826,
+          "p95_k": 0.7581777079988883,
+          "p99_k": 1.169960090871524,
+          "active_nonfinite": 0,
+          "maximum_budget_residual_w_m2": 4.0410292889703214e-09,
+          "maximum_output_error_k": 1.190694742803089e-07,
+          "solver_iterations": 49,
+          "solver_relative_residual": 8.766231780245723e-13
+        },
+        {
+          "forcing_month": "1979-03",
+          "time_end_utc": "1979-04-01T00:00:00Z",
+          "dt_seconds": 2678400.0,
+          "minimum_k": -1.9262690285238686,
+          "maximum_k": 1.4741908091680138,
+          "area_weighted_mean_k": -0.0033210597991913055,
+          "spatial_std_k": 0.4080627188768147,
+          "p1_k": -0.9700454631652358,
+          "p5_k": -0.64895746408101,
+          "p50_k": 0.02822905065256658,
+          "p95_k": 0.659596166965739,
+          "p99_k": 1.0472420117722776,
+          "active_nonfinite": 0,
+          "maximum_budget_residual_w_m2": 3.4346601118784292e-09,
+          "maximum_output_error_k": 5.960423665740677e-08,
+          "solver_iterations": 50,
+          "solver_relative_residual": 7.674338329037655e-13
+        },
+        {
+          "forcing_month": "1979-04",
+          "time_end_utc": "1979-05-01T00:00:00Z",
+          "dt_seconds": 2592000.0,
+          "minimum_k": -1.6901148478345267,
+          "maximum_k": 1.3934353322193882,
+          "area_weighted_mean_k": 0.011887077839796744,
+          "spatial_std_k": 0.39356033935203494,
+          "p1_k": -0.9145024399245915,
+          "p5_k": -0.6360819469040138,
+          "p50_k": 0.04232928268285082,
+          "p95_k": 0.6432644976437811,
+          "p99_k": 1.0071210477546777,
+          "active_nonfinite": 0,
+          "maximum_budget_residual_w_m2": 3.3177673941509056e-09,
+          "maximum_output_error_k": 5.960079385580741e-08,
+          "solver_iterations": 48,
+          "solver_relative_residual": 7.04467585276758e-13
+        }
+      ]
+    }
+  },
+  "runtime_seconds": 6.945056165568531
+}

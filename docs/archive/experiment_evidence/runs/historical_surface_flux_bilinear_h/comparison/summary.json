@@ -1,0 +1,185 @@
+{
+  "netcdf4_version": "1.6.5",
+  "interpretation": "Retrospective ERA5-related comparison, not independent forecast validation. Calendar labels compare model interval-end states to monthly ERA5 means by explicit milestone convention.",
+  "statistics": "Unweighted spatial Pearson r and population SD; area-weighted means, bias and RMSE on each month's common valid ocean; summary gives equal weight to months.",
+  "spinup_sensitivity": "Exclude first 24 calendar months from January 1979 (start sensitivity January 1981); not a proven complete spin-up.",
+  "regions": {
+    "North Atlantic": [
+      "north",
+      20,
+      65,
+      -80,
+      0
+    ],
+    "North Pacific": [
+      "north",
+      20,
+      65,
+      120,
+      -100
+    ],
+    "South Atlantic": [
+      "south",
+      -60,
+      -20,
+      -70,
+      20
+    ],
+    "South Pacific": [
+      "south",
+      -60,
+      -20,
+      150,
+      -70
+    ],
+    "Southern Indian Ocean": [
+      "south",
+      -60,
+      -20,
+      20,
+      150
+    ]
+  },
+  "hemispheres": {
+    "north": {
+      "all_integrated_months": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.3042757158722325,
+        "rms_monthly_area_rmse_k": 0.7742854426211986,
+        "mean_monthly_area_bias_k": -0.016303948379310488,
+        "hemispheric_mean_temporal_correlation": -0.03590361015370532,
+        "model_minimum_k": -2.8376901149749756,
+        "model_maximum_k": 3.735353946685791,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "mean_monthly_spatial_correlation": 0.30099963163009585,
+        "rms_monthly_area_rmse_k": 0.778069462976552,
+        "mean_monthly_area_bias_k": -0.028588373967664272,
+        "hemispheric_mean_temporal_correlation": -0.20062896360320118,
+        "model_minimum_k": -2.4172544479370117,
+        "model_maximum_k": 2.24129581451416,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "first_month": "1979-02",
+      "last_month": "2026-10"
+    },
+    "south": {
+      "all_integrated_months": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.27094884188470036,
+        "rms_monthly_area_rmse_k": 0.5658309735003418,
+        "mean_monthly_area_bias_k": -0.00601567375876508,
+        "hemispheric_mean_temporal_correlation": -0.49664639499946045,
+        "model_minimum_k": -2.4510247707366943,
+        "model_maximum_k": 1.809139370918274,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "mean_monthly_spatial_correlation": 0.2629220599952258,
+        "rms_monthly_area_rmse_k": 0.5699314406324844,
+        "mean_monthly_area_bias_k": -0.00891297567914067,
+        "hemispheric_mean_temporal_correlation": -0.5252756758941134,
+        "model_minimum_k": -1.1460182666778564,
+        "model_maximum_k": 1.551531434059143,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "first_month": "1979-02",
+      "last_month": "2026-10"
+    }
+  },
+  "regional_skill": {
+    "North Atlantic": {
+      "all_integrated_months": {
+        "months": 573,
+        "temporal_correlation": -0.0038763613438106024,
+        "model_series_std_k": 0.06383094247392654,
+        "era5_series_std_k": 0.35044204204712953,
+        "model_to_era5_std_ratio": 0.1821440775229308
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "temporal_correlation": -0.11042760196386758,
+        "model_series_std_k": 0.056089804400125946,
+        "era5_series_std_k": 0.3495563990299052,
+        "model_to_era5_std_ratio": 0.16045995597788315
+      }
+    },
+    "North Pacific": {
+      "all_integrated_months": {
+        "months": 573,
+        "temporal_correlation": 0.14853636648487978,
+        "model_series_std_k": 0.06095142901087157,
+        "era5_series_std_k": 0.3812772118461034,
+        "model_to_era5_std_ratio": 0.1598611905383783
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "temporal_correlation": 0.11975419669801043,
+        "model_series_std_k": 0.06067719792318327,
+        "era5_series_std_k": 0.37957510363517744,
+        "model_to_era5_std_ratio": 0.1598555788882882
+      }
+    },
+    "South Atlantic": {
+      "all_integrated_months": {
+        "months": 573,
+        "temporal_correlation": 0.23826197857174614,
+        "model_series_std_k": 0.049662836208609965,
+        "era5_series_std_k": 0.2232629492868674,
+        "model_to_era5_std_ratio": 0.22244101122573137
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "temporal_correlation": 0.2262812220544535,
+        "model_series_std_k": 0.04722010047480696,
+        "era5_series_std_k": 0.226303462141369,
+        "model_to_era5_std_ratio": 0.2086583211232939
+      }
+    },
+    "South Pacific": {
+      "all_integrated_months": {
+        "months": 573,
+        "temporal_correlation": 0.05327149222328484,
+        "model_series_std_k": 0.04578491303170501,
+        "era5_series_std_k": 0.1978030736024799,
+        "model_to_era5_std_ratio": 0.23146714658093662
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "temporal_correlation": 0.07117738394349062,
+        "model_series_std_k": 0.04462970250557663,
+        "era5_series_std_k": 0.20026133083094919,
+        "model_to_era5_std_ratio": 0.2228573150912037
+      }
+    },
+    "Southern Indian Ocean": {
+      "all_integrated_months": {
+        "months": 573,
+        "temporal_correlation": -0.2143746757496707,
+        "model_series_std_k": 0.046652253135185,
+        "era5_series_std_k": 0.2088971479875493,
+        "model_to_era5_std_ratio": 0.22332642443718556
+      },
+      "excluding_first_24_calendar_months": {
+        "months": 550,
+        "temporal_correlation": -0.19945914020239341,
+        "model_series_std_k": 0.04559029666036915,
+        "era5_series_std_k": 0.2116666368843729,
+        "model_to_era5_std_ratio": 0.21538725862249966
+      }
+    }
+  },
+  "source_sha256": {
+    "runs/historical_surface_flux_bilinear_h/north_sst.nc": "ebdc6c118c1fc246407f13471aa4b157d0535249bf95a0c949f94e1388affd3e",
+    "data/processed/north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "runs/historical_surface_flux_bilinear_h/south_sst.nc": "cdd798ba7aa18269286157ca2ab3c40ac57faa975783c3ed7d1f0c30d764cbfb",
+    "data/processed/south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7"
+  }
+}

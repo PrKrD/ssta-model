@@ -1,0 +1,9 @@
+{
+  "source": "Browser PerformanceResourceTiming captured before HMR reload",
+  "post_start_ms": 41480,
+  "first_frame_response_end_ms": 95204.89999961853,
+  "request_to_first_frame_seconds": 53.72489999961853,
+  "automatic_display_verified": true,
+  "playback_verified": "advanced to November 1979",
+  "december_response_verified": true
+}

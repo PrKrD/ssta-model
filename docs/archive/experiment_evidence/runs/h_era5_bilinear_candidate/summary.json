@@ -1,0 +1,150 @@
+{
+  "provenance": {
+    "prepared_by": "ssta_model.data.era5_h_candidate",
+    "generated_utc": "2026-11-27T00:34:03.320058+00:00",
+    "source_file": "data/raw/mld_dr003_ref10m_v2023.nc",
+    "source_sha256": "295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481",
+    "source_product": "de Boyer Mont\u00e9gut (2023); https://doi.org/10.17882/91774",
+    "source_values": "Maximum available positive finite monthly mld_dr003 (m); original mask==1; decoded fill values missing; no n_obs threshold",
+    "target_mask_file": "data/processed/era5_ocean_mask.nc",
+    "target_mask_sha256": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+    "target_mask": "Existing ERA5 land_fraction < 0.5; exact stored ocean classification checked",
+    "regridding": "Direct periodic mask-aware bilinear of original source fixed H with ERA5 target mask; positive valid-corner weights renormalised; no old-mask product used",
+    "polar_exception": "Only |latitude|>89.5: retain containing-cell baseline H where baseline input_valid==1 and ERA5 ocean; no extrapolation or coastal filling",
+    "domain_policy": "baseline_input_valid copied for explicit comparison only; new finite H never automatically activates cells; runtime products/configuration unchanged",
+    "status": "Candidate only; no historical SST/diffusion rerun or Cesium changes",
+    "code_revision": "8a23db7435817095811a5f26bb8136f8347aed7e",
+    "implementation_sha256": "{\"/Users/keisha/Desktop/ssta-model/src/ssta_model/data/era5_h_candidate.py\": \"a08cce225ce4f2743be8e81872fd51ebbad7981450954431ba8c44fa92b3ee4d\", \"/Users/keisha/Desktop/ssta-model/src/ssta_model/data/mld_rebuild.py\": \"d564cfeb7ba47a16975aa54c93852cb39143706c6086b945e093f1b758597a73\"}",
+    "versions": "{\"python\": \"3.11.6\", \"numpy\": \"1.26.4\", \"xarray\": \"2026.9.0\"}"
+  },
+  "hemispheres": {
+    "north": {
+      "current_valid_cells": 233977,
+      "rebuilt_valid_cells": 234020,
+      "common_valid_cells": 233977,
+      "current_only_cells": 0,
+      "rebuilt_only_cells": 43,
+      "current_range_m": [
+        10.256661415100098,
+        1221.1849365234375
+      ],
+      "rebuilt_range_m": [
+        10.256661415100098,
+        1221.1849365234375
+      ],
+      "common_area_mean_difference_m": -0.1436930988631997,
+      "common_area_rms_difference_m": 11.397693262544777,
+      "common_difference_percentiles_m": [
+        -365.5045928955078,
+        -8.807044792175292,
+        0.0,
+        8.493264389038067,
+        359.4537601470947
+      ],
+      "common_adjacent_pairs": 460190,
+      "current_adjacent_rms_jump_m": 13.988434972512746,
+      "rebuilt_adjacent_rms_jump_m": 6.824059240862783,
+      "era5_ocean_cells": 235868,
+      "era5_ocean_cells_with_candidate_H": 234020,
+      "newly_valid_H_cells": 43,
+      "lost_valid_H_cells": 0,
+      "baseline_active_cells": 233977,
+      "baseline_active_cells_without_H": 0,
+      "era5_ocean_without_bilinear_support": 4728,
+      "polar_baseline_retained_cells": 2880,
+      "era5_ocean_without_candidate_H": 1848,
+      "unsupported_ocean_area_m2": 947758826853.6323,
+      "unsupported_ocean_area_fraction": 0.010499093690812557,
+      "coastal_era5_cells": 10642,
+      "coastal_cells_with_candidate_H": 9750,
+      "unsupported_coastal_cells": 892,
+      "bilinear_cells_with_partial_corner_weight": 1218,
+      "maximum_absolute_difference_m": 365.5045928955078,
+      "maximum_difference_location": {
+        "latitude": 56.0,
+        "longitude": 304.0,
+        "signed_difference_m": -365.5045928955078
+      },
+      "common_gradient_faces": 458750,
+      "current_rms_adjacent_gradient_m_per_km": 0.7546445472033265,
+      "candidate_rms_adjacent_gradient_m_per_km": 0.3621513841523825,
+      "automatically_recomputed_mask_gains": 43,
+      "automatically_recomputed_mask_losses": 0
+    },
+    "south": {
+      "current_valid_cells": 275134,
+      "rebuilt_valid_cells": 275137,
+      "common_valid_cells": 275134,
+      "current_only_cells": 0,
+      "rebuilt_only_cells": 3,
+      "current_range_m": [
+        21.150711059570312,
+        569.4957885742188
+      ],
+      "rebuilt_range_m": [
+        21.150711059570312,
+        569.4957885742188
+      ],
+      "common_area_mean_difference_m": 0.3530524333270022,
+      "common_area_rms_difference_m": 8.842930076027718,
+      "common_difference_percentiles_m": [
+        -118.15791320800781,
+        -12.084690284729003,
+        0.0,
+        13.764776039123534,
+        140.31106185913086
+      ],
+      "common_adjacent_pairs": 547744,
+      "current_adjacent_rms_jump_m": 10.910460627859583,
+      "rebuilt_adjacent_rms_jump_m": 5.315133229199461,
+      "era5_ocean_cells": 275174,
+      "era5_ocean_cells_with_candidate_H": 275137,
+      "newly_valid_H_cells": 3,
+      "lost_valid_H_cells": 0,
+      "baseline_active_cells": 275134,
+      "baseline_active_cells_without_H": 0,
+      "era5_ocean_without_bilinear_support": 37,
+      "polar_baseline_retained_cells": 0,
+      "era5_ocean_without_candidate_H": 37,
+      "unsupported_ocean_area_m2": 24828182157.53021,
+      "unsupported_ocean_area_fraction": 0.00017766291678432845,
+      "coastal_era5_cells": 3069,
+      "coastal_cells_with_candidate_H": 3034,
+      "unsupported_coastal_cells": 35,
+      "bilinear_cells_with_partial_corner_weight": 783,
+      "maximum_absolute_difference_m": 140.31106185913086,
+      "maximum_difference_location": {
+        "latitude": -71.0,
+        "longitude": 342.75,
+        "signed_difference_m": 140.31106185913086
+      },
+      "common_gradient_faces": 547744,
+      "current_rms_adjacent_gradient_m_per_km": 0.47634499682120834,
+      "candidate_rms_adjacent_gradient_m_per_km": 0.2295443397063471,
+      "automatically_recomputed_mask_gains": 3,
+      "automatically_recomputed_mask_losses": 0
+    }
+  },
+  "can_preserve_baseline_active_mask": true,
+  "preserved_sha256": {
+    "data/raw/mld_dr003_ref10m_v2023.nc": "295e820e0a399377e012727a1d6c18492f0e03c5ed082c3857631a19e025c481",
+    "data/processed/era5_ocean_mask.nc": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+    "data/processed/mld_mask_remapped.nc": "cd57da50da127905e1a20776688f58875b4384b8d428f56bf8dd71d02e4509fd",
+    "data/processed/north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "data/processed/north_pcs.nc": "17b35ef84747a383f1f44e80cc0c01261129908433260e1f47def7e9f9273e04",
+    "data/processed/north_regression.nc": "25422307ff37f569e5f9fe55924cdb7b9e2e669cdf9abf57c646fb512e90e474",
+    "data/processed/north_surface.nc": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+    "data/processed/north_surface_h_bilinear.nc": "1229d56a9746a4a9b30e744f27ae1047af4e5dafc49a250981172849f238bfad",
+    "data/processed/south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7",
+    "data/processed/south_pcs.nc": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7",
+    "data/processed/south_regression.nc": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e",
+    "data/processed/south_surface.nc": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f",
+    "data/processed/south_surface_h_bilinear.nc": "6a391afdb62241dc6c10f2c404d985b2a20f8ced6c03ee427b35b9ad345b260a",
+    "data/processed/era5_ssta_manifest.json": "5d1163a0f7664c151e509264274e4a554fd3effd15e5681351f8f974f9570e57",
+    "data/processed/manifest.json": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783"
+  },
+  "products": {
+    "data/processed/north_surface_h_era5_bilinear.nc": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+    "data/processed/south_surface_h_era5_bilinear.nc": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432"
+  }
+}

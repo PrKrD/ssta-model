@@ -1,0 +1,16 @@
+{
+  "north": {
+    "seconds_per_rhs": {
+      "numpy": 0.006888116709887981,
+      "buffered": 0.008675524964928627
+    },
+    "maximum_rate_difference_K_s": 3.3881317890172014e-21
+  },
+  "south": {
+    "seconds_per_rhs": {
+      "numpy": 0.013530150055885315,
+      "buffered": 0.03240682501345873
+    },
+    "maximum_rate_difference_K_s": 8.470329472543003e-22
+  }
+}

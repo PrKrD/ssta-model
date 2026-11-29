@@ -13,9 +13,9 @@ value, coordinate and finite-value mask, by averaging the corresponding supplied
 monthly stresses in float64 with equal weight per month:
 
 - [Old archive](../data/temp/mean_wind_stress.npz): `iews` and `inss` from
-  [era5_wind_stress.nc](era5_wind_stress.nc).
+  [era5_wind_stress.nc](../data/temp/era5_wind_stress.nc).
 - [New archive](../data/temp/mean_wind_stress_new.npz): `avg_iews` and `avg_inss`
-  from [era5_mean_wind_stress.nc](era5_mean_wind_stress.nc).
+  from [era5_mean_wind_stress.nc](../data/temp/era5_mean_wind_stress.nc).
 
 Both sources cover **January 2005–December 2020, 192 months**. They use different
 ERA5 stress parameter families, not different dates: monthly averages of
@@ -51,10 +51,10 @@ verification independent of that incidental location.
 
 | Source | Bytes | SHA-256 |
 |---|---:|---|
-| [era5_wind_stress.nc](era5_wind_stress.nc) | 570,338,406 | `c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b` |
-| [era5_mean_wind_stress.nc](era5_mean_wind_stress.nc) | 571,743,076 | `aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471` |
+| [era5_wind_stress.nc](../data/temp/era5_wind_stress.nc) | 570,338,406 | `c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b` |
+| [era5_mean_wind_stress.nc](../data/temp/era5_mean_wind_stress.nc) | 571,743,076 | `aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471` |
 
-[verification.json](../runs/era5_mean_stress_verification/verification.json)
+[verification.json](archive/experiment_evidence/runs/era5_mean_stress_verification/verification.json)
 records complete inspected attributes, raw-field counts, comparisons, and
 before/after hashes for the supplied sources, every partner input, current
 ERA5 mask, existing circulation kernel and verification implementation. The
@@ -265,7 +265,7 @@ New minus old source means:
 | τy, ERA5 ocean | −0.00003288 | 0.00187528 | 0.04935823 | 0.99880240 |
 
 Units are N m⁻²; statistics are finite-cell, unweighted spatial comparisons.
-The [source-difference figure](../runs/era5_mean_stress_verification/source_differences.png)
+The [source-difference figure](archive/experiment_evidence/runs/era5_mean_stress_verification/source_differences.png)
 shows ocean stress differences and the corresponding pumping difference under
 each coastal-mask policy. Colour limits saturate for readability; numerical
 arrays are not clipped.
@@ -394,7 +394,7 @@ and [thin command](../experiments/verify_mean_stress.py) are standalone analysis
 code. They use the existing circulation kernel without editing it, validate
 metadata/coordinates, test float64/float32/day-weighted means, and fingerprint
 all original inputs before and after reading. Generated products stay under
-[runs/era5_mean_stress_verification/](../runs/era5_mean_stress_verification/).
+[runs/era5_mean_stress_verification/](archive/experiment_evidence/runs/era5_mean_stress_verification).
 
 ```sh
 .venv/bin/python experiments/verify_mean_stress.py \

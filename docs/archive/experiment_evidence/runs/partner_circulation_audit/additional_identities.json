@@ -1,0 +1,23 @@
+{
+  "total_geo_d_vs_geo_sub": {
+    "n": 73510,
+    "max": 0.00045444217173633,
+    "rms": 1.0772454904656837e-05,
+    "exact_fraction": 0.0,
+    "a_only": 1490
+  },
+  "u_sub_vs_float32_round": {
+    "n": 119775,
+    "max": 6.593763828277588e-07,
+    "rms": 4.2696079560755607e-08,
+    "exact_fraction": 0.11026508035900646,
+    "a_only": 0
+  },
+  "v_sub_seam_vs_endpoint_mean": {
+    "n": 241,
+    "max": 2.874392291962735e-07,
+    "rms": 5.060390280623729e-08,
+    "exact_fraction": 0.0,
+    "a_only": 0
+  }
+}

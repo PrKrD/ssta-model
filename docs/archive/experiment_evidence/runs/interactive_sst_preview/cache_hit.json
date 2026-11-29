@@ -1,0 +1,41 @@
+{
+  "state": {
+    "run_id": "a020132a14ab4e1497556bae6a9e53c5",
+    "gamma_w_m2_k": 16.072239642825945,
+    "status": "completed",
+    "error": null,
+    "mode": "preview",
+    "kappa_m2_s": 1000.0,
+    "advection": true,
+    "completed_at": "2026-11-29T01:13:30.698873+00:00",
+    "api_worker_seconds": 3.085573500022292
+  },
+  "seconds": 3.3250620421022177,
+  "summary": {
+    "identity": "6565fa5a771c72ce8eb49114b61b2872f2ba5dc11df7d285df7441b4afff41c0",
+    "parameters": {
+      "mode": "preview",
+      "gamma_w_m2_k": 16.072239642825945,
+      "kappa_m2_s": 1000.0,
+      "advection": true,
+      "resolution_degrees": 0.5,
+      "start_month": "1979-01",
+      "end_month": "1980-12",
+      "max_coupling_days": 7,
+      "cfl": 0.25,
+      "split_order": "surface_then_advection",
+      "boundary": "same-parameter seven-day no-advection control, monthly linear inflow",
+      "rho_kg_m3": 1025.0,
+      "cp_j_kg_k": 3990.0,
+      "schema": "sst-comparison-f32-v4"
+    },
+    "cached_from": "55fe4fae816a4600b1231ef030bc617a",
+    "total_seconds": 1.3272501658648252,
+    "timings": {
+      "static_cache": {
+        "seconds": 0.05735666584223509,
+        "reused": true
+      }
+    }
+  }
+}

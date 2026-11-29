@@ -1,0 +1,4 @@
+Read era5_wind_stress.nc: iews
+Read era5_wind_stress.nc: inss
+Read era5_mean_wind_stress.nc: avg_iews
+Read era5_mean_wind_stress.nc: avg_inss

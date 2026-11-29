@@ -1,0 +1,11 @@
+{
+  "python_tests": 199,
+  "frontend_tests": 43,
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "production_build": "passed",
+  "browser_static": "passed",
+  "synthetic_browser_monthly_completion_and_return": "passed",
+  "actual_scientific_smoke": "one February step north and south, control/advection/obduction",
+  "full_historical_or_two_year_run": false
+}

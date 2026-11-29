@@ -1,5 +1,11 @@
 # Historical experiment retirement and compact viewer
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 The original-H no-diffusion (A) and original-H diffusion (B) historical runs are
 retired from active native storage and the viewer. The **entire bilinear-H plus
 diffusion historical run (C)** remains under

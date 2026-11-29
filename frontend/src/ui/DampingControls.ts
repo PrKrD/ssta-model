@@ -2,14 +2,14 @@ import { DEFAULT_GAMMA, runSimulation, validateGamma } from "../data/interactive
 import type { InteractiveData } from "../data/interactive";
 import type { GridGeometry } from "../data/field";
 import { runPreview, validatePreview } from "../data/preview";
-import type { ComparisonData } from "../data/comparison";
+import type { GeometryReference } from "../data/experiments";
 import type { ExperimentData } from "../data/experiments";
 
 export class DampingControls {
   private events = new AbortController();
   private request = new AbortController();
   private destroyed = false;
-  constructor(element: HTMLElement, grid: GridGeometry, onComplete: (data: InteractiveData)=>Promise<void>, preview?: {baseline: ComparisonData; onComplete: (data: ExperimentData)=>Promise<void>}) {
+  constructor(element: HTMLElement, grid: GridGeometry, onComplete: (data: InteractiveData)=>Promise<void>, preview?: {baseline: GeometryReference; onComplete: (data: ExperimentData)=>Promise<void>}) {
     element.innerHTML = `<form>
       <label class="control">Simulation mode <select id="simulation-mode"><option value="damping">Native 0.25° · damping only</option>${preview ? '<option value="preview">Fast 0.5° interactive preview</option>' : ''}</select></label>
       <label class="control" for="damping-slider">Surface damping γ <span class="help">(W m⁻² K⁻¹)</span></label>
@@ -34,6 +34,7 @@ export class DampingControls {
     kappa.required=false;
     process.addEventListener("change",()=>{element.querySelector<HTMLElement>("#obduction-explanation")!.hidden=process.value !== "obduction";},options);
     mode.addEventListener("change",()=>{element.querySelector<HTMLElement>("#preview-parameters")!.hidden=mode.value !== "preview";kappa.required=mode.value === "preview";},options);
+    if(preview){mode.value="preview";element.querySelector<HTMLElement>("#preview-parameters")!.hidden=false;kappa.required=true;}
     slider.addEventListener("input",()=>{number.value=slider.value;},options);
     number.addEventListener("input",()=>{if(Number.isFinite(number.valueAsNumber))slider.value=String(Math.round(number.valueAsNumber));},options);
     form.addEventListener("submit",event=>{

@@ -1,0 +1,156 @@
+{
+  "configuration": {
+    "experiment": {
+      "name": "historical_surface_flux_bilinear_h",
+      "start_month": "1979-01",
+      "end_month": "1979-04"
+    },
+    "physics": {
+      "surface_forcing": true,
+      "surface_damping": true,
+      "horizontal_diffusion": true
+    },
+    "parameters": {
+      "rho_kg_m3": 1025.0,
+      "cp_j_kg_k": 3990.0,
+      "kappa_m2_s": 1000.0
+    },
+    "initial_conditions": {
+      "kind": "era5",
+      "month": "1979-01",
+      "directory": "/Users/keisha/Desktop/ssta-model/data/processed",
+      "temperature_anomaly_k": 0.0
+    },
+    "surface_damping": {
+      "configuration": "/Users/keisha/Desktop/ssta-model/configs/surface_damping.toml",
+      "gamma_w_m2_k": 16.072239642825945
+    },
+    "inputs": {
+      "directory": "/Users/keisha/Desktop/ssta-model/data/processed"
+    },
+    "solver": {
+      "rtol": 1e-12,
+      "maxiter": 500,
+      "relative_limit": 1e-10,
+      "budget_limit": 1e-06
+    },
+    "output": {
+      "directory": "/Users/keisha/Desktop/ssta-model/runs/historical_surface_flux_bilinear_h_check"
+    },
+    "mixed_layer_depth": {
+      "variant": "era5_bilinear"
+    }
+  },
+  "experiment_config_sha256": "679d38664a68dbbd7450862644a119fcdfcb592ce9c0ff1ea89572b50079ec0f",
+  "damping_config_sha256": "291066a53fc579ea8158a064070781ceb6427da3399f1c047d073d2cf2ddedfa",
+  "inputs": {
+    "era5_ocean_mask.nc": {
+      "sha256": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+      "bytes": 802486
+    },
+    "north_pcs.nc": {
+      "sha256": "17b35ef84747a383f1f44e80cc0c01261129908433260e1f47def7e9f9273e04",
+      "bytes": 71870
+    },
+    "north_regression.nc": {
+      "sha256": "25422307ff37f569e5f9fe55924cdb7b9e2e669cdf9abf57c646fb512e90e474",
+      "bytes": 19769300
+    },
+    "north_surface.nc": {
+      "sha256": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+      "bytes": 272498
+    },
+    "south_pcs.nc": {
+      "sha256": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7",
+      "bytes": 71812
+    },
+    "south_regression.nc": {
+      "sha256": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e",
+      "bytes": 22500887
+    },
+    "south_surface.nc": {
+      "sha256": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f",
+      "bytes": 248518
+    },
+    "north_surface_h_era5_bilinear.nc": {
+      "sha256": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+      "bytes": 821438
+    },
+    "south_surface_h_era5_bilinear.nc": {
+      "sha256": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432",
+      "bytes": 875959
+    }
+  },
+  "mixed_layer_depth": {
+    "variant": "era5_bilinear",
+    "products": {
+      "north": {
+        "file": "north_surface_h_era5_bilinear.nc",
+        "sha256": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+        "bytes": 821438
+      },
+      "south": {
+        "file": "south_surface_h_era5_bilinear.nc",
+        "sha256": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432",
+        "bytes": 875959
+      }
+    },
+    "mask_policy": "Validated original baseline mask preserved before unchanged observed-initialisation intersection"
+  },
+  "initialization_inputs": {
+    "north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7"
+  },
+  "preprocessing_manifest_sha256": "d1abe735eecb43ebb6ab233a6de1cf04c3cf59ce5d0c18f1a71e2a3dbbf11783",
+  "code_revision": "637263ef7045d6d07ab31ba84372aef1a0b84682",
+  "working_tree_dirty": true,
+  "source_sha256": {
+    "src/ssta_model/__init__.py": "638a462211855f64dc0a6cb55429a005d203ad9488b38ede66b5cc4362bb5311",
+    "src/ssta_model/analysis/__init__.py": "a5c2fa6610da2dd92147c1d0cdaa118f89e9a04c1babaf86484691a98652fbda",
+    "src/ssta_model/analysis/diffusion_comparison.py": "dfa4566ed4c4d9d1611d21a164a4cd4919ff6154b6a112c44a39d5ac2fc340bb",
+    "src/ssta_model/analysis/era5_comparison.py": "19457ab2a2981e62191b61809135ac52f2b4c6d5bc2b353d50b1df7fb701bf1a",
+    "src/ssta_model/analysis/h_candidate.py": "f45711c831c9b0a4bb49c9e840de54152d5ac336670847e019245d1bef6aedc7",
+    "src/ssta_model/analysis/h_comparison.py": "ba5134fb7cb417b0e9f0988c41adaa181188f44fd65bd2e2c517a331b41e7cd6",
+    "src/ssta_model/core/__init__.py": "11aa3a3ebeedee0d65997c248a8b5f35df20b3250b60d6b72c83542ae61213b4",
+    "src/ssta_model/core/configuration.py": "4c9e207724f93d272a7acaa88c3ac030797da48ea28f4df9fcca19b02e1a272e",
+    "src/ssta_model/core/diffusion.py": "51aca5692d3f5d628772106b0e687e2215ea18efeaa6e3107b39cc665a644959",
+    "src/ssta_model/core/integration.py": "9dd364b8f5bbfd865c9c5b6303c4b5b25b2352fccb340dcfaebf9c217884b232",
+    "src/ssta_model/core/simulation.py": "5046b93fa8e3f375bfbda1536e3dc71f426ff9df11b165cb7505b5862904b9c1",
+    "src/ssta_model/data/__init__.py": "789c8f89854e0cdbfb8af93b95cfb55a7bc64b9594e8e6c9cc5d8ea17d450ad4",
+    "src/ssta_model/data/comparison_export.py": "048df945b911b44571f1b2d1868e27da7550cb2729c043abbcbd9266257666d2",
+    "src/ssta_model/data/diffusion_export.py": "fa56fe82d2afee74c7ed8a5ba199fdf69b28b78d7056fdd22a36e2814c4c24b4",
+    "src/ssta_model/data/era5.py": "4dc98d7d67d49e80709eecda22a5d4e2512c1a0b6aa0fdf97b5b8c19a322accd",
+    "src/ssta_model/data/era5_h_candidate.py": "4e29c6252de42eb1fb4a886d6dae39073f47468fa6c0a5550858e2f7f4339488",
+    "src/ssta_model/data/mld_rebuild.py": "d564cfeb7ba47a16975aa54c93852cb39143706c6086b945e093f1b758597a73",
+    "src/ssta_model/data/model_inputs.py": "52078d352f7aa35fd615fe5c8ba654383c47fb85d2f4d6ee9898e4af3eb8bb94",
+    "src/ssta_model/data/prepare.py": "fe9e13b9e094defd05f923e908544d1ec46e953ac7590d810011ef34a5564c1d",
+    "src/ssta_model/data/runtime.py": "db444271524d402de2035dd9665fccab56d7a509630e7640ee6e57f3d8114f40",
+    "src/ssta_model/forcing/__init__.py": "e9cb97031a48317e3606d594f44cc443fbef33013846f1b35b7d8f3650f0fdd8",
+    "src/ssta_model/forcing/historical.py": "0799086ecaa7a8bd708d3db9827f35dda37d0e6662059cac503b5b2e3f9c4bd9",
+    "src/ssta_model/physics/__init__.py": "439d8ef51e315f0c6441e04f37555cf5da38689e57e5386207337f8e5b667be9",
+    "src/ssta_model/physics/horizontal_diffusion.py": "733d7ceb8615b95e20d1c124d152b4bb6abe020bdca0bf2a570ff59ffadddbbe",
+    "src/ssta_model/physics/surface_flux.py": "8c93abc1dc945c123f574e8a3d1485af58da2fd22e8b4b0c6181a26a4430a0b7",
+    "experiments/run_historical_surface_flux.py": "abd976f0097b3d250adddeda92a27bb0a83f9129f8052452c03e49184aa60130"
+  },
+  "environment": {
+    "python": "3.11.6",
+    "numpy": "1.26.4",
+    "xarray": "2026.9.0",
+    "netCDF4": "1.6.5",
+    "scipy": "1.17.1"
+  },
+  "method": "Backward Euler; monthly piecewise-constant prescribed forcing; float64 state; optional conservative spherical finite-volume diffusion with CG and longitude-line preconditioning",
+  "diffusion": {
+    "enabled": true,
+    "kappa_m2_s": 1000.0,
+    "solver": {
+      "rtol": 1e-12,
+      "maxiter": 500,
+      "relative_limit": 1e-10,
+      "budget_limit": 1e-06
+    },
+    "boundary_policy": "Active shared faces only; periodic longitude; no flux at missing/land/tropical edges; fully active polar row is one heat-capacity-weighted cap DOF"
+  },
+  "time_convention": "UTC interval-end state, not monthly mean; forcing_month and time_bounds identify forcing interval",
+  "limitations": "Raw turbulent regression proxy, not observed net heat flux; provisional uniform damping; no feedback correction, sea-ice physics or observed SST validation; fixed maximum-monthly-climatology H"
+}

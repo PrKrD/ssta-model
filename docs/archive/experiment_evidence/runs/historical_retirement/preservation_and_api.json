@@ -1,0 +1,10 @@
+{
+  "primary_and_scientific_inputs_unchanged_files": 78,
+  "primary_native_checksums_match": true,
+  "interactive_run_id": "d355debd6b174595a04cbad80e4cd971",
+  "gamma": 10,
+  "states": 24,
+  "same_grid": true,
+  "v4_manifest_hash_matches": true,
+  "completed_runs_retained": 4
+}

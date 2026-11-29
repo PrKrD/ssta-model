@@ -1,5 +1,11 @@
 # Global advection: viewer, shared timestep and storage review
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 ## Scope and launch
 
 The completed monthly MUSCL pilot B is now viewable without rerunning it or
@@ -37,7 +43,7 @@ framework, scientific API parameter or general run manager was introduced.
 
 ## Visual validation and colour conventions
 
-The original [B/display](../runs/global_muscl_advection_pilot/B/display/) assets
+The original [B/display](archive/experiment_evidence/runs/global_muscl_advection_pilot/B/display) assets
 are reused directly. The viewer's comparison loader now accepts a base URL;
 the experiment adapter rejects different geometry and unmatched control dates.
 The grid remains exactly the existing 128,762-cell grid. Each pilot has only
@@ -67,9 +73,9 @@ also advanced playback from April to June, paused, loaded December, switched H
 and coverage, and loaded the seven-day model, without page errors. This isolated
 browser did not alter the user's open page.
 
-Evidence is retained under [viewer/](../runs/global_advection_timestep_review/viewer/):
-[response screenshot](../runs/global_advection_timestep_review/viewer/validated_response.png),
-[coverage screenshot](../runs/global_advection_timestep_review/viewer/validated_coverage.png)
+Evidence is retained under [viewer/](archive/experiment_evidence/runs/global_advection_timestep_review/viewer):
+[response screenshot](archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_response.png),
+[coverage screenshot](archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_coverage.png)
 and `browser_validation.json`. Default SST limits were ±1.176 K; default response
 limits were ±0.3579 K; coverage limits were 0 and 1. The initial B export's frame
 hashes and unchanged grid were checked before any new simulation started.
@@ -151,7 +157,7 @@ export. Existing exports are reused only after frame/source integrity checks.
 There are 23 compressed float32 native integrated frames plus the original
 float64 initial field, and 24 display buffers. No daily fields, RK stages or
 coupling-substep temperature files are saved. New configurations/results live
-under [global_advection_timestep_review/](../runs/global_advection_timestep_review/),
+under [global_advection_timestep_review/](archive/experiment_evidence/runs/global_advection_timestep_review),
 separate from the original pilot and default viewer assets.
 
 ## Storage inventory and cleanup recommendations

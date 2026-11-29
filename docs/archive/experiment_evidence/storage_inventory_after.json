@@ -1,0 +1,120 @@
+{
+  "entries": [
+    {
+      "path": "runs/application_cache",
+      "bytes": 71141298,
+      "files": [
+        {
+          "path": "runs/application_cache/kernel/265024e9e7eec506f4d2012d4b2e012bcc9e7e38f9ed889f1169fcdbd7a3e37f.dylib",
+          "bytes": 16835
+        },
+        {
+          "path": "runs/application_cache/obduction/077e93255a95e80fa8030d743787ba8ce4b9e7089034a8f3baa4b8e5d37317f9/manifest.json",
+          "bytes": 645
+        },
+        {
+          "path": "runs/application_cache/obduction/077e93255a95e80fa8030d743787ba8ce4b9e7089034a8f3baa4b8e5d37317f9/north.npz",
+          "bytes": 2844464
+        },
+        {
+          "path": "runs/application_cache/obduction/077e93255a95e80fa8030d743787ba8ce4b9e7089034a8f3baa4b8e5d37317f9/south.npz",
+          "bytes": 2844464
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/display_area.npy",
+          "bytes": 1030224
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/era5.npy",
+          "bytes": 12361280
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/manifest.json",
+          "bytes": 2941
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/north.npz",
+          "bytes": 25198028
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/north_overlap.npz",
+          "bytes": 390567
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/south.npz",
+          "bytes": 26014756
+        },
+        {
+          "path": "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92/south_overlap.npz",
+          "bytes": 435645
+        },
+        {
+          "path": "runs/application_cache/preview/index.json",
+          "bytes": 1449
+        }
+      ]
+    },
+    {
+      "path": "frontend/public/data/static",
+      "bytes": 19313748,
+      "files": [
+        {
+          "path": "frontend/public/data/static/active.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/depth.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/manifest.json",
+          "bytes": 13133172
+        },
+        {
+          "path": "frontend/public/data/static/native_core.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/obduction_gamma.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/obduction_positive.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/obduction_support.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/obduction_zero.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/ocean.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/preview_core.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/speed.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/subduction.bin",
+          "bytes": 515048
+        },
+        {
+          "path": "frontend/public/data/static/velocity_support.bin",
+          "bytes": 515048
+        }
+      ]
+    }
+  ],
+  "filesystem_free_bytes": 53278748672,
+  "protected_inputs_unchanged": 38,
+  "new_required_asset_bytes": 90455046,
+  "net_free_change_since_prearchive_inventory": 4982263808
+}

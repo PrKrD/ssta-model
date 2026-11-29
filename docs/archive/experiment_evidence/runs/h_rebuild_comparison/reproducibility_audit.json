@@ -1,0 +1,7 @@
+{
+  "decoded_variables_bitwise_equal": true,
+  "mask_statistics_equal": true,
+  "H_statistics_equal": true,
+  "verification_products": "runs/h_rebuild_reproducibility/products",
+  "historical_output_checksums_match_saved_summaries": true
+}

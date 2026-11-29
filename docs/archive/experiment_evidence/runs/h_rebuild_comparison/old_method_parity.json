@@ -1,0 +1,12 @@
+{
+  "reference_file": "/Users/keisha/Desktop/globetest/backend/app/mld.py",
+  "reference_sha256": "74511494ec84d357933fec740daafde4df0c20762c1597f27848f9f3ce6b6077",
+  "latitude_range": [
+    -89.5,
+    89.5
+  ],
+  "reference_mask_disagreements": 0,
+  "maximum_mask_fraction_offset_from_half_on_disagreements": 0.0,
+  "bilinear_H_bitwise_equal_on_same_mask": true,
+  "contributor_coverage_equal": true
+}

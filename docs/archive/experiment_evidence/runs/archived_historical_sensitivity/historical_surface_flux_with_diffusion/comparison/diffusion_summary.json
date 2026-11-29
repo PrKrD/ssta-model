@@ -1,0 +1,61 @@
+{
+  "interpretation": "Controlled kappa=1000 m2 s-1 experiment; unchanged forcing, damping, H, initial field and mask. Retrospective ERA5 comparison, not independent validation.",
+  "hemispheres": {
+    "north": {
+      "without_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.28339893408134004,
+        "rms_monthly_area_rmse_k": 0.7779499545850693,
+        "mean_monthly_area_bias_k": -0.01630627924006701,
+        "hemispheric_mean_temporal_correlation": -0.03638816195425402,
+        "model_minimum_k": -3.4566004276275635,
+        "model_maximum_k": 4.310070037841797,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "with_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.3042896839156303,
+        "rms_monthly_area_rmse_k": 0.7742861826553309,
+        "mean_monthly_area_bias_k": -0.016314798480197,
+        "hemispheric_mean_temporal_correlation": -0.03536754259754355,
+        "model_minimum_k": -2.842468500137329,
+        "model_maximum_k": 3.7545366287231445,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "rmse_change_k": -0.0036637719297384352,
+      "pattern_correlation_change": 0.02089074983429029,
+      "mean_spatial_variance_ratio": 0.8607489014688463,
+      "maximum_absolute_diffusion_effect_k": 1.7053278684616089
+    },
+    "south": {
+      "without_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.2542944271990466,
+        "rms_monthly_area_rmse_k": 0.5690132892102587,
+        "mean_monthly_area_bias_k": -0.006012338647412816,
+        "hemispheric_mean_temporal_correlation": -0.5034116190920572,
+        "model_minimum_k": -3.599116563796997,
+        "model_maximum_k": 2.414459705352783,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "with_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.27105946654593127,
+        "rms_monthly_area_rmse_k": 0.565812006771932,
+        "mean_monthly_area_bias_k": -0.0060109447062186745,
+        "hemispheric_mean_temporal_correlation": -0.4973708176975809,
+        "model_minimum_k": -2.521517276763916,
+        "model_maximum_k": 1.8115520477294922,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "rmse_change_k": -0.0032012824383267358,
+      "pattern_correlation_change": 0.01676503934688467,
+      "mean_spatial_variance_ratio": 0.8799603302360355,
+      "maximum_absolute_diffusion_effect_k": 1.7368106842041016
+    }
+  }
+}

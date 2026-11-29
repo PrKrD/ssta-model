@@ -53,7 +53,7 @@ def execute_run(root, folder, gamma):
     for path in (
         root / "configs/interactive_damping.toml",
         root / "configs/surface_damping.toml",
-        root / "frontend/public/data/era5_comparison/manifest.json",
+        root / "frontend/public/data/static/manifest.json",
     ):
         if not path.is_file():
             missing.append(str(path))
@@ -101,8 +101,8 @@ def export_interactive(run_dir, grid_manifest, destination, gamma):
 
     historical = json.loads(grid_manifest.read_text())
     require(
-        historical.get("format") == "sst-comparison-f32-v4",
-        "Historical display format changed; regenerate with experiments/export_historical_viewer.py",
+        historical.get("format") in {"sst-comparison-f32-v4", "sst-static-f32-v1"},
+        "Static geometry missing/changed; run python experiments/export_static_viewer.py",
     )
     grid = historical["grid"]
     cells = grid["cells"]
@@ -229,7 +229,7 @@ def main():
     run_experiment(config, root)
     export_interactive(
         Path(settings["output"]["directory"]),
-        root / "frontend/public/data/era5_comparison/manifest.json",
+        root / "frontend/public/data/static/manifest.json",
         destination,
         settings["surface_damping"]["gamma_w_m2_k"],
     )

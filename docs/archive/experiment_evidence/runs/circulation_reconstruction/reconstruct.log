@@ -1,0 +1,221 @@
+Read 12/574 stress months
+Read 132/574 stress months
+Read 252/574 stress months
+Read 372/574 stress months
+Read 492/574 stress months
+{
+  "velocity": {
+    "u": {
+      "common": 119775,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999998,
+      "exact": true
+    },
+    "v": {
+      "common": 120773,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999999,
+      "exact": true
+    },
+    "speed": {
+      "common": 118521,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": -6.2168206176217616e-21,
+      "rms": 2.5179047579972014e-18,
+      "max": 1.1102230246251565e-16,
+      "correlation": 1.0,
+      "exact": false
+    },
+    "eta_seam": {
+      "common": 254,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": true
+    },
+    "v_seam": {
+      "common": 241,
+      "a_only": 2,
+      "b_only": 0,
+      "mean": 0.0006273355865417606,
+      "rms": 0.014785564559037198,
+      "max": 0.056831284526284706,
+      "correlation": 0.8327701332397655,
+      "exact": false
+    },
+    "periodic_east_vs_legacy": {
+      "common": 119535,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": true
+    },
+    "periodic_north_vs_legacy": {
+      "common": 120530,
+      "a_only": 0,
+      "b_only": 2,
+      "mean": -6.271794422711319e-07,
+      "rms": 0.0003305741266518702,
+      "max": 0.028415642263142353,
+      "correlation": 0.9999729304501928,
+      "exact": false
+    }
+  },
+  "subduction": {
+    "finite_volume_budget": {
+      "usable_cells": 84411,
+      "supported_cells": 80092,
+      "unsupported_usable_cells": 4319,
+      "area_integral_m3_s": -22686595.588470135,
+      "outward_boundary_m3_s": 22686595.588470142,
+      "closure_residual_m3_s": 7.450580596923828e-09
+    },
+    "point_vs_legacy": {
+      "common": 82115,
+      "a_only": 0,
+      "b_only": 33358,
+      "mean": 1.3810990363925195e-14,
+      "rms": 1.6167420522341394e-11,
+      "max": 5.830756168281924e-10,
+      "correlation": 0.9999999999996424,
+      "exact": false
+    },
+    "fv_vs_point": {
+      "common": 80091,
+      "a_only": 1,
+      "b_only": 2024,
+      "mean": -3.5354247748319347e-10,
+      "rms": 1.853626098052854e-07,
+      "max": 7.018327433914204e-06,
+      "correlation": 0.9999437217071598,
+      "exact": false
+    },
+    "fv_vs_legacy": {
+      "common": 80091,
+      "a_only": 1,
+      "b_only": 35382,
+      "mean": -3.5353162968786587e-10,
+      "rms": 1.8536257335815465e-07,
+      "max": 7.018693101980018e-06,
+      "correlation": 0.9999437216987165,
+      "exact": false
+    },
+    "total_vs_partner": {
+      "common": 58412,
+      "a_only": 21679,
+      "b_only": 16588,
+      "mean": -9.855152899128816e-11,
+      "rms": 1.1672397716590004e-05,
+      "max": 0.00046118963759052804,
+      "correlation": 0.815498714352178,
+      "exact": false
+    },
+    "geo_vs_partner_total_component": {
+      "common": 58412,
+      "a_only": 21680,
+      "b_only": 16588,
+      "mean": -9.855152899127888e-11,
+      "rms": 1.1672397716590004e-05,
+      "max": 0.000461189637590528,
+      "correlation": 0.814660899943497,
+      "exact": false
+    },
+    "w_vs_partner_total_component": {
+      "common": 117879,
+      "a_only": 4649,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": false
+    },
+    "fv_m_year": {
+      "finite": 80092,
+      "min": -19842.14655599309,
+      "max": 20448.97110189947,
+      "mean": -2.5609436456936727,
+      "rms": 550.4213163803712,
+      "p1_p50_p99": [
+        -1296.1016194681947,
+        1.1966897795154297,
+        1232.6319388524878
+      ]
+    },
+    "total_m_year": {
+      "finite": 80091,
+      "min": -19896.37257053315,
+      "max": 20398.965478560676,
+      "mean": 4.847410381763807,
+      "rms": 551.5267113421403,
+      "p1_p50_p99": [
+        -1318.5113024225975,
+        24.17481884326422,
+        1217.4775908640595
+      ]
+    }
+  },
+  "native_coverage": {
+    "north": {
+      "velocity": {
+        "supported": 113346,
+        "unsupported": 118865,
+        "unsupported_area_fraction": 0.2800617192086704
+      },
+      "S_geo": {
+        "supported": 104360,
+        "unsupported": 127851,
+        "unsupported_area_fraction": 0.33420644375545766
+      },
+      "total": {
+        "supported": 104360,
+        "unsupported": 127851,
+        "unsupported_area_fraction": 0.33420644375545766
+      },
+      "Ekman": {
+        "supported": 193800,
+        "unsupported": 38411,
+        "unsupported_area_fraction": 0.046057402990302435
+      },
+      "active": 232211
+    },
+    "south": {
+      "velocity": {
+        "supported": 218269,
+        "unsupported": 56401,
+        "unsupported_area_fraction": 0.13167184679279767
+      },
+      "S_geo": {
+        "supported": 210495,
+        "unsupported": 64175,
+        "unsupported_area_fraction": 0.16168245908137008
+      },
+      "total": {
+        "supported": 210493,
+        "unsupported": 64177,
+        "unsupported_area_fraction": 0.16169174959707092
+      },
+      "Ekman": {
+        "supported": 272066,
+        "unsupported": 2604,
+        "unsupported_area_fraction": 0.007521973777439041
+      },
+      "active": 274670
+    }
+  }
+}

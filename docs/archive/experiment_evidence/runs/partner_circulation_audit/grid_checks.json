@@ -1,0 +1,1743 @@
+{
+  "velocity_extremes": {
+    "u": {
+      "lat": 3.0,
+      "lon": -50.5,
+      "value": 4.546302547443196,
+      "u": 4.546302547443196,
+      "v": null,
+      "speed": null
+    },
+    "v": {
+      "lat": 4.5,
+      "lon": -51.0,
+      "value": 1.118709705549851,
+      "u": -0.27270506657714444,
+      "v": 1.118709705549851,
+      "speed": 1.1514683923704891
+    },
+    "speed": {
+      "lat": 3.0,
+      "lon": -50.0,
+      "value": 1.834526584706559,
+      "u": 1.6748258943103251,
+      "v": -0.7486294235085417,
+      "speed": 1.834526584706559
+    }
+  },
+  "velocity_subduction_v_changes": {
+    "by_latitude": [
+      {
+        "lat": -66.5,
+        "max_diff": 0.0049796222381632005,
+        "mask_changes": 1
+      },
+      {
+        "lat": -66.0,
+        "max_diff": 0.007749673063879026,
+        "mask_changes": 2
+      },
+      {
+        "lat": -65.5,
+        "max_diff": 0.013946652472356508,
+        "mask_changes": 4
+      },
+      {
+        "lat": -65.0,
+        "max_diff": 0.012840150027174722,
+        "mask_changes": 1
+      },
+      {
+        "lat": -64.5,
+        "max_diff": 0.005962480085762843,
+        "mask_changes": 2
+      },
+      {
+        "lat": -64.0,
+        "max_diff": 0.005680526683288929,
+        "mask_changes": 1
+      },
+      {
+        "lat": -63.5,
+        "max_diff": 0.0017572455741486498,
+        "mask_changes": 2
+      },
+      {
+        "lat": -63.0,
+        "max_diff": 0.004651228549142891,
+        "mask_changes": 2
+      },
+      {
+        "lat": -62.5,
+        "max_diff": 0.0002806299780396468,
+        "mask_changes": 3
+      },
+      {
+        "lat": -62.0,
+        "max_diff": 0.00143005209653798,
+        "mask_changes": 1
+      },
+      {
+        "lat": -61.5,
+        "max_diff": 0.0005626823430681721,
+        "mask_changes": 5
+      },
+      {
+        "lat": -61.0,
+        "max_diff": 0.0031955671013006066,
+        "mask_changes": 5
+      },
+      {
+        "lat": -60.5,
+        "max_diff": 0.004432052278349002,
+        "mask_changes": 1
+      },
+      {
+        "lat": -60.0,
+        "max_diff": 0.0002094907120250289,
+        "mask_changes": 2
+      },
+      {
+        "lat": -59.5,
+        "max_diff": 0.007621878204046868,
+        "mask_changes": 0
+      },
+      {
+        "lat": -59.0,
+        "max_diff": 0.005344084488280165,
+        "mask_changes": 0
+      },
+      {
+        "lat": -58.5,
+        "max_diff": 0.003353930788358505,
+        "mask_changes": 0
+      },
+      {
+        "lat": -58.0,
+        "max_diff": 0.00345938992957358,
+        "mask_changes": 0
+      },
+      {
+        "lat": -57.5,
+        "max_diff": 0.003163818265602943,
+        "mask_changes": 0
+      },
+      {
+        "lat": -57.0,
+        "max_diff": 0.01127015658395155,
+        "mask_changes": 0
+      },
+      {
+        "lat": -56.5,
+        "max_diff": 0.0012749621036943076,
+        "mask_changes": 0
+      },
+      {
+        "lat": -56.0,
+        "max_diff": 0.011952665295149874,
+        "mask_changes": 0
+      },
+      {
+        "lat": -55.5,
+        "max_diff": 0.018337327099603583,
+        "mask_changes": 0
+      },
+      {
+        "lat": -55.0,
+        "max_diff": 0.020986254453517247,
+        "mask_changes": 0
+      },
+      {
+        "lat": -54.5,
+        "max_diff": 0.006538595948623369,
+        "mask_changes": 0
+      },
+      {
+        "lat": -54.0,
+        "max_diff": 0.006106170338054356,
+        "mask_changes": 0
+      },
+      {
+        "lat": -53.5,
+        "max_diff": 0.009286024315536885,
+        "mask_changes": 0
+      },
+      {
+        "lat": -53.0,
+        "max_diff": 0.007299952104546082,
+        "mask_changes": 0
+      },
+      {
+        "lat": -52.5,
+        "max_diff": 0.007064319758014418,
+        "mask_changes": 1
+      },
+      {
+        "lat": -52.0,
+        "max_diff": 0.006259429488682399,
+        "mask_changes": 0
+      },
+      {
+        "lat": -51.5,
+        "max_diff": 0.005053631307457545,
+        "mask_changes": 0
+      },
+      {
+        "lat": -51.0,
+        "max_diff": 0.00618439749794859,
+        "mask_changes": 2
+      },
+      {
+        "lat": -50.5,
+        "max_diff": 0.0017994549199768974,
+        "mask_changes": 1
+      },
+      {
+        "lat": -50.0,
+        "max_diff": 0.013869943926259579,
+        "mask_changes": 0
+      },
+      {
+        "lat": -49.5,
+        "max_diff": 7.350443053076583e-05,
+        "mask_changes": 0
+      },
+      {
+        "lat": -49.0,
+        "max_diff": 0.01061691713863408,
+        "mask_changes": 0
+      },
+      {
+        "lat": -48.5,
+        "max_diff": 0.013213281357975643,
+        "mask_changes": 1
+      },
+      {
+        "lat": -48.0,
+        "max_diff": 0.0157417119161065,
+        "mask_changes": 0
+      },
+      {
+        "lat": -47.5,
+        "max_diff": 0.006460997366016276,
+        "mask_changes": 1
+      },
+      {
+        "lat": -47.0,
+        "max_diff": 0.004366082662055773,
+        "mask_changes": 0
+      },
+      {
+        "lat": -46.5,
+        "max_diff": 0.008650190774167385,
+        "mask_changes": 0
+      },
+      {
+        "lat": -46.0,
+        "max_diff": 0.011282679576169258,
+        "mask_changes": 0
+      },
+      {
+        "lat": -45.5,
+        "max_diff": 0.010031191214759629,
+        "mask_changes": 0
+      },
+      {
+        "lat": -45.0,
+        "max_diff": 0.0017663799304088387,
+        "mask_changes": 0
+      },
+      {
+        "lat": -44.5,
+        "max_diff": 0.0007260158146675591,
+        "mask_changes": 0
+      },
+      {
+        "lat": -44.0,
+        "max_diff": 0.00338964592350028,
+        "mask_changes": 1
+      },
+      {
+        "lat": -43.5,
+        "max_diff": 0.0008359465097777553,
+        "mask_changes": 1
+      },
+      {
+        "lat": -43.0,
+        "max_diff": 0.0043903570938963014,
+        "mask_changes": 0
+      },
+      {
+        "lat": -42.5,
+        "max_diff": 0.0024410889012366887,
+        "mask_changes": 0
+      },
+      {
+        "lat": -42.0,
+        "max_diff": 0.007737022981378756,
+        "mask_changes": 0
+      },
+      {
+        "lat": -41.5,
+        "max_diff": 0.014480966918484967,
+        "mask_changes": 0
+      },
+      {
+        "lat": -41.0,
+        "max_diff": 0.009297434429554455,
+        "mask_changes": 0
+      },
+      {
+        "lat": -40.5,
+        "max_diff": 0.001592405061888777,
+        "mask_changes": 1
+      },
+      {
+        "lat": -40.0,
+        "max_diff": 0.012334250305863357,
+        "mask_changes": 1
+      },
+      {
+        "lat": -39.5,
+        "max_diff": 0.01294118287335547,
+        "mask_changes": 1
+      },
+      {
+        "lat": -39.0,
+        "max_diff": 0.018602654767216356,
+        "mask_changes": 0
+      },
+      {
+        "lat": -38.5,
+        "max_diff": 0.022660559550091233,
+        "mask_changes": 0
+      },
+      {
+        "lat": -38.0,
+        "max_diff": 0.025112348418127074,
+        "mask_changes": 0
+      },
+      {
+        "lat": -37.5,
+        "max_diff": 0.01994027454573956,
+        "mask_changes": 0
+      },
+      {
+        "lat": -37.0,
+        "max_diff": 0.007174050948244036,
+        "mask_changes": 0
+      },
+      {
+        "lat": -36.5,
+        "max_diff": 0.0006578869052195867,
+        "mask_changes": 0
+      },
+      {
+        "lat": -36.0,
+        "max_diff": 0.0048213172434944315,
+        "mask_changes": 0
+      },
+      {
+        "lat": -35.5,
+        "max_diff": 0.008445137612733314,
+        "mask_changes": 0
+      },
+      {
+        "lat": -35.0,
+        "max_diff": 0.007673498383998254,
+        "mask_changes": 0
+      },
+      {
+        "lat": -34.5,
+        "max_diff": 0.0056502333048461025,
+        "mask_changes": 1
+      },
+      {
+        "lat": -34.0,
+        "max_diff": 0.0023096206243814876,
+        "mask_changes": 0
+      },
+      {
+        "lat": -33.5,
+        "max_diff": 0.011736987029896609,
+        "mask_changes": 0
+      },
+      {
+        "lat": -33.0,
+        "max_diff": 0.009813390451847771,
+        "mask_changes": 0
+      },
+      {
+        "lat": -32.5,
+        "max_diff": 0.005045982294730385,
+        "mask_changes": 0
+      },
+      {
+        "lat": -32.0,
+        "max_diff": 0.005478581386215881,
+        "mask_changes": 0
+      },
+      {
+        "lat": -31.5,
+        "max_diff": 0.002837904676895887,
+        "mask_changes": 1
+      },
+      {
+        "lat": -31.0,
+        "max_diff": 0.009454640806236094,
+        "mask_changes": 0
+      },
+      {
+        "lat": -30.5,
+        "max_diff": 0.004924554248097937,
+        "mask_changes": 0
+      },
+      {
+        "lat": -30.0,
+        "max_diff": 0.006370407122846522,
+        "mask_changes": 0
+      },
+      {
+        "lat": -29.5,
+        "max_diff": 0.009287312596227544,
+        "mask_changes": 0
+      },
+      {
+        "lat": -29.0,
+        "max_diff": 0.000485130213048815,
+        "mask_changes": 0
+      },
+      {
+        "lat": -28.5,
+        "max_diff": 0.0010963766325521734,
+        "mask_changes": 0
+      },
+      {
+        "lat": -28.0,
+        "max_diff": 0.020182652440863924,
+        "mask_changes": 0
+      },
+      {
+        "lat": -27.5,
+        "max_diff": 0.0020529767704338814,
+        "mask_changes": 0
+      },
+      {
+        "lat": -27.0,
+        "max_diff": 0.0026618959988931115,
+        "mask_changes": 0
+      },
+      {
+        "lat": -26.5,
+        "max_diff": 0.0006060050754344969,
+        "mask_changes": 0
+      },
+      {
+        "lat": -26.0,
+        "max_diff": 0.0018577839469956173,
+        "mask_changes": 0
+      },
+      {
+        "lat": -25.5,
+        "max_diff": 9.3426614855922e-05,
+        "mask_changes": 0
+      },
+      {
+        "lat": -25.0,
+        "max_diff": 0.003979947495142135,
+        "mask_changes": 0
+      },
+      {
+        "lat": -24.5,
+        "max_diff": 0.002324591407379532,
+        "mask_changes": 0
+      },
+      {
+        "lat": -24.0,
+        "max_diff": 0.002751448909059335,
+        "mask_changes": 0
+      },
+      {
+        "lat": -23.5,
+        "max_diff": 0.00277910845685414,
+        "mask_changes": 0
+      },
+      {
+        "lat": -23.0,
+        "max_diff": 0.0045916041351981955,
+        "mask_changes": 0
+      },
+      {
+        "lat": -22.5,
+        "max_diff": 0.008537825654676553,
+        "mask_changes": 0
+      },
+      {
+        "lat": -22.0,
+        "max_diff": 0.009300439072928532,
+        "mask_changes": 0
+      },
+      {
+        "lat": -21.5,
+        "max_diff": 0.00571220760845844,
+        "mask_changes": 2
+      },
+      {
+        "lat": -21.0,
+        "max_diff": 0.0028927941971568505,
+        "mask_changes": 0
+      },
+      {
+        "lat": -20.5,
+        "max_diff": 0.005163536097125629,
+        "mask_changes": 3
+      },
+      {
+        "lat": -20.0,
+        "max_diff": 0.0029550337495427223,
+        "mask_changes": 2
+      },
+      {
+        "lat": -19.5,
+        "max_diff": 0.013438178202167125,
+        "mask_changes": 0
+      },
+      {
+        "lat": -19.0,
+        "max_diff": 0.028415665703430466,
+        "mask_changes": 1
+      },
+      {
+        "lat": -18.5,
+        "max_diff": 0.018032617361525123,
+        "mask_changes": 2
+      },
+      {
+        "lat": -18.0,
+        "max_diff": 1.1760232195446446e-07,
+        "mask_changes": 3
+      },
+      {
+        "lat": -17.5,
+        "max_diff": 0.017275333523633467,
+        "mask_changes": 1
+      },
+      {
+        "lat": -17.0,
+        "max_diff": 0.01981830053507853,
+        "mask_changes": 0
+      },
+      {
+        "lat": -15.5,
+        "max_diff": 0.0026544300290878217,
+        "mask_changes": 0
+      },
+      {
+        "lat": -15.0,
+        "max_diff": 0.0012581415629000364,
+        "mask_changes": 0
+      },
+      {
+        "lat": -14.5,
+        "max_diff": 0.0031942182069663004,
+        "mask_changes": 2
+      },
+      {
+        "lat": -14.0,
+        "max_diff": 0.008143728398175017,
+        "mask_changes": 1
+      },
+      {
+        "lat": -13.5,
+        "max_diff": 0.0045039146071257224,
+        "mask_changes": 1
+      },
+      {
+        "lat": -13.0,
+        "max_diff": 0.0032016246757889115,
+        "mask_changes": 0
+      },
+      {
+        "lat": -12.5,
+        "max_diff": 0.005038521815795779,
+        "mask_changes": 0
+      },
+      {
+        "lat": -12.0,
+        "max_diff": 0.0024988414927659096,
+        "mask_changes": 0
+      },
+      {
+        "lat": -11.5,
+        "max_diff": 0.0020125714422854386,
+        "mask_changes": 2
+      },
+      {
+        "lat": -11.0,
+        "max_diff": 0.0012274339248121678,
+        "mask_changes": 3
+      },
+      {
+        "lat": -10.5,
+        "max_diff": 0.001384437186738273,
+        "mask_changes": 2
+      },
+      {
+        "lat": -10.0,
+        "max_diff": 0.001485753812008442,
+        "mask_changes": 1
+      },
+      {
+        "lat": -9.5,
+        "max_diff": 0.006243361473437206,
+        "mask_changes": 1
+      },
+      {
+        "lat": -9.0,
+        "max_diff": 0.0021145443734963826,
+        "mask_changes": 3
+      },
+      {
+        "lat": -8.5,
+        "max_diff": 0.0034349082635130625,
+        "mask_changes": 1
+      },
+      {
+        "lat": -8.0,
+        "max_diff": 0.002852878520528658,
+        "mask_changes": 3
+      },
+      {
+        "lat": -7.5,
+        "max_diff": 0.0017298968991386904,
+        "mask_changes": 1
+      },
+      {
+        "lat": -7.0,
+        "max_diff": 0.003100569505107906,
+        "mask_changes": 1
+      },
+      {
+        "lat": -6.5,
+        "max_diff": 0.0004304494479945211,
+        "mask_changes": 0
+      },
+      {
+        "lat": -6.0,
+        "max_diff": 0.002328148004937358,
+        "mask_changes": 2
+      },
+      {
+        "lat": -5.5,
+        "max_diff": 0.0024091885507307696,
+        "mask_changes": 0
+      },
+      {
+        "lat": -5.0,
+        "max_diff": 0.00048745709426646633,
+        "mask_changes": 3
+      },
+      {
+        "lat": -4.5,
+        "max_diff": 0.0006187063423324889,
+        "mask_changes": 1
+      },
+      {
+        "lat": -4.0,
+        "max_diff": 0.0036511830153205284,
+        "mask_changes": 1
+      },
+      {
+        "lat": -3.5,
+        "max_diff": 0.001985600455726391,
+        "mask_changes": 0
+      },
+      {
+        "lat": -3.0,
+        "max_diff": 0.0009260525216518156,
+        "mask_changes": 0
+      },
+      {
+        "lat": 3.0,
+        "max_diff": 0.0011578204747192747,
+        "mask_changes": 1
+      },
+      {
+        "lat": 3.5,
+        "max_diff": 0.0019854407042061636,
+        "mask_changes": 0
+      },
+      {
+        "lat": 4.0,
+        "max_diff": 0.006867983736009352,
+        "mask_changes": 0
+      },
+      {
+        "lat": 4.5,
+        "max_diff": 0.002320427107917522,
+        "mask_changes": 0
+      },
+      {
+        "lat": 5.0,
+        "max_diff": 0.002159739075553519,
+        "mask_changes": 0
+      },
+      {
+        "lat": 5.5,
+        "max_diff": 0.00247278812808425,
+        "mask_changes": 1
+      },
+      {
+        "lat": 6.0,
+        "max_diff": 0.0023859728221921426,
+        "mask_changes": 0
+      },
+      {
+        "lat": 6.5,
+        "max_diff": 0.004732928803895538,
+        "mask_changes": 0
+      },
+      {
+        "lat": 7.0,
+        "max_diff": 0.0020004667659346805,
+        "mask_changes": 1
+      },
+      {
+        "lat": 7.5,
+        "max_diff": 0.0038799330141774937,
+        "mask_changes": 0
+      },
+      {
+        "lat": 8.0,
+        "max_diff": 0.0032040939604708572,
+        "mask_changes": 0
+      },
+      {
+        "lat": 8.5,
+        "max_diff": 0.0005381599208596072,
+        "mask_changes": 1
+      },
+      {
+        "lat": 9.0,
+        "max_diff": 0.003993509844216175,
+        "mask_changes": 0
+      },
+      {
+        "lat": 9.5,
+        "max_diff": 0.001783776548088329,
+        "mask_changes": 0
+      },
+      {
+        "lat": 10.0,
+        "max_diff": 0.005235465063952366,
+        "mask_changes": 1
+      },
+      {
+        "lat": 10.5,
+        "max_diff": 0.0046250487615389045,
+        "mask_changes": 1
+      },
+      {
+        "lat": 11.0,
+        "max_diff": 0.003584972778162644,
+        "mask_changes": 1
+      },
+      {
+        "lat": 11.5,
+        "max_diff": 0.004180342649012542,
+        "mask_changes": 1
+      },
+      {
+        "lat": 12.0,
+        "max_diff": 0.002052352905485541,
+        "mask_changes": 1
+      },
+      {
+        "lat": 12.5,
+        "max_diff": 0.002462180803817899,
+        "mask_changes": 1
+      },
+      {
+        "lat": 13.0,
+        "max_diff": 0.0024563617721134225,
+        "mask_changes": 2
+      },
+      {
+        "lat": 13.5,
+        "max_diff": 0.004530476797737475,
+        "mask_changes": 2
+      },
+      {
+        "lat": 14.0,
+        "max_diff": 0.0011341677966874193,
+        "mask_changes": 0
+      },
+      {
+        "lat": 14.5,
+        "max_diff": 0.0031443650746766976,
+        "mask_changes": 1
+      },
+      {
+        "lat": 15.0,
+        "max_diff": 0.003823090333535493,
+        "mask_changes": 1
+      },
+      {
+        "lat": 15.5,
+        "max_diff": 0.0002347925723517122,
+        "mask_changes": 1
+      },
+      {
+        "lat": 16.0,
+        "max_diff": 0.003469964223459269,
+        "mask_changes": 0
+      },
+      {
+        "lat": 16.5,
+        "max_diff": 0.0076859917264682194,
+        "mask_changes": 1
+      },
+      {
+        "lat": 17.0,
+        "max_diff": 0.0028126661562694506,
+        "mask_changes": 1
+      },
+      {
+        "lat": 17.5,
+        "max_diff": 0.003417401076950783,
+        "mask_changes": 4
+      },
+      {
+        "lat": 18.0,
+        "max_diff": 0.004363684079087356,
+        "mask_changes": 2
+      },
+      {
+        "lat": 18.5,
+        "max_diff": 0.0007839794476023829,
+        "mask_changes": 1
+      },
+      {
+        "lat": 19.0,
+        "max_diff": 0.0034587430395668674,
+        "mask_changes": 0
+      },
+      {
+        "lat": 19.5,
+        "max_diff": 0.0011342529802106337,
+        "mask_changes": 1
+      },
+      {
+        "lat": 20.0,
+        "max_diff": 0.004724336715926938,
+        "mask_changes": 0
+      },
+      {
+        "lat": 20.5,
+        "max_diff": 0.00418610226243483,
+        "mask_changes": 0
+      },
+      {
+        "lat": 21.0,
+        "max_diff": 0.00016277994918929492,
+        "mask_changes": 0
+      },
+      {
+        "lat": 21.5,
+        "max_diff": 0.005517019857202314,
+        "mask_changes": 3
+      },
+      {
+        "lat": 22.0,
+        "max_diff": 0.0029433903312141955,
+        "mask_changes": 0
+      },
+      {
+        "lat": 22.5,
+        "max_diff": 0.007254572274926524,
+        "mask_changes": 2
+      },
+      {
+        "lat": 23.0,
+        "max_diff": 0.0034311016631893352,
+        "mask_changes": 1
+      },
+      {
+        "lat": 23.5,
+        "max_diff": 0.00380493015434744,
+        "mask_changes": 0
+      },
+      {
+        "lat": 24.0,
+        "max_diff": 0.0016606823362633554,
+        "mask_changes": 1
+      },
+      {
+        "lat": 24.5,
+        "max_diff": 0.001923857703566235,
+        "mask_changes": 3
+      },
+      {
+        "lat": 25.0,
+        "max_diff": 0.0009476973743850516,
+        "mask_changes": 1
+      },
+      {
+        "lat": 25.5,
+        "max_diff": 0.003409291076234354,
+        "mask_changes": 1
+      },
+      {
+        "lat": 26.0,
+        "max_diff": 0.0014893189426299098,
+        "mask_changes": 1
+      },
+      {
+        "lat": 26.5,
+        "max_diff": 0.010922531410930511,
+        "mask_changes": 0
+      },
+      {
+        "lat": 27.0,
+        "max_diff": 0.007208033731988275,
+        "mask_changes": 1
+      },
+      {
+        "lat": 27.5,
+        "max_diff": 0.004032183164314427,
+        "mask_changes": 2
+      },
+      {
+        "lat": 28.0,
+        "max_diff": 0.0009047613234121447,
+        "mask_changes": 0
+      },
+      {
+        "lat": 28.5,
+        "max_diff": 0.0028707470329349307,
+        "mask_changes": 3
+      },
+      {
+        "lat": 29.0,
+        "max_diff": 0.004850519347393641,
+        "mask_changes": 0
+      },
+      {
+        "lat": 29.5,
+        "max_diff": 0.00532115504264326,
+        "mask_changes": 0
+      },
+      {
+        "lat": 30.0,
+        "max_diff": 0.0027241471422956107,
+        "mask_changes": 1
+      },
+      {
+        "lat": 30.5,
+        "max_diff": 0.0023930932207084643,
+        "mask_changes": 1
+      },
+      {
+        "lat": 31.0,
+        "max_diff": 0.006111273991456076,
+        "mask_changes": 0
+      },
+      {
+        "lat": 31.5,
+        "max_diff": 0.00566217035550948,
+        "mask_changes": 0
+      },
+      {
+        "lat": 32.0,
+        "max_diff": 0.0012787510739909625,
+        "mask_changes": 0
+      },
+      {
+        "lat": 32.5,
+        "max_diff": 0.0010946517144968919,
+        "mask_changes": 1
+      },
+      {
+        "lat": 33.0,
+        "max_diff": 0.001469990594883926,
+        "mask_changes": 3
+      },
+      {
+        "lat": 33.5,
+        "max_diff": 0.0005126343026220675,
+        "mask_changes": 2
+      },
+      {
+        "lat": 34.0,
+        "max_diff": 0.0024009354398818426,
+        "mask_changes": 0
+      },
+      {
+        "lat": 34.5,
+        "max_diff": 0.00037581194888083695,
+        "mask_changes": 0
+      },
+      {
+        "lat": 35.0,
+        "max_diff": 0.0020728279065721743,
+        "mask_changes": 1
+      },
+      {
+        "lat": 35.5,
+        "max_diff": 0.002316016210461785,
+        "mask_changes": 0
+      },
+      {
+        "lat": 36.0,
+        "max_diff": 0.0038163421691085886,
+        "mask_changes": 1
+      },
+      {
+        "lat": 36.5,
+        "max_diff": 0.0008223392399209634,
+        "mask_changes": 1
+      },
+      {
+        "lat": 37.0,
+        "max_diff": 0.0035115024197111813,
+        "mask_changes": 1
+      },
+      {
+        "lat": 37.5,
+        "max_diff": 0.0034068652107735325,
+        "mask_changes": 1
+      },
+      {
+        "lat": 38.0,
+        "max_diff": 0.0034414220595404507,
+        "mask_changes": 2
+      },
+      {
+        "lat": 38.5,
+        "max_diff": 0.0013906940077569076,
+        "mask_changes": 2
+      },
+      {
+        "lat": 39.0,
+        "max_diff": 0.0003958051235912214,
+        "mask_changes": 1
+      },
+      {
+        "lat": 39.5,
+        "max_diff": 0.003931659829107483,
+        "mask_changes": 0
+      },
+      {
+        "lat": 40.0,
+        "max_diff": 0.003083562528597289,
+        "mask_changes": 0
+      },
+      {
+        "lat": 40.5,
+        "max_diff": 0.0017271507404193823,
+        "mask_changes": 0
+      },
+      {
+        "lat": 41.0,
+        "max_diff": 0.0015516095551120629,
+        "mask_changes": 0
+      },
+      {
+        "lat": 41.5,
+        "max_diff": 0.0004022549442568822,
+        "mask_changes": 0
+      },
+      {
+        "lat": 42.0,
+        "max_diff": 0.0009732110413832144,
+        "mask_changes": 0
+      },
+      {
+        "lat": 42.5,
+        "max_diff": 7.286806855187102e-05,
+        "mask_changes": 1
+      },
+      {
+        "lat": 43.0,
+        "max_diff": 0.004341840069478699,
+        "mask_changes": 0
+      },
+      {
+        "lat": 43.5,
+        "max_diff": 0.00013326392512423959,
+        "mask_changes": 1
+      },
+      {
+        "lat": 44.0,
+        "max_diff": 0.002239591544819744,
+        "mask_changes": 0
+      },
+      {
+        "lat": 44.5,
+        "max_diff": 0.0022385600635206754,
+        "mask_changes": 1
+      },
+      {
+        "lat": 45.0,
+        "max_diff": 0.002843146820185124,
+        "mask_changes": 0
+      },
+      {
+        "lat": 45.5,
+        "max_diff": 0.0010285460846059143,
+        "mask_changes": 0
+      },
+      {
+        "lat": 46.0,
+        "max_diff": 0.003789138377520238,
+        "mask_changes": 1
+      },
+      {
+        "lat": 46.5,
+        "max_diff": 0.0005330763076596395,
+        "mask_changes": 1
+      },
+      {
+        "lat": 47.0,
+        "max_diff": 0.0006791795910992032,
+        "mask_changes": 0
+      },
+      {
+        "lat": 47.5,
+        "max_diff": 0.002222494344620469,
+        "mask_changes": 0
+      },
+      {
+        "lat": 48.0,
+        "max_diff": 0.00029195025063379586,
+        "mask_changes": 0
+      },
+      {
+        "lat": 48.5,
+        "max_diff": 0.004766037076650374,
+        "mask_changes": 0
+      },
+      {
+        "lat": 49.0,
+        "max_diff": 0.011618749003373853,
+        "mask_changes": 0
+      },
+      {
+        "lat": 49.5,
+        "max_diff": 0.01036295421874154,
+        "mask_changes": 0
+      },
+      {
+        "lat": 50.0,
+        "max_diff": 0.010860087245142163,
+        "mask_changes": 0
+      },
+      {
+        "lat": 50.5,
+        "max_diff": 0.027349071364903894,
+        "mask_changes": 1
+      },
+      {
+        "lat": 51.0,
+        "max_diff": 0.019728238609790248,
+        "mask_changes": 0
+      },
+      {
+        "lat": 51.5,
+        "max_diff": 0.005140535925483518,
+        "mask_changes": 1
+      },
+      {
+        "lat": 52.0,
+        "max_diff": 7.112655686994374e-08,
+        "mask_changes": 4
+      },
+      {
+        "lat": 52.5,
+        "max_diff": 0.00035071043281285214,
+        "mask_changes": 2
+      },
+      {
+        "lat": 53.0,
+        "max_diff": 0.0003901754700104121,
+        "mask_changes": 0
+      },
+      {
+        "lat": 53.5,
+        "max_diff": 0.012335021500384848,
+        "mask_changes": 0
+      },
+      {
+        "lat": 54.0,
+        "max_diff": 0.009502669392263496,
+        "mask_changes": 0
+      },
+      {
+        "lat": 54.5,
+        "max_diff": 0.0018169979864655766,
+        "mask_changes": 0
+      },
+      {
+        "lat": 55.0,
+        "max_diff": 0.013428566283099456,
+        "mask_changes": 0
+      },
+      {
+        "lat": 55.5,
+        "max_diff": 0.012777817872268945,
+        "mask_changes": 2
+      },
+      {
+        "lat": 56.0,
+        "max_diff": 0.004527885735095133,
+        "mask_changes": 0
+      },
+      {
+        "lat": 56.5,
+        "max_diff": 0.009055768836064668,
+        "mask_changes": 0
+      },
+      {
+        "lat": 57.0,
+        "max_diff": 0.006966071059642139,
+        "mask_changes": 0
+      },
+      {
+        "lat": 57.5,
+        "max_diff": 0.0037645041740405547,
+        "mask_changes": 0
+      },
+      {
+        "lat": 58.0,
+        "max_diff": 0.0012383835123223434,
+        "mask_changes": 0
+      },
+      {
+        "lat": 58.5,
+        "max_diff": 0.0013850072678067878,
+        "mask_changes": 0
+      },
+      {
+        "lat": 59.0,
+        "max_diff": 0.0045355135106466896,
+        "mask_changes": 0
+      },
+      {
+        "lat": 59.5,
+        "max_diff": 0.008894552930563099,
+        "mask_changes": 2
+      },
+      {
+        "lat": 60.0,
+        "max_diff": 0.009862924667550774,
+        "mask_changes": 0
+      },
+      {
+        "lat": 60.5,
+        "max_diff": 0.0019760334979833163,
+        "mask_changes": 1
+      },
+      {
+        "lat": 61.0,
+        "max_diff": 0.0021827309644422456,
+        "mask_changes": 2
+      },
+      {
+        "lat": 61.5,
+        "max_diff": 1.0200977370450337e-07,
+        "mask_changes": 1
+      },
+      {
+        "lat": 64.5,
+        "max_diff": 9.05707615850293e-08,
+        "mask_changes": 1
+      },
+      {
+        "lat": 67.0,
+        "max_diff": 8.649858545400901e-08,
+        "mask_changes": 1
+      },
+      {
+        "lat": 67.5,
+        "max_diff": 9.695437009488161e-08,
+        "mask_changes": 1
+      },
+      {
+        "lat": 69.5,
+        "max_diff": 1.0292667227893015e-07,
+        "mask_changes": 1
+      },
+      {
+        "lat": 70.0,
+        "max_diff": 1.0324079911805395e-07,
+        "mask_changes": 1
+      },
+      {
+        "lat": 74.5,
+        "max_diff": 1.3581344714477805e-07,
+        "mask_changes": 2
+      },
+      {
+        "lat": 76.0,
+        "max_diff": 1.42101808610004e-07,
+        "mask_changes": 1
+      },
+      {
+        "lat": 76.5,
+        "max_diff": 1.4093920489011147e-07,
+        "mask_changes": 1
+      },
+      {
+        "lat": 77.0,
+        "max_diff": 1.3597269863524497e-07,
+        "mask_changes": 1
+      },
+      {
+        "lat": 77.5,
+        "max_diff": 1.4342631927412829e-07,
+        "mask_changes": 2
+      }
+    ]
+  },
+  "derivative_candidates": {
+    "Combined_H_Velocity/gradient/spherical_flux": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 4.977478602102772e-06,
+      "rms": 6.015255080584967e-08,
+      "correlation": 0.9999931519174651
+    },
+    "Combined_H_Velocity/gradient/cartesian_flux": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 5.125406266462114e-05,
+      "rms": 1.405404432970382e-06,
+      "correlation": 0.9962609101673079
+    },
+    "Combined_H_Velocity/gradient/lateral_induction_only": {
+      "n": 115503,
+      "a_only": 3017,
+      "b_only": 202,
+      "max": 0.00020460184756526222,
+      "rms": 3.367691398889838e-06,
+      "correlation": 0.9813665586292372
+    },
+    "Combined_H_Velocity/gradient/spherical_product_rule": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 0.0001993820295738391,
+      "rms": 2.908628973055804e-06,
+      "correlation": 0.986407590395978
+    },
+    "Combined_H_Velocity/gradient/cartesian_product_rule": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 0.00021004345577904415,
+      "rms": 3.18598709493205e-06,
+      "correlation": 0.9835897799075614
+    },
+    "Combined_H_Velocity/roll721/spherical_flux": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 6.624241594253858e-05,
+      "rms": 1.020458600500712e-06,
+      "correlation": 0.9980333632079917
+    },
+    "Combined_H_Velocity/roll721/cartesian_flux": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 6.724211676758046e-05,
+      "rms": 1.7349690370227292e-06,
+      "correlation": 0.9943107472703051
+    },
+    "Combined_H_Velocity/roll721/lateral_induction_only": {
+      "n": 115503,
+      "a_only": 3017,
+      "b_only": 202,
+      "max": 0.00020460184756525951,
+      "rms": 3.3730829045057966e-06,
+      "correlation": 0.9812869820502947
+    },
+    "Combined_H_Velocity/roll721/spherical_product_rule": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 0.00019938202957383569,
+      "rms": 3.083346980909972e-06,
+      "correlation": 0.9846353557139321
+    },
+    "Combined_H_Velocity/roll721/cartesian_product_rule": {
+      "n": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "max": 0.00021004345577904074,
+      "rms": 3.3459461884904955e-06,
+      "correlation": 0.9818333557839524
+    },
+    "Geostrophic_Subduction/gradient/spherical_flux": {
+      "n": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "max": 5.974375239376129e-05,
+      "rms": 6.92906689504277e-07,
+      "correlation": 0.9990925486388904
+    },
+    "Geostrophic_Subduction/gradient/cartesian_flux": {
+      "n": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "max": 6.213586940072838e-05,
+      "rms": 1.565812929455973e-06,
+      "correlation": 0.9953628695376606
+    },
+    "Geostrophic_Subduction/gradient/lateral_induction_only": {
+      "n": 115503,
+      "a_only": 3015,
+      "b_only": 202,
+      "max": 0.00020460170532057376,
+      "rms": 3.367426058685595e-06,
+      "correlation": 0.9813695276577237
+    },
+    "Geostrophic_Subduction/gradient/spherical_product_rule": {
+      "n": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "max": 0.00019938184451195223,
+      "rms": 2.986457741546822e-06,
+      "correlation": 0.9856422396273589
+    },
+    "Geostrophic_Subduction/gradient/cartesian_product_rule": {
+      "n": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "max": 0.00021004327615736985,
+      "rms": 3.257163638387838e-06,
+      "correlation": 0.9828311579191571
+    },
+    "Geostrophic_Subduction/roll721/spherical_flux": {
+      "n": 115705,
+      "a_only": 0,
+      "b_only": 0,
+      "max": 6.892413140325867e-05,
+      "rms": 1.023543010096627e-06,
+      "correlation": 0.9980218758757541
+    },
+    "Geostrophic_Subduction/roll721/cartesian_flux": {
+      "n": 115705,
+      "a_only": 0,
+      "b_only": 0,
+      "max": 6.964859443091041e-05,
+      "rms": 1.7371562616600177e-06,
+      "correlation": 0.9942974403294037
+    },
+    "Geostrophic_Subduction/roll721/lateral_induction_only": {
+      "n": 115503,
+      "a_only": 3015,
+      "b_only": 202,
+      "max": 0.00020460170532057105,
+      "rms": 3.372817984533518e-06,
+      "correlation": 0.9812899520055535
+    },
+    "Geostrophic_Subduction/roll721/spherical_product_rule": {
+      "n": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "max": 0.00019938184451194897,
+      "rms": 3.0830216738680607e-06,
+      "correlation": 0.9846386935831104
+    },
+    "Geostrophic_Subduction/roll721/cartesian_product_rule": {
+      "n": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "max": 0.00021004327615736665,
+      "rms": 3.3456566300235175e-06,
+      "correlation": 0.9818365533948492
+    }
+  },
+  "land_on_geogrid": {
+    "Combined_H_Velocity": {
+      "H": {
+        "finite_land": 5927,
+        "finite_ocean": 148125
+      },
+      "u": {
+        "finite_land": 0,
+        "finite_ocean": 119775
+      },
+      "v": {
+        "finite_land": 1,
+        "finite_ocean": 120772
+      }
+    },
+    "total_subduction": {
+      "w_Ek_m_per_s": {
+        "finite_land": 0,
+        "finite_ocean": 117879
+      },
+      "S_geo_deboyer_m_per_s": {
+        "finite_land": 0,
+        "finite_ocean": 75000
+      },
+      "S_geo_holte_m_per_s": {
+        "finite_land": 0,
+        "finite_ocean": 75000
+      },
+      "Su_deboyer_m_per_s": {
+        "finite_land": 0,
+        "finite_ocean": 75000
+      },
+      "Su_holte_m_per_s": {
+        "finite_land": 0,
+        "finite_ocean": 75000
+      }
+    },
+    "holte_geostrophic_comparison": {
+      "H_deboyer": {
+        "finite_land": 9389,
+        "finite_ocean": 147888
+      },
+      "H_holte": {
+        "finite_land": 9389,
+        "finite_ocean": 147888
+      },
+      "S_deboyer_m_per_s": {
+        "finite_land": 11,
+        "finite_ocean": 129224
+      },
+      "S_holte_m_per_s": {
+        "finite_land": 11,
+        "finite_ocean": 129224
+      },
+      "difference_m_per_year": {
+        "finite_land": 11,
+        "finite_ocean": 129224
+      }
+    },
+    "Geostrophic_Subduction": {
+      "H": {
+        "finite_land": 5927,
+        "finite_ocean": 148125
+      },
+      "u": {
+        "finite_land": 0,
+        "finite_ocean": 119775
+      },
+      "v": {
+        "finite_land": 4,
+        "finite_ocean": 120950
+      },
+      "S_geo": {
+        "finite_land": 1,
+        "finite_ocean": 115704
+      },
+      "S_year": {
+        "finite_land": 1,
+        "finite_ocean": 115704
+      }
+    },
+    "Geostrophic_Velocity": {
+      "u": {
+        "finite_land": 0,
+        "finite_ocean": 119775
+      },
+      "v": {
+        "finite_land": 1,
+        "finite_ocean": 120772
+      },
+      "speed": {
+        "finite_land": 0,
+        "finite_ocean": 118521
+      }
+    }
+  },
+  "native_model_coverage": {
+    "north": {
+      "active": 232211,
+      "inside_partner_lat_range": 167153,
+      "nearest_velocity_valid_inside_range": 116696,
+      "outside_lat_range": 65058,
+      "area_fraction_outside_lat_range": 0.05650044331599169
+    },
+    "south": {
+      "active": 274670,
+      "inside_partner_lat_range": 246363,
+      "nearest_velocity_valid_inside_range": 219825,
+      "outside_lat_range": 28307,
+      "area_fraction_outside_lat_range": 0.051566321479270615
+    }
+  },
+  "H_comparison_at_partner_centres": {
+    "north": {
+      "baseline_containing_vs_partner": {
+        "n": 42492,
+        "a_only": 41,
+        "b_only": 3865,
+        "max": 365.5045928955078,
+        "rms": 15.537436407288107,
+        "correlation": 0.9887168899050754
+      },
+      "candidate_bilinear_vs_partner": {
+        "n": 42492,
+        "a_only": 47,
+        "b_only": 3865,
+        "max": 0.0,
+        "rms": 0.0,
+        "correlation": 0.9999999999999999
+      }
+    },
+    "south": {
+      "baseline_containing_vs_partner": {
+        "n": 62043,
+        "a_only": 3,
+        "b_only": 698,
+        "max": 119.23670196533203,
+        "rms": 10.543856067267678,
+        "correlation": 0.9910035598878401
+      },
+      "candidate_bilinear_vs_partner": {
+        "n": 62043,
+        "a_only": 4,
+        "b_only": 698,
+        "max": 0.0,
+        "rms": 0.0,
+        "correlation": 1.0
+      }
+    }
+  },
+  "holte_checks": {
+    "holte_H": {
+      "da": {
+        "finite_H_with_zero_months": 0,
+        "missing_H_with_positive_months": 0,
+        "complete_twelve_months": 0,
+        "finite_count": 11060
+      },
+      "dt": {
+        "finite_H_with_zero_months": 0,
+        "missing_H_with_positive_months": 0,
+        "complete_twelve_months": 0,
+        "finite_count": 13859
+      }
+    },
+    "holte_H_corrected": {
+      "da": {
+        "finite_H_with_zero_months": 0,
+        "missing_H_with_positive_months": 0,
+        "complete_twelve_months": 18611,
+        "finite_count": 34887,
+        "complete_mask_equals_n12": true,
+        "complete_values_equal_general": true
+      },
+      "dt": {
+        "finite_H_with_zero_months": 0,
+        "missing_H_with_positive_months": 0,
+        "complete_twelve_months": 18611,
+        "finite_count": 34887,
+        "complete_mask_equals_n12": true,
+        "complete_values_equal_general": true
+      }
+    }
+  },
+  "holte_old_vs_corrected": {
+    "H_da": {
+      "n": 11060,
+      "a_only": 0,
+      "b_only": 23827,
+      "max": 717.8967570017958,
+      "rms": 82.92366602731242,
+      "correlation": 0.09127873577569186
+    },
+    "H_dt": {
+      "n": 13859,
+      "a_only": 0,
+      "b_only": 21028,
+      "max": 1431.157851660845,
+      "rms": 103.77518803494775,
+      "correlation": 0.07159520821408896
+    }
+  },
+  "annual_outliers": {
+    "Geostrophic_Subduction/S_geo": {
+      "over_1000": 2686,
+      "over_10000": 51,
+      "summary": {
+        "n": 115705,
+        "min": -28334.717170661817,
+        "max": 20472.189788731677,
+        "mean": -6.350135355024674,
+        "p1_p50_p99": [
+          -1120.9491211533245,
+          -0.7410217347190216,
+          1044.7417244193891
+        ]
+      }
+    },
+    "holte_geostrophic_comparison/S_deboyer_m_per_s": {
+      "over_1000": 5097,
+      "over_10000": 131,
+      "summary": {
+        "n": 129235,
+        "min": -64764.2709426344,
+        "max": 157703.84658596604,
+        "mean": 4.1121910182529735,
+        "p1_p50_p99": [
+          -1552.7437313129506,
+          -0.2530984939291691,
+          1568.879677424502
+        ]
+      }
+    },
+    "total_subduction/Su_deboyer_m_per_s": {
+      "over_1000": 3525,
+      "over_10000": 29,
+      "summary": {
+        "n": 75000,
+        "min": -21145.742537643586,
+        "max": 18603.10814543645,
+        "mean": 5.819666442803403,
+        "p1_p50_p99": [
+          -1647.1826065652858,
+          25.622907910505162,
+          1535.6239026350627
+        ]
+      }
+    },
+    "total_subduction/Su_holte_m_per_s": {
+      "over_1000": 8189,
+      "over_10000": 159,
+      "summary": {
+        "n": 75000,
+        "min": -32237.21636948422,
+        "max": 43056.97701908658,
+        "mean": 2.370593077726407,
+        "p1_p50_p99": [
+          -3458.2349870843987,
+          24.700365656016515,
+          3309.8400154724095
+        ]
+      }
+    },
+    "ekman_pumping_new/w_Ek": {
+      "over_1000": 61,
+      "over_10000": 0,
+      "summary": {
+        "n": 528377,
+        "min": -2097.3769775683586,
+        "max": 1790.6094931808793,
+        "mean": -3.0430173384675867,
+        "p1_p50_p99": [
+          -94.19139516277217,
+          -8.768941554148672,
+          138.13602368462261
+        ]
+      }
+    }
+  }
+}

@@ -127,7 +127,7 @@ GRIB metadata gives 0.25° increments, Nx=1440, Ny=721 and missing-value sentine
 3.4028234663852886e38; no actual sentinel/missing values were found. The raw mask
 snapshot date does **not** establish the averaging period of the wind stresses.
 Full attributes, including the GRIB scanning flags, are retained in the ignored
-[inventory JSON](../runs/partner_circulation_audit/inventory.json).
+[inventory JSON](archive/experiment_evidence/runs/partner_circulation_audit/inventory.json).
 
 ## 3. Walkthrough of every Python script
 
@@ -848,8 +848,8 @@ Generated diagnostics are under ignored `runs/partner_circulation_audit/`:
 - Standalone inspection/diagnostic scripts: independent array calculations,
   never imports or execution of the supplied scripts. NPZ reads used
   `allow_pickle=False`; no object-pickle loading was needed.
-- [Physical-field diagnostic](../runs/partner_circulation_audit/physical_fields.png)
-  and [support masks](../runs/partner_circulation_audit/support_masks.png).
+- [Physical-field diagnostic](archive/experiment_evidence/runs/partner_circulation_audit/physical_fields.png)
+  and [support masks](archive/experiment_evidence/runs/partner_circulation_audit/support_masks.png).
   Pumping/geostrophic/total labels distinguish intended or assumed units;
   geostrophic/total panels share colour limits. Clipped colours do not change
   data. Missing values remain missing.

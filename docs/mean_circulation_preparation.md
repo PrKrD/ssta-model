@@ -349,12 +349,12 @@ The command refuses an existing final NetCDF, manifest or diagnostics directory.
 Use explicitly different output/diagnostics paths for an independent comparison;
 there is no overwrite flag. NetCDF and manifest each publish atomically from
 unique same-directory temporary files using exclusive hard links. Generated data,
-manifest and [diagnostics](../runs/mean_circulation_preparation/) remain ignored.
+manifest and [diagnostics](archive/experiment_evidence/runs/mean_circulation_preparation) remain ignored.
 No original input or old product is overwritten.
 
-Diagnostic deliverables include [field maps](../runs/mean_circulation_preparation/circulation_fields.png),
-[coverage/damping maps](../runs/mean_circulation_preparation/coverage_and_damping.png),
-[histograms](../runs/mean_circulation_preparation/histograms.png), `diagnostics.json`
+Diagnostic deliverables include [field maps](archive/experiment_evidence/runs/mean_circulation_preparation/circulation_fields.png),
+[coverage/damping maps](archive/experiment_evidence/runs/mean_circulation_preparation/coverage_and_damping.png),
+[histograms](archive/experiment_evidence/runs/mean_circulation_preparation/histograms.png), `diagnostics.json`
 and the final completion-validation record. Full extrema tables and connected
 region budgets remain machine-readable. Coverage maps distinguish missing support;
 timescale histograms use positive lambda only.

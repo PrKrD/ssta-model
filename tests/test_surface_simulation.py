@@ -751,7 +751,7 @@ def test_interactive_worker_uses_selected_gamma_and_exports_24_states(experiment
         }
         for k in sorted(set(keys))
     ]
-    grid_path = root / "frontend/public/data/era5_comparison"
+    grid_path = root / "frontend/public/data/static"
     grid_path.mkdir(parents=True)
     (grid_path / "manifest.json").write_text(
         json.dumps(

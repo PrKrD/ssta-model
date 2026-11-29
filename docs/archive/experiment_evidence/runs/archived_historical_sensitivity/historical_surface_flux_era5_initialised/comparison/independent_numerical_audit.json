@@ -1,0 +1,23 @@
+{
+  "north": {
+    "initial_matches_january_exactly": true,
+    "first_forcing_month": "1979-02",
+    "steps": 573,
+    "independent_64_cell_final_error_k": 1.4313545182442766e-08,
+    "initial_range_k": [
+      -3.7163657330452224,
+      4.524949094082444
+    ]
+  },
+  "south": {
+    "initial_matches_january_exactly": true,
+    "first_forcing_month": "1979-02",
+    "steps": 573,
+    "independent_64_cell_final_error_k": 1.661824589049843e-08,
+    "initial_range_k": [
+      -4.026559383311167,
+      2.4847853640292783
+    ]
+  },
+  "original_seven_inputs_and_pilot_unchanged": true
+}

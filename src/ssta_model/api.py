@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from starlette.background import BackgroundTask
 
+from ssta_model.experiment_history import current_history, history_epoch, next_name
 from ssta_model.interactive import execute_run
 from ssta_model.interactive_preview import execute_preview, parameters
 from ssta_model.interactive_storage import (
@@ -54,7 +55,11 @@ class RunRequest(BaseModel):
 def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
     base = root / "runs/interactive_damping"
-    records = {folder.name: state for _, folder, state in completed_runs(base)}
+    records = {
+        folder.name: state
+        for _, folder, state in completed_runs(base)
+        if current_history(root, state)
+    }
     serving = {}
     lock = Lock()
     active = None
@@ -182,6 +187,10 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                 "status": "queued",
                 "error": None,
                 "mode": body.mode,
+                "history_epoch": history_epoch(root),
+                "name": next_name(
+                    base, history_epoch(root), body.mode, body.advection, body.obduction
+                ),
                 **(
                     {
                         "kappa_m2_s": body.kappa_m2_s,
@@ -229,8 +238,8 @@ def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
                     410, "Interactive run expired under the five-run retention policy."
                 )
             path = base / run_id / "display" / asset
-            if not path.is_file():
-                raise HTTPException(404, "Display asset missing")
+            if not path.is_file() or path.resolve() != path.absolute():
+                raise HTTPException(404, "Display asset missing or linked")
             serving[run_id] = serving.get(run_id, 0) + 1
         return FileResponse(
             path,

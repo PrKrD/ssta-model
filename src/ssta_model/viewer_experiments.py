@@ -5,9 +5,10 @@ import re
 import tomllib
 from pathlib import Path
 
-from fastapi import HTTPException
+from fastapi import HTTPException, Response
 from fastapi.responses import FileResponse
 
+from ssta_model.experiment_history import current_history, history_epoch
 from ssta_model.interactive_storage import completed_runs
 
 
@@ -20,7 +21,12 @@ def install_experiment_routes(app, root):
         if not path.is_file():
             return {}
         with path.open("rb") as stream:
-            result = tomllib.load(stream)["experiments"]
+            config = tomllib.load(stream)
+            result = (
+                {}
+                if config.get("history", {}).get("epoch")
+                else config.get("experiments", {})
+            )
         for entry in result.values():
             directory = (root / entry["directory"]).resolve()
             if not directory.is_relative_to((root / "runs").resolve()):
@@ -29,7 +35,8 @@ def install_experiment_routes(app, root):
         return result
 
     @app.get("/api/experiments")
-    async def experiments():
+    async def experiments(response: Response):
+        response.headers["Cache-Control"] = "no-store"
         available = {
             key: entry
             for key, entry in entries().items()
@@ -38,12 +45,12 @@ def install_experiment_routes(app, root):
         population_path = sidecars / "response_population.json"
         population = (
             json.loads(population_path.read_text())
-            if population_path.is_file()
+            if population_path.is_file() and history_epoch(root) is None
             else None
         )
         previews = []
         for _, folder, state in completed_runs(root / "runs/interactive_damping"):
-            if state.get("mode") != "preview":
+            if state.get("mode") != "preview" or not current_history(root, state):
                 continue
             path = folder / "display/manifest.json"
             if not path.is_file():
@@ -53,7 +60,7 @@ def install_experiment_routes(app, root):
             previews.append(
                 {
                     "id": f"preview_{folder.name}",
-                    "name": manifest["name"],
+                    "name": state.get("name", manifest["name"]),
                     "manifestUrl": f"{base}/manifest.json",
                     "controlUrl": f"{base}/control/manifest.json",
                     "coverageUrl": f"{base}/obduction_coverage.bin"

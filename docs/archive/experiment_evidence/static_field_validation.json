@@ -1,0 +1,99 @@
+{
+  "depth": {
+    "units": "m",
+    "finite_tiles": 128762,
+    "missing_tiles": 0,
+    "min": 10.271787643432617,
+    "max": 1210.555908203125,
+    "zero_tiles": 0
+  },
+  "active": {
+    "units": "fraction",
+    "finite_tiles": 128762,
+    "missing_tiles": 0,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 112
+  },
+  "ocean": {
+    "units": "fraction",
+    "finite_tiles": 128762,
+    "missing_tiles": 0,
+    "min": 0.061820268630981445,
+    "max": 1.0,
+    "zero_tiles": 0
+  },
+  "velocity_support": {
+    "units": "fraction",
+    "finite_tiles": 128650,
+    "missing_tiles": 112,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 42170
+  },
+  "native_core": {
+    "units": "fraction",
+    "finite_tiles": 128650,
+    "missing_tiles": 112,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 47320
+  },
+  "preview_core": {
+    "units": "fraction",
+    "finite_tiles": 128650,
+    "missing_tiles": 112,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 52901
+  },
+  "obduction_support": {
+    "units": "fraction",
+    "finite_tiles": 128650,
+    "missing_tiles": 112,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 47095
+  },
+  "obduction_zero": {
+    "units": "fraction",
+    "finite_tiles": 128650,
+    "missing_tiles": 112,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 83730
+  },
+  "obduction_positive": {
+    "units": "fraction",
+    "finite_tiles": 128650,
+    "missing_tiles": 112,
+    "min": 0.0,
+    "max": 1.0,
+    "zero_tiles": 51625
+  },
+  "obduction_gamma": {
+    "units": "W m\u207b\u00b2 K\u207b\u00b9",
+    "finite_tiles": 81555,
+    "missing_tiles": 47207,
+    "min": 0.0,
+    "max": 3140.68017578125,
+    "zero_tiles": 4530
+  },
+  "speed": {
+    "units": "m/s",
+    "finite_tiles": 86480,
+    "missing_tiles": 42282,
+    "min": 0.00021947443019598722,
+    "max": 0.7656322121620178,
+    "zero_tiles": 0
+  },
+  "subduction": {
+    "units": "m/year",
+    "finite_tiles": 82875,
+    "missing_tiles": 45887,
+    "min": -25519.482421875,
+    "max": 20168.55078125,
+    "zero_tiles": 0
+  },
+  "support_identity_max_float32_error": 5.960464477539063e-08
+}

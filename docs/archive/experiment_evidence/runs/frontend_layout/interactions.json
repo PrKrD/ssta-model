@@ -1,0 +1,38 @@
+{
+  "mockedExistingCompletedRun": "e7d9cff2b1ab47b99af5aad1a5b948f8",
+  "layers": [
+    {
+      "value": "model",
+      "title": "Model SSTA",
+      "timelineMax": "573",
+      "playDisabled": false
+    },
+    {
+      "value": "era5",
+      "title": "ERA5 SSTA",
+      "timelineMax": "573",
+      "playDisabled": false
+    },
+    {
+      "value": "difference",
+      "title": "Difference — Model − ERA5",
+      "timelineMax": "573",
+      "playDisabled": false
+    },
+    {
+      "value": "depth",
+      "title": "Mixed-layer depth H",
+      "timelineMax": "573",
+      "playDisabled": true
+    },
+    {
+      "value": "interactive",
+      "title": "Interactive model SSTA — γ = 10 W m⁻² K⁻¹",
+      "timelineMax": "23",
+      "playDisabled": false
+    }
+  ],
+  "playbackAdvanced": "8",
+  "tooltip": "Cell: comparison-86104\nCentre: -30.25° N, 32.25° E\nLatitude bounds: -30.5° to -30°\nLongitude bounds: 32° to 32.5°\nModel SSTA: -0.025827 K\nSpatial aggregate · 4 native H-grid cells in tile; only finite supported values contribute\n1979-09 · model interval-end / ERA5 monthly mean\nState timestamp: 1979-10-01T00:00:00Z",
+  "pageErrors": []
+}

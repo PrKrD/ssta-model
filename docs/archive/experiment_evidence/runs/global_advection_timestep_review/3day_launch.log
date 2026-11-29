@@ -1,0 +1,9 @@
+Exported primary historical viewer 1/24
+Completed/exported 3-day case A
+Traceback (most recent call last):
+  File "/Users/keisha/Desktop/ssta-model/experiments/run_advection_timestep_review.py", line 17, in <module>
+    run_policy(args.config, args.days)
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/timestep_review.py", line 139, in run_policy
+    print(f"Completed/exported {days}-day case {case}", flush=True)
+^^^^^^^^^^^^^
+KeyboardInterrupt

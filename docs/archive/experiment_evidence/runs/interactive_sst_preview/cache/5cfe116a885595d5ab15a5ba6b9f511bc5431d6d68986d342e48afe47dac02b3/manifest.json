@@ -1,0 +1,33 @@
+{
+  "identity": "5cfe116a885595d5ab15a5ba6b9f511bc5431d6d68986d342e48afe47dac02b3",
+  "sources": {
+    "data/processed/era5_ocean_mask.nc": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+    "data/processed/mean_circulation_era5_1979_2025.nc": "75491b510183ea102b00a9e60b0a2473c32eaae6f344f34ef63f2bba90c21bfd",
+    "data/processed/north_pcs.nc": "17b35ef84747a383f1f44e80cc0c01261129908433260e1f47def7e9f9273e04",
+    "data/processed/north_regression.nc": "25422307ff37f569e5f9fe55924cdb7b9e2e669cdf9abf57c646fb512e90e474",
+    "data/processed/north_surface.nc": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+    "data/processed/north_surface_h_era5_bilinear.nc": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+    "data/processed/north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "data/processed/south_pcs.nc": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7",
+    "data/processed/south_regression.nc": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e",
+    "data/processed/south_surface.nc": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f",
+    "data/processed/south_surface_h_era5_bilinear.nc": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432",
+    "data/processed/south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7",
+    "frontend/public/data/era5_comparison/manifest.json": "2c1529fd62540a8d9ce6f2169d4897816d9f54bc2d4fc9dfccb9798ca757f103",
+    "frontend/public/data/era5_comparison/depth.bin": "578305e40785e4e26071de921fb930ffe07e2a99dc6840ab41456222ac341912",
+    "src/ssta_model/data/preview.py": "82299ff632a5c30e9aee45f68cd1e8d24dbe229b7a19a5a06087582bd87ae363",
+    "src/ssta_model/data/preview_cache.py": "9ebc892e1fbefbf709f4f23d8e926f104b813f9db92f4a6275777b4d74a766ee",
+    "src/ssta_model/physics/masked_advection.py": "87a5a319a8b4aaf2eaddffb43e231b01fd9a457675fa06fb5d35d74f003b0871",
+    "src/ssta_model/physics/horizontal_diffusion.py": "733d7ceb8615b95e20d1c124d152b4bb6abe020bdca0bf2a570ff59ffadddbbe",
+    "src/ssta_model/data/runtime.py": "db444271524d402de2035dd9665fccab56d7a509630e7640ee6e57f3d8114f40"
+  },
+  "products": {
+    "north_overlap.npz": "06d15ca5212b93d35da244e5cd9a1f42bb9d3f213f7bc20be79359fde2ba34b7",
+    "south_overlap.npz": "b2887375d9ac6cd3f8ec9df54591b2b5afd3fa15aa04c7458805c0dd9bd19a90",
+    "north.npz": "c28fcde2b1e6d81d123c5c7200a0a11f9574478d9cc832d9f9e85be4683a555a",
+    "display_area.npy": "fb96bd316bd8d75a13eecabb529a24e0df08fe66d575eb289a762b7ad2796310",
+    "era5.npy": "19a7d3ccdc7eb92807dabec455211a1e9b566200518677ed6a0e39eeb3c6ee5a",
+    "south.npz": "ba7c0682d55260e30e0afcd0f9a5a6a323049f3e5c2b34f895b96121d6262693"
+  },
+  "description": "Exact native active wet-footprint spherical overlap; uniform subcell wet fraction; clipped to existing extratropical display geometry"
+}

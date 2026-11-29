@@ -1,0 +1,14 @@
+{
+  "north": {
+    "previous_initial_time": "1979-01-01T00:00:00Z",
+    "correct_initial_time": "1979-02-01T00:00:00Z",
+    "sample_scientific_values_sha256_before_and_after": "35e05722a0dac4105357f1278615641dd472df62aacb744f78381be83c1cbb14",
+    "reason": "Assign January ERA5 monthly initial field at the first February interval start, keeping the January calendar label; no numerical values or integration intervals changed."
+  },
+  "south": {
+    "previous_initial_time": "1979-01-01T00:00:00Z",
+    "correct_initial_time": "1979-02-01T00:00:00Z",
+    "sample_scientific_values_sha256_before_and_after": "a0fc21461f58db64588aaa50b3d9339b96bca829ac763f860a6bf1ffd24e37be",
+    "reason": "Assign January ERA5 monthly initial field at the first February interval start, keeping the January calendar label; no numerical values or integration intervals changed."
+  }
+}

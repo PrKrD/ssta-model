@@ -1,0 +1,11 @@
+{
+  "all_574_model_and_era5_arrays_bitwise_equal": true,
+  "grid_calendar_and_labels_identical": true,
+  "static_bilinear_H_bitwise_equal": true,
+  "months": 574,
+  "cells": 128762,
+  "finite_pairs_compared": 73690694,
+  "maximum_derived_minus_old_stored_difference_k": 8.493661880493164e-07,
+  "old_bytes": 1801494806,
+  "new_bytes": 611469748
+}

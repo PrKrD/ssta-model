@@ -1,0 +1,269 @@
+{
+  "interpretation": "Only H representation changes between diffusion experiments B and C. Unchanged forcing, damping, diffusivity, geometry, masks, initial state and solver. Retrospective ERA5 comparison, not independent validation.",
+  "hemispheres": {
+    "north": {
+      "A_no_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.28339893408134004,
+        "rms_monthly_area_rmse_k": 0.7779499545850693,
+        "mean_monthly_area_bias_k": -0.01630627924006701,
+        "hemispheric_mean_temporal_correlation": -0.03638816195425402,
+        "model_minimum_k": -3.4566004276275635,
+        "model_maximum_k": 4.310070037841797,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "B_original_H_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.3042896839156303,
+        "rms_monthly_area_rmse_k": 0.7742861826553309,
+        "mean_monthly_area_bias_k": -0.016314798480197,
+        "hemispheric_mean_temporal_correlation": -0.03536754259754355,
+        "model_minimum_k": -2.842468500137329,
+        "model_maximum_k": 3.7545366287231445,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "C_bilinear_H_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.3042757158722325,
+        "rms_monthly_area_rmse_k": 0.7742854426211986,
+        "mean_monthly_area_bias_k": -0.016303948379310488,
+        "hemispheric_mean_temporal_correlation": -0.03590361015370532,
+        "model_minimum_k": -2.8376901149749756,
+        "model_maximum_k": 3.735353946685791,
+        "era5_minimum_k": -13.733133518949444,
+        "era5_maximum_k": 14.262861535904278
+      },
+      "changes": {
+        "mean_monthly_spatial_correlation": {
+          "absolute": -1.396804339781621e-05,
+          "relative_percent": -0.004590376912576864
+        },
+        "rms_monthly_area_rmse_k": {
+          "absolute": -7.400341323071657e-07,
+          "relative_percent": -9.557630613648542e-05
+        },
+        "mean_monthly_area_bias_k": {
+          "absolute": 1.08501008865107e-05,
+          "relative_percent": 0.06650465771722903
+        }
+      },
+      "mean_spatial_variance_ratio": 0.9974498565433683,
+      "maximum_absolute_H_effect_k": 0.25938713550567627
+    },
+    "south": {
+      "A_no_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.2542944271990466,
+        "rms_monthly_area_rmse_k": 0.5690132892102587,
+        "mean_monthly_area_bias_k": -0.006012338647412816,
+        "hemispheric_mean_temporal_correlation": -0.5034116190920572,
+        "model_minimum_k": -3.599116563796997,
+        "model_maximum_k": 2.414459705352783,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "B_original_H_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.27105946654593127,
+        "rms_monthly_area_rmse_k": 0.565812006771932,
+        "mean_monthly_area_bias_k": -0.0060109447062186745,
+        "hemispheric_mean_temporal_correlation": -0.4973708176975809,
+        "model_minimum_k": -2.521517276763916,
+        "model_maximum_k": 1.8115520477294922,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "C_bilinear_H_diffusion": {
+        "months": 573,
+        "mean_monthly_spatial_correlation": 0.27094884188470036,
+        "rms_monthly_area_rmse_k": 0.5658309735003418,
+        "mean_monthly_area_bias_k": -0.00601567375876508,
+        "hemispheric_mean_temporal_correlation": -0.49664639499946045,
+        "model_minimum_k": -2.4510247707366943,
+        "model_maximum_k": 1.809139370918274,
+        "era5_minimum_k": -6.430082280585111,
+        "era5_maximum_k": 8.55615234375
+      },
+      "changes": {
+        "mean_monthly_spatial_correlation": {
+          "absolute": -0.00011062466123090697,
+          "relative_percent": -0.04081195268351254
+        },
+        "rms_monthly_area_rmse_k": {
+          "absolute": 1.8966728409841593e-05,
+          "relative_percent": 0.0033521254732734435
+        },
+        "mean_monthly_area_bias_k": {
+          "absolute": -4.729052546405786e-06,
+          "relative_percent": -0.0786740317460133
+        }
+      },
+      "mean_spatial_variance_ratio": 0.9984715024901276,
+      "maximum_absolute_H_effect_k": 0.09530973434448242
+    }
+  },
+  "persistence": {
+    "north": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9310406674006234,
+        "temporal_std_k": 0.03223251035010556
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9305370366291449,
+        "temporal_std_k": 0.03227536533909576
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9752954216481626,
+        "temporal_std_k": 0.34335877293020595
+      },
+      "bilinear_era5_temporal_correlation": -0.03590361015370532,
+      "original_era5_temporal_correlation": -0.03536754259754355
+    },
+    "North Atlantic": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9424986967634267,
+        "temporal_std_k": 0.06383094247392654
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9422147349198311,
+        "temporal_std_k": 0.0637247936102745
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9433476194106095,
+        "temporal_std_k": 0.35044204204712953
+      },
+      "bilinear_era5_temporal_correlation": -0.0038763613438106024,
+      "original_era5_temporal_correlation": -0.0036058456929778837
+    },
+    "North Pacific": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9198714450119445,
+        "temporal_std_k": 0.06095142901087157
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9193397177557309,
+        "temporal_std_k": 0.06107832010799337
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9535792184321168,
+        "temporal_std_k": 0.3812772118461034
+      },
+      "bilinear_era5_temporal_correlation": 0.14853636648487978,
+      "original_era5_temporal_correlation": 0.1480525858726684
+    },
+    "Labrador Sea": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9519695219274823,
+        "temporal_std_k": 0.2646397193368
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9511872165850187,
+        "temporal_std_k": 0.2638895383698504
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.898368950474647,
+        "temporal_std_k": 0.6878387060106996
+      },
+      "bilinear_era5_temporal_correlation": 0.40274487066234566,
+      "original_era5_temporal_correlation": 0.40526385729653314
+    },
+    "Subpolar North Atlantic": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9553983589411991,
+        "temporal_std_k": 0.17138369192874653
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9554449285533712,
+        "temporal_std_k": 0.17075560252145836
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9060373479544616,
+        "temporal_std_k": 0.511489444730618
+      },
+      "bilinear_era5_temporal_correlation": 0.48077396412284407,
+      "original_era5_temporal_correlation": 0.4812368706221337
+    },
+    "south": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9591575399143661,
+        "temporal_std_k": 0.017708267574065226
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9587314472811086,
+        "temporal_std_k": 0.017693139432877356
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9494130381128014,
+        "temporal_std_k": 0.15708832197572187
+      },
+      "bilinear_era5_temporal_correlation": -0.49664639499946045,
+      "original_era5_temporal_correlation": -0.4973708176975809
+    },
+    "South Atlantic": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9329657911542691,
+        "temporal_std_k": 0.049662836208609965
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.9328640239075795,
+        "temporal_std_k": 0.049688338852186674
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.8997219935896211,
+        "temporal_std_k": 0.2232629492868674
+      },
+      "bilinear_era5_temporal_correlation": 0.23826197857174614,
+      "original_era5_temporal_correlation": 0.23803561669176815
+    },
+    "South Pacific": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.9384426910509611,
+        "temporal_std_k": 0.04578491303170501
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.937986510437093,
+        "temporal_std_k": 0.04582877482735652
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9170602065662111,
+        "temporal_std_k": 0.1978030736024799
+      },
+      "bilinear_era5_temporal_correlation": 0.05327149222328484,
+      "original_era5_temporal_correlation": 0.053977209705522965
+    },
+    "Southern Indian Ocean": {
+      "bilinear": {
+        "lag1_monthly_correlation": 0.928286925656605,
+        "temporal_std_k": 0.046652253135185
+      },
+      "original": {
+        "lag1_monthly_correlation": 0.927691040229716,
+        "temporal_std_k": 0.04684070314005714
+      },
+      "era5": {
+        "lag1_monthly_correlation": 0.9011290701580239,
+        "temporal_std_k": 0.2088971479875493
+      },
+      "bilinear_era5_temporal_correlation": -0.2143746757496707,
+      "original_era5_temporal_correlation": -0.2126538289623493
+    }
+  },
+  "focus_regions": {
+    "Labrador Sea": [
+      "north",
+      50,
+      65,
+      -65,
+      -45
+    ],
+    "Subpolar North Atlantic": [
+      "north",
+      45,
+      65,
+      -65,
+      -10
+    ]
+  }
+}

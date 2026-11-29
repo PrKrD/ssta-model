@@ -1,5 +1,11 @@
 # Obduction-only SST damping: implementation and first experiment
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 ## Executive summary
 
 The fast 0.5° preview now supports three separate cases: **control**, **horizontal
@@ -414,11 +420,11 @@ npm run build
 The validation command audits coefficients and runs only February seven-/three-day
 checks. The analysis command reads an already completed run. Neither reruns the
 two-year experiment or circulation preparation. Generated data/diagnostics are
-ignored under [obduction_only_validation/](../runs/obduction_only_validation/).
-See [coefficient/support maps](../runs/obduction_only_validation/coefficient_support.png),
-[December SST/response maps](../runs/obduction_only_validation/december_sst_response.png),
-[viewer coefficient](../runs/obduction_only_validation/viewer_coefficient.png) and
-[viewer response](../runs/obduction_only_validation/viewer_response.png).
+ignored under [obduction_only_validation/](archive/experiment_evidence/runs/obduction_only_validation).
+See [coefficient/support maps](archive/experiment_evidence/runs/obduction_only_validation/coefficient_support.png),
+[December SST/response maps](archive/experiment_evidence/runs/obduction_only_validation/december_sst_response.png),
+[viewer coefficient](archive/experiment_evidence/runs/obduction_only_validation/viewer_coefficient.png) and
+[viewer response](archive/experiment_evidence/runs/obduction_only_validation/viewer_response.png).
 
 Focused tests cover sign/units, conservative weighting, strict missing support,
 zero-rate equivalence, warm/cold decay, analytic BE accuracy, immutable rate and

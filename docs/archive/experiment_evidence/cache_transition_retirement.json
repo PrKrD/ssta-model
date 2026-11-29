@@ -1,0 +1,72 @@
+{
+  "reason": "Transient application cache from earlier source revision in this reset; current variant independently rebuilt and hash-verified.",
+  "entries": [
+    {
+      "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645",
+      "bytes": 65433441,
+      "files": [
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/display_area.npy",
+          "bytes": 1030224
+        },
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/era5.npy",
+          "bytes": 12361280
+        },
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/manifest.json",
+          "bytes": 2941
+        },
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/north.npz",
+          "bytes": 25198028
+        },
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/north_overlap.npz",
+          "bytes": 390567
+        },
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/south.npz",
+          "bytes": 26014756
+        },
+        {
+          "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/south_overlap.npz",
+          "bytes": 435645
+        }
+      ]
+    },
+    {
+      "path": "runs/application_cache/obduction/31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f",
+      "bytes": 5689573,
+      "files": [
+        {
+          "path": "runs/application_cache/obduction/31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f/manifest.json",
+          "bytes": 645
+        },
+        {
+          "path": "runs/application_cache/obduction/31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f/north.npz",
+          "bytes": 2844464
+        },
+        {
+          "path": "runs/application_cache/obduction/31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f/south.npz",
+          "bytes": 2844464
+        }
+      ]
+    }
+  ],
+  "archive": [
+    {
+      "path": "runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/manifest.json",
+      "bytes": 2941,
+      "archive": "docs/archive/experiment_evidence/cache_transition/runs/application_cache/preview/431573c25b4f19315071a849b05943329dabe07e4a51033ff4be66a614bce645/manifest.json",
+      "sha256": "faa86abacfefdbb08f8b9323c3e0adf4d43feab3cf0020e3dc91dbf393bc5287"
+    },
+    {
+      "path": "runs/application_cache/obduction/31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f/manifest.json",
+      "bytes": 645,
+      "archive": "docs/archive/experiment_evidence/cache_transition/runs/application_cache/obduction/31d6cd71d71d630154cefef3f619a31b171ff4c7dd288df52369b80c54dc0e6f/manifest.json",
+      "sha256": "b84a84e25913dc0b82881033873b3a03186a746cf0d7cb94919af89bce289f00"
+    }
+  ],
+  "bytes": 71123014
+}

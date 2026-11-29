@@ -1,0 +1,19 @@
+
+> ssta-model-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.4 building for production...
+transforming...
+✓ 1651 modules transformed.
+rendering chunks...
+computing gzip size...
+[vite-plugin-static-copy] Copied 4 items.
+dist/index.html                     1.90 kB │ gzip:     0.79 kB
+dist/assets/index-DZBA_G_J.css     26.92 kB │ gzip:     6.29 kB
+dist/assets/index-eYFq8jra.js   4,266.35 kB │ gzip: 1,143.71 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.35s

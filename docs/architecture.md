@@ -87,9 +87,9 @@ advection-disabled, while the experimental enabled configuration is restricted
 to January 1979–December 1980. Coverage masks, external flux budgets and monthly
 pilot results are saved separately; no substep output or exchange closure is added.
 Optional shared coupling intervals reuse the same physical kernels with monthly
-forcing held fixed; only monthly states are saved. Read-only saved-experiment
-API routes and a URL-aware frontend loader serve allowlisted exports on the
-unchanged geometry, without replacing baseline assets or interactive retention.
+forcing held fixed; only monthly states are saved. The original read-only saved-experiment routes and monthly loader remain for
+reproduction; the explicit history reset retires their old registrations. New
+completed previews use the same unchanged geometry and bounded retention.
 See the [visualisation/timestep review](global_advection_visualisation_and_timestep_review.md).
 
 Physics/forcing must not import the orchestrator, and the package must not import
@@ -121,29 +121,28 @@ path preserves the original numerical update exactly.
 
 ## Static visualization boundary
 
-[data/historical_export.py](../src/ssta_model/data/historical_export.py) reads only
-saved primary bilinear-H model SST and processed ERA5/H inputs. It never integrates
-physics, prepares inputs or opens retired original-H historical outputs. Shared
-[comparison aggregation](../src/ssta_model/data/comparison_export.py) supplies the
-existing native ocean-area weighting. One unchanged 0.5° grid, two float32 arrays
-per monthly file (model, ERA5) and one static bilinear H array form the v4 contract.
-The geometry preserves original/bilinear processed-H tile membership for compatibility;
-original H is retained as an input, not a selectable display layer.
+[data/static_viewer.py](../src/ssta_model/data/static_viewer.py) builds self-contained
+fixed fields from the authoritative circulation and processed H products. It
+reproduces the established half-degree geometry from original/bilinear H tile
+membership, then applies validated spherical wet-footprint overlap. No simulation
+or monthly ERA5 loading occurs. Native support and strict preview support are
+separate. Coarse obduction uses the existing volume-weighted closure; vectors are
+aggregated together before their speed is derived. Source hashes accompany assets.
 
-[frontend](../frontend/) validates those assets and caches at most three monthly
-buffers plus static H. Model−ERA5 is subtraction of the two stored operands, with
-missing support preserved. Model/ERA5 share fixed SST colour populations; the
-difference has its own fixed symmetric population. Static H uses sequential
-metre limits and disables playback while preserving the month. Geometry, picking,
-timeline and controls are reused. Historical viewing needs no Python runtime.
-The optional damping API runs only on explicit submission, polls status and
-loads completed static results on that same geometry. Interactive v1 results with
-matching geometry remain compatible across the historical v3-to-v4 change;
-geometry mismatches are rejected explicitly. No scientific-resolution change occurs.
+The [frontend](../frontend/) defaults to the permanent non-temporal Static
+collection, loads selected fields on demand, and has no date/playback controller
+in that mode. Future validated simulation results retain v4 monthly buffers,
+control/ERA5 differences and playback on exactly the same geometry. Preview cache
+and both interactive exporters use standalone static geometry, never retired
+historical results. [experiment_history.py](../src/ssta_model/experiment_history.py)
+checks the tracked history epoch; older directory scans or protected records
+cannot restore previous entries. New names are concise, with parameters separate.
+Static is outside interactive retention. See the [reset report](experiment_reset_and_static_viewer.md).
 
-Archived multi-experiment exporters/analysis remain reproducible but write only
-to ignored archive locations, never the active viewer. Their original native
-runs must first be reproduced to use them; see [retirement](historical_retirement.md).
+Legacy historical and pilot exporters remain explicit research commands, with
+regeneration prerequisites documented. Missing prescribed baseline inflow raises
+an actionable error before a legacy pilot can use it. No scientific solver or
+fixed input values were changed by the reset.
 
 ## Reproducibility and storage
 
@@ -163,10 +162,11 @@ explicit request, successful integration and checked monthly/display products.
 
 Track definitions, source, tests and documentation. Scientific inputs live under
 ignored `data/`; generated outputs, audits and figures under ignored `runs/`.
-Preserve the entire primary bilinear-H historical run. Retired original-H native
-outputs have local archived metadata/metrics/figures and tracked configurations;
-the active display/export/API do not require them. Specific verified removals,
-source hashes and sizes are recorded in local retirement audits. Interactive
+Old generated historical, pilot and interactive outputs were retired after
+verified evidence archival. Their metrics, figures, configurations and numerical
+product hashes remain in [the durable archive](archive/experiment_evidence/README.md);
+all source/processed scientific inputs remain unchanged. Current Static and
+preview paths do not require retired results. Interactive
 retention remains confined to its five most recent completed runs.
 
 Runs retain resolved configuration, original input/preprocessing hashes,

@@ -1,0 +1,90 @@
+{
+  "tau_x": {
+    "finite_a": 1038240,
+    "finite_b": 1038240,
+    "a_only": 0,
+    "b_only": 0,
+    "global": {
+      "common": 1038240,
+      "mean": 0.0006739611342023455,
+      "rms": 0.006123432699408579,
+      "max_absolute": 0.344020813703537,
+      "correlation": 0.9983569124523959,
+      "exact_on_common": false
+    },
+    "ocean": {
+      "common": 686392,
+      "mean": 0.0009765283298613219,
+      "rms": 0.004610081060497142,
+      "max_absolute": 0.19027071197827655,
+      "correlation": 0.9997842053351949,
+      "exact_on_common": false
+    }
+  },
+  "tau_y": {
+    "finite_a": 1038240,
+    "finite_b": 1038240,
+    "a_only": 0,
+    "b_only": 0,
+    "global": {
+      "common": 1038240,
+      "mean": 9.560765470924208e-05,
+      "rms": 0.00448598110345992,
+      "max_absolute": 0.5715159028768539,
+      "correlation": 0.9972136832717685,
+      "exact_on_common": false
+    },
+    "ocean": {
+      "common": 686392,
+      "mean": -3.2877497375850924e-05,
+      "rms": 0.001875281141430247,
+      "max_absolute": 0.04935823380947113,
+      "correlation": 0.9988023972971999,
+      "exact_on_common": false
+    }
+  },
+  "w_strict": {
+    "finite_a": 528377,
+    "finite_b": 528377,
+    "a_only": 0,
+    "b_only": 0,
+    "global": {
+      "common": 528377,
+      "mean": -6.489658321255552e-09,
+      "rms": 1.8065210797803905e-07,
+      "max_absolute": 1.0987361431363193e-05,
+      "correlation": 0.9961038589871815,
+      "exact_on_common": false
+    },
+    "ocean": {
+      "common": 528377,
+      "mean": -6.489658321255552e-09,
+      "rms": 1.8065210797803905e-07,
+      "max_absolute": 1.0987361431363193e-05,
+      "correlation": 0.9961038589871815,
+      "exact_on_common": false
+    }
+  },
+  "w_reference": {
+    "finite_a": 550892,
+    "finite_b": 550892,
+    "a_only": 0,
+    "b_only": 0,
+    "global": {
+      "common": 550892,
+      "mean": -7.068450691103225e-09,
+      "rms": 3.296225682358201e-07,
+      "max_absolute": 0.00012665417508750854,
+      "correlation": 0.9926883684685499,
+      "exact_on_common": false
+    },
+    "ocean": {
+      "common": 550892,
+      "mean": -7.068450691103225e-09,
+      "rms": 3.296225682358201e-07,
+      "max_absolute": 0.00012665417508750854,
+      "correlation": 0.9926883684685499,
+      "exact_on_common": false
+    }
+  }
+}

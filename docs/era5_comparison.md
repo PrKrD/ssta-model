@@ -1,5 +1,11 @@
 # Retrospective ERA5 SST comparison
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 This is a retrospective ERA5-related experiment, **not independent forecast
 validation**. Atmospheric predictors/regressions and the SST reference originate
 from ERA5-related products; the climatology also uses the later historical record.

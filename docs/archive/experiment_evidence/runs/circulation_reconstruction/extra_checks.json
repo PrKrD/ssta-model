@@ -1,0 +1,285 @@
+{
+  "old_fv_budget": {
+    "coastline_face_count": 4,
+    "missing_data_face_count": 5982,
+    "open_domain_face_count": 80,
+    "coastline_outward_m3_per_s": 0.0,
+    "missing_data_outward_m3_per_s": 41603506.28051342,
+    "open_domain_outward_m3_per_s": -6431104.661102751,
+    "total_outward_m3_per_s": 35172401.61941067,
+    "area_integrated_subduction_m3_per_s": -35172401.61941067,
+    "closure_residual_m3_per_s": 0.0
+  },
+  "old_fv_vs_strict": {
+    "common": 80092,
+    "a_only": 4319,
+    "b_only": 0,
+    "mean": 1.1209094296664881e-13,
+    "rms": 2.4091605582208237e-11,
+    "max": 8.95039003741098e-10,
+    "correlation": 1.0,
+    "exact": false
+  },
+  "old_fv_summary_year": {
+    "finite": 84411,
+    "min": -21116.731986110008,
+    "max": 20448.942856616606,
+    "mean": -6.049106250946862,
+    "rms": 608.1828324552957,
+    "p1_p50_p99": [
+      -1515.7548157389308,
+      1.0383213499666082,
+      1392.6196852818653
+    ]
+  },
+  "seam_fv_vs_point": {
+    "common": 330,
+    "a_only": 0,
+    "b_only": 9,
+    "mean": 2.5481847414949414e-09,
+    "rms": 1.2236543313813017e-07,
+    "max": 6.006682273585999e-07,
+    "correlation": 0.9997802555912177,
+    "exact": false
+  },
+  "legacy_point_trials": {
+    "archived": {
+      "common": 115503,
+      "a_only": 0,
+      "b_only": 202,
+      "mean": 7.01099539692024e-22,
+      "rms": 6.92906689504277e-07,
+      "max": 5.974375239376129e-05,
+      "correlation": 0.9990925486388904,
+      "exact": false
+    },
+    "archived_interior": {
+      "common": 115039,
+      "a_only": 0,
+      "b_only": 202,
+      "mean": 7.029565893266238e-22,
+      "rms": 2.949188153166256e-19,
+      "max": 9.493545272826198e-18,
+      "correlation": 1.0,
+      "exact": false
+    },
+    "original": {
+      "common": 115503,
+      "a_only": 6,
+      "b_only": 202,
+      "mean": 1.4398392225587962e-14,
+      "rms": 6.015255080584967e-08,
+      "max": 4.977478602102772e-06,
+      "correlation": 0.9999931519174651,
+      "exact": false
+    },
+    "original_interior": {
+      "common": 115039,
+      "a_only": 0,
+      "b_only": 202,
+      "mean": 1.1751250038551454e-14,
+      "rms": 1.3943172857551216e-11,
+      "max": 5.83075613860189e-10,
+      "correlation": 0.999999999999634,
+      "exact": false
+    }
+  },
+  "selected_H_vs_partner_H": {
+    "common": 104335,
+    "a_only": 50,
+    "b_only": 49435,
+    "mean": 0.0,
+    "rms": 0.0,
+    "max": 0.0,
+    "correlation": 1.0,
+    "exact": false
+  },
+  "point_currentH_vs_sameoperator_legacyH": {
+    "common": 82115,
+    "a_only": 0,
+    "b_only": 33156,
+    "mean": 0.0,
+    "rms": 0.0,
+    "max": 0.0,
+    "correlation": 1.0,
+    "exact": false
+  },
+  "native_latitude_only_gaps": {
+    "north": {
+      "cells": 65058,
+      "area_fraction": 0.05650044331599169
+    },
+    "south": {
+      "cells": 28307,
+      "area_fraction": 0.051566321479270615
+    }
+  },
+  "total_algebra": {
+    "deboyer": {
+      "plus": {
+        "common": 75000,
+        "a_only": 0,
+        "b_only": 0,
+        "mean": 9.189737485646069e-07,
+        "rms": 2.758958292056003e-06,
+        "max": 8.071844011857052e-05,
+        "correlation": 0.9903878738025313,
+        "exact": false
+      },
+      "minus": {
+        "common": 75000,
+        "a_only": 0,
+        "b_only": 0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max": 0.0,
+        "correlation": 1.0,
+        "exact": true
+      }
+    },
+    "holte": {
+      "plus": {
+        "common": 75000,
+        "a_only": 0,
+        "b_only": 0,
+        "mean": 9.189737485646067e-07,
+        "rms": 2.758958292056003e-06,
+        "max": 8.071844011857052e-05,
+        "correlation": 0.997600908500489,
+        "exact": false
+      },
+      "minus": {
+        "common": 75000,
+        "a_only": 0,
+        "b_only": 0,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max": 0.0,
+        "correlation": 0.9999999999999998,
+        "exact": true
+      }
+    }
+  },
+  "comparison_branches": {
+    "H": {
+      "common": 157277,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": true
+    },
+    "S": {
+      "common": 129235,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999998,
+      "exact": true
+    }
+  },
+  "duplicate_combined_velocity": {
+    "u": {
+      "common": 119775,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999998,
+      "exact": true
+    },
+    "v": {
+      "common": 120773,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999999,
+      "exact": true
+    }
+  },
+  "file_hashes": {
+    "Combined_H_Velocity.npz": {
+      "bytes": 2466176,
+      "sha256": "d50c5be999bb58f359fd69754e0d0d5cb8f6c45bdcda5628339bcd52264431b0"
+    },
+    "era5_land_sea_mask.nc": {
+      "bytes": 780600,
+      "sha256": "b1601f0513d08d61b5e0054a12028c11768dd0681ceb061804a4467530ae8ccd"
+    },
+    "holte_H_corrected.npz": {
+      "bytes": 877260,
+      "sha256": "ace107a47366ad2a66a615ac187e2702d2533fa1e17411862679a2146cbf6e95"
+    },
+    "ekman_pumping_new.py": {
+      "bytes": 2788,
+      "sha256": "c6337775c9a76bcd871f619efcccd577eb224402d3b31c1bbaabe171b386286c"
+    },
+    "combine_subduction.py": {
+      "bytes": 3496,
+      "sha256": "065af8498a00822fde742dd9bed62e05e5e633324f51039a4abe2ef243a3fa04"
+    },
+    "total_subduction.npz": {
+      "bytes": 3310938,
+      "sha256": "4275e7eb8a965401f2ef64f484bc04040fca1a3f6cd47cd850e949946fdcacf5"
+    },
+    "holte_H.npz": {
+      "bytes": 228450,
+      "sha256": "16948086388dbeca1d7197fa1abb090ad5d283961359d4da0d1a43287dcb71b9"
+    },
+    "holte_geostrophic_comparison.npz": {
+      "bytes": 3347852,
+      "sha256": "42e520009af43a2a299a4ff0ba188f8b72a7c70ff3f663e2b0ea76af24647405"
+    },
+    "Geostrophic_Subduction.npz": {
+      "bytes": 3347183,
+      "sha256": "5522039739276c83349f2a9ec6d74f49f5981c36168dd65942beffd3c706180c"
+    },
+    "ekman_pumping_ocean.npz": {
+      "bytes": 8090793,
+      "sha256": "90d142a13904650925747f1a7a83b2be2a680a28d7eaf2341e5985eecccbb66c"
+    },
+    "ekman_pumping.npz": {
+      "bytes": 13166828,
+      "sha256": "1f767a460c1a5ae3b644025d501f0f45f3bf44bae0dff6b06f0c6cd5a9c300a9"
+    },
+    "mean_wind_stress_new.npz": {
+      "bytes": 16630132,
+      "sha256": "b240bb3fc0f6aebafabb90d2409dac977b8c2fbc48aebf9615803a11fbe994f7"
+    },
+    "ekman_pumping_new.npz": {
+      "bytes": 8090352,
+      "sha256": "0f480224dd55b642c8af90acb011cc76e55d227ee248e135b8f7347f5e98f0e0"
+    },
+    "mean_wind_stress.npz": {
+      "bytes": 16630132,
+      "sha256": "204abc8369e45ecac316782dcbaf8616b46c75791dc233a12bbbd2be5fef65df"
+    },
+    "Geostrophic_Velocity.npz": {
+      "bytes": 2713546,
+      "sha256": "07c731f984722b4a3d6b4619b03821a8f91134cc478d3232f9d844c3164f397a"
+    }
+  },
+  "partner_unchanged_from_audit": true,
+  "S_fv_extreme": {
+    "lat": 76.0,
+    "lon": -5.0,
+    "m_year": 20448.97110189947
+  },
+  "S_point_extreme": {
+    "lat": 77.5,
+    "lon": -3.5,
+    "m_year": -28334.727262625525
+  },
+  "total_extreme": {
+    "lat": 76.0,
+    "lon": -5.0,
+    "m_year": 20398.965478560676
+  }
+}

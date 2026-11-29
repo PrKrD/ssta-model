@@ -1,0 +1,1861 @@
+{
+  "mask_time": "2020-01-01T00:00:00.000000000",
+  "mask_vs_current": {
+    "latitude_equal": true,
+    "longitude_equal": true,
+    "shape": [
+      721,
+      1440
+    ],
+    "common": 1038240,
+    "finite_a_only": 0,
+    "finite_b_only": 0,
+    "bitwise_values_equal_including_nan": true,
+    "max_abs_difference": 0.0,
+    "rms_difference": 0.0,
+    "mean_difference": 0.0,
+    "classifications_differ_at_0.5": 0,
+    "ocean_current": 686392,
+    "ocean_partner_0.05": 661443,
+    "ocean_partner_0.5": 686392
+  },
+  "geometry": {
+    "Combined_H_Velocity": {
+      "latitude_first_last": [
+        -66.5,
+        77.5
+      ],
+      "latitude_steps": [
+        0.5
+      ],
+      "longitude_first_last": [
+        -180.0,
+        180.0
+      ],
+      "longitude_steps": [
+        0.5
+      ]
+    },
+    "holte_H_corrected": {
+      "latitude_first_last": [
+        -89.5,
+        89.5
+      ],
+      "latitude_steps": [
+        1.0
+      ],
+      "longitude_first_last": [
+        -179.5,
+        179.5
+      ],
+      "longitude_steps": [
+        1.0
+      ]
+    },
+    "total_subduction": {
+      "latitude_first_last": [
+        -66.5,
+        77.5
+      ],
+      "latitude_steps": [
+        0.5
+      ],
+      "longitude_first_last": [
+        -180.0,
+        179.5
+      ],
+      "longitude_steps": [
+        0.5
+      ]
+    },
+    "holte_H": {
+      "latitude_first_last": [
+        -89.5,
+        89.5
+      ],
+      "latitude_steps": [
+        1.0
+      ],
+      "longitude_first_last": [
+        -179.5,
+        179.5
+      ],
+      "longitude_steps": [
+        1.0
+      ]
+    },
+    "holte_geostrophic_comparison": {
+      "latitude_first_last": [
+        -66.5,
+        77.5
+      ],
+      "latitude_steps": [
+        0.5
+      ],
+      "longitude_first_last": [
+        -180.0,
+        179.5
+      ],
+      "longitude_steps": [
+        0.5
+      ]
+    },
+    "Geostrophic_Subduction": {
+      "latitude_first_last": [
+        -66.5,
+        77.5
+      ],
+      "latitude_steps": [
+        0.5
+      ],
+      "longitude_first_last": [
+        -180.0,
+        180.0
+      ],
+      "longitude_steps": [
+        0.5
+      ]
+    },
+    "ekman_pumping_ocean": {
+      "latitude_first_last": [
+        90.0,
+        -90.0
+      ],
+      "latitude_steps": [
+        -0.25
+      ],
+      "longitude_first_last": [
+        0.0,
+        359.75
+      ],
+      "longitude_steps": [
+        0.25
+      ]
+    },
+    "ekman_pumping": {
+      "latitude_first_last": [
+        90.0,
+        -90.0
+      ],
+      "latitude_steps": [
+        -0.25
+      ],
+      "longitude_first_last": [
+        0.0,
+        359.75
+      ],
+      "longitude_steps": [
+        0.25
+      ]
+    },
+    "mean_wind_stress_new": {
+      "latitude_first_last": [
+        90.0,
+        -90.0
+      ],
+      "latitude_steps": [
+        -0.25
+      ],
+      "longitude_first_last": [
+        0.0,
+        359.75
+      ],
+      "longitude_steps": [
+        0.25
+      ]
+    },
+    "ekman_pumping_new": {
+      "latitude_first_last": [
+        90.0,
+        -90.0
+      ],
+      "latitude_steps": [
+        -0.25
+      ],
+      "longitude_first_last": [
+        0.0,
+        359.75
+      ],
+      "longitude_steps": [
+        0.25
+      ]
+    },
+    "mean_wind_stress": {
+      "latitude_first_last": [
+        90.0,
+        -90.0
+      ],
+      "latitude_steps": [
+        -0.25
+      ],
+      "longitude_first_last": [
+        0.0,
+        359.75
+      ],
+      "longitude_steps": [
+        0.25
+      ]
+    },
+    "Geostrophic_Velocity": {
+      "latitude_first_last": [
+        -66.5,
+        77.5
+      ],
+      "latitude_steps": [
+        0.5
+      ],
+      "longitude_first_last": [
+        -180.0,
+        180.0
+      ],
+      "longitude_steps": [
+        0.5
+      ]
+    }
+  },
+  "field_coverage": {
+    "Combined_H_Velocity": {
+      "H": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 22418,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 282,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "u": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 14078,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 240,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "v": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 14185,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 241,
+          "finite_a_only": 2,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.056831284526284706,
+          "rms_difference": 0.014785564559037198,
+          "mean_difference": 0.0006273355865417606
+        }
+      }
+    },
+    "holte_H_corrected": {
+      "H_da": {
+        "valid_lat_min": -80.5,
+        "valid_lat_max": 89.5,
+        "finite_equator_lt10": 5220,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 133,
+          "finite_a_only": 3,
+          "finite_b_only": 4,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 116.69114073449323,
+          "rms_difference": 29.464912995119768,
+          "mean_difference": 2.1887949356427576
+        }
+      },
+      "H_dt": {
+        "valid_lat_min": -80.5,
+        "valid_lat_max": 89.5,
+        "finite_equator_lt10": 5220,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 133,
+          "finite_a_only": 3,
+          "finite_b_only": 4,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 117.01810442203126,
+          "rms_difference": 28.238216935299423,
+          "mean_difference": 0.3087892865029913
+        }
+      },
+      "H_da_complete": {
+        "valid_lat_min": -77.5,
+        "valid_lat_max": 78.5,
+        "finite_equator_lt10": 3303,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 58,
+          "finite_a_only": 21,
+          "finite_b_only": 17,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 116.69114073449323,
+          "rms_difference": 29.66217924780788,
+          "mean_difference": 0.9379518478890916
+        }
+      },
+      "H_dt_complete": {
+        "valid_lat_min": -77.5,
+        "valid_lat_max": 78.5,
+        "finite_equator_lt10": 3303,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 58,
+          "finite_a_only": 21,
+          "finite_b_only": 17,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 79.15101619367897,
+          "rms_difference": 24.19429600794554,
+          "mean_difference": -1.5140451695067738
+        }
+      },
+      "valid_months_da": {
+        "valid_lat_min": -89.5,
+        "valid_lat_max": 89.5,
+        "finite_equator_lt10": 7200,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 180,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 10.0,
+          "rms_difference": 1.4452988925785866,
+          "mean_difference": 0.14444444444444443
+        }
+      },
+      "valid_months_dt": {
+        "valid_lat_min": -89.5,
+        "valid_lat_max": 89.5,
+        "finite_equator_lt10": 7200,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 180,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 10.0,
+          "rms_difference": 1.4452988925785866,
+          "mean_difference": 0.14444444444444443
+        }
+      }
+    },
+    "total_subduction": {
+      "valid": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 289,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 1.0,
+          "rms_difference": 0.3327561323230812,
+          "mean_difference": 0.11072664359861592
+        }
+      },
+      "w_Ek_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 224,
+          "finite_a_only": 4,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 3.6699698633970324e-06,
+          "rms_difference": 3.0625853025216674e-07,
+          "mean_difference": 1.123249383596442e-08
+        }
+      },
+      "S_geo_deboyer_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 136,
+          "finite_a_only": 32,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 5.5255299289509285e-05,
+          "rms_difference": 1.2555591832888557e-05,
+          "mean_difference": -3.1373624522638685e-06
+        }
+      },
+      "S_geo_holte_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 136,
+          "finite_a_only": 32,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 9.047674388252461e-05,
+          "rms_difference": 1.7617716288182448e-05,
+          "mean_difference": -3.8135916105265157e-06
+        }
+      },
+      "Su_deboyer_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 136,
+          "finite_a_only": 32,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 5.523388322230433e-05,
+          "rms_difference": 1.2524473000439432e-05,
+          "mean_difference": -3.1192093708225876e-06
+        }
+      },
+      "Su_holte_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 136,
+          "finite_a_only": 32,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 9.045532781531966e-05,
+          "rms_difference": 1.759464528851395e-05,
+          "mean_difference": -3.7954385290852336e-06
+        }
+      }
+    },
+    "holte_H": {
+      "H_da": {
+        "valid_lat_min": -77.5,
+        "valid_lat_max": 79.5,
+        "finite_equator_lt10": 281,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 22,
+          "finite_a_only": 25,
+          "finite_b_only": 23,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 12.588146131414476,
+          "rms_difference": 6.944260138046838,
+          "mean_difference": 1.3832156545894647
+        }
+      },
+      "H_dt": {
+        "valid_lat_min": -77.5,
+        "valid_lat_max": 79.5,
+        "finite_equator_lt10": 379,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 43,
+          "finite_a_only": 21,
+          "finite_b_only": 21,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 19.31908831520805,
+          "rms_difference": 8.219923259950056,
+          "mean_difference": 1.056510890725815
+        }
+      },
+      "valid_months_da": {
+        "valid_lat_min": -89.5,
+        "valid_lat_max": 89.5,
+        "finite_equator_lt10": 7200,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 180,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 4.0,
+          "rms_difference": 0.8299933065325822,
+          "mean_difference": 0.011111111111111112
+        }
+      },
+      "valid_months_dt": {
+        "valid_lat_min": -89.5,
+        "valid_lat_max": 89.5,
+        "finite_equator_lt10": 7200,
+        "seam_first_last": {
+          "shape": [
+            180
+          ],
+          "common": 180,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 3.0,
+          "rms_difference": 0.8787617550976046,
+          "mean_difference": 0.06111111111111111
+        }
+      }
+    },
+    "holte_geostrophic_comparison": {
+      "H_deboyer": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 22774,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 283,
+          "finite_a_only": 3,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 21.670394897460938,
+          "rms_difference": 3.7357065712315993,
+          "mean_difference": 0.053036942498844
+        }
+      },
+      "H_holte": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 22774,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 283,
+          "finite_a_only": 3,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 21.670394897460938,
+          "rms_difference": 3.7357065712315993,
+          "mean_difference": 0.053036942498844
+        }
+      },
+      "S_deboyer_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 20369,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 252,
+          "finite_a_only": 2,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 4.0951317611230307e-05,
+          "rms_difference": 5.902344993093121e-06,
+          "mean_difference": -1.4100657653743992e-06
+        }
+      },
+      "S_holte_m_per_s": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 20369,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 252,
+          "finite_a_only": 2,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 4.0951317611230307e-05,
+          "rms_difference": 5.902344993093121e-06,
+          "mean_difference": -1.4100657653743992e-06
+        }
+      },
+      "difference_m_per_year": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 20369,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 252,
+          "finite_a_only": 2,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "common_valid": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 20369,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 289,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 1.0,
+          "rms_difference": 0.0831890330807703,
+          "mean_difference": 0.006920415224913495
+        }
+      }
+    },
+    "Geostrophic_Subduction": {
+      "H": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 22418,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 282,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "u": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 14078,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 240,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "v": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 14206,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 241,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "S_geo": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 12637,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 232,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "S_year": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 12637,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 232,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      }
+    },
+    "ekman_pumping_ocean": {
+      "w_Ek": {
+        "valid_lat_min": -78.0,
+        "valid_lat_max": 84.75,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 363,
+          "finite_a_only": 3,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 8.054087587516787e-07,
+          "rms_difference": 1.2600581027367669e-07,
+          "mean_difference": 1.1640027750908094e-08
+        }
+      },
+      "w_Ek_m_per_year": {
+        "valid_lat_min": -78.0,
+        "valid_lat_max": 84.75,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 363,
+          "finite_a_only": 3,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 25.416767445181975,
+          "rms_difference": 3.97644095829258,
+          "mean_difference": 0.3673313397520573
+        }
+      }
+    },
+    "ekman_pumping": {
+      "w_Ek": {
+        "valid_lat_min": -84.75,
+        "valid_lat_max": 84.75,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 598,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 4.1211705481338884e-05,
+          "rms_difference": 3.0471423152140112e-06,
+          "mean_difference": -1.5688903004018782e-07
+        }
+      },
+      "w_Ek_m_per_year": {
+        "valid_lat_min": -84.75,
+        "valid_lat_max": 84.75,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 598,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 1300.5425168979,
+          "rms_difference": 96.1604983265977,
+          "mean_difference": -4.95104125439623
+        }
+      }
+    },
+    "mean_wind_stress_new": {
+      "tau_x": {
+        "valid_lat_min": -90.0,
+        "valid_lat_max": 90.0,
+        "finite_equator_lt10": 113760,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 721,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.07317256927490234,
+          "rms_difference": 0.008381975091377834,
+          "mean_difference": -0.0010319545320818615
+        }
+      },
+      "tau_y": {
+        "valid_lat_min": -90.0,
+        "valid_lat_max": 90.0,
+        "finite_equator_lt10": 113760,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 721,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.05003261566162108,
+          "rms_difference": 0.006481262425169759,
+          "mean_difference": 0.0003824701366521559
+        }
+      }
+    },
+    "ekman_pumping_new": {
+      "w_Ek": {
+        "valid_lat_min": -78.0,
+        "valid_lat_max": 84.75,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 363,
+          "finite_a_only": 3,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 9.248333990827235e-07,
+          "rms_difference": 1.4126100122958454e-07,
+          "mean_difference": 9.893367581074074e-09
+        }
+      },
+      "w_Ek_m_per_year": {
+        "valid_lat_min": -78.0,
+        "valid_lat_max": 84.75,
+        "finite_equator_lt10": 0,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 363,
+          "finite_a_only": 3,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 29.185522474892952,
+          "rms_difference": 4.457858172402736,
+          "mean_difference": 0.3122109367765032
+        }
+      }
+    },
+    "mean_wind_stress": {
+      "tau_x": {
+        "valid_lat_min": -90.0,
+        "valid_lat_max": 90.0,
+        "finite_equator_lt10": 113760,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 721,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.08216412862141927,
+          "rms_difference": 0.008432580263225157,
+          "mean_difference": -0.0010392422263841635
+        }
+      },
+      "tau_y": {
+        "valid_lat_min": -90.0,
+        "valid_lat_max": 90.0,
+        "finite_equator_lt10": 113760,
+        "seam_first_last": {
+          "shape": [
+            721
+          ],
+          "common": 721,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.062461217244466155,
+          "rms_difference": 0.006458805779085326,
+          "mean_difference": 0.00039607421479950436
+        }
+      }
+    },
+    "Geostrophic_Velocity": {
+      "u": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 14078,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 240,
+          "finite_a_only": 0,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": true,
+          "max_abs_difference": 0.0,
+          "rms_difference": 0.0,
+          "mean_difference": 0.0
+        }
+      },
+      "v": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 14185,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 241,
+          "finite_a_only": 2,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.056831284526284706,
+          "rms_difference": 0.014785564559037198,
+          "mean_difference": 0.0006273355865417606
+        }
+      },
+      "speed": {
+        "valid_lat_min": -66.5,
+        "valid_lat_max": 77.5,
+        "finite_equator_lt10": 13906,
+        "seam_first_last": {
+          "shape": [
+            289
+          ],
+          "common": 238,
+          "finite_a_only": 2,
+          "finite_b_only": 0,
+          "bitwise_values_equal_including_nan": false,
+          "max_abs_difference": 0.04945419279089425,
+          "rms_difference": 0.008818673839807419,
+          "mean_difference": -0.00033468590770230545
+        }
+      }
+    }
+  },
+  "ekman_reconstructions": {
+    "mean_wind_stress": {
+      "ekman_pumping_new": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 1.0987361431363193e-05,
+        "rms_difference": 1.8065210797803905e-07,
+        "mean_difference": 6.489658321255552e-09
+      },
+      "ekman_pumping_ocean": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 6.776263578034403e-21,
+        "rms_difference": 5.737612318597731e-23,
+        "mean_difference": 7.627223489263077e-26
+      },
+      "ekman_pumping": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 332743,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "curl_tau_over_f_ocean": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 3579,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 3.586344532971164e-06,
+        "rms_difference": 4.918795347194553e-07,
+        "mean_difference": 1.2909829443273036e-07
+      },
+      "stress_max_ocean": {
+        "tau_x": {
+          "finite": 661443,
+          "total": 661443,
+          "min": -0.35369926194349927,
+          "max": 0.26359568536281586,
+          "mean": 0.01914513464206711,
+          "rms": 0.07955113888749304,
+          "p1_p50_p99": [
+            -0.10753666937351226,
+            0.003807807962099711,
+            0.21666507343451172
+          ]
+        },
+        "tau_y": {
+          "finite": 661443,
+          "total": 661443,
+          "min": -0.2508123964071274,
+          "max": 0.4061236133178075,
+          "mean": -0.0003182525935076971,
+          "rms": 0.029015486914155342,
+          "p1_p50_p99": [
+            -0.07292428274949392,
+            -0.0015088965495427449,
+            0.07771432300408661
+          ]
+        }
+      }
+    },
+    "mean_wind_stress_new": {
+      "ekman_pumping_new": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "ekman_pumping_ocean": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 1.0987361431363193e-05,
+        "rms_difference": 1.8065210797803905e-07,
+        "mean_difference": -6.489658321255549e-09
+      },
+      "ekman_pumping": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 332743,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 1.0987361431363193e-05,
+        "rms_difference": 1.8065210797803905e-07,
+        "mean_difference": -6.489658321255552e-09
+      },
+      "curl_tau_over_f_ocean": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 3579,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 1.0605472226472387e-05,
+        "rms_difference": 5.274863641568705e-07,
+        "mean_difference": 1.2994379910181884e-07
+      },
+      "stress_max_ocean": {
+        "tau_x": {
+          "finite": 661443,
+          "total": 661443,
+          "min": -0.3788712074359258,
+          "max": 0.2818791816631953,
+          "mean": 0.020163320528433015,
+          "rms": 0.08395373050972192,
+          "p1_p50_p99": [
+            -0.11423473536968232,
+            0.0037318021059036255,
+            0.23061047057310738
+          ]
+        },
+        "tau_y": {
+          "finite": 661443,
+          "total": 661443,
+          "min": -0.2940330505371094,
+          "max": 0.4196618398030599,
+          "mean": -0.000347194895716779,
+          "rms": 0.030139099014308213,
+          "p1_p50_p99": [
+            -0.07579820632934571,
+            -0.0013345082600911458,
+            0.08050287882486977
+          ]
+        }
+      }
+    }
+  },
+  "wind_versions": {
+    "tau_x": {
+      "shape": [
+        721,
+        1440
+      ],
+      "common": 1038240,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 0.344020813703537,
+      "rms_difference": 0.006123432699408579,
+      "mean_difference": 0.0006739611342023455
+    },
+    "tau_y": {
+      "shape": [
+        721,
+        1440
+      ],
+      "common": 1038240,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 0.5715159028768539,
+      "rms_difference": 0.00448598110345992,
+      "mean_difference": 9.560765470924208e-05
+    }
+  },
+  "ekman_coverage": {
+    "ekman_pumping": {
+      "valid_count": 861120,
+      "valid_over_lsm_ge_0.05": 317138,
+      "valid_over_lsm_ge_0.5": 294939,
+      "valid_lat_minmax": [
+        -84.75,
+        84.75
+      ],
+      "annualization": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 861120,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "annual_summary": {
+        "finite": 861120,
+        "total": 1038240,
+        "min": -12038.419459903458,
+        "max": 13756.890392281819,
+        "mean": -4.117639036222997,
+        "rms": 293.4395555217069,
+        "p1_p50_p99": [
+          -828.6971220133726,
+          -8.196091217451443,
+          807.4487519682001
+        ]
+      },
+      "extremes": [
+        {
+          "lat": 10.75,
+          "lon": 286.0,
+          "value": 13756.890392281819
+        },
+        {
+          "lat": 28.5,
+          "lon": 83.75,
+          "value": -12038.419459903458
+        },
+        {
+          "lat": -30.25,
+          "lon": 290.25,
+          "value": -10701.604322269883
+        },
+        {
+          "lat": -12.5,
+          "lon": 49.5,
+          "value": 10104.72693520946
+        }
+      ]
+    },
+    "ekman_pumping_new": {
+      "valid_count": 528377,
+      "valid_over_lsm_ge_0.05": 0,
+      "valid_over_lsm_ge_0.5": 0,
+      "valid_lat_minmax": [
+        -78.0,
+        84.75
+      ],
+      "annualization": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "annual_summary": {
+        "finite": 528377,
+        "total": 1038240,
+        "min": -2097.3769775683586,
+        "max": 1790.6094931808793,
+        "mean": -3.0430173384675867,
+        "rms": 52.98904211585132,
+        "p1_p50_p99": [
+          -94.19139516277217,
+          -8.768941554148672,
+          138.13602368462261
+        ]
+      },
+      "extremes": [
+        {
+          "lat": -11.75,
+          "lon": 48.75,
+          "value": -2097.3769775683586
+        },
+        {
+          "lat": 15.5,
+          "lon": 264.75,
+          "value": -2003.6990357106492
+        },
+        {
+          "lat": -12.0,
+          "lon": 48.75,
+          "value": -1847.7933805690388
+        },
+        {
+          "lat": 15.25,
+          "lon": 264.5,
+          "value": -1833.8499970682594
+        }
+      ]
+    },
+    "ekman_pumping_ocean": {
+      "valid_count": 528377,
+      "valid_over_lsm_ge_0.05": 0,
+      "valid_over_lsm_ge_0.5": 0,
+      "valid_lat_minmax": [
+        -78.0,
+        84.75
+      ],
+      "annualization": {
+        "shape": [
+          721,
+          1440
+        ],
+        "common": 528377,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "annual_summary": {
+        "finite": 528377,
+        "total": 1038240,
+        "min": -1904.6922615708809,
+        "max": 1629.9984873081291,
+        "mean": -2.8382192970287288,
+        "rms": 49.50673463037669,
+        "p1_p50_p99": [
+          -88.37565887997859,
+          -8.203679798904034,
+          132.17115826670474
+        ]
+      },
+      "extremes": [
+        {
+          "lat": -11.75,
+          "lon": 48.75,
+          "value": -1904.6922615708809
+        },
+        {
+          "lat": 15.5,
+          "lon": 264.75,
+          "value": -1689.466196729862
+        },
+        {
+          "lat": -12.0,
+          "lon": 48.75,
+          "value": -1672.5983688078227
+        },
+        {
+          "lat": 11.0,
+          "lon": 284.5,
+          "value": 1629.9984873081291
+        }
+      ]
+    }
+  },
+  "geo_copies": {
+    "combined_u": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 119775,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": true,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "combined_v": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 120773,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": true,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "subduction_u": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 119775,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 6.605616467494912e-07,
+      "rms_difference": 4.264334534131248e-08,
+      "mean_difference": -8.116558565968759e-10
+    },
+    "subduction_v": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 120771,
+      "finite_a_only": 2,
+      "finite_b_only": 183,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 0.028415665703430466,
+      "rms_difference": 0.00046703572943110095,
+      "mean_difference": 3.898955009320364e-11
+    },
+    "combined_H_vs_subduction_H": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 154052,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": true,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "speed_vs_hypot": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 118521,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 1.1102230246251565e-16,
+      "rms_difference": 2.5179047579972014e-18,
+      "mean_difference": 6.2168206176217616e-21
+    },
+    "S_year_vs_S_geo": {
+      "shape": [
+        289,
+        721
+      ],
+      "common": 115705,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": true,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "comparison_H_branches": {
+      "shape": [
+        289,
+        720
+      ],
+      "common": 157277,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": true,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "comparison_S_branches": {
+      "shape": [
+        289,
+        720
+      ],
+      "common": 129235,
+      "finite_a_only": 0,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": true,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "comparison_H_vs_combined_drop_endpoint": {
+      "shape": [
+        289,
+        720
+      ],
+      "common": 153770,
+      "finite_a_only": 3507,
+      "finite_b_only": 0,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 0.0,
+      "rms_difference": 0.0,
+      "mean_difference": 0.0
+    },
+    "comparison_S_vs_saved_geo_drop_endpoint": {
+      "shape": [
+        289,
+        720
+      ],
+      "common": 115425,
+      "finite_a_only": 13810,
+      "finite_b_only": 48,
+      "bitwise_values_equal_including_nan": false,
+      "max_abs_difference": 0.0005277551575240605,
+      "rms_difference": 4.3021816799926026e-06,
+      "mean_difference": 2.2823410339022433e-08
+    }
+  },
+  "geo_extremes": {
+    "u": [
+      {
+        "lat": 3.0,
+        "lon": -50.5,
+        "value": 4.546302547443196
+      },
+      {
+        "lat": 3.0,
+        "lon": -50.0,
+        "value": 1.6748258943103251
+      },
+      {
+        "lat": 3.5,
+        "lon": -50.5,
+        "value": 1.3407753361027024
+      },
+      {
+        "lat": -3.0,
+        "lon": 118.0,
+        "value": 0.9683708950717519
+      }
+    ],
+    "v": [
+      {
+        "lat": 4.5,
+        "lon": -51.0,
+        "value": 1.118709705549851
+      },
+      {
+        "lat": 4.0,
+        "lon": -50.5,
+        "value": 0.8832218742168555
+      },
+      {
+        "lat": 3.0,
+        "lon": 121.5,
+        "value": -0.8545346703193281
+      },
+      {
+        "lat": 3.0,
+        "lon": 120.0,
+        "value": -0.8507150231889407
+      }
+    ],
+    "speed": [
+      {
+        "lat": 3.0,
+        "lon": -50.0,
+        "value": 1.834526584706559
+      },
+      {
+        "lat": 4.5,
+        "lon": -51.0,
+        "value": 1.1514683923704891
+      },
+      {
+        "lat": -3.0,
+        "lon": 118.0,
+        "value": 1.040170956125433
+      },
+      {
+        "lat": 5.0,
+        "lon": -51.5,
+        "value": 0.9666724809558018
+      }
+    ]
+  },
+  "speed_invalid_checks": {
+    "speed_smaller_than_abs_u": 0,
+    "speed_smaller_than_abs_v": 0
+  },
+  "total_components": {
+    "ekman_pumping": {
+      "w_saved_vs_reconstructed": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 117879,
+        "finite_a_only": 0,
+        "finite_b_only": 60681,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 1.0987361431363193e-05,
+        "rms_difference": 1.8351765118070238e-07,
+        "mean_difference": -8.232169689281875e-09
+      },
+      "valid_equal_current_script": false,
+      "valid_count_current_script": 107806,
+      "current_script_total_deboyer": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 32806,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 0.00075288887525036,
+        "rms_difference": 1.1990083275022153e-05,
+        "mean_difference": 8.714185443028078e-07
+      }
+    },
+    "ekman_pumping_new": {
+      "w_saved_vs_reconstructed": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 117879,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "valid_equal_current_script": false,
+      "valid_count_current_script": 106729,
+      "current_script_total_deboyer": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 31729,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 0.0007530675218162981,
+        "rms_difference": 1.2010277657712408e-05,
+        "mean_difference": 8.92126498352227e-07
+      }
+    },
+    "ekman_pumping_ocean": {
+      "w_saved_vs_reconstructed": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 117879,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 1.0987361431363193e-05,
+        "rms_difference": 1.8351765118070238e-07,
+        "mean_difference": -8.232169689281878e-09
+      },
+      "valid_equal_current_script": false,
+      "valid_count_current_script": 106729,
+      "current_script_total_deboyer": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 31729,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 0.00075288887525036,
+        "rms_difference": 1.1990083275022153e-05,
+        "mean_difference": 8.714185443028078e-07
+      }
+    }
+  },
+  "total_identities": {
+    "deboyer": {
+      "saved_vs_geo_plus_w": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 8.071844011857052e-05,
+        "rms_difference": 2.758958292056003e-06,
+        "mean_difference": 9.189737485646069e-07
+      },
+      "saved_vs_geo_minus_w": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "valid_equals_finite_total": true,
+      "geo_vs_current_comparison": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 54235,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 0.0007550396497828238,
+        "rms_difference": 1.1707700551495769e-05,
+        "mean_difference": -2.6847250212379554e-08
+      },
+      "annual_on_valid": {
+        "geo": {
+          "finite": 75000,
+          "total": 75000,
+          "min": -21109.445684091992,
+          "max": 18653.11376877524,
+          "mean": -8.680636541047814,
+          "rms": 590.7277749314981,
+          "p1_p50_p99": [
+            -1626.16215029576,
+            -0.18471802200609289,
+            1554.4518649782483
+          ]
+        },
+        "w": {
+          "finite": 75000,
+          "total": 75000,
+          "min": -1174.7268236312548,
+          "max": 1273.6401229429005,
+          "mean": -14.500302983851219,
+          "rms": 43.53305109869325,
+          "p1_p50_p99": [
+            -87.2547682003311,
+            -20.092199765966036,
+            86.37310104014271
+          ]
+        },
+        "total": {
+          "finite": 75000,
+          "total": 75000,
+          "min": -21145.742537643586,
+          "max": 18603.10814543645,
+          "mean": 5.819666442803403,
+          "rms": 592.0075496682491,
+          "p1_p50_p99": [
+            -1647.1826065652858,
+            25.622907910505162,
+            1535.6239026350627
+          ]
+        }
+      },
+      "extremes_annual": [
+        {
+          "lat": 56.0,
+          "lon": -57.5,
+          "value": -21145.742537643586
+        },
+        {
+          "lat": 76.0,
+          "lon": -5.0,
+          "value": 18603.10814543645
+        },
+        {
+          "lat": 75.5,
+          "lon": -5.0,
+          "value": 18245.305576892246
+        },
+        {
+          "lat": 56.0,
+          "lon": -57.0,
+          "value": -16825.280374903152
+        }
+      ]
+    },
+    "holte": {
+      "saved_vs_geo_plus_w": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 8.071844011857052e-05,
+        "rms_difference": 2.758958292056003e-06,
+        "mean_difference": 9.189737485646067e-07
+      },
+      "saved_vs_geo_minus_w": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 0,
+        "bitwise_values_equal_including_nan": true,
+        "max_abs_difference": 0.0,
+        "rms_difference": 0.0,
+        "mean_difference": 0.0
+      },
+      "valid_equals_finite_total": true,
+      "geo_vs_current_comparison": {
+        "shape": [
+          289,
+          720
+        ],
+        "common": 75000,
+        "finite_a_only": 0,
+        "finite_b_only": 54235,
+        "bitwise_values_equal_including_nan": false,
+        "max_abs_difference": 0.0018975542308030313,
+        "rms_difference": 3.9140687047742525e-05,
+        "mean_difference": -1.361417898819677e-07
+      },
+      "annual_on_valid": {
+        "geo": {
+          "finite": 75000,
+          "total": 75000,
+          "min": -32193.32771699932,
+          "max": 43086.439863911684,
+          "mean": -12.12970990612481,
+          "rms": 1184.4838648160492,
+          "p1_p50_p99": [
+            -3444.6461539673605,
+            -0.3493752812462527,
+            3306.5394862885623
+          ]
+        },
+        "w": {
+          "finite": 75000,
+          "total": 75000,
+          "min": -1174.7268236312548,
+          "max": 1273.6401229429005,
+          "mean": -14.500302983851219,
+          "rms": 43.53305109869325,
+          "p1_p50_p99": [
+            -87.2547682003311,
+            -20.092199765966036,
+            86.37310104014271
+          ]
+        },
+        "total": {
+          "finite": 75000,
+          "total": 75000,
+          "min": -32237.21636948422,
+          "max": 43056.97701908658,
+          "mean": 2.370593077726407,
+          "rms": 1185.3763695903078,
+          "p1_p50_p99": [
+            -3458.2349870843987,
+            24.700365656016515,
+            3309.8400154724095
+          ]
+        }
+      },
+      "extremes_annual": [
+        {
+          "lat": 56.0,
+          "lon": -57.0,
+          "value": 43056.97701908658
+        },
+        {
+          "lat": 55.5,
+          "lon": -56.0,
+          "value": -32237.21636948422
+        },
+        {
+          "lat": 76.5,
+          "lon": -2.0,
+          "value": 31507.22246229978
+        },
+        {
+          "lat": 69.0,
+          "lon": -21.0,
+          "value": -28540.203774721194
+        }
+      ]
+    }
+  }
+}

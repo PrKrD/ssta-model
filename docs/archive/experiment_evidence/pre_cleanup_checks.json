@@ -1,0 +1,14 @@
+{
+  "protected_input_hashes_verified": 38,
+  "archived_evidence_records_verified": 610,
+  "numerical_output_hashes": 1097,
+  "preexisting_missing_report_targets": [],
+  "standalone_geometry_matches_original": true,
+  "static_has_no_monthly_buffers": true,
+  "dependency_review": {
+    "current_preview": "No historical or old interactive outputs required; independently rebuilt application_cache and one-month A/B/C smoke passed.",
+    "legacy_global_pilots": "Require regeneration of the retired historical baseline; explicit adapter error and command documented.",
+    "legacy_analysis": "Read-only analysis requires regenerated matching original pilot/diagnostic outputs. Optional prior diagnostic comparisons are skipped if absent.",
+    "source_preparation": "All raw, partner and processed source products preserved; old diagnostic NPZs are regenerable, not runtime sources."
+  }
+}

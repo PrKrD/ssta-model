@@ -1,0 +1,14 @@
+
+> ssta-model-frontend@0.1.0 build
+> tsc -b && vite build
+
+vite v6.4.4 building for production...
+transforming...
+✓ 1652 modules transformed.
+rendering chunks...
+computing gzip size...
+[vite-plugin-static-copy] Copied 4 items.
+dist/index.html                     1.93 kB │ gzip:     0.79 kB
+dist/assets/index-DZBA_G_J.css     26.92 kB │ gzip:     6.29 kB
+dist/assets/index-C0_Kc-7M.js   4,270.84 kB │ gzip: 1,145.41 kB
+✓ built in 8.74s

@@ -1,0 +1,14 @@
+{
+  "all_12_cases_initial_state_identical": true,
+  "all_12_cases_same_geometry": true,
+  "all_cases_24_states_23_intervals_700_days": true,
+  "all_time_bounds_consistent": true,
+  "implementation_fingerprints_current": true,
+  "protected_inputs_unchanged": true,
+  "extra_RK_stage_check_did_not_change_saved_fields": true,
+  "python": "3.11.6",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "platform": "macOS-13.7.8-arm64-arm-64bit",
+  "completed_commit": "29636d464874226450b1a29610c95e90939f0f12"
+}

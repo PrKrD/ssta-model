@@ -1,0 +1,39 @@
+{
+  "pilot": {
+    "inputs": {
+      "baseline_configuration": "configs/historical_surface_flux_bilinear_h.toml",
+      "baseline_directory": "runs/historical_surface_flux_bilinear_h",
+      "circulation": "data/processed/mean_circulation_era5_1979_2025.nc"
+    },
+    "experiment": {
+      "start_month": "1979-01",
+      "end_month": "1980-12"
+    },
+    "numerics": {
+      "muscl_absolute_cfl": 0.25
+    },
+    "output": {
+      "directory": "runs/global_muscl_advection_pilot"
+    }
+  },
+  "protected": {
+    "configs/global_muscl_advection_pilot.toml": "07c27887d3ae9faa273c1463451757b45261bed97b02ca7087dc4c0a2bc76c3e",
+    "data/processed/mean_circulation_era5_1979_2025.nc": "75491b510183ea102b00a9e60b0a2473c32eaae6f344f34ef63f2bba90c21bfd",
+    "runs/historical_surface_flux_bilinear_h/north_sst.nc": "ebdc6c118c1fc246407f13471aa4b157d0535249bf95a0c949f94e1388affd3e",
+    "runs/historical_surface_flux_bilinear_h/south_sst.nc": "cdd798ba7aa18269286157ca2ab3c40ac57faa975783c3ed7d1f0c30d764cbfb",
+    "data/processed/south_pcs.nc": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7",
+    "data/processed/north_surface_h_bilinear.nc": "1229d56a9746a4a9b30e744f27ae1047af4e5dafc49a250981172849f238bfad",
+    "data/processed/south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7",
+    "data/processed/era5_ocean_mask.nc": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+    "data/processed/mld_mask_remapped.nc": "cd57da50da127905e1a20776688f58875b4384b8d428f56bf8dd71d02e4509fd",
+    "data/processed/north_surface.nc": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+    "data/processed/south_surface_h_era5_bilinear.nc": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432",
+    "data/processed/north_pcs.nc": "17b35ef84747a383f1f44e80cc0c01261129908433260e1f47def7e9f9273e04",
+    "data/processed/north_regression.nc": "25422307ff37f569e5f9fe55924cdb7b9e2e669cdf9abf57c646fb512e90e474",
+    "data/processed/south_surface.nc": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f",
+    "data/processed/north_surface_h_era5_bilinear.nc": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+    "data/processed/south_surface_h_bilinear.nc": "6a391afdb62241dc6c10f2c404d985b2a20f8ced6c03ee427b35b9ad345b260a",
+    "data/processed/north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "data/processed/south_regression.nc": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e"
+  }
+}

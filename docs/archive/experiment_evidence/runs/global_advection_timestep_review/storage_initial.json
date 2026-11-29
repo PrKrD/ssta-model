@@ -1,0 +1,435 @@
+{
+  "utc": "2026-11-28T20:46:37.582351+00:00",
+  "folders": [
+    {
+      "folder": "runs/advection_MC_benchmarks",
+      "files": 2,
+      "bytes": 25676,
+      "allocated_bytes": 32768,
+      "reports": []
+    },
+    {
+      "folder": "runs/advection_scheme_comparison",
+      "files": 122,
+      "bytes": 16274582,
+      "allocated_bytes": 16605184,
+      "reports": [
+        "docs/advection_scheme_comparison.md"
+      ]
+    },
+    {
+      "folder": "runs/advection_scheme_comparison_development",
+      "files": 30,
+      "bytes": 4506481,
+      "allocated_bytes": 4587520,
+      "reports": []
+    },
+    {
+      "folder": "runs/archived_historical_sensitivity",
+      "files": 65,
+      "bytes": 14240876,
+      "allocated_bytes": 14389248,
+      "reports": []
+    },
+    {
+      "folder": "runs/circulation_physical_sensitivity_audit",
+      "files": 10,
+      "bytes": 40428164,
+      "allocated_bytes": 40513536,
+      "reports": [
+        "docs/circulation_physical_sensitivity_audit.md"
+      ]
+    },
+    {
+      "folder": "runs/circulation_reconstruction",
+      "files": 27,
+      "bytes": 121991266,
+      "allocated_bytes": 126197760,
+      "reports": [
+        "docs/circulation_reconstruction.md"
+      ]
+    },
+    {
+      "folder": "runs/eof_wind_stress_investigation",
+      "files": 8,
+      "bytes": 123865195,
+      "allocated_bytes": 123887616,
+      "reports": [
+        "docs/eof_wind_stress_investigation.md"
+      ]
+    },
+    {
+      "folder": "runs/era5_mean_stress_verification",
+      "files": 8,
+      "bytes": 58914337,
+      "allocated_bytes": 59793408,
+      "reports": [
+        "docs/era5_mean_stress_verification.md"
+      ]
+    },
+    {
+      "folder": "runs/frontend_layout",
+      "files": 1364,
+      "bytes": 263443049,
+      "allocated_bytes": 262324224,
+      "reports": []
+    },
+    {
+      "folder": "runs/global_advection_timestep_review",
+      "files": 72,
+      "bytes": 127088287,
+      "allocated_bytes": 129560576,
+      "reports": []
+    },
+    {
+      "folder": "runs/global_muscl_advection_pilot",
+      "files": 89,
+      "bytes": 163155450,
+      "allocated_bytes": 166174720,
+      "reports": [
+        "docs/global_muscl_advection_pilot.md"
+      ]
+    },
+    {
+      "folder": "runs/global_muscl_advection_pilot_preflight",
+      "files": 2,
+      "bytes": 172441,
+      "allocated_bytes": 176128,
+      "reports": []
+    },
+    {
+      "folder": "runs/h_era5_bilinear_candidate",
+      "files": 8,
+      "bytes": 1848475,
+      "allocated_bytes": 1863680,
+      "reports": []
+    },
+    {
+      "folder": "runs/h_rebuild_comparison",
+      "files": 8,
+      "bytes": 1479861,
+      "allocated_bytes": 1495040,
+      "reports": []
+    },
+    {
+      "folder": "runs/historical_retirement",
+      "files": 14,
+      "bytes": 5640659,
+      "allocated_bytes": 5677056,
+      "reports": []
+    },
+    {
+      "folder": "runs/historical_surface_flux_bilinear_h",
+      "files": 42,
+      "bytes": 892174177,
+      "allocated_bytes": 892342272,
+      "reports": []
+    },
+    {
+      "folder": "runs/interactive_damping",
+      "files": 182,
+      "bytes": 321450153,
+      "allocated_bytes": 321814528,
+      "reports": []
+    },
+    {
+      "folder": "runs/mean_circulation_preparation",
+      "files": 7,
+      "bytes": 1872589,
+      "allocated_bytes": 1892352,
+      "reports": [
+        "docs/mean_circulation_preparation.md"
+      ]
+    },
+    {
+      "folder": "runs/partner_circulation_audit",
+      "files": 14,
+      "bytes": 1911036,
+      "allocated_bytes": 1937408,
+      "reports": [
+        "docs/partner_circulation_audit.md"
+      ]
+    },
+    {
+      "folder": "runs/repository_cleanup",
+      "files": 13,
+      "bytes": 7261361,
+      "allocated_bytes": 7290880,
+      "reports": []
+    }
+  ],
+  "pilot_exact_duplicate_groups": [
+    {
+      "sha256": "9d9f8153c4003513780995915da5983c5e5b694e511d974c4f882a06a5194460",
+      "bytes_each": 171912,
+      "canonical": "runs/advection_scheme_comparison/final/regional_SST.png",
+      "copies": [
+        "runs/advection_scheme_comparison/regional_SST.png"
+      ],
+      "redundant_bytes": 171912
+    },
+    {
+      "sha256": "f1d95732373ff1c003669cf0bb2322ecd6a7bc8f6c90989a4dcdb0c9691d05fb",
+      "bytes_each": 1979,
+      "canonical": "runs/advection_scheme_comparison/validated/real_geometry_constant_checks.json",
+      "copies": [
+        "runs/advection_scheme_comparison/final/real_geometry_constant_checks.json",
+        "runs/advection_scheme_comparison/real_geometry_constant_checks.json"
+      ],
+      "redundant_bytes": 3958
+    },
+    {
+      "sha256": "4a8e35e2cac08cbabef5ba91e139106fab1304204a1710346b6c40d70390b84a",
+      "bytes_each": 381,
+      "canonical": "runs/advection_scheme_comparison/final_execution.log",
+      "copies": [
+        "runs/advection_scheme_comparison/validated_execution.log"
+      ],
+      "redundant_bytes": 381
+    },
+    {
+      "sha256": "b320d72e7419f1243ba348a7cf2569a67c608d8f8409fe4129bbdcc00c1c7021",
+      "bytes_each": 53368,
+      "canonical": "runs/advection_scheme_comparison/validated/shared_geometry.npz",
+      "copies": [
+        "runs/advection_scheme_comparison/final/shared_geometry.npz",
+        "runs/advection_scheme_comparison/shared_geometry.npz"
+      ],
+      "redundant_bytes": 106736
+    },
+    {
+      "sha256": "360f463153806281a34d475005efcad1336d723e4d4350ec68279700442729cf",
+      "bytes_each": 680776,
+      "canonical": "runs/advection_scheme_comparison/validated/inputs.npz",
+      "copies": [
+        "runs/advection_scheme_comparison/final/inputs.npz",
+        "runs/advection_scheme_comparison/inputs.npz",
+        "runs/advection_scheme_comparison_development/inputs.npz"
+      ],
+      "redundant_bytes": 2042328
+    },
+    {
+      "sha256": "c5a2c7b9eb56a2449ed7e5936f6a2683fb3901df51a3c244ec2bc2a8d150586c",
+      "bytes_each": 128945,
+      "canonical": "runs/advection_scheme_comparison/validated/synthetic_translation.png",
+      "copies": [
+        "runs/advection_scheme_comparison/final/synthetic_translation.png",
+        "runs/advection_scheme_comparison/synthetic_translation.png"
+      ],
+      "redundant_bytes": 257890
+    },
+    {
+      "sha256": "75efbe5d2060d3c0f10fabcb0357c6e945aa83fc8d127f925049323c4b861f5e",
+      "bytes_each": 272018,
+      "canonical": "runs/advection_scheme_comparison/validated/B2.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/B2.nc",
+        "runs/advection_scheme_comparison/final/B2.nc"
+      ],
+      "redundant_bytes": 544036
+    },
+    {
+      "sha256": "cd0b46bfc61371854677f3fde536e8dcc68eb94b9bf9035d752ff6a02272ef85",
+      "bytes_each": 269427,
+      "canonical": "runs/advection_scheme_comparison/validated/A0_weekly_split.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/A0_weekly_split.nc",
+        "runs/advection_scheme_comparison/final/A0_weekly_split.nc"
+      ],
+      "redundant_bytes": 538854
+    },
+    {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes_each": 19,
+      "canonical": "runs/advection_scheme_comparison/validated/ruff.log",
+      "copies": [
+        "runs/advection_scheme_comparison/final/ruff.log",
+        "runs/advection_scheme_comparison/ruff.log",
+        "runs/advection_scheme_comparison/validated_ruff.log"
+      ],
+      "redundant_bytes": 57
+    },
+    {
+      "sha256": "f059fd61af9d3d52180697ba759477c20f3b4260ef56608dbc113febcd000891",
+      "bytes_each": 272159,
+      "canonical": "runs/advection_scheme_comparison/validated/A1.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/A1.nc",
+        "runs/advection_scheme_comparison/final/A1.nc"
+      ],
+      "redundant_bytes": 544318
+    },
+    {
+      "sha256": "017c786bee3d20bba112c7b222e3a1ab63e24759bc26e672c39d9dd092d236b4",
+      "bytes_each": 271341,
+      "canonical": "runs/advection_scheme_comparison/validated/B1.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/B1.nc",
+        "runs/advection_scheme_comparison/final/B1.nc"
+      ],
+      "redundant_bytes": 542682
+    },
+    {
+      "sha256": "24c32dbc592db764bb61b71cce7302c7c33a5eed3a562e10a9a7b6263c990011",
+      "bytes_each": 272257,
+      "canonical": "runs/advection_scheme_comparison/validated/C1.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/C1.nc",
+        "runs/advection_scheme_comparison/final/C1.nc"
+      ],
+      "redundant_bytes": 544514
+    },
+    {
+      "sha256": "f52d8767a457d90f5c7af2f4353ba4ab1d62d7b6cbd733c2ef9b07ee2c696f26",
+      "bytes_each": 272122,
+      "canonical": "runs/advection_scheme_comparison/validated/A_refined_time.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/A_refined_time.nc",
+        "runs/advection_scheme_comparison/final/A_refined_time.nc"
+      ],
+      "redundant_bytes": 544244
+    },
+    {
+      "sha256": "7ec9fde86dd449e59755943759ebc328202e6fb95c14341495b34193a27cd79b",
+      "bytes_each": 272696,
+      "canonical": "runs/advection_scheme_comparison/validated/C_held_boundary.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/C_held_boundary.nc",
+        "runs/advection_scheme_comparison/final/C_held_boundary.nc"
+      ],
+      "redundant_bytes": 545392
+    },
+    {
+      "sha256": "8f4b5e4ba9651aa2dcfb5e0c15f1b5778b156225189a5cb4ec0c453f43adc40c",
+      "bytes_each": 269630,
+      "canonical": "runs/advection_scheme_comparison/validated/A0.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/A0.nc",
+        "runs/advection_scheme_comparison/final/A0.nc"
+      ],
+      "redundant_bytes": 539260
+    },
+    {
+      "sha256": "190296d07bee5d0e0a598e4238ac74a9c8e75640c57fe019df6d342edcc908b0",
+      "bytes_each": 270957,
+      "canonical": "runs/advection_scheme_comparison/validated/C_weekly_split.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/C_weekly_split.nc",
+        "runs/advection_scheme_comparison/final/C_weekly_split.nc"
+      ],
+      "redundant_bytes": 541914
+    },
+    {
+      "sha256": "0afded7a1642762edb7d74e1a54b119ee1fb92d74ba43a4eae3f74fa03328d0b",
+      "bytes_each": 682,
+      "canonical": "runs/advection_scheme_comparison/validated/pytest.log",
+      "copies": [
+        "runs/advection_scheme_comparison/validated_pytest.log"
+      ],
+      "redundant_bytes": 682
+    },
+    {
+      "sha256": "12280d66b741d231da4a1e06bb8b8a7e32658479c0341c5558061bfc710b956a",
+      "bytes_each": 271161,
+      "canonical": "runs/advection_scheme_comparison/validated/C_reverse.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/C_reverse.nc",
+        "runs/advection_scheme_comparison/final/C_reverse.nc"
+      ],
+      "redundant_bytes": 542322
+    },
+    {
+      "sha256": "64a2b4aa708ee739b7de135890591ed19ed4e8e2a8daba6397e955a712d54d37",
+      "bytes_each": 12495,
+      "canonical": "runs/advection_scheme_comparison/validated/synthetic_profiles.npz",
+      "copies": [
+        "runs/advection_MC_benchmarks/synthetic_profiles.npz",
+        "runs/advection_scheme_comparison/final/synthetic_profiles.npz"
+      ],
+      "redundant_bytes": 24990
+    },
+    {
+      "sha256": "38206cb180c227721a17e8e5ac12d86c87893206b0aa23cd119a8576cf2c97df",
+      "bytes_each": 183197,
+      "canonical": "runs/advection_scheme_comparison/final/scheme_differences.png",
+      "copies": [
+        "runs/advection_scheme_comparison/scheme_differences.png"
+      ],
+      "redundant_bytes": 183197
+    },
+    {
+      "sha256": "a98e6eb1c13a7b617d74518869995296f49b00ac8d5c6ae45fcb23c1db5a494c",
+      "bytes_each": 272070,
+      "canonical": "runs/advection_scheme_comparison/validated/B_halfday.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/B_halfday.nc",
+        "runs/advection_scheme_comparison/final/B_halfday.nc"
+      ],
+      "redundant_bytes": 544140
+    },
+    {
+      "sha256": "e878103f394ad3d86f24662fb6d7985fbfd94cccac81fd04160e1c4437a2c9cd",
+      "bytes_each": 628,
+      "canonical": "runs/advection_scheme_comparison/validated/completion.json",
+      "copies": [
+        "runs/advection_scheme_comparison/completion.json",
+        "runs/advection_scheme_comparison/final/completion.json"
+      ],
+      "redundant_bytes": 1256
+    },
+    {
+      "sha256": "6d8e1760c9de63ecca6ee5ca10e53dc6a0a53711e017db3c44f64c1ee877f689",
+      "bytes_each": 272270,
+      "canonical": "runs/advection_scheme_comparison/validated/C_refined_advection.nc",
+      "copies": [
+        "runs/advection_scheme_comparison/C_refined_advection.nc",
+        "runs/advection_scheme_comparison/final/C_refined_advection.nc"
+      ],
+      "redundant_bytes": 544540
+    },
+    {
+      "sha256": "c950913c3d310836fb6d42b23780ec0e4072329cd06dbf7c5ee44ae69527e10e",
+      "bytes_each": 91913,
+      "canonical": "runs/global_muscl_advection_pilot/B/north_advection_coverage.nc",
+      "copies": [
+        "runs/global_muscl_advection_pilot_preflight/north_advection_coverage.nc"
+      ],
+      "redundant_bytes": 91913
+    },
+    {
+      "sha256": "181f9e903493959941e91766e95c57a188a6d3513c10671406674bf44c20ccc3",
+      "bytes_each": 80528,
+      "canonical": "runs/global_muscl_advection_pilot/B/south_advection_coverage.nc",
+      "copies": [
+        "runs/global_muscl_advection_pilot_preflight/south_advection_coverage.nc"
+      ],
+      "redundant_bytes": 80528
+    }
+  ],
+  "pilot_redundant_bytes": 9482044,
+  "browser_cache_candidates": [
+    {
+      "folder": "runs/frontend_layout/chrome-profile",
+      "bytes": 123681389,
+      "classification": "Disposable browser/tool cache candidate; not a proven byte-identical directory. Retain screenshots and JSON; check no running browser uses profile before any later cleanup."
+    },
+    {
+      "folder": "runs/frontend_layout/matrix-profile",
+      "bytes": 59999388,
+      "classification": "Disposable browser/tool cache candidate; not a proven byte-identical directory. Retain screenshots and JSON; check no running browser uses profile before any later cleanup."
+    },
+    {
+      "folder": "runs/frontend_layout/test-profile",
+      "bytes": 53260122,
+      "classification": "Disposable browser/tool cache candidate; not a proven byte-identical directory. Retain screenshots and JSON; check no running browser uses profile before any later cleanup."
+    },
+    {
+      "folder": "runs/frontend_layout/browser-tools/node_modules",
+      "bytes": 13971884,
+      "classification": "Disposable browser/tool cache candidate; not a proven byte-identical directory. Retain screenshots and JSON; check no running browser uses profile before any later cleanup."
+    }
+  ],
+  "browser_cache_candidate_bytes": 250912783,
+  "deletions": [],
+  "qualification": "Apparent/stat-block bytes are estimates; APFS clones/snapshots and links can change physical space reclaimed. Duplicate paths may still be referenced by provenance: review canonical-reference changes before removal."
+}

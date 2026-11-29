@@ -1,0 +1,5 @@
+{
+  "seven_day_global_core_order_RMS_K": 0.007450461634862638,
+  "monthly_global_core_order_RMS_K": 0.0314257058,
+  "reason": "Seven-day order sensitivity remains far above float32 storage precision; a third temporal level is needed to assess numerical convergence. No further global level beyond three days is authorized by this study."
+}

@@ -1,0 +1,4 @@
+# Scientific evidence copies retain their original bytes, including CSV CRLF and
+# captured terminal whitespace. Review the concise report and archive manifest;
+# do not normalize these verified historical records during checkout or diff.
+docs/archive/experiment_evidence/** -text -whitespace

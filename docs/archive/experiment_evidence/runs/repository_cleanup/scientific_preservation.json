@@ -1,0 +1,16 @@
+{
+  "north": {
+    "selected_gamma": 10.0,
+    "all_23_integrated_states_identical": true,
+    "initial_state_identical": true,
+    "active_mask_identical": true,
+    "configuration_identical_except_unique_output": true
+  },
+  "south": {
+    "selected_gamma": 10.0,
+    "all_23_integrated_states_identical": true,
+    "initial_state_identical": true,
+    "active_mask_identical": true,
+    "configuration_identical_except_unique_output": true
+  }
+}

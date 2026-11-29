@@ -1,0 +1,8 @@
+{
+  "run_id": "e7d9cff2b1ab47b99af5aad1a5b948f8",
+  "gamma": 10,
+  "states": 24,
+  "completed_runs": 5,
+  "retired_runs_absent": true,
+  "native_fields_equal_to_pre_removal_run": true
+}

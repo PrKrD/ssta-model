@@ -1,0 +1,40 @@
+{
+  "product_fingerprint": {
+    "bytes": 53090675,
+    "sha256": "75491b510183ea102b00a9e60b0a2473c32eaae6f344f34ef63f2bba90c21bfd"
+  },
+  "units_checked": {
+    "tau_x": "N m-2",
+    "tau_y": "N m-2",
+    "M_x": "m2 s-1",
+    "M_y": "m2 s-1",
+    "w_Ek": "m s-1",
+    "u_geo": "m s-1",
+    "v_geo": "m s-1",
+    "u_Ek": "m s-1",
+    "v_Ek": "m s-1",
+    "S_geo": "m s-1",
+    "S_u": "m s-1",
+    "lambda_obd": "s-1",
+    "gamma_obd": "W m-2 K-1",
+    "H": "m",
+    "obduction_timescale_days": "d",
+    "obduction_timescale_years": "31557600 s"
+  },
+  "dimensions": {
+    "latitude": 721,
+    "longitude": 1440
+  },
+  "input_and_implementation_hashes_unchanged": true,
+  "exact_H_and_model_mask": true,
+  "no_double_Ekman_counting": true,
+  "obduction_sign_and_missing_checks": true,
+  "base_head": "bbc8575e0c16a9da4aeb2a51c3f9a9df306ab04f",
+  "committed_implementation": "1bb8c0f8b6f8314db3c34365e98c36e2f5cb9535",
+  "pytest": "112 passed",
+  "ruff": "passed",
+  "analysis_implementation_fingerprint": {
+    "bytes": 9751,
+    "sha256": "47d3c6a9a76d56d04c46172c4e52fc654ead52c4690b5eba98691fad59d2d42f"
+  }
+}

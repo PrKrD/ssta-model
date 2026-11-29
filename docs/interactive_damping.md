@@ -1,5 +1,11 @@
 # Local interactive damping experiment
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 This proof of concept exposes **only surface damping gamma**, from 0 to 40
 W m-2 K-1. The default remains exactly 16.072239642825945. The slider moves in
 steps of one; the adjacent numerical input preserves the precise default and

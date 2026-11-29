@@ -1,0 +1,13 @@
+{
+  "run_id": "55fe4fae816a4600b1231ef030bc617a",
+  "status": "completed",
+  "gamma_w_m2_k": 16.072239642825945,
+  "error": null,
+  "mode": "preview",
+  "kappa_m2_s": 1000.0,
+  "advection": true,
+  "completed_at": "2026-11-29T01:11:14.841543+00:00",
+  "api_worker_seconds": 50.23456162493676,
+  "protected": true,
+  "protection_reason": "Validated default preview evidence for docs/interactive_sst_preview.md"
+}

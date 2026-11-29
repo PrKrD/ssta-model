@@ -1,0 +1,20 @@
+{
+  "north": {
+    "old_integrated_HTheta_m3_K": -2494512998826491.0,
+    "new_integrated_HTheta_m3_K": -2494512998826559.0,
+    "relative_heat_drift_L1_scaled": 1.5844152333719347e-14,
+    "no_new_extrema": true,
+    "solver_iterations": 52,
+    "solver_relative_residual": 6.45916766398916e-13,
+    "maximum_budget_residual_w_m2": 2.7532694696670584e-09
+  },
+  "south": {
+    "old_integrated_HTheta_m3_K": 1327705151380198.5,
+    "new_integrated_HTheta_m3_K": 1327705151380291.5,
+    "relative_heat_drift_L1_scaled": 1.1323371099853194e-14,
+    "no_new_extrema": true,
+    "solver_iterations": 52,
+    "solver_relative_residual": 7.475060958167538e-13,
+    "maximum_budget_residual_w_m2": 3.776155398781504e-09
+  }
+}

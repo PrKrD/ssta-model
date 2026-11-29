@@ -1,0 +1,20 @@
+{
+  "cells": 128737,
+  "months": 574,
+  "monthly_binary_bytes": 1477900760,
+  "manifest_bytes": 22691037,
+  "static_depth_bytes": 514948,
+  "independent_coordinate_checks": 480,
+  "maximum_aggregation_error_k": 4.440892098500626e-16,
+  "maximum_float32_storage_error_k": 4.7672795489006603e-07,
+  "source_sha256": {
+    "runs/historical_surface_flux_with_diffusion/north_sst.nc": "7543e1424ab7e04d0432a238471c90d19529f94693945c59d479ba1c63bcbe1a",
+    "runs/historical_surface_flux_era5_initialised/north_sst.nc": "f85efc997d302f63463d8fc5195334d198dcfa119c35193ebf2fa0d04a7af065",
+    "data/processed/north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "data/processed/north_surface.nc": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+    "runs/historical_surface_flux_with_diffusion/south_sst.nc": "375f2052030a559b3d0bce170dc2fe843e4f6e398c94f215c0df6a8f90e355f8",
+    "runs/historical_surface_flux_era5_initialised/south_sst.nc": "0b5bdf2a30cff42f4f2bb6f51c89dec3e8a65e6af508923475607dbd5a10f8b1",
+    "data/processed/south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7",
+    "data/processed/south_surface.nc": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f"
+  }
+}

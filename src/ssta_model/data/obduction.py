@@ -60,7 +60,7 @@ def prepare_obduction(root, cache, static_identity):
         "code": checksum(Path(__file__)),
     }
     identity = cache_identity(specification)
-    folder = root / "runs/obduction_only_validation/cache" / identity
+    folder = root / "runs/application_cache/obduction" / identity
     if (folder / "manifest.json").exists():
         manifest = json.loads((folder / "manifest.json").read_text())
         if not all(

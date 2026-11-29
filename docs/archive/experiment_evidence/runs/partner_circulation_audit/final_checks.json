@@ -1,0 +1,112 @@
+{
+  "holte_H": {
+    "lat_first_last": [
+      -89.5,
+      89.5
+    ],
+    "lon_first_last": [
+      -179.5,
+      179.5
+    ],
+    "land_0.5_counts": {
+      "H_da": 14,
+      "H_dt": 23
+    }
+  },
+  "holte_H_corrected": {
+    "lat_first_last": [
+      -89.5,
+      89.5
+    ],
+    "lon_first_last": [
+      -179.5,
+      179.5
+    ],
+    "land_0.5_counts": {
+      "H_da": 269,
+      "H_dt": 269,
+      "H_da_complete": 10,
+      "H_dt_complete": 10
+    }
+  },
+  "native_ekman_coverage": {
+    "north": {
+      "active": 232211,
+      "supported_new_w": 178712,
+      "unsupported_new_w": 53499,
+      "area_fraction_unsupported": 0.10824462354798216
+    },
+    "south": {
+      "active": 274670,
+      "supported_new_w": 267861,
+      "unsupported_new_w": 6809,
+      "area_fraction_unsupported": 0.020001533439636888
+    }
+  },
+  "spherical_flux_check": {
+    "interior": {
+      "n": 114960,
+      "max": 4.5150791579910005e-10,
+      "rms": 1.3510408538551384e-11,
+      "mismatch_over_1e_12": 82528
+    },
+    "all": {
+      "n": 115503,
+      "max": 4.977478602102772e-06,
+      "rms": 6.015255080584967e-08,
+      "mismatch_over_1e_12": 83071
+    }
+  },
+  "largest_flux_residuals": [
+    {
+      "latitude": -50.5,
+      "longitude": -180.0,
+      "difference": -4.303017692950613e-06
+    },
+    {
+      "latitude": -50.0,
+      "longitude": -180.0,
+      "difference": -4.779288127510428e-06
+    },
+    {
+      "latitude": -50.0,
+      "longitude": 180.0,
+      "difference": 4.779325341937082e-06
+    },
+    {
+      "latitude": -55.0,
+      "longitude": -180.0,
+      "difference": -4.977473268310758e-06
+    },
+    {
+      "latitude": -55.0,
+      "longitude": 180.0,
+      "difference": 4.977478602102772e-06
+    }
+  ],
+  "Geostrophic_Subduction_extreme": {
+    "latitude": 77.5,
+    "longitude": -3.5,
+    "annual_value": -28334.717170661817
+  },
+  "holte_geostrophic_comparison_extreme": {
+    "latitude": 1.5,
+    "longitude": -49.5,
+    "annual_value": 157703.84658596604
+  },
+  "illustrative_30day_CFL_assuming_m_s": {
+    "n": 84587,
+    "median_p95_p99_max": [
+      5.166910697534226,
+      25.331278637115243,
+      40.60172936818587,
+      104.94492729246018
+    ]
+  },
+  "ekman_old_new_comparison": {
+    "rms_old_annual": 49.5067346303767,
+    "rms_new_annual": 52.98904211585131,
+    "rms_difference_annual": 5.700946962727765,
+    "relative_rms_difference_percent": 11.515497851538237
+  }
+}

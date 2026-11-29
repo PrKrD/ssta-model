@@ -1,5 +1,11 @@
 # SST performance and fast-preview feasibility
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 ## Executive finding
 
 The main bottleneck is repeated MUSCL reconstruction and packed-array indexing,
@@ -52,7 +58,7 @@ ignored directory (existing completed measurements are protected):
 historical period. All cases reuse that deterministic prepared month. Outputs,
 the original profiler, reference float64 arrays, input SHA-256 manifest,
 kernel microbenchmarks and compact diagnostics are under
-[sst_performance_study/](../runs/sst_performance_study/).
+[sst_performance_study/](archive/experiment_evidence/runs/sst_performance_study).
 Source fingerprints include both original baseline boundary files, PC maps,
 regressions, H, mask and circulation; prepared cache files have separate hashes.
 The original raw 3.8 GB atmospheric file was neither processed nor duplicated.

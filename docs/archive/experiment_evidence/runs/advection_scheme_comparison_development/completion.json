@@ -1,0 +1,26 @@
+{
+  "selected_domain": {
+    "north": -51.0,
+    "south": -56.0,
+    "west": 170.5,
+    "east": 190.5,
+    "interior_cells": 1701,
+    "halo_cells": 2,
+    "candidate_count": 717,
+    "criterion": "minimum squared latitude/longitude centre displacement, longitude scaled by cos(-52.5\u00b0), then north/west lexical tie break",
+    "requested_patch_unsupported_halo_cells": 34
+  },
+  "cases": [
+    "A0",
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "C_reverse",
+    "C_weekly_split",
+    "A0_weekly_split",
+    "C_held_boundary",
+    "C_refined_advection"
+  ],
+  "inputs_unchanged": true
+}

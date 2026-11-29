@@ -1,0 +1,9 @@
+{
+  "baselineLegend": "Model SSTA · K\n\n1979-01 · ERA5 initial state · State timestamp: 1979-02-01T00:00:00Z\n\n-1.176\n1.176\n\np2–p98 · symmetric limits; neutral = zero\n\n■ Gray = missing data · Bare globe = omitted region",
+  "playback": "←\nPlay\n→\nTimeline\n1979-06 · model interval-end / ERA5 monthly mean · 6/24\nPlayback speed\n0.5× · 3 frames/s\n1× · 6 frames/s\n2× · 12 frames/s\n\nPlayback loops. Stepping or scrubbing pauses.",
+  "responseLegend": "Advection response — model minus matched control · K\n\n1980-12 · model interval-end / ERA5 monthly mean · State timestamp: 1981-01-01T00:00:00Z\n\n-0.3579\n0.3579\n\np2–p98 · symmetric limits; neutral = zero\n\n■ Gray = missing data · Bare globe = omitted region",
+  "coverageLegend": "MUSCL core coverage — active-ocean area fraction · fraction\n\nStatic advection coverage; no playback\n\n0\n1\n\np2–p98 · square-root normalization\n\n■ Gray = missing data · Bare globe = omitted region",
+  "depthLegend": "Mixed-layer depth H · m\n\nFixed throughout the simulation · de Boyer Montégut (2023)\n\n26.8\n384.5\n\np2–p98 · square-root normalization\n\n■ Gray = missing data · Bare globe = omitted region",
+  "refined": "0.5° common-ocean spatial aggregates · 128762 cells · 24 months · fixed colour limits",
+  "errors": []
+}

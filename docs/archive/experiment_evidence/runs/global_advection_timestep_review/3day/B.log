@@ -1,0 +1,77 @@
+north 1979-02: 590 MUSCL steps
+north 1979-03: 649 MUSCL steps
+north 1979-04: 630 MUSCL steps
+north 1979-05: 649 MUSCL steps
+north 1979-06: 630 MUSCL steps
+north 1979-07: 649 MUSCL steps
+north 1979-08: 649 MUSCL steps
+north 1979-09: 630 MUSCL steps
+north 1979-10: 649 MUSCL steps
+north 1979-11: 630 MUSCL steps
+north 1979-12: 649 MUSCL steps
+north 1980-01: 649 MUSCL steps
+north 1980-02: 610 MUSCL steps
+north 1980-03: 649 MUSCL steps
+north 1980-04: 630 MUSCL steps
+north 1980-05: 649 MUSCL steps
+north 1980-06: 630 MUSCL steps
+north 1980-07: 649 MUSCL steps
+north 1980-08: 649 MUSCL steps
+north 1980-09: 630 MUSCL steps
+north 1980-10: 649 MUSCL steps
+north 1980-11: 630 MUSCL steps
+north 1980-12: 649 MUSCL steps
+south 1979-02: 640 MUSCL steps
+south 1979-03: 704 MUSCL steps
+south 1979-04: 690 MUSCL steps
+south 1979-05: 704 MUSCL steps
+south 1979-06: 690 MUSCL steps
+south 1979-07: 704 MUSCL steps
+south 1979-08: 704 MUSCL steps
+south 1979-09: 690 MUSCL steps
+south 1979-10: 704 MUSCL steps
+south 1979-11: 690 MUSCL steps
+south 1979-12: 704 MUSCL steps
+south 1980-01: 704 MUSCL steps
+south 1980-02: 660 MUSCL steps
+south 1980-03: 704 MUSCL steps
+south 1980-04: 690 MUSCL steps
+south 1980-05: 704 MUSCL steps
+south 1980-06: 690 MUSCL steps
+south 1980-07: 704 MUSCL steps
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/global_advection.py", line 126, in <module>
+    worker(parser.parse_args().worker)
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/global_advection.py", line 64, in worker
+    result = run_experiment(config)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/core/simulation.py", line 540, in run_experiment
+    summary["hemispheres"][hemisphere] = run_hemisphere(
+                                         ^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/core/simulation.py", line 321, in run_hemisphere
+    new, solver_diagnostics, advection_diagnostics = refined_month(
+                                                     ^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/core/coupling.py", line 78, in refined_month
+    state = transport(state)
+            ^^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/core/coupling.py", line 40, in transport
+    new, info = advection.substep(
+                ^^^^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/core/advection.py", line 219, in substep
+    new, info = self.grid.step(state, duration, boundary, self.cfl)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/physics/masked_advection.py", line 211, in step
+    result, diagnostics = self.advance(
+                          ^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/physics/advection.py", line 227, in advance
+    rate, b0 = self.rhs(state, g0, 2 if method == "muscl" else 1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/physics/masked_advection.py", line 182, in rhs
+    self.slope_x, self.monotonized_central(t - t[west], t[east] - t), 0
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/keisha/Desktop/ssta-model/src/ssta_model/physics/advection.py", line 91, in monotonized_central
+    return np.where(a * b > 0, np.sign(a) * magnitude, 0.0)
+                               ^^^^^^^^^^
+KeyboardInterrupt

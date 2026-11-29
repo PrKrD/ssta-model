@@ -1,0 +1,292 @@
+[
+  {
+    "document": "docs/global_advection_visualisation_and_timestep_review.md",
+    "original": "../runs/global_advection_timestep_review/viewer/validated_response.png",
+    "archive": "archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_response.png"
+  },
+  {
+    "document": "docs/global_advection_visualisation_and_timestep_review.md",
+    "original": "../runs/global_advection_timestep_review/viewer/validated_coverage.png",
+    "archive": "archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_coverage.png"
+  },
+  {
+    "document": "docs/global_muscl_advection_pilot.md",
+    "original": "../runs/global_muscl_advection_pilot/coverage.png",
+    "archive": "archive/experiment_evidence/runs/global_advection_timestep_review/7day/coverage.png"
+  },
+  {
+    "document": "docs/global_muscl_advection_pilot.md",
+    "original": "../runs/global_muscl_advection_pilot/SST_and_differences.png",
+    "archive": "archive/experiment_evidence/runs/global_muscl_advection_pilot/SST_and_differences.png"
+  },
+  {
+    "document": "docs/global_muscl_advection_pilot.md",
+    "original": "../runs/global_muscl_advection_pilot/monthly_skill_and_splitting.png",
+    "archive": "archive/experiment_evidence/runs/global_muscl_advection_pilot/monthly_skill_and_splitting.png"
+  },
+  {
+    "document": "docs/obduction_only_implementation.md",
+    "original": "../runs/obduction_only_validation/coefficient_support.png",
+    "archive": "archive/experiment_evidence/runs/obduction_only_validation/coefficient_support.png"
+  },
+  {
+    "document": "docs/obduction_only_implementation.md",
+    "original": "../runs/obduction_only_validation/december_sst_response.png",
+    "archive": "archive/experiment_evidence/runs/obduction_only_validation/december_sst_response.png"
+  },
+  {
+    "document": "docs/obduction_only_implementation.md",
+    "original": "../runs/obduction_only_validation/viewer_coefficient.png",
+    "archive": "archive/experiment_evidence/runs/obduction_only_validation/viewer_coefficient.png"
+  },
+  {
+    "document": "docs/obduction_only_implementation.md",
+    "original": "../runs/obduction_only_validation/viewer_response.png",
+    "archive": "archive/experiment_evidence/runs/obduction_only_validation/viewer_response.png"
+  },
+  {
+    "document": "docs/circulation_physical_sensitivity_audit.md",
+    "original": "../runs/circulation_physical_sensitivity_audit/subduction_decomposition.png",
+    "archive": "archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/subduction_decomposition.png"
+  },
+  {
+    "document": "docs/circulation_physical_sensitivity_audit.md",
+    "original": "../runs/circulation_physical_sensitivity_audit/boundary_sensitivity_extremes.png",
+    "archive": "archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/boundary_sensitivity_extremes.png"
+  },
+  {
+    "document": "docs/circulation_physical_sensitivity_audit.md",
+    "original": "../runs/circulation_physical_sensitivity_audit/advection_coverage_CFL.png",
+    "archive": "archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/advection_coverage_CFL.png"
+  },
+  {
+    "document": "docs/circulation_physical_sensitivity_audit.md",
+    "original": "../runs/circulation_physical_sensitivity_audit/mean_velocity_CFL.png",
+    "archive": "archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/mean_velocity_CFL.png"
+  },
+  {
+    "document": "docs/circulation_physical_sensitivity_audit.md",
+    "original": "../runs/circulation_physical_sensitivity_audit/obduction_hotspots.png",
+    "archive": "archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/obduction_hotspots.png"
+  },
+  {
+    "document": "docs/circulation_reconstruction.md",
+    "original": "../runs/circulation_reconstruction/reconstruction.json",
+    "archive": "archive/experiment_evidence/runs/circulation_reconstruction/reconstruction.json"
+  },
+  {
+    "document": "docs/circulation_reconstruction.md",
+    "original": "../runs/circulation_reconstruction/stress_discrepancies.png",
+    "archive": "archive/experiment_evidence/runs/circulation_reconstruction/stress_discrepancies.png"
+  },
+  {
+    "document": "docs/circulation_reconstruction.md",
+    "original": "../runs/circulation_reconstruction/ekman_masks.png",
+    "archive": "archive/experiment_evidence/runs/circulation_reconstruction/ekman_masks.png"
+  },
+  {
+    "document": "docs/circulation_reconstruction.md",
+    "original": "../runs/circulation_reconstruction/extra_checks.json",
+    "archive": "archive/experiment_evidence/runs/circulation_reconstruction/extra_checks.json"
+  },
+  {
+    "document": "docs/circulation_reconstruction.md",
+    "original": "../runs/circulation_reconstruction/subduction_fields.png",
+    "archive": "archive/experiment_evidence/runs/circulation_reconstruction/subduction_fields.png"
+  },
+  {
+    "document": "docs/partner_circulation_audit.md",
+    "original": "../runs/partner_circulation_audit/inventory.json",
+    "archive": "archive/experiment_evidence/runs/partner_circulation_audit/inventory.json"
+  },
+  {
+    "document": "docs/partner_circulation_audit.md",
+    "original": "../runs/partner_circulation_audit/physical_fields.png",
+    "archive": "archive/experiment_evidence/runs/partner_circulation_audit/physical_fields.png"
+  },
+  {
+    "document": "docs/partner_circulation_audit.md",
+    "original": "../runs/partner_circulation_audit/support_masks.png",
+    "archive": "archive/experiment_evidence/runs/partner_circulation_audit/support_masks.png"
+  },
+  {
+    "document": "docs/eof_wind_stress_investigation.md",
+    "original": "../runs/eof_wind_stress_investigation/investigation.json",
+    "archive": "archive/experiment_evidence/runs/eof_wind_stress_investigation/investigation.json"
+  },
+  {
+    "document": "docs/eof_wind_stress_investigation.md",
+    "original": "../runs/eof_wind_stress_investigation/investigation.json",
+    "archive": "archive/experiment_evidence/runs/eof_wind_stress_investigation/investigation.json"
+  },
+  {
+    "document": "docs/eof_wind_stress_investigation.md",
+    "original": "../runs/eof_wind_stress_investigation/differences_old.png",
+    "archive": "archive/experiment_evidence/runs/eof_wind_stress_investigation/differences_old.png"
+  },
+  {
+    "document": "docs/eof_wind_stress_investigation.md",
+    "original": "../runs/eof_wind_stress_investigation/differences__new.png",
+    "archive": "archive/experiment_evidence/runs/eof_wind_stress_investigation/differences__new.png"
+  },
+  {
+    "document": "docs/eof_wind_stress_investigation.md",
+    "original": "../runs/eof_wind_stress_investigation/matched_year_fingerprints.json",
+    "archive": "archive/experiment_evidence/runs/eof_wind_stress_investigation/matched_year_fingerprints.json"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/synthetic_translation.png",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/convergence_runtime.png",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/validated/convergence_runtime.png"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/regional_SST.png",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/validated/regional_SST.png"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/scheme_differences.png",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/validated/scheme_differences.png"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/skill_variance_boundaries.png",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/validated/skill_variance_boundaries.png"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "../runs/era5_mean_stress_verification/verification.json",
+    "archive": "archive/experiment_evidence/runs/era5_mean_stress_verification/verification.json"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "../runs/era5_mean_stress_verification/source_differences.png",
+    "archive": "archive/experiment_evidence/runs/era5_mean_stress_verification/source_differences.png"
+  },
+  {
+    "document": "docs/mean_circulation_preparation.md",
+    "original": "../runs/mean_circulation_preparation/circulation_fields.png",
+    "archive": "archive/experiment_evidence/runs/mean_circulation_preparation/circulation_fields.png"
+  },
+  {
+    "document": "docs/mean_circulation_preparation.md",
+    "original": "../runs/mean_circulation_preparation/coverage_and_damping.png",
+    "archive": "archive/experiment_evidence/runs/mean_circulation_preparation/coverage_and_damping.png"
+  },
+  {
+    "document": "docs/mean_circulation_preparation.md",
+    "original": "../runs/mean_circulation_preparation/histograms.png",
+    "archive": "archive/experiment_evidence/runs/mean_circulation_preparation/histograms.png"
+  },
+  {
+    "document": "docs/global_advection_visualisation_and_timestep_review.md",
+    "original": "../runs/global_muscl_advection_pilot/B/display/",
+    "archive": "archive/experiment_evidence/runs/global_muscl_advection_pilot/B/display"
+  },
+  {
+    "document": "docs/global_advection_visualisation_and_timestep_review.md",
+    "original": "../runs/global_advection_timestep_review/viewer/",
+    "archive": "archive/experiment_evidence/runs/global_advection_timestep_review/viewer"
+  },
+  {
+    "document": "docs/global_advection_visualisation_and_timestep_review.md",
+    "original": "../runs/global_advection_timestep_review/",
+    "archive": "archive/experiment_evidence/runs/global_advection_timestep_review"
+  },
+  {
+    "document": "docs/interactive_sst_preview.md",
+    "original": "../runs/interactive_sst_preview/",
+    "archive": "archive/experiment_evidence/runs/interactive_sst_preview"
+  },
+  {
+    "document": "docs/interactive_sst_preview.md",
+    "original": "../runs/interactive_sst_preview/",
+    "archive": "archive/experiment_evidence/runs/interactive_sst_preview"
+  },
+  {
+    "document": "docs/global_muscl_advection_pilot.md",
+    "original": "../runs/global_muscl_advection_pilot/boundary_subset/",
+    "archive": "archive/experiment_evidence/runs/global_muscl_advection_pilot/boundary_subset"
+  },
+  {
+    "document": "docs/global_muscl_advection_pilot.md",
+    "original": "../runs/global_muscl_advection_pilot/B/display/",
+    "archive": "archive/experiment_evidence/runs/global_muscl_advection_pilot/B/display"
+  },
+  {
+    "document": "docs/global_muscl_advection_pilot.md",
+    "original": "../runs/global_muscl_advection_pilot/",
+    "archive": "archive/experiment_evidence/runs/global_muscl_advection_pilot"
+  },
+  {
+    "document": "docs/obduction_only_implementation.md",
+    "original": "../runs/obduction_only_validation/",
+    "archive": "archive/experiment_evidence/runs/obduction_only_validation"
+  },
+  {
+    "document": "docs/circulation_physical_sensitivity_audit.md",
+    "original": "../runs/circulation_physical_sensitivity_audit/",
+    "archive": "archive/experiment_evidence/runs/circulation_physical_sensitivity_audit"
+  },
+  {
+    "document": "docs/sst_performance_and_fast_preview.md",
+    "original": "../runs/sst_performance_study/",
+    "archive": "archive/experiment_evidence/runs/sst_performance_study"
+  },
+  {
+    "document": "docs/circulation_reconstruction.md",
+    "original": "../runs/circulation_reconstruction/",
+    "archive": "archive/experiment_evidence/runs/circulation_reconstruction"
+  },
+  {
+    "document": "docs/eof_wind_stress_investigation.md",
+    "original": "../runs/eof_wind_stress_investigation/",
+    "archive": "archive/experiment_evidence/runs/eof_wind_stress_investigation"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/validated"
+  },
+  {
+    "document": "docs/advection_scheme_comparison.md",
+    "original": "../runs/advection_scheme_comparison/validated/",
+    "archive": "archive/experiment_evidence/runs/advection_scheme_comparison/validated"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "era5_wind_stress.nc",
+    "archive": "../data/temp/era5_wind_stress.nc"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "era5_mean_wind_stress.nc",
+    "archive": "../data/temp/era5_mean_wind_stress.nc"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "era5_wind_stress.nc",
+    "archive": "../data/temp/era5_wind_stress.nc"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "era5_mean_wind_stress.nc",
+    "archive": "../data/temp/era5_mean_wind_stress.nc"
+  },
+  {
+    "document": "docs/era5_mean_stress_verification.md",
+    "original": "../runs/era5_mean_stress_verification/",
+    "archive": "archive/experiment_evidence/runs/era5_mean_stress_verification"
+  },
+  {
+    "document": "docs/mean_circulation_preparation.md",
+    "original": "../runs/mean_circulation_preparation/",
+    "archive": "archive/experiment_evidence/runs/mean_circulation_preparation"
+  }
+]

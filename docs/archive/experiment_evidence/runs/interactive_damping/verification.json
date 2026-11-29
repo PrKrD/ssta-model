@@ -1,0 +1,26 @@
+{
+  "run_id": "6055b164c7a048eb876c45d8c7a26443",
+  "gamma_w_m2_k": 10,
+  "states": 24,
+  "grid_cells": 128762,
+  "historical_display_manifest_unchanged": true,
+  "hemispheres": {
+    "north": {
+      "active_cells": 232211,
+      "initial_state_identical": true,
+      "H_identical": true,
+      "mask_identical": true,
+      "final_RMS_difference_from_default_k": 0.08453204708936615,
+      "maximum_final_difference_k": 0.32921868562698364
+    },
+    "south": {
+      "active_cells": 274670,
+      "initial_state_identical": true,
+      "H_identical": true,
+      "mask_identical": true,
+      "final_RMS_difference_from_default_k": 0.07862434032913646,
+      "maximum_final_difference_k": 0.21868056058883667
+    }
+  },
+  "existing_historical_runs_unchanged": true
+}

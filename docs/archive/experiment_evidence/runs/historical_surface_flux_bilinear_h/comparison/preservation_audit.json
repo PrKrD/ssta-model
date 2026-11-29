@@ -1,0 +1,31 @@
+{
+  "unchanged": {
+    "runs/historical_surface_flux_era5_initialised/north_sst.nc": "f85efc997d302f63463d8fc5195334d198dcfa119c35193ebf2fa0d04a7af065",
+    "runs/historical_surface_flux_era5_initialised/south_sst.nc": "0b5bdf2a30cff42f4f2bb6f51c89dec3e8a65e6af508923475607dbd5a10f8b1",
+    "runs/historical_surface_flux_with_diffusion/north_sst.nc": "7543e1424ab7e04d0432a238471c90d19529f94693945c59d479ba1c63bcbe1a",
+    "runs/historical_surface_flux_with_diffusion/south_sst.nc": "375f2052030a559b3d0bce170dc2fe843e4f6e398c94f215c0df6a8f90e355f8",
+    "data/processed/north_surface_h_era5_bilinear.nc": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+    "data/processed/south_surface_h_era5_bilinear.nc": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432",
+    "data/processed/north_surface_h_bilinear.nc": "1229d56a9746a4a9b30e744f27ae1047af4e5dafc49a250981172849f238bfad",
+    "data/processed/south_surface_h_bilinear.nc": "6a391afdb62241dc6c10f2c404d985b2a20f8ced6c03ee427b35b9ad345b260a",
+    "data/processed/mld_mask_remapped.nc": "cd57da50da127905e1a20776688f58875b4384b8d428f56bf8dd71d02e4509fd"
+  },
+  "effect_extrema": {
+    "north": {
+      "month": "2016-02",
+      "latitude": 40.25,
+      "longitude": 26.25,
+      "signed_effect_k": -0.25938713550567627,
+      "original_H_m": 22.715269088745117,
+      "bilinear_H_m": 31.921699285507202
+    },
+    "south": {
+      "month": "1979-02",
+      "latitude": -39.0,
+      "longitude": 306.0,
+      "signed_effect_k": 0.09530973434448242,
+      "original_H_m": 89.26876068115234,
+      "bilinear_H_m": 63.09971046447754
+    }
+  }
+}

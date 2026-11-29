@@ -31,7 +31,7 @@ revision is `f3fb7ef74073ab21adeb0b186fdd4b01cc774795`. The scientific files bel
 were read without modification; its unrelated existing `.gitignore` change was
 left alone. Scientific-source hashes, partner hashes, software versions and
 implementation hashes are saved in the local
-[reconstruction record](../runs/circulation_reconstruction/reconstruction.json).
+[reconstruction record](archive/experiment_evidence/runs/circulation_reconstruction/reconstruction.json).
 
 | Source in old `backend/data/` | Bytes | Confirmed contents and interpretation |
 |---|---:|---|
@@ -186,7 +186,7 @@ N m⁻²; 1,038,240 global and 686,392 ocean samples in every row):
 | New τx | +0.00047827 | 0.00375217 | 0.13619572 | 0.99938756 | +0.00026883 | 0.00308534 | 0.04404740 |
 | New τy | −0.00006867 | 0.00277957 | 0.06031811 | 0.99895705 | −0.00014166 | 0.00213741 | 0.04934127 |
 
-[Stress discrepancy maps](../runs/circulation_reconstruction/stress_discrepancies.png)
+[Stress discrepancy maps](archive/experiment_evidence/runs/circulation_reconstruction/stress_discrepancies.png)
 show the spatial structure of full-record-minus-archive differences with the
 same ±0.015 N m⁻² display limits. Raw differences remain unclipped in the
 arrays/statistics. These comparisons do not distinguish a different sampling
@@ -256,7 +256,7 @@ outside ±10°. Broader mask coverage admits very large near-coastal derivatives
 more coverage is not proof of better physics. Land-fraction mixing, sharp
 stress gradients and unresolved nearshore processes require review. The raw
 unmasked product even retains 294,939 ERA5 land nodes and must not be used as
-an ocean product. [Ekman support maps](../runs/circulation_reconstruction/ekman_masks.png)
+an ocean product. [Ekman support maps](archive/experiment_evidence/runs/circulation_reconstruction/ekman_masks.png)
 separate gained support from changed values.
 
 ## 6. Geostrophic subduction: archived and reconstructed
@@ -366,7 +366,7 @@ rates through its wet-side boundary assumptions and closes its own categorized
 budget. It is not the preferred strict candidate. Both methods agree on shared
 interior construction apart from the old radius 6,371,008.8 versus recovered
 6,371,000 m (about 1.38×10⁻⁶ relative difference). The exact old-reference budget
-and face counts are in [extra checks](../runs/circulation_reconstruction/extra_checks.json).
+and face counts are in [extra checks](archive/experiment_evidence/runs/circulation_reconstruction/extra_checks.json).
 
 On **80,091** common FV/point cells, RMS FV−point is **1.85363×10⁻⁷ m s⁻¹**
 (**5.850 m yr⁻¹**), maximum **7.01833×10⁻⁶ m s⁻¹** (**221.48 m yr⁻¹**), with
@@ -401,7 +401,7 @@ conditional diagnostic, not a validated physical dataset.
 
 There are **80,091** finite total cells, range −19,896.37…+20,398.97 m yr⁻¹,
 mean +4.847, RMS 551.53; these are finite-node, not area-weighted means.
-[Field maps](../runs/circulation_reconstruction/subduction_fields.png) share
+[Field maps](archive/experiment_evidence/runs/circulation_reconstruction/subduction_fields.png) share
 ±1500 m yr⁻¹ limits for point/FV/total, with a separate ±150 m yr⁻¹ Ekman scale.
 Figure saturation does not truncate saved values.
 
@@ -533,7 +533,7 @@ mean hashes are then recorded and this mode is explicitly labelled. The final
 reported run read the raw monthly source rather than using cached means.
 
 Generated files are all ignored under
-[runs/circulation_reconstruction/](../runs/circulation_reconstruction/):
+[runs/circulation_reconstruction/](archive/experiment_evidence/runs/circulation_reconstruction):
 
 - `reconstruction.json`: source/implementation hashes, versions, exact-match
   checks, global/ocean stress comparisons, mask support, budgets and coverage.

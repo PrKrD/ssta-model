@@ -1,5 +1,11 @@
 # Global-grid, partial-coverage MUSCL pilot
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 ## Scope and interpretation
 
 This experiment adds only horizontal temperature advection to the existing
@@ -275,7 +281,7 @@ regional runner was reused for only `C1` and `C_held_boundary`, January
 1979–December 1980, with identical inputs and the same three-cell assessment
 buffer. Holding the preceding monthly baseline inflow instead of interpolating
 gives **0.013897 K RMS** on 1,125 assessment cells. Files and the input-hash check
-are in [boundary_subset/](../runs/global_muscl_advection_pilot/boundary_subset/).
+are in [boundary_subset/](archive/experiment_evidence/runs/global_muscl_advection_pilot/boundary_subset).
 This is a controlled regional boundary sensitivity with the previous regional
 no-normal-diffusion boundary, not a fourth full global experiment or a measured
 global boundary-error bound. The global core/interior comparison additionally
@@ -415,7 +421,7 @@ SST grids would require 3.237 MB per integrated month across both hemispheres;
 the actual saved files use the existing compression/chunking.
 
 The compatibility-only B export under
-[B/display/](../runs/global_muscl_advection_pilot/B/display/) is **40.60 MB**, including
+[B/display/](archive/experiment_evidence/runs/global_muscl_advection_pilot/B/display) is **40.60 MB**, including
 the manifest/geometry, static H and 24 monthly paired model/ERA5 buffers. It uses
 the unchanged `sst-comparison-f32-v4` format and **exactly the current viewer's
 128,762-cell grid**, with the same interval-end timestamps. It has not been
@@ -423,9 +429,9 @@ installed in the viewer. Current Cesium assets remain unchanged.
 
 | Figure | Interpretation |
 |---|---|
-| [Coverage](../runs/global_muscl_advection_pilot/coverage.png) | Complete vector, actual core, exterior halo and four-ring interior |
-| [SST and differences](../runs/global_muscl_advection_pilot/SST_and_differences.png) | December 1980 model/ERA5, B−A and C−B |
-| [Monthly skill and splitting](../runs/global_muscl_advection_pilot/monthly_skill_and_splitting.png) | Matched core RMSE, variance, mean and splitting effects by support group |
+| [Coverage](archive/experiment_evidence/runs/global_advection_timestep_review/7day/coverage.png) | Complete vector, actual core, exterior halo and four-ring interior |
+| [SST and differences](archive/experiment_evidence/runs/global_muscl_advection_pilot/SST_and_differences.png) | December 1980 model/ERA5, B−A and C−B |
+| [Monthly skill and splitting](archive/experiment_evidence/runs/global_muscl_advection_pilot/monthly_skill_and_splitting.png) | Matched core RMSE, variance, mean and splitting effects by support group |
 
 Maps use equirectangular coordinates; coverage percentages use spherical model
 areas, not image pixel counts. Colour saturation is display-only and does not
@@ -456,7 +462,7 @@ them. The full historical record remains unrun pending review.
 ## Provenance, monthly-only storage and reproduction
 
 All products are under the ignored
-[pilot directory](../runs/global_muscl_advection_pilot/). `A/`, `B/` and `C/`
+[pilot directory](archive/experiment_evidence/runs/global_muscl_advection_pilot). `A/`, `B/` and `C/`
 contain the existing northern/southern scientific NetCDF format, monthly CSV
 diagnostics, configuration and provenance, summaries and process costs. B/C add
 static compressed advection masks and compact coverage JSON. No RK2 stage,

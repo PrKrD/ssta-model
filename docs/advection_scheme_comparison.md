@@ -1,5 +1,11 @@
 # Regional advection scheme comparison
 
+> History reset (2026-11-29): this report preserves the original experiment and
+> measurements. Old default-viewer, retained-output and protection statements
+> describe that earlier milestone. Generated runs are now retired; important
+> evidence is [archived](archive/experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+
 ## Finding and recommendation
 
 All three requested schemes were implemented and completed the same small
@@ -231,7 +237,7 @@ with the existing local processed inputs and baseline trajectory available:
 
 Choose a new output directory: existing directories are rejected, never silently
 overwritten. The authoritative results for this report are under
-[runs/advection_scheme_comparison/validated/](../runs/advection_scheme_comparison/validated/).
+[runs/advection_scheme_comparison/validated/](archive/experiment_evidence/runs/advection_scheme_comparison/validated).
 Earlier development products are separate and preserved. Generated NetCDF,
 NPZ, JSON, logs and PNG files remain Git-ignored.
 
@@ -442,7 +448,7 @@ three cell rows cannot make the assessment independent of boundary forcing.
 
 ## Saved diagnostics and figures
 
-The authoritative ignored [output directory](../runs/advection_scheme_comparison/validated/)
+The authoritative ignored [output directory](archive/experiment_evidence/runs/advection_scheme_comparison/validated)
 contains per-case monthly float64 NetCDF states and JSON budgets/costs,
 `shared_geometry.npz`, frozen `inputs.npz`, `metadata.json`, `completion.json`,
 `real_geometry_constant_checks.json`, `synthetic.json`, synthetic profiles,
@@ -452,11 +458,11 @@ not only final-state maps.
 
 | Figure | Purpose |
 |---|---|
-| [Synthetic translation](../runs/advection_scheme_comparison/validated/synthetic_translation.png) | Gaussian and sharp tracer, same analytic reference |
-| [Convergence and cost](../runs/advection_scheme_comparison/validated/convergence_runtime.png) | Spatial/temporal convergence and measured runtimes |
-| [Regional SST](../runs/advection_scheme_comparison/validated/regional_SST.png) | Common-scale model/control and ERA5 endpoint maps |
-| [Scheme differences](../runs/advection_scheme_comparison/validated/scheme_differences.png) | Scheme-minus-control and inter-scheme patterns |
-| [Skill, variance and boundaries](../runs/advection_scheme_comparison/validated/skill_variance_boundaries.png) | Monthly metrics, regional means and distance-to-edge diagnostics |
+| [Synthetic translation](archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png) | Gaussian and sharp tracer, same analytic reference |
+| [Convergence and cost](archive/experiment_evidence/runs/advection_scheme_comparison/validated/convergence_runtime.png) | Spatial/temporal convergence and measured runtimes |
+| [Regional SST](archive/experiment_evidence/runs/advection_scheme_comparison/validated/regional_SST.png) | Common-scale model/control and ERA5 endpoint maps |
+| [Scheme differences](archive/experiment_evidence/runs/advection_scheme_comparison/validated/scheme_differences.png) | Scheme-minus-control and inter-scheme patterns |
+| [Skill, variance and boundaries](archive/experiment_evidence/runs/advection_scheme_comparison/validated/skill_variance_boundaries.png) | Monthly metrics, regional means and distance-to-edge diagnostics |
 
 ## Limitations and next milestone
 

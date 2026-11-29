@@ -81,7 +81,7 @@ def sources(root):
         ]
     ]
     paths += [
-        root / "frontend/public/data/era5_comparison" / name
+        root / "frontend/public/data/static" / name
         for name in ["manifest.json", "depth.bin"]
     ]
     paths += [
@@ -100,7 +100,7 @@ def sources(root):
 def prepare_cache(root):
     root = Path(root).resolve()
     started = perf_counter()
-    base = root / "runs/interactive_sst_preview/cache"
+    base = root / "runs/application_cache/preview"
     base.mkdir(parents=True, exist_ok=True)
     paths = sources(root)
     stamps = {
@@ -127,15 +127,28 @@ def prepare_cache(root):
     )
     folder = base / identity
     if folder.exists():
+        # Rebuilding identical Static assets changes mtimes, not scientific identity.
+        # Recheck hashes before reuse; never overwrite a damaged cache in place.
+        manifest = json.loads((folder / "manifest.json").read_text())
+        if manifest.get("sources") == fingerprints and all(
+            checksum(folder / name) == digest
+            for name, digest in manifest["products"].items()
+        ):
+            index.write_text(json.dumps({"stamps": stamps, "identity": identity}))
+            return (
+                folder,
+                manifest,
+                {"seconds": perf_counter() - started, "reused": True},
+            )
         raise ValueError(
-            "Static cache integrity/stamps changed; preserve it and prepare in a fresh cache directory"
+            "Static cache integrity failed; preserve damaged products for review"
         )
     folder.mkdir()
     config = load_configuration(
         root / "configs/historical_surface_flux_bilinear_h.toml", root
     )
     historical = json.loads(
-        (root / "frontend/public/data/era5_comparison/manifest.json").read_text()
+        (root / "frontend/public/data/static/manifest.json").read_text()
     )
     keys = np.array(
         [int(c["id"].removeprefix("comparison-")) for c in historical["grid"]["cells"]]

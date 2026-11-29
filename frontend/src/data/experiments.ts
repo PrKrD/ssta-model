@@ -1,5 +1,7 @@
 import { loadComparison, type ComparisonData, type ComparisonLayer } from "./comparison";
-import { validateField, type NumericalField } from "./field";
+import { validateField, type NumericalField, type GridGeometry } from "./field";
+
+export interface GeometryReference {manifest:{grid:GridGeometry}}
 
 export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma";
 export interface ExperimentEntry { id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
@@ -20,9 +22,9 @@ export class ExperimentData {
   get obduction(): boolean { return this.data.manifest.parameters?.obduction === true; }
   private constructor(readonly entry: ExperimentEntry, readonly data: ComparisonData, readonly control: ComparisonData | null, private controlIndices: number[], private fetcher: typeof fetch) { const plain = fetcher; this.fetcher = (input, init) => plain(input, init); }
 
-  static async load(entry: ExperimentEntry, baseline: ComparisonData, fetcher: typeof fetch = fetch): Promise<ExperimentData> {
+  static async load(entry: ExperimentEntry, baseline: GeometryReference, fetcher: typeof fetch = fetch): Promise<ExperimentData> {
     const data = await loadComparison(fetcher, entry.manifestUrl);
-    const control = entry.controlUrl ? entry.controlUrl === "/data/era5_comparison/manifest.json" ? baseline : await loadComparison(fetcher, entry.controlUrl) : null;
+    const control = entry.controlUrl ? entry.controlUrl === "/data/era5_comparison/manifest.json" && "frame" in baseline ? baseline as ComparisonData : await loadComparison(fetcher, entry.controlUrl) : null;
     for (const other of [data, control].filter((v): v is ComparisonData => v !== null)) {
       if (JSON.stringify(other.manifest.grid) !== JSON.stringify(baseline.manifest.grid)) throw new Error("Experiment geometry differs from the existing globe");
     }

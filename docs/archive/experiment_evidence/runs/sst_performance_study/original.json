@@ -1,0 +1,61 @@
+{
+  "north": {
+    "timing": {
+      "input_loading_validation": 0.5629692496731877,
+      "geometry_setup": 0.1488991668447852,
+      "forcing": 0.0028113750740885735,
+      "surface_diffusion": 0.5435295421630144,
+      "advection": 8.244763249531388
+    },
+    "diagnostics": {
+      "substeps": 585,
+      "dt_seconds": 4135.384615384615,
+      "max_inward_CFL": 0.12205166416081831,
+      "max_absolute_face_CFL": 0.24990229127163358,
+      "external_outward_K_m3": 12324055486821.111,
+      "divergence_correction_K_m3": 35822617437857.86,
+      "content_change_K_m3": 23498561951036.805,
+      "budget_residual_K_m3": 0.0546875,
+      "relative_budget_residual": 8.27622212886248e-17,
+      "minimum": -2.7973318697686667,
+      "maximum": 3.804391808177228
+    },
+    "diffusion": {
+      "solver_iterations": 50,
+      "solver_relative_residual": 6.296527444657509e-13,
+      "maximum_budget_residual_w_m2": 3.134905668389365e-09
+    },
+    "active_cells": 232211,
+    "core_cells": 103570
+  },
+  "south": {
+    "timing": {
+      "input_loading_validation": 0.5400113323703408,
+      "geometry_setup": 0.16574424970895052,
+      "forcing": 0.0024272091686725616,
+      "surface_diffusion": 0.7088559996336699,
+      "advection": 18.60027475003153
+    },
+    "diagnostics": {
+      "substeps": 636,
+      "dt_seconds": 3803.7735849056603,
+      "max_inward_CFL": 0.1251931167457804,
+      "max_absolute_face_CFL": 0.2497505290929721,
+      "external_outward_K_m3": 27154469748220.836,
+      "divergence_correction_K_m3": 6239225171489.947,
+      "content_change_K_m3": -20915244576730.863,
+      "budget_residual_K_m3": 0.025390625,
+      "relative_budget_residual": 1.216515337612655e-17,
+      "minimum": -2.359797626730252,
+      "maximum": 1.761001498024305
+    },
+    "diffusion": {
+      "solver_iterations": 49,
+      "solver_relative_residual": 8.998182094763094e-13,
+      "maximum_budget_residual_w_m2": 4.332298075837571e-09
+    },
+    "active_cells": 274670,
+    "core_cells": 209904
+  },
+  "peak_rss_bytes": 883146752
+}

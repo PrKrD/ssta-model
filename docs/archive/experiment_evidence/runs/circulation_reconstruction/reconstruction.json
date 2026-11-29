@@ -1,0 +1,1217 @@
+{
+  "input_sha256": {
+    "data/temp/Combined_H_Velocity.npz": "d50c5be999bb58f359fd69754e0d0d5cb8f6c45bdcda5628339bcd52264431b0",
+    "data/temp/era5_land_sea_mask.nc": "b1601f0513d08d61b5e0054a12028c11768dd0681ceb061804a4467530ae8ccd",
+    "data/temp/holte_H_corrected.npz": "ace107a47366ad2a66a615ac187e2702d2533fa1e17411862679a2146cbf6e95",
+    "data/temp/ekman_pumping_new.py": "c6337775c9a76bcd871f619efcccd577eb224402d3b31c1bbaabe171b386286c",
+    "data/temp/combine_subduction.py": "065af8498a00822fde742dd9bed62e05e5e633324f51039a4abe2ef243a3fa04",
+    "data/temp/total_subduction.npz": "4275e7eb8a965401f2ef64f484bc04040fca1a3f6cd47cd850e949946fdcacf5",
+    "data/temp/holte_H.npz": "16948086388dbeca1d7197fa1abb090ad5d283961359d4da0d1a43287dcb71b9",
+    "data/temp/holte_geostrophic_comparison.npz": "42e520009af43a2a299a4ff0ba188f8b72a7c70ff3f663e2b0ea76af24647405",
+    "data/temp/Geostrophic_Subduction.npz": "5522039739276c83349f2a9ec6d74f49f5981c36168dd65942beffd3c706180c",
+    "data/temp/ekman_pumping_ocean.npz": "90d142a13904650925747f1a7a83b2be2a680a28d7eaf2341e5985eecccbb66c",
+    "data/temp/ekman_pumping.npz": "1f767a460c1a5ae3b644025d501f0f45f3bf44bae0dff6b06f0c6cd5a9c300a9",
+    "data/temp/mean_wind_stress_new.npz": "b240bb3fc0f6aebafabb90d2409dac977b8c2fbc48aebf9615803a11fbe994f7",
+    "data/temp/ekman_pumping_new.npz": "0f480224dd55b642c8af90acb011cc76e55d227ee248e135b8f7347f5e98f0e0",
+    "data/temp/mean_wind_stress.npz": "204abc8369e45ecac316782dcbaf8616b46c75791dc233a12bbbd2be5fef65df",
+    "data/temp/Geostrophic_Velocity.npz": "07c731f984722b4a3d6b4619b03821a8f91134cc478d3232f9d844c3164f397a",
+    "/Users/keisha/Desktop/globetest/backend/data/Maximenko_dyntopo.nc": "1395a58e6b7bd2c8c3e3a483099378f9a1df4b9c72db91e41f68d480597df47b",
+    "/Users/keisha/Desktop/globetest/backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc": "7da8a41a9e3878db7abb221e9039e89436cd915d7afe02950146faa5340e8144",
+    "data/processed/south_pcs.nc": "a666caa5e79059fc41d44c545bc5ffd4efa00d572128c94316ea2c0780b2c3b7",
+    "data/processed/north_surface_h_bilinear.nc": "1229d56a9746a4a9b30e744f27ae1047af4e5dafc49a250981172849f238bfad",
+    "data/processed/south_era5_ssta.nc": "2375af6e0c61f06071d9bcdbb0a2e0c5bfd017c5aaf9b23bd96a0146cac014c7",
+    "data/processed/era5_ocean_mask.nc": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5",
+    "data/processed/mld_mask_remapped.nc": "cd57da50da127905e1a20776688f58875b4384b8d428f56bf8dd71d02e4509fd",
+    "data/processed/north_surface.nc": "a151a89d8837e06d2616a1707aa30d08ffb3408798ba356ab12b28ae9e0ce4d2",
+    "data/processed/south_surface_h_era5_bilinear.nc": "8650a89a295bf30845df9ef6a1e800083095495a9c4636e85cbc10fa52fc4432",
+    "data/processed/north_pcs.nc": "17b35ef84747a383f1f44e80cc0c01261129908433260e1f47def7e9f9273e04",
+    "data/processed/north_regression.nc": "25422307ff37f569e5f9fe55924cdb7b9e2e669cdf9abf57c646fb512e90e474",
+    "data/processed/south_surface.nc": "795381d7e0d00f973ffef166fb90d3f60aaacfc34ab6ae7d34eb59aa9db9802f",
+    "data/processed/north_surface_h_era5_bilinear.nc": "f4bf9bcb2fee07c7554e9bb50522eb0768967dbf4c0975db3a71876ee0564096",
+    "data/processed/south_surface_h_bilinear.nc": "6a391afdb62241dc6c10f2c404d985b2a20f8ced6c03ee427b35b9ad345b260a",
+    "data/processed/north_era5_ssta.nc": "26bdf7b702e9363ec5698bd783c433754aca9cdd0644011f40d0c0df89c297e8",
+    "data/processed/south_regression.nc": "41bf8fd1d40dd12475675109abb4bc4b34a5802bcea24d45f903f62ddeabc39e"
+  },
+  "velocity": {
+    "u": {
+      "common": 119775,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999998,
+      "exact": true
+    },
+    "v": {
+      "common": 120773,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999999,
+      "exact": true
+    },
+    "speed": {
+      "common": 118521,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": -6.2168206176217616e-21,
+      "rms": 2.5179047579972014e-18,
+      "max": 1.1102230246251565e-16,
+      "correlation": 1.0,
+      "exact": false
+    },
+    "eta_seam": {
+      "common": 254,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": true
+    },
+    "v_seam": {
+      "common": 241,
+      "a_only": 2,
+      "b_only": 0,
+      "mean": 0.0006273355865417606,
+      "rms": 0.014785564559037198,
+      "max": 0.056831284526284706,
+      "correlation": 0.8327701332397655,
+      "exact": false
+    },
+    "periodic_east_vs_legacy": {
+      "common": 119535,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": true
+    },
+    "periodic_north_vs_legacy": {
+      "common": 120530,
+      "a_only": 0,
+      "b_only": 2,
+      "mean": -6.271794422711319e-07,
+      "rms": 0.0003305741266518702,
+      "max": 0.028415642263142353,
+      "correlation": 0.9999729304501928,
+      "exact": false
+    }
+  },
+  "stress": {
+    "1979-01/2026-10": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0011522265015114005,
+            "rms": 0.006441079587537037,
+            "max": 0.34471844001721835,
+            "correlation": 0.9978603419509148,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0012453629921541556,
+            "rms": 0.004173569001117103,
+            "max": 0.18564151895516978,
+            "correlation": 0.999262499419938,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 2.6936679045778958e-05,
+            "rms": 0.005224819525824149,
+            "max": 0.5646108605408917,
+            "correlation": 0.996141271144975,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00017453467632852206,
+            "rms": 0.0027371843236521217,
+            "max": 0.05754813906692323,
+            "correlation": 0.9962025415011438,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0004782653673090556,
+            "rms": 0.003752166924705071,
+            "max": 0.1361957191901757,
+            "correlation": 0.999387562569991,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0002688346622928339,
+            "rms": 0.0030853448015021575,
+            "max": 0.044047403574405175,
+            "correlation": 0.9994627968527446,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -6.867097566346313e-05,
+            "rms": 0.0027795722254872813,
+            "max": 0.06031810669671911,
+            "correlation": 0.9989570536590576,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.0001416571789526713,
+            "rms": 0.0021374076670220127,
+            "max": 0.04934126990182059,
+            "correlation": 0.9977265699619922,
+            "exact": false
+          }
+        }
+      }
+    },
+    "1979-01/2025-12": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.001065897089889222,
+            "rms": 0.006390140071989824,
+            "max": 0.3455043165607655,
+            "correlation": 0.9978893319934778,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0011267967873461596,
+            "rms": 0.0040929980007723375,
+            "max": 0.18576608703914263,
+            "correlation": 0.9992804890603612,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 3.3824875778161925e-05,
+            "rms": 0.0052122369696508495,
+            "max": 0.5629630709159459,
+            "correlation": 0.9961618086239233,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.0001844835820611248,
+            "rms": 0.002701057647282527,
+            "max": 0.05724278356589324,
+            "correlation": 0.9963282723543181,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.000391935955686877,
+            "rms": 0.0036969246967088107,
+            "max": 0.12157363259623244,
+            "correlation": 0.9994011995714436,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00015026845748483794,
+            "rms": 0.00304552615149829,
+            "max": 0.04524380613303358,
+            "correlation": 0.9994852954102205,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -6.178277893108019e-05,
+            "rms": 0.0027477724747705596,
+            "max": 0.05661637394140795,
+            "correlation": 0.9989770607175137,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.0001516060846852738,
+            "rms": 0.0020775292128129012,
+            "max": 0.04747401230724145,
+            "correlation": 0.99785240070653,
+            "exact": false
+          }
+        }
+      }
+    },
+    "1979-01/2024-12": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0010351710294680943,
+            "rms": 0.006385917815260262,
+            "max": 0.3468432022609573,
+            "correlation": 0.9978806246968092,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0010977889945308307,
+            "rms": 0.004060481253740554,
+            "max": 0.1862085671096608,
+            "correlation": 0.9992682979374301,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 4.131483070289241e-05,
+            "rms": 0.005216503290970807,
+            "max": 0.5629610123409741,
+            "correlation": 0.9961561940222324,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00018090378514862445,
+            "rms": 0.002711593103444433,
+            "max": 0.057080573577811766,
+            "correlation": 0.9962992799586398,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0003612098952657493,
+            "rms": 0.0037631190937803326,
+            "max": 0.1228906419398128,
+            "correlation": 0.9993832590468741,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00012126066466950885,
+            "rms": 0.0031129437851349223,
+            "max": 0.04404094620891241,
+            "correlation": 0.9994692273062648,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -5.429282400634961e-05,
+            "rms": 0.002751902429303446,
+            "max": 0.05635953640592273,
+            "correlation": 0.9989725699558081,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.0001480262877727735,
+            "rms": 0.002087385934312912,
+            "max": 0.04782441388005796,
+            "correlation": 0.9978292580087903,
+            "exact": false
+          }
+        }
+      }
+    },
+    "1979-01/2023-12": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.001018185262711271,
+            "rms": 0.0063957197572315294,
+            "max": 0.3475339888422577,
+            "correlation": 0.9978715699436211,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0010814116101861297,
+            "rms": 0.004055289107576841,
+            "max": 0.18556050183596431,
+            "correlation": 0.9992756688086788,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 2.5799760632567112e-05,
+            "rms": 0.005228975280739633,
+            "max": 0.5623759465085135,
+            "correlation": 0.9961362490050729,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00017310071634876086,
+            "rms": 0.0027204607874468088,
+            "max": 0.05619836924252686,
+            "correlation": 0.9962861474151402,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0003442241285089253,
+            "rms": 0.0037632098218257307,
+            "max": 0.12534700885966954,
+            "correlation": 0.9993829444253249,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00010488328032480806,
+            "rms": 0.0030711884509539373,
+            "max": 0.046757837909239264,
+            "correlation": 0.9994848399465275,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -6.980789407667496e-05,
+            "rms": 0.002766654814022028,
+            "max": 0.05624466118989169,
+            "correlation": 0.9989643436089929,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00014022321897290988,
+            "rms": 0.002080214998188011,
+            "max": 0.04582931553875959,
+            "correlation": 0.997837757874939,
+            "exact": false
+          }
+        }
+      }
+    },
+    "1991-01/2020-12": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0008840186890036136,
+            "rms": 0.006278758012635795,
+            "max": 0.3476545986202028,
+            "correlation": 0.997999678294584,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0009771026556085196,
+            "rms": 0.00420839411392518,
+            "max": 0.18397009273370105,
+            "correlation": 0.9993618731437233,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00010454267793619366,
+            "rms": 0.005027395970400706,
+            "max": 0.5617067214515474,
+            "correlation": 0.9964454965160253,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -5.334800188701929e-05,
+            "rms": 0.0025972379665762115,
+            "max": 0.060959973269038736,
+            "correlation": 0.9968692436838738,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0002100575548012684,
+            "rms": 0.0031888654612513,
+            "max": 0.12109657956494235,
+            "correlation": 0.9995347635157853,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 5.743257471981718e-07,
+            "rms": 0.002728045154148077,
+            "max": 0.04276916748947568,
+            "correlation": 0.9995400718374223,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 8.935023226951654e-06,
+            "rms": 0.002235602294776459,
+            "max": 0.06082731352912052,
+            "correlation": 0.9993153464919607,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -2.047050451116859e-05,
+            "rms": 0.0017823819571845538,
+            "max": 0.037169429990980385,
+            "correlation": 0.9983687124059585,
+            "exact": false
+          }
+        }
+      }
+    },
+    "1981-01/2010-12": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0008128104760763946,
+            "rms": 0.006859957858447578,
+            "max": 0.3559488551484214,
+            "correlation": 0.9974460002206241,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0007033437755916198,
+            "rms": 0.004184875060505814,
+            "max": 0.18417430884308283,
+            "correlation": 0.9988041913673525,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 9.024125649192948e-05,
+            "rms": 0.005879535115343396,
+            "max": 0.5544020053413179,
+            "correlation": 0.9951109395014522,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00012971357098852314,
+            "rms": 0.003408045210103383,
+            "max": 0.06904951035976409,
+            "correlation": 0.9939552284132201,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00013884934187404906,
+            "rms": 0.005208804195095267,
+            "max": 0.16537156403064746,
+            "correlation": 0.9988255285795885,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00027318455426970185,
+            "rms": 0.004401571854184247,
+            "max": 0.08916423353883962,
+            "correlation": 0.9990168636754406,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -5.366398217312679e-06,
+            "rms": 0.0037876142553952886,
+            "max": 0.08446309831407328,
+            "correlation": 0.998035733849055,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -9.683607361267214e-05,
+            "rms": 0.002902662157276292,
+            "max": 0.05461523267957899,
+            "correlation": 0.995704865163095,
+            "exact": false
+          }
+        }
+      }
+    },
+    "1992-01/2002-12": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0012288040310954275,
+            "rms": 0.00852252611568299,
+            "max": 0.35756347080071765,
+            "correlation": 0.9960779230932949,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0011877476281093298,
+            "rms": 0.005898539898119357,
+            "max": 0.17675641495170014,
+            "correlation": 0.9975968325215856,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 7.427377410310365e-05,
+            "rms": 0.006956190117508947,
+            "max": 0.5533403803904852,
+            "correlation": 0.9931458079375555,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00011512693512820578,
+            "rms": 0.004496234525479672,
+            "max": 0.10181605048251874,
+            "correlation": 0.9894962265915994,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0005548428968930829,
+            "rms": 0.007058001072121479,
+            "max": 0.2709181909308289,
+            "correlation": 0.9976402035989194,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00021121929824800812,
+            "rms": 0.005797956121061573,
+            "max": 0.0913369533690539,
+            "correlation": 0.9977473644749554,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -2.1333880606138472e-05,
+            "rms": 0.005310071982330903,
+            "max": 0.12408528905926319,
+            "correlation": 0.9961091857897943,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -8.224943775235499e-05,
+            "rms": 0.004089878885895836,
+            "max": 0.07802550720446039,
+            "correlation": 0.9913441807490355,
+            "exact": false
+          }
+        }
+      }
+    },
+    "day_weighted_full": {
+      "mean_wind_stress": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.001150653536644439,
+            "rms": 0.006447353542654987,
+            "max": 0.3443048669484913,
+            "correlation": 0.9978561534539029,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.001256085140747853,
+            "rms": 0.0041888650568159,
+            "max": 0.18588715723952917,
+            "correlation": 0.9992624136316424,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 5.230532836553733e-05,
+            "rms": 0.005227781692591958,
+            "max": 0.5659952689983365,
+            "correlation": 0.9961371986681228,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00014388179188743057,
+            "rms": 0.0027322126789727894,
+            "max": 0.058028343920454056,
+            "correlation": 0.9962024643113245,
+            "exact": false
+          }
+        }
+      },
+      "mean_wind_stress_new": {
+        "tau_x": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.0004766924024420936,
+            "rms": 0.0037570812987052535,
+            "max": 0.13813030266948045,
+            "correlation": 0.9993850111283615,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": 0.00027955681088653156,
+            "rms": 0.0030865483500188613,
+            "max": 0.04477763714575955,
+            "correlation": 0.9994582597852356,
+            "exact": false
+          }
+        },
+        "tau_y": {
+          "global": {
+            "common": 1038240,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -4.33023263437048e-05,
+            "rms": 0.0027789194285986426,
+            "max": 0.06059331473425722,
+            "correlation": 0.9989571093512328,
+            "exact": false
+          },
+          "ocean": {
+            "common": 686392,
+            "a_only": 0,
+            "b_only": 0,
+            "mean": -0.00011100429451157977,
+            "rms": 0.002144551685132445,
+            "max": 0.04982147475535142,
+            "correlation": 0.9977109799474271,
+            "exact": false
+          }
+        }
+      }
+    }
+  },
+  "ekman": {
+    "_old": {
+      "raw": {
+        "ekman_pumping": {
+          "common": 861120,
+          "a_only": 0,
+          "b_only": 0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max": 0.0,
+          "correlation": 1.0,
+          "exact": true
+        },
+        "ekman_pumping_new": {
+          "common": 528377,
+          "a_only": 332743,
+          "b_only": 0,
+          "mean": 6.489658321255552e-09,
+          "rms": 1.8065210797803905e-07,
+          "max": 1.0987361431363193e-05,
+          "correlation": 0.9961038589871815,
+          "exact": false
+        },
+        "ekman_pumping_ocean": {
+          "common": 528377,
+          "a_only": 332743,
+          "b_only": 0,
+          "mean": 7.627223489263077e-26,
+          "rms": 5.737612318597731e-23,
+          "max": 6.776263578034403e-21,
+          "correlation": 1.0,
+          "exact": false
+        }
+      },
+      "strict": {
+        "ekman_pumping_new": {
+          "common": 528377,
+          "a_only": 0,
+          "b_only": 0,
+          "mean": 6.489658321255552e-09,
+          "rms": 1.8065210797803905e-07,
+          "max": 1.0987361431363193e-05,
+          "correlation": 0.9961038589871815,
+          "exact": false
+        },
+        "ekman_pumping_ocean": {
+          "common": 528377,
+          "a_only": 0,
+          "b_only": 0,
+          "mean": 7.627223489263077e-26,
+          "rms": 5.737612318597731e-23,
+          "max": 6.776263578034403e-21,
+          "correlation": 1.0,
+          "exact": false
+        }
+      },
+      "reference_summary_m_year": {
+        "finite": 550892,
+        "min": -6108.750803745662,
+        "max": 5595.367365827321,
+        "mean": -0.9505948143541278,
+        "rms": 83.53226088261981,
+        "p1_p50_p99": [
+          -109.42256874134796,
+          -7.2443111962623234,
+          175.76354225576662
+        ]
+      },
+      "reference_valid": 550892,
+      "strict_valid": 528377,
+      "strict_vs_reference": {
+        "common": 528377,
+        "a_only": 0,
+        "b_only": 22515,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max": 0.0,
+        "correlation": 1.0,
+        "exact": false
+      }
+    },
+    "_new": {
+      "raw": {
+        "ekman_pumping": {
+          "common": 861120,
+          "a_only": 0,
+          "b_only": 0,
+          "mean": -8.96540972283662e-09,
+          "rms": 2.268581969586067e-06,
+          "max": 0.00026470751036176396,
+          "correlation": 0.9697767776058607,
+          "exact": false
+        },
+        "ekman_pumping_new": {
+          "common": 528377,
+          "a_only": 332743,
+          "b_only": 0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max": 0.0,
+          "correlation": 1.0,
+          "exact": false
+        },
+        "ekman_pumping_ocean": {
+          "common": 528377,
+          "a_only": 332743,
+          "b_only": 0,
+          "mean": -6.489658321255549e-09,
+          "rms": 1.8065210797803905e-07,
+          "max": 1.0987361431363193e-05,
+          "correlation": 0.9961038589871815,
+          "exact": false
+        }
+      },
+      "strict": {
+        "ekman_pumping_new": {
+          "common": 528377,
+          "a_only": 0,
+          "b_only": 0,
+          "mean": 0.0,
+          "rms": 0.0,
+          "max": 0.0,
+          "correlation": 1.0,
+          "exact": true
+        },
+        "ekman_pumping_ocean": {
+          "common": 528377,
+          "a_only": 0,
+          "b_only": 0,
+          "mean": -6.489658321255549e-09,
+          "rms": 1.8065210797803905e-07,
+          "max": 1.0987361431363193e-05,
+          "correlation": 0.9961038589871815,
+          "exact": false
+        }
+      },
+      "reference_summary_m_year": {
+        "finite": 550892,
+        "min": -6160.95580366639,
+        "max": 5232.870978139429,
+        "mean": -1.1736581538836919,
+        "rms": 85.47452833379212,
+        "p1_p50_p99": [
+          -116.92935664328975,
+          -7.806532525945283,
+          184.66668887203647
+        ]
+      },
+      "reference_valid": 550892,
+      "strict_valid": 528377,
+      "strict_vs_reference": {
+        "common": 528377,
+        "a_only": 0,
+        "b_only": 22515,
+        "mean": 0.0,
+        "rms": 0.0,
+        "max": 0.0,
+        "correlation": 1.0,
+        "exact": false
+      }
+    }
+  },
+  "provenance": {
+    "python": "3.11.6",
+    "numpy": "1.26.4",
+    "xarray": "2026.9.0",
+    "cached_stress": false,
+    "old_repository_revision": "f3fb7ef74073ab21adeb0b186fdd4b01cc774795",
+    "implementation_sha256": {
+      "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/circulation_reconstruction.py": "58e8ff7e315e83c24bac846f40490e3d6525170e95a6a08cc9bd2dfb59278625",
+      "/Users/keisha/Desktop/ssta-model/src/ssta_model/analysis/circulation.py": "a1eb18fec143409782b0e1dd604159a5b3158072a771534436fc56b3bb330162"
+    },
+    "old_backend_code_sha256": {
+      "README.md": "8d3f099fc912efb78f4d33422b5e8d2b6b8d78e69e8628c2af95373fb64888be",
+      "MSLP_SURFACE_REGRESSION.md": "861ee68286276842dc689a1d767125176dfa46ef99480e2484ec3f00da841c2c",
+      "app/dyntopo.py": "35d24566c1aa8da69bc1f914ad0cee16ab30b85b8b359b6ede08d3ff0d435b63",
+      "app/velocity.py": "00957b4bbd4c29e8a1d30eca100cdf1cd63214281a96c25f848f94b64335685f",
+      "app/subduction.py": "66e68fd1a9b9af9e754539085f371a0500bdbbcb677afa6bbeec90f90599ed99",
+      "app/ocean_fields.py": "07ecee53d77afe01b8c15dfb42cf73939e172f5727cd02a5bd56afa24a18caea"
+    }
+  },
+  "archived_geostrophic_reconstruction": {
+    "common": 115473,
+    "a_only": 0,
+    "b_only": 0,
+    "mean": -5.024864512775095e-21,
+    "rms": 5.236594213250417e-19,
+    "max": 1.2075301696057306e-17,
+    "correlation": 0.9999999999999996,
+    "exact": false
+  },
+  "saved_total_algebra": {
+    "deboyer": {
+      "common": 75000,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": true
+    },
+    "holte": {
+      "common": 75000,
+      "a_only": 0,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 0.9999999999999998,
+      "exact": true
+    }
+  },
+  "subduction": {
+    "finite_volume_budget": {
+      "usable_cells": 84411,
+      "supported_cells": 80092,
+      "unsupported_usable_cells": 4319,
+      "area_integral_m3_s": -22686595.588470135,
+      "outward_boundary_m3_s": 22686595.588470142,
+      "closure_residual_m3_s": 7.450580596923828e-09
+    },
+    "point_vs_legacy": {
+      "common": 82115,
+      "a_only": 0,
+      "b_only": 33358,
+      "mean": 1.3810990363925195e-14,
+      "rms": 1.6167420522341394e-11,
+      "max": 5.830756168281924e-10,
+      "correlation": 0.9999999999996424,
+      "exact": false
+    },
+    "fv_vs_point": {
+      "common": 80091,
+      "a_only": 1,
+      "b_only": 2024,
+      "mean": -3.5354247748319347e-10,
+      "rms": 1.853626098052854e-07,
+      "max": 7.018327433914204e-06,
+      "correlation": 0.9999437217071598,
+      "exact": false
+    },
+    "fv_vs_legacy": {
+      "common": 80091,
+      "a_only": 1,
+      "b_only": 35382,
+      "mean": -3.5353162968786587e-10,
+      "rms": 1.8536257335815465e-07,
+      "max": 7.018693101980018e-06,
+      "correlation": 0.9999437216987165,
+      "exact": false
+    },
+    "total_vs_partner": {
+      "common": 58412,
+      "a_only": 21679,
+      "b_only": 16588,
+      "mean": -9.855152899128816e-11,
+      "rms": 1.1672397716590004e-05,
+      "max": 0.00046118963759052804,
+      "correlation": 0.815498714352178,
+      "exact": false
+    },
+    "geo_vs_partner_total_component": {
+      "common": 58412,
+      "a_only": 21680,
+      "b_only": 16588,
+      "mean": -9.855152899127888e-11,
+      "rms": 1.1672397716590004e-05,
+      "max": 0.000461189637590528,
+      "correlation": 0.814660899943497,
+      "exact": false
+    },
+    "w_vs_partner_total_component": {
+      "common": 117879,
+      "a_only": 4649,
+      "b_only": 0,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max": 0.0,
+      "correlation": 1.0,
+      "exact": false
+    },
+    "fv_m_year": {
+      "finite": 80092,
+      "min": -19842.14655599309,
+      "max": 20448.97110189947,
+      "mean": -2.5609436456936727,
+      "rms": 550.4213163803712,
+      "p1_p50_p99": [
+        -1296.1016194681947,
+        1.1966897795154297,
+        1232.6319388524878
+      ]
+    },
+    "total_m_year": {
+      "finite": 80091,
+      "min": -19896.37257053315,
+      "max": 20398.965478560676,
+      "mean": 4.847410381763807,
+      "rms": 551.5267113421403,
+      "p1_p50_p99": [
+        -1318.5113024225975,
+        24.17481884326422,
+        1217.4775908640595
+      ]
+    }
+  },
+  "native_coverage": {
+    "north": {
+      "velocity": {
+        "supported": 113346,
+        "unsupported": 118865,
+        "unsupported_area_fraction": 0.2800617192086704
+      },
+      "S_geo": {
+        "supported": 104360,
+        "unsupported": 127851,
+        "unsupported_area_fraction": 0.33420644375545766
+      },
+      "total": {
+        "supported": 104360,
+        "unsupported": 127851,
+        "unsupported_area_fraction": 0.33420644375545766
+      },
+      "Ekman": {
+        "supported": 193800,
+        "unsupported": 38411,
+        "unsupported_area_fraction": 0.046057402990302435
+      },
+      "active": 232211
+    },
+    "south": {
+      "velocity": {
+        "supported": 218269,
+        "unsupported": 56401,
+        "unsupported_area_fraction": 0.13167184679279767
+      },
+      "S_geo": {
+        "supported": 210495,
+        "unsupported": 64175,
+        "unsupported_area_fraction": 0.16168245908137008
+      },
+      "total": {
+        "supported": 210493,
+        "unsupported": 64177,
+        "unsupported_area_fraction": 0.16169174959707092
+      },
+      "Ekman": {
+        "supported": 272066,
+        "unsupported": 2604,
+        "unsupported_area_fraction": 0.007521973777439041
+      },
+      "active": 274670
+    }
+  },
+  "inputs_unchanged": true
+}

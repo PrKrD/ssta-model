@@ -575,7 +575,7 @@ are not validated. Numerical implicit stability would not resolve these question
 The [analysis](../src/ssta_model/analysis/circulation_sensitivity.py) and
 [thin runner](../experiments/audit_circulation_sensitivity.py) operate only on saved
 fields and generate ignored output under
-[runs/circulation_physical_sensitivity_audit/](../runs/circulation_physical_sensitivity_audit/).
+[runs/circulation_physical_sensitivity_audit/](archive/experiment_evidence/runs/circulation_physical_sensitivity_audit).
 No production kernel or configuration was edited. Figures use the existing
 matplotlib visualization extra; no dependencies were added. Run:
 
@@ -586,11 +586,11 @@ matplotlib visualization extra; no dependencies were added. Run:
 ```
 
 Primary diagnostics are `audit.json`, `diagnostics.npz`,
-[subduction maps](../runs/circulation_physical_sensitivity_audit/subduction_decomposition.png),
-[boundary/extreme sensitivity](../runs/circulation_physical_sensitivity_audit/boundary_sensitivity_extremes.png),
-[advection coverage/CFL](../runs/circulation_physical_sensitivity_audit/advection_coverage_CFL.png),
-[combined mean velocity](../runs/circulation_physical_sensitivity_audit/mean_velocity_CFL.png)
-and [damping/continuity maps](../runs/circulation_physical_sensitivity_audit/obduction_hotspots.png).
+[subduction maps](archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/subduction_decomposition.png),
+[boundary/extreme sensitivity](archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/boundary_sensitivity_extremes.png),
+[advection coverage/CFL](archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/advection_coverage_CFL.png),
+[combined mean velocity](archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/mean_velocity_CFL.png)
+and [damping/continuity maps](archive/experiment_evidence/runs/circulation_physical_sensitivity_audit/obduction_hotspots.png).
 NPZ decomposition fields are m/s; CFL arrays are dimensionless and mask arrays
 are 0/1. Colours may saturate; numerical extrema and original masks are preserved.
 The source, candidate and manifest integrity checks pass before/after inspection.

@@ -1,0 +1,2796 @@
+{
+  "source_fingerprints": {
+    "data/temp/mean_wind_stress.npz": {
+      "bytes": 16630132,
+      "sha256": "204abc8369e45ecac316782dcbaf8616b46c75791dc233a12bbbd2be5fef65df"
+    },
+    "data/temp/mean_wind_stress_new.npz": {
+      "bytes": 16630132,
+      "sha256": "b240bb3fc0f6aebafabb90d2409dac977b8c2fbc48aebf9615803a11fbe994f7"
+    },
+    "/Users/keisha/Desktop/globetest/backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc": {
+      "bytes": 3770364858,
+      "sha256": "7da8a41a9e3878db7abb221e9039e89436cd915d7afe02950146faa5340e8144"
+    },
+    "data/processed/era5_ocean_mask.nc": {
+      "bytes": 802486,
+      "sha256": "8ffa50b68f9b9b37d73d041499dfb166a34aaa58f8cf1db0ed12a4f44438c1a5"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/northern_hemisphere/joint/eastward_stress.nc": {
+      "bytes": 156500303,
+      "sha256": "9a88a0e494fbef6b2e351ca53decee60cdcb97a86d2175601a7b5a6c1a17446d"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/northern_hemisphere/joint/northward_stress.nc": {
+      "bytes": 157296194,
+      "sha256": "cae527ba040b0852f8029286e0c0da0f76d62eec5f03f35f150e5fd45cec75b5"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/northern_hemisphere/individual/eastward_stress.nc": {
+      "bytes": 228164648,
+      "sha256": "77167b01ea01b90c1db7b537bcb3f9129dd5988704aac77389bc126be099d04f"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/northern_hemisphere/individual/northward_stress.nc": {
+      "bytes": 229343956,
+      "sha256": "d23f3aad453fec37bf3561f57e63e7be832b3cced369e5623df2861ef787fd0d"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/reports/north_pc_diagnostics.nc": {
+      "bytes": 73136,
+      "sha256": "046eec506edb9a16e8528d7427275b28bce9f192beafdc3859e9e951bad5ae62"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_eof_12/northern_hemisphere/1979_2026/eof.nc": {
+      "bytes": 94141663,
+      "sha256": "677410c744331b5d5c8cae4ba3f7411cfe611b495fb3ae986cb8846d2e6a812d"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/southern_hemisphere/joint/eastward_stress.nc": {
+      "bytes": 156369357,
+      "sha256": "a5edb54c7afe56a39d3fa46530a29744d413c0faaa6aece429ec99963c610c35"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/southern_hemisphere/joint/northward_stress.nc": {
+      "bytes": 157104589,
+      "sha256": "2cad19389ab34c1c2e8fa94a76462381a39b85ab6e898b04b774211343ea4b41"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/southern_hemisphere/individual/eastward_stress.nc": {
+      "bytes": 227744024,
+      "sha256": "ea6ee9b0b88d5dce9b716173f44b57645bc8b63c4661d297989b8181c9568f7d"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/southern_hemisphere/individual/northward_stress.nc": {
+      "bytes": 228713660,
+      "sha256": "fde1d2134995445ef355edd68a92584054931d2a2fd0f11feb9e1c36acd85a15"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/reports/south_pc_diagnostics.nc": {
+      "bytes": 73136,
+      "sha256": "4c87967c04b1209230f61fc5d7ef1b34270d92991a90ecac873b69f0567b7b8d"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_eof_12/southern_hemisphere/1979_2026/eof.nc": {
+      "bytes": 94173590,
+      "sha256": "e9aa465369b15585322d6cab19ade8533f0f6f77913cd67516ffa4d82545dd90"
+    },
+    "/Users/keisha/Desktop/globetest/backend/diagnostics/mslp_surface_regression/reports/metadata.json": {
+      "bytes": 48840,
+      "sha256": "96ce3c8a2d1a2e80829a0e6b21ba51a5b5d111c7490f0fbe102171e870035713"
+    },
+    "/Users/keisha/Desktop/globetest/backend/MSLP_SURFACE_REGRESSION.md": {
+      "bytes": 15829,
+      "sha256": "861ee68286276842dc689a1d767125176dfa46ef99480e2484ec3f00da841c2c"
+    },
+    "/Users/keisha/Desktop/globetest/backend/app/mslp_surface_regression.py": {
+      "bytes": 26789,
+      "sha256": "a4c15e4446d0715b13e2c1171fbef5210a736413050438ca160adbb604775c3b"
+    }
+  },
+  "hemispheres": {
+    "north": {
+      "pc_max_abs_mean": 1.886073566006282e-16,
+      "pc_sample_sd_range": [
+        0.9999999999999992,
+        1.0000000000000004
+      ],
+      "complete_year_pc_means": [
+        -0.005188792717628583,
+        -0.015262224475882056,
+        -0.005386353594551416,
+        0.0017671320363303125,
+        -0.002373331445904317,
+        0.002232113551197748,
+        -0.0037425852306035585,
+        0.002205454646630108,
+        -0.00661594571429338,
+        0.0011037629835707425,
+        -0.005786318708569863,
+        0.0019172557558577111
+      ],
+      "month_counts": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        47,
+        47
+      ],
+      "targets": {
+        "tau_x": {
+          "file_bytes": 156500303,
+          "valid_cells": 686392,
+          "anomaly_mean_max_abs": 6.924387505501847e-17,
+          "intercept_max_abs": 7.617936426895065e-17,
+          "pc_mean_contribution_max_abs": 3.744686904319907e-17,
+          "anomaly_vs_target_mean_max_abs": 1.232595164407831e-32,
+          "max_coefficient_difference": 3.0531133177191805e-16,
+          "individual_intercept_identity_max": 0.0
+        },
+        "tau_y": {
+          "file_bytes": 157296194,
+          "valid_cells": 686392,
+          "anomaly_mean_max_abs": 9.022979808146961e-17,
+          "intercept_max_abs": 1.1368479584579305e-16,
+          "pc_mean_contribution_max_abs": 4.5038289829754055e-17,
+          "anomaly_vs_target_mean_max_abs": 7.703719777548943e-33,
+          "max_coefficient_difference": 3.885780586188048e-16,
+          "individual_intercept_identity_max": 0.0
+        }
+      }
+    },
+    "south": {
+      "pc_max_abs_mean": 2.67497986595225e-16,
+      "pc_sample_sd_range": [
+        0.9999999999999992,
+        1.0000000000000004
+      ],
+      "complete_year_pc_means": [
+        -0.014400129864803546,
+        -0.009839099320323761,
+        0.020230568871649323,
+        0.011673073033289813,
+        -0.002623603576787242,
+        -0.005069952617513757,
+        -0.003941664595524567,
+        -0.002769552582635121,
+        -0.004700650943991801,
+        -0.0013238448093087784,
+        0.004158925515399354,
+        -0.00121876268311478
+      ],
+      "month_counts": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        47,
+        47
+      ],
+      "targets": {
+        "tau_x": {
+          "file_bytes": 156369357,
+          "valid_cells": 686392,
+          "anomaly_mean_max_abs": 6.924387505501847e-17,
+          "intercept_max_abs": 6.569110439389217e-17,
+          "pc_mean_contribution_max_abs": 5.673330991625374e-17,
+          "anomaly_vs_target_mean_max_abs": 1.232595164407831e-32,
+          "max_coefficient_difference": 3.3306690738754696e-16,
+          "individual_intercept_identity_max": 0.0
+        },
+        "tau_y": {
+          "file_bytes": 157104589,
+          "valid_cells": 686392,
+          "anomaly_mean_max_abs": 9.022979808146961e-17,
+          "intercept_max_abs": 8.983673087885308e-17,
+          "pc_mean_contribution_max_abs": 4.439798004047513e-17,
+          "anomaly_vs_target_mean_max_abs": 1.232595164407831e-32,
+          "max_coefficient_difference": 1.6653345369377348e-16,
+          "individual_intercept_identity_max": 0.0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "north_anomaly_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.00025064513217279845,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.00025064513217279845,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": -0.0015132166460657085,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.0007595998957039817,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.001035569197000147,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.001035569197000147,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": -0.0015690751669588479,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436812,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0009229580826881475,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.0003112770165234838,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.0003112770165234838,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": -0.0016258541104949625,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.0007033452286010634,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009394954146008623,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009394954146008623,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": -0.0018869663010500318,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764312,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009353920735786766,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_intercept": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.14551526896579375,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.14551526896579375,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656052,
+            "max_absolute": 0.5369468281666437,
+            "correlation": -0.20449829201245756,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.09056357057710908,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": -0.08524701342079641,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": -0.08524701342079641,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639308,
+            "correlation": -0.12571569452196366,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436812,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": -0.0782112440176596,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.14605703406170747,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.14605703406170747,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": -0.20574795277904037,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.09102104671173283,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0004650372165088353,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": -0.08679185440061704,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0004650372165088353,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": -0.08679185440061704,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019986,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957032,
+            "correlation": -0.1267365465462055,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764312,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636068,
+            "correlation": -0.07814354283447159,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_pc_mean_contribution": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.253764306693781,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.253764306693781,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947638,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": 0.24440626591218334,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.3971881166166825,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.1392482757923252,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.1392482757923252,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": 0.1578745896891645,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436812,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.3009786055281963,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.25462366730784797,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.25462366730784797,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": 0.24583136865674746,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.3989400892324424,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.1416264348835256,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.1416264348835256,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": 0.15892386955970098,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764303,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.3007666800837081,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_absolute_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012453629921541566,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012453629921541566,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.0006343993538833765,
+            "rms": 0.0036864407474625025,
+            "max_absolute": 0.04890889581833705,
+            "correlation": 0.9970617187658766,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.003071296771498224,
+            "rms": 0.005254893939956626,
+            "max_absolute": 0.1066768151923203,
+            "correlation": 0.9993689073201028,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0004982413825674084,
+            "rms": 0.0031553156260571797,
+            "max_absolute": 0.04666502486468746,
+            "correlation": 0.9947741869359534,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -2.6031606963594242e-05,
+            "rms": 0.002806642465909289,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9968058779109664,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021553,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021553,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 5.5827139300645826e-05,
+            "rms": 0.002698229872429748,
+            "max_absolute": 0.030568717958342817,
+            "correlation": 0.9979532215713023,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.00042411998736056466,
+            "rms": 0.003642275353219811,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994887414030047,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00014165717895267115,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00014165717895267115,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00020601771133193247,
+            "rms": 0.0023706246914421887,
+            "max_absolute": 0.026201317396174997,
+            "correlation": 0.9971388827839502,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 8.651592576915722e-05,
+            "rms": 0.002200718696506438,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977271214724003,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_climatology_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012453629921541569,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012453629921541569,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.0006343993538833765,
+            "rms": 0.0036864407474625025,
+            "max_absolute": 0.04890889581833705,
+            "correlation": 0.9970617187658768,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0030712967714982236,
+            "rms": 0.005254893939956626,
+            "max_absolute": 0.1066768151923203,
+            "correlation": 0.9993689073201028,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0004982413825674084,
+            "rms": 0.0031553156260571797,
+            "max_absolute": 0.04666502486468746,
+            "correlation": 0.9947741869359534,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -2.6031606963594296e-05,
+            "rms": 0.002806642465909289,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9968058779109664,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021557,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021557,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 5.582713930064589e-05,
+            "rms": 0.002698229872429748,
+            "max_absolute": 0.030568717958342817,
+            "correlation": 0.9979532215713024,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.00042411998736056466,
+            "rms": 0.003642275353219811,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994887414030047,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00014165717895267118,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00014165717895267118,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00020601771133193242,
+            "rms": 0.0023706246914421887,
+            "max_absolute": 0.026201317396175025,
+            "correlation": 0.9971388827839502,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 8.651592576915722e-05,
+            "rms": 0.002200718696506438,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977271214724003,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_absolute_1979_2025": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012128858262769016,
+            "rms": 0.004179419487252328,
+            "max_absolute": 0.1857549162759254,
+            "correlation": 0.9992488268711235,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012128858262769016,
+            "rms": 0.004179419487252328,
+            "max_absolute": 0.1857549162759254,
+            "correlation": 0.9992488268711235,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.0006173631126713667,
+            "rms": 0.0038056643543646104,
+            "max_absolute": 0.048554331765243236,
+            "correlation": 0.996927844396879,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0030160690792741646,
+            "rms": 0.005196784108959133,
+            "max_absolute": 0.10700951695822947,
+            "correlation": 0.9993726173080794,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00020028218233423745,
+            "rms": 0.0027454438631535866,
+            "max_absolute": 0.05725229836056573,
+            "correlation": 0.9961955477927678,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00020028218233423745,
+            "rms": 0.0027454438631535866,
+            "max_absolute": 0.05725229836056573,
+            "correlation": 0.9961955477927678,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0005404685777172474,
+            "rms": 0.0032132059532269095,
+            "max_absolute": 0.046631137185288545,
+            "correlation": 0.9946747009877607,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -2.990627829835926e-05,
+            "rms": 0.002781829660335516,
+            "max_absolute": 0.05725229836056573,
+            "correlation": 0.9968483960655095,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00023635749641557973,
+            "rms": 0.003114610745892045,
+            "max_absolute": 0.04438010534031456,
+            "correlation": 0.9994492269002117,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00023635749641557973,
+            "rms": 0.003114610745892045,
+            "max_absolute": 0.04438010534031456,
+            "correlation": 0.9994492269002117,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 3.8790898088635916e-05,
+            "rms": 0.0027836792333309052,
+            "max_absolute": 0.02939973387117739,
+            "correlation": 0.9977976182212814,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.0004793476795846241,
+            "rms": 0.003655390972064745,
+            "max_absolute": 0.04438010534031456,
+            "correlation": 0.9994946722092789,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00016740468495838644,
+            "rms": 0.0021383352652998115,
+            "max_absolute": 0.04904542919546309,
+            "correlation": 0.9977231613542346,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00016740468495838644,
+            "rms": 0.0021383352652998115,
+            "max_absolute": 0.04904542919546309,
+            "correlation": 0.9977231613542346,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0002482449064817712,
+            "rms": 0.0023964750160211786,
+            "max_absolute": 0.02745154886081061,
+            "correlation": 0.997037397636711,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 8.26412544343923e-05,
+            "rms": 0.0021813815904173,
+            "max_absolute": 0.04904542919546309,
+            "correlation": 0.9977660855489753,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_balanced_climatology": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012344502714023524,
+            "rms": 0.004161623745151452,
+            "max_absolute": 0.18557484472615215,
+            "correlation": 0.9992625737507492,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012344502714023524,
+            "rms": 0.004161623745151452,
+            "max_absolute": 0.18557484472615215,
+            "correlation": 0.9992625737507492,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.000657466741590873,
+            "rms": 0.0037389109504610747,
+            "max_absolute": 0.048836482402562525,
+            "correlation": 0.997040679780447,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.003032071900078324,
+            "rms": 0.00520131754349472,
+            "max_absolute": 0.10672196168144277,
+            "correlation": 0.9993766276844306,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.0001929206465454746,
+            "rms": 0.002730753111848796,
+            "max_absolute": 0.057343400504008525,
+            "correlation": 0.9962276776928242,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.0001929206465454746,
+            "rms": 0.002730753111848796,
+            "max_absolute": 0.057343400504008525,
+            "correlation": 0.9962276776928242,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0005152653501646501,
+            "rms": 0.003176543007578755,
+            "max_absolute": 0.04667059224688979,
+            "correlation": 0.994761961546581,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -3.55086272720933e-05,
+            "rms": 0.0027809605316111395,
+            "max_absolute": 0.057343400504008525,
+            "correlation": 0.9968502896084467,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00025792194154103046,
+            "rms": 0.003086098423378134,
+            "max_absolute": 0.04409255006352786,
+            "correlation": 0.999465207120373,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00025792194154103046,
+            "rms": 0.003086098423378134,
+            "max_absolute": 0.04409255006352786,
+            "correlation": 0.999465207120373,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 7.889452700814252e-05,
+            "rms": 0.002700349934244614,
+            "max_absolute": 0.029689675809080163,
+            "correlation": 0.9979375028553396,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.0004633448587804643,
+            "rms": 0.0036431507811291357,
+            "max_absolute": 0.04409255006352786,
+            "correlation": 0.9994982218635895,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00016004314916962377,
+            "rms": 0.0021244065771458234,
+            "max_absolute": 0.04913653133890589,
+            "correlation": 0.9977573567645093,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00016004314916962377,
+            "rms": 0.0021244065771458234,
+            "max_absolute": 0.04913653133890589,
+            "correlation": 0.9977573567645093,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00022304167892917421,
+            "rms": 0.00236006827867462,
+            "max_absolute": 0.026186458537482776,
+            "correlation": 0.997142909260138,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 7.703890546065824e-05,
+            "rms": 0.0021803925768259123,
+            "max_absolute": 0.04913653133890589,
+            "correlation": 0.9977676849215509,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "north_individual_anomaly_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.0002506451321728,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.0002506451321728,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": -0.001513216646065713,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.0007595998957039813,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0010355691970001474,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0010355691970001474,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": -0.0015690751669588455,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436812,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0009229580826881475,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.000311277016523486,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.000311277016523486,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": -0.0016258541104949638,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.0007033452286010635,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.000939495414600864,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.000939495414600864,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": -0.0018869663010500268,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764312,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009353920735786737,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_anomaly_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.0002506451321728015,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.0002506451321728015,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": -0.0015132166460657085,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.0007595998957039815,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.001035569197000146,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.001035569197000146,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": -0.001569075166958844,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436812,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0009229580826881439,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.00031127701652348527,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.00031127701652348527,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": -0.0016258541104949625,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.0007033452286010633,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009394954146008636,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009394954146008636,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": -0.0018869663010500264,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764312,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009353920735786744,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_intercept": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.0550199078802599,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.0550199078802599,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": 0.018671530078769042,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499447,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.08445051994011522,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198228,
+            "correlation": -0.03448102303079267,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198228,
+            "correlation": -0.03448102303079267,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.005853591798784511,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": -0.08648863157053487,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436797,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198228,
+            "correlation": -0.014697896013783093,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.05580707371950914,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.05580707371950914,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": 0.021381030729632423,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.08613100282888493,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0004650372165088353,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636069,
+            "correlation": -0.03530217318070243,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0004650372165088353,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636069,
+            "correlation": -0.03530217318070243,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": -0.0863634707413393,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764306,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636069,
+            "correlation": -0.01673444364655349,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_pc_mean_contribution": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.07937504342985308,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.07937504342985308,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": -0.05750558276858997,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.11422008150451697,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298514,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.04439790592249915,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298514,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.04439790592249915,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": 0.2278567670794793,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436797,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.017374828028287225,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.08045084750053436,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.08045084750053436,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": -0.0655634150490488,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.11642864847349169,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0004650372165088356,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.045361919297141284,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0004650372165088356,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.045361919297141284,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": 0.22672986284471147,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.001677632633076432,
+            "rms": 0.03267171247929602,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.019717691917626613,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_absolute_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012453629921541566,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012453629921541566,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.0006343993538833765,
+            "rms": 0.0036864407474625025,
+            "max_absolute": 0.04890889581833705,
+            "correlation": 0.9970617187658766,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.003071296771498224,
+            "rms": 0.005254893939956626,
+            "max_absolute": 0.1066768151923203,
+            "correlation": 0.9993689073201028,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0004982413825674084,
+            "rms": 0.0031553156260571797,
+            "max_absolute": 0.04666502486468746,
+            "correlation": 0.9947741869359534,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -2.6031606963594242e-05,
+            "rms": 0.002806642465909289,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9968058779109664,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021553,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021553,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 5.5827139300645826e-05,
+            "rms": 0.002698229872429748,
+            "max_absolute": 0.030568717958342817,
+            "correlation": 0.9979532215713023,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.00042411998736056466,
+            "rms": 0.003642275353219811,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994887414030047,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00014165717895267115,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00014165717895267115,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00020601771133193247,
+            "rms": 0.0023706246914421887,
+            "max_absolute": 0.026201317396174997,
+            "correlation": 0.9971388827839502,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 8.651592576915722e-05,
+            "rms": 0.002200718696506438,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977271214724003,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_climatology_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012453629921541569,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012453629921541569,
+            "rms": 0.004173569001117106,
+            "max_absolute": 0.18564151895516975,
+            "correlation": 0.9992624994199378,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.0006343993538833765,
+            "rms": 0.0036864407474625025,
+            "max_absolute": 0.04890889581833705,
+            "correlation": 0.9970617187658768,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0030712967714982236,
+            "rms": 0.005254893939956626,
+            "max_absolute": 0.1066768151923203,
+            "correlation": 0.9993689073201028,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00017453467632852203,
+            "rms": 0.002737184323652122,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9962025415011438,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0004982413825674084,
+            "rms": 0.0031553156260571797,
+            "max_absolute": 0.04666502486468746,
+            "correlation": 0.9947741869359534,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -2.6031606963594296e-05,
+            "rms": 0.002806642465909289,
+            "max_absolute": 0.057548139066923236,
+            "correlation": 0.9968058779109664,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021557,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0002688346622928351,
+            "rms": 0.0030853448015021557,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994627968527445,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 5.582713930064589e-05,
+            "rms": 0.002698229872429748,
+            "max_absolute": 0.030568717958342817,
+            "correlation": 0.9979532215713024,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.00042411998736056466,
+            "rms": 0.003642275353219811,
+            "max_absolute": 0.0440474035744054,
+            "correlation": 0.9994887414030047,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00014165717895267118,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00014165717895267118,
+            "rms": 0.0021374076670220127,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977265699619922,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00020601771133193242,
+            "rms": 0.0023706246914421887,
+            "max_absolute": 0.026201317396175025,
+            "correlation": 0.9971388827839502,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 8.651592576915722e-05,
+            "rms": 0.002200718696506438,
+            "max_absolute": 0.0493412699018206,
+            "correlation": 0.9977271214724003,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_absolute_1979_2025": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0011751847674166397,
+            "rms": 0.004058603644386871,
+            "max_absolute": 0.18563994526548938,
+            "correlation": 0.9992920644473039,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0011751847674166397,
+            "rms": 0.004058603644386871,
+            "max_absolute": 0.18563994526548938,
+            "correlation": 0.9992920644473039,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.0006638183272184726,
+            "rms": 0.003715468095771684,
+            "max_absolute": 0.04884900742367368,
+            "correlation": 0.9970549909360359,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0028860759362637186,
+            "rms": 0.0050124375752233245,
+            "max_absolute": 0.10816370889694693,
+            "correlation": 0.9994216200848856,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00017195009223896994,
+            "rms": 0.0026880895216705044,
+            "max_absolute": 0.05662378370416887,
+            "correlation": 0.9963284253102046,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00017195009223896994,
+            "rms": 0.0026880895216705044,
+            "max_absolute": 0.05662378370416887,
+            "correlation": 0.9963284253102046,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0005112449724396605,
+            "rms": 0.0031580711861424245,
+            "max_absolute": 0.04671933041483058,
+            "correlation": 0.9948067472532058,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 1.1198882847240688e-05,
+            "rms": 0.002695757056096273,
+            "max_absolute": 0.05662378370416887,
+            "correlation": 0.9970262557246093,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00019865643755531784,
+            "rms": 0.003042240666753846,
+            "max_absolute": 0.04553429727903202,
+            "correlation": 0.9994999719966473,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00019865643755531784,
+            "rms": 0.003042240666753846,
+            "max_absolute": 0.04553429727903202,
+            "correlation": 0.9994999719966473,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 8.524611263574195e-05,
+            "rms": 0.002698831779456103,
+            "max_absolute": 0.029925510946913814,
+            "correlation": 0.9979459801287461,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.0006093408225950695,
+            "rms": 0.003563231674323299,
+            "max_absolute": 0.04553429727903202,
+            "correlation": 0.9995537097355929,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.0001390725948631191,
+            "rms": 0.002079466431300346,
+            "max_absolute": 0.04642593314014179,
+            "correlation": 0.9978627830774044,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.0001390725948631191,
+            "rms": 0.002079466431300346,
+            "max_absolute": 0.04642593314014179,
+            "correlation": 0.9978627830774044,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00021902130120418455,
+            "rms": 0.0023548116090365686,
+            "max_absolute": 0.025953305181562678,
+            "correlation": 0.9971660503290029,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.00012374641557999215,
+            "rms": 0.002079080551310445,
+            "max_absolute": 0.04642593314014179,
+            "correlation": 0.9979755501229176,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_balanced_climatology": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.0012344502714023524,
+            "rms": 0.004161623745151452,
+            "max_absolute": 0.18557484472615215,
+            "correlation": 0.9992625737507492,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.0012344502714023524,
+            "rms": 0.004161623745151452,
+            "max_absolute": 0.18557484472615215,
+            "correlation": 0.9992625737507492,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.000657466741590873,
+            "rms": 0.0037389109504610747,
+            "max_absolute": 0.048836482402562525,
+            "correlation": 0.997040679780447,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.003032071900078324,
+            "rms": 0.00520131754349472,
+            "max_absolute": 0.10672196168144277,
+            "correlation": 0.9993766276844306,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.0001929206465454746,
+            "rms": 0.002730753111848796,
+            "max_absolute": 0.057343400504008525,
+            "correlation": 0.9962276776928242,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.0001929206465454746,
+            "rms": 0.002730753111848796,
+            "max_absolute": 0.057343400504008525,
+            "correlation": 0.9962276776928242,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.0005152653501646501,
+            "rms": 0.003176543007578755,
+            "max_absolute": 0.04667059224688979,
+            "correlation": 0.994761961546581,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -3.55086272720933e-05,
+            "rms": 0.0027809605316111395,
+            "max_absolute": 0.057343400504008525,
+            "correlation": 0.9968502896084467,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00025792194154103046,
+            "rms": 0.003086098423378134,
+            "max_absolute": 0.04409255006352786,
+            "correlation": 0.999465207120373,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00025792194154103046,
+            "rms": 0.003086098423378134,
+            "max_absolute": 0.04409255006352786,
+            "correlation": 0.999465207120373,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 7.889452700814252e-05,
+            "rms": 0.002700349934244614,
+            "max_absolute": 0.029689675809080163,
+            "correlation": 0.9979375028553396,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.0004633448587804643,
+            "rms": 0.0036431507811291357,
+            "max_absolute": 0.04409255006352786,
+            "correlation": 0.9994982218635895,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.00016004314916962377,
+            "rms": 0.0021244065771458234,
+            "max_absolute": 0.04913653133890589,
+            "correlation": 0.9977573567645093,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.00016004314916962377,
+            "rms": 0.0021244065771458234,
+            "max_absolute": 0.04913653133890589,
+            "correlation": 0.9977573567645093,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.00022304167892917421,
+            "rms": 0.00236006827867462,
+            "max_absolute": 0.026186458537482776,
+            "correlation": 0.997142909260138,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 7.703890546065824e-05,
+            "rms": 0.0021803925768259123,
+            "max_absolute": 0.04913653133890589,
+            "correlation": 0.9977676849215509,
+            "exact_on_common": false
+          }
+        }
+      }
+    },
+    "south_individual_anomaly_full": {
+      "old": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.00025064513217279953,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01840980800454299,
+            "rms": 0.0791593656653166,
+            "max_absolute": 1.321707511941592,
+            "correlation": -0.00025064513217279953,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.008512926856947637,
+            "rms": 0.04037384108656053,
+            "max_absolute": 0.5369468281666437,
+            "correlation": -0.0015132166460657104,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06514101380774784,
+            "rms": 0.11086430785499446,
+            "max_absolute": 1.321707511941592,
+            "correlation": 0.0007595998957039815,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0010355691970001472,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00043215971913298547,
+            "rms": 0.03001881559989594,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0010355691970001472,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.00585359179878451,
+            "rms": 0.02924903043240031,
+            "max_absolute": 0.5161605129639307,
+            "correlation": -0.0015690751669588457,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0015650851003436812,
+            "rms": 0.0314808672257529,
+            "max_absolute": 0.7583979219198227,
+            "correlation": 0.0009229580826881481,
+            "exact_on_common": false
+          }
+        }
+      },
+      "new": {
+        "tau_x": {
+          "global_available": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.0003112770165234842,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": -0.01938633633440432,
+            "rms": 0.08346687669470815,
+            "max_absolute": 1.259078100323677,
+            "correlation": -0.0003112770165234842,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": -0.009091499071530366,
+            "rms": 0.04278474496190792,
+            "max_absolute": 0.5379440834124883,
+            "correlation": -0.0016258541104949625,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": -0.06863643056660663,
+            "rms": 0.11681276446111584,
+            "max_absolute": 1.259078100323677,
+            "correlation": 0.0007033452286010617,
+            "exact_on_common": false
+          }
+        },
+        "tau_y": {
+          "global_available": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009394954146008642,
+            "exact_on_common": false
+          },
+          "era5_ocean": {
+            "common": 686392,
+            "mean": 0.00046503721650883496,
+            "rms": 0.031148968704662217,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009394954146008642,
+            "exact_on_common": false
+          },
+          "northern_extratropics": {
+            "common": 235868,
+            "mean": 0.006145815470019987,
+            "rms": 0.03087221225352126,
+            "max_absolute": 0.5369758605957031,
+            "correlation": -0.0018869663010500264,
+            "exact_on_common": false
+          },
+          "southern_extratropics": {
+            "common": 275174,
+            "mean": 0.0016776326330764312,
+            "rms": 0.03267171247929601,
+            "max_absolute": 0.7528642018636068,
+            "correlation": 0.0009353920735786751,
+            "exact_on_common": false
+          }
+        }
+      }
+    }
+  },
+  "implementation": {
+    "python": "3.11.6",
+    "numpy": "1.26.4",
+    "xarray": "2026.9.0",
+    "source": {
+      "bytes": 17778,
+      "sha256": "9909877b4b02dd1ee94f2e597c50be83fcfe567b32da2f89e8090ea9da79c420"
+    },
+    "raw_tile": {
+      "latitude_indices": [
+        176,
+        180
+      ],
+      "longitude_indices": [
+        800,
+        804
+      ]
+    }
+  },
+  "raw_tile_checks": {
+    "north_tau_x": {
+      "valid_cells": 16,
+      "climatology_max_abs_difference": 0.0,
+      "residual_mean_max_abs": 5.331101413977505e-18,
+      "pc_residual_covariance_max_abs": 2.1581971526527675e-17,
+      "explicit_vs_shortcut_max_abs": 4.5196497531765065e-18
+    },
+    "north_tau_y": {
+      "valid_cells": 16,
+      "climatology_max_abs_difference": 0.0,
+      "residual_mean_max_abs": 6.464413789397893e-18,
+      "pc_residual_covariance_max_abs": 2.957988460269676e-17,
+      "explicit_vs_shortcut_max_abs": 3.060698955218661e-18
+    },
+    "south_tau_x": {
+      "valid_cells": 16,
+      "climatology_max_abs_difference": 0.0,
+      "residual_mean_max_abs": 1.8132998006726208e-18,
+      "pc_residual_covariance_max_abs": 5.948331907818375e-18,
+      "explicit_vs_shortcut_max_abs": 3.082609661143455e-19
+    },
+    "south_tau_y": {
+      "valid_cells": 16,
+      "climatology_max_abs_difference": 0.0,
+      "residual_mean_max_abs": 5.9899336748885566e-18,
+      "pc_residual_covariance_max_abs": 5.580225718108394e-18,
+      "explicit_vs_shortcut_max_abs": 6.16521932228691e-19
+    }
+  },
+  "fingerprints": {
+    "north_old": {
+      "tau_x": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": 0.0012453629921541566,
+          "rms": 0.004173569001117106,
+          "max_absolute": 0.18564151895516975,
+          "correlation": 0.0016307691282733475,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": 0.0012453629921541569,
+          "rms": 0.004173569001117106,
+          "max_absolute": 0.18564151895516975,
+          "correlation": 0.046135706954472055,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": 0.0012453629921541569,
+          "rms": 0.004173569001117106,
+          "max_absolute": 0.18564151895516975,
+          "correlation": -0.07823633503214031,
+          "exact_on_common": false
+        }
+      },
+      "tau_y": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": -0.00017453467632852197,
+          "rms": 0.002737184323652122,
+          "max_absolute": 0.057548139066923236,
+          "correlation": -0.00212801495057623,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": -0.0001745346763285219,
+          "rms": 0.002737184323652122,
+          "max_absolute": 0.057548139066923236,
+          "correlation": -0.05154118634639632,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": -0.0001745346763285221,
+          "rms": 0.002737184323652122,
+          "max_absolute": 0.05754813906692324,
+          "correlation": 0.0807065156707767,
+          "exact_on_common": false
+        }
+      }
+    },
+    "north__new": {
+      "tau_x": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": 0.0002688346622928351,
+          "rms": 0.0030853448015021553,
+          "max_absolute": 0.04404740357440534,
+          "correlation": 0.00016987822857875655,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": 0.00026883466229283523,
+          "rms": 0.003085344801502156,
+          "max_absolute": 0.04404740357440535,
+          "correlation": -0.1531437629096888,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": 0.0002688346622928351,
+          "rms": 0.003085344801502155,
+          "max_absolute": 0.04404740357440539,
+          "correlation": 0.2676881888585882,
+          "exact_on_common": false
+        }
+      },
+      "tau_y": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": -0.00014165717895267115,
+          "rms": 0.0021374076670220127,
+          "max_absolute": 0.0493412699018206,
+          "correlation": -0.003580050333783297,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": -0.00014165717895267115,
+          "rms": 0.002137407667022013,
+          "max_absolute": 0.0493412699018206,
+          "correlation": -0.13373460469560897,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": -0.00014165717895267126,
+          "rms": 0.0021374076670220127,
+          "max_absolute": 0.049341269901820604,
+          "correlation": 0.21186659712820405,
+          "exact_on_common": false
+        }
+      }
+    },
+    "south_old": {
+      "tau_x": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": 0.0012453629921541566,
+          "rms": 0.004173569001117106,
+          "max_absolute": 0.18564151895516975,
+          "correlation": 0.0016307691282733475,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": 0.001245362992154157,
+          "rms": 0.004173569001117106,
+          "max_absolute": 0.18564151895516975,
+          "correlation": -0.0014123848841988015,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": 0.0012453629921541564,
+          "rms": 0.004173569001117107,
+          "max_absolute": 0.18564151895516975,
+          "correlation": 0.0037540926655559963,
+          "exact_on_common": false
+        }
+      },
+      "tau_y": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": -0.00017453467632852197,
+          "rms": 0.002737184323652122,
+          "max_absolute": 0.057548139066923236,
+          "correlation": -0.0021280149505762285,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": -0.00017453467632852206,
+          "rms": 0.0027371843236521226,
+          "max_absolute": 0.057548139066923264,
+          "correlation": -0.08252523653864302,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": -0.000174534676328522,
+          "rms": 0.002737184323652122,
+          "max_absolute": 0.05754813906692321,
+          "correlation": 0.10269998418441945,
+          "exact_on_common": false
+        }
+      }
+    },
+    "south__new": {
+      "tau_x": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": 0.0002688346622928351,
+          "rms": 0.0030853448015021553,
+          "max_absolute": 0.04404740357440534,
+          "correlation": 0.00016987822857875433,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": 0.0002688346622928353,
+          "rms": 0.0030853448015021557,
+          "max_absolute": 0.044047403574405335,
+          "correlation": -0.09772356077764977,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": 0.0002688346622928352,
+          "rms": 0.003085344801502155,
+          "max_absolute": 0.044047403574405404,
+          "correlation": 0.14162676499526394,
+          "exact_on_common": false
+        }
+      },
+      "tau_y": {
+        "anomaly_full": {
+          "common": 686392,
+          "mean": -0.00014165717895267115,
+          "rms": 0.0021374076670220127,
+          "max_absolute": 0.0493412699018206,
+          "correlation": -0.003580050333783294,
+          "exact_on_common": false
+        },
+        "intercept": {
+          "common": 686392,
+          "mean": -0.0001416571789526712,
+          "rms": 0.002137407667022013,
+          "max_absolute": 0.049341269901820625,
+          "correlation": -0.13595794001671896,
+          "exact_on_common": false
+        },
+        "pc_mean_contribution": {
+          "common": 686392,
+          "mean": -0.00014165717895267118,
+          "rms": 0.0021374076670220123,
+          "max_absolute": 0.04934126990182057,
+          "correlation": 0.16913790667076883,
+          "exact_on_common": false
+        }
+      }
+    }
+  },
+  "hemisphere_agreement_climatology_full": {
+    "tau_x": {
+      "common": 686392,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max_absolute": 0.0,
+      "correlation": 1.0,
+      "exact_on_common": true
+    },
+    "tau_y": {
+      "common": 686392,
+      "mean": 0.0,
+      "rms": 0.0,
+      "max_absolute": 0.0,
+      "correlation": 1.0,
+      "exact_on_common": true
+    }
+  },
+  "hemisphere_agreement_absolute_full": {
+    "tau_x": {
+      "common": 686392,
+      "mean": -4.9282491319170004e-23,
+      "rms": 8.893905410088496e-20,
+      "max_absolute": 2.7755575615628914e-17,
+      "correlation": 1.0,
+      "exact_on_common": false
+    },
+    "tau_y": {
+      "common": 686392,
+      "mean": 5.496893262522808e-23,
+      "rms": 5.484360446811004e-20,
+      "max_absolute": 2.7755575615628914e-17,
+      "correlation": 1.0,
+      "exact_on_common": false
+    }
+  },
+  "previous_direct_mean_fingerprint": {
+    "bytes": 8842580,
+    "sha256": "4029630841d2a96f56258f705115a1ad0dddc0e9e47923ae6177512b600933ee"
+  },
+  "background_vs_previous_raw_mean": {
+    "tau_x": {
+      "common": 686392,
+      "mean": 1.154831408863296e-18,
+      "rms": 1.0246783583386691e-17,
+      "max_absolute": 4.440892098500626e-16,
+      "correlation": 1.0,
+      "exact_on_common": false
+    },
+    "tau_y": {
+      "common": 686392,
+      "mean": 1.0514516758291534e-19,
+      "rms": 3.937291689258251e-18,
+      "max_absolute": 1.1102230246251565e-16,
+      "correlation": 0.9999999999999999,
+      "exact_on_common": false
+    }
+  },
+  "inputs_unchanged": true
+}

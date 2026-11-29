@@ -1,0 +1,17 @@
+{
+  "north": {
+    "supported_cells_that_previous_old_mask_product_excluded": 71,
+    "polar_values_exactly_preserved": 2880,
+    "baseline_mask_bitwise_equal": true,
+    "historical_initialised_active_cells_covered": 232211
+  },
+  "south": {
+    "supported_cells_that_previous_old_mask_product_excluded": 2,
+    "polar_values_exactly_preserved": 0,
+    "baseline_mask_bitwise_equal": true,
+    "historical_initialised_active_cells_covered": 274670
+  },
+  "independent_scalar_interpolation_checks": 170,
+  "maximum_error_m": 0.0,
+  "existing_full_run_output_checksums_unchanged": true
+}

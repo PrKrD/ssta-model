@@ -1,0 +1,10 @@
+{
+  "north": {
+    "all_23_frames_bitwise_equal": true,
+    "maximum_difference_K": 0
+  },
+  "south": {
+    "all_23_frames_bitwise_equal": true,
+    "maximum_difference_K": 0
+  }
+}
