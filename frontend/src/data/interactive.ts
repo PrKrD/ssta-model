@@ -1,11 +1,9 @@
 import { timestamp, validateField, validateGrid } from "./field";
 import type { GridGeometry, NumericalField } from "./field";
 
-export const DEFAULT_GAMMA = 16.072239642825945;
-export function validateGamma(value: number): number {
-  if (!Number.isFinite(value) || value < 0 || value > 40) throw new Error("Surface damping must be a number from 0 to 40 W m⁻² K⁻¹.");
-  return value;
-}
+// Legacy standalone adapter; the viewer now submits only half-degree previews.
+import { validateGamma } from "./preview";
+export { DEFAULT_GAMMA, validateGamma } from "./preview";
 
 interface InteractiveManifest {
   format: string;

@@ -17,10 +17,14 @@ simulation or monthly anomaly file is loaded by Static. The native research grid
 remains 0.25°; existing 0.5° display geometry is unchanged.
 
 The optional local API generates new [fast previews](docs/interactive_sst_preview.md)
-with gamma, kappa and mutually exclusive control/advection/obduction. Validated
-completions appear as `Preview 001 · Advection` and similar concise names, with
-24 monthly states, ERA5 comparisons and a parameter-matched control. Combined
-advection and obduction remains unsupported. The [history reset report](docs/experiment_reset_and_static_viewer.md)
+with gamma, kappa and mutually exclusive control/advection/obduction through the
+single **Fast 0.5° SST simulation** interface. Horizontal advection offers fixed
+mean or PC-reconstructed monthly Ekman stress. Validated completions retain their
+names and 24 monthly states and display **Model SSTA only** with playback;
+Dataset is reserved for Static. ERA5 comparisons and matched controls remain in
+scientific storage. **Advection + obduction — not yet available** explains the
+missing coupled implementation and disables Run without submitting a request.
+The [history reset report](docs/experiment_reset_and_static_viewer.md)
 documents the retired results, preserved evidence and reproduction prerequisites.
 
 ## Start locally

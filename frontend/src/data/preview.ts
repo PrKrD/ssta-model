@@ -1,6 +1,10 @@
 import { ExperimentData, type ExperimentEntry } from "./experiments";
 import type { GeometryReference } from "./experiments";
-import { validateGamma } from "./interactive";
+export const DEFAULT_GAMMA = 16.072239642825945;
+export function validateGamma(value: number): number {
+  if (!Number.isFinite(value) || value < 0 || value > 40) throw new Error("Surface damping must be a number from 0 to 40 W m⁻² K⁻¹.");
+  return value;
+}
 
 export interface PreviewParameters { gamma_w_m2_k: number; kappa_m2_s: number; advection: boolean; obduction?: boolean; ekman_forcing?: "mean" | "pc" }
 export function validatePreview(p: PreviewParameters): PreviewParameters {

@@ -14,7 +14,7 @@ export class Tooltip {
       `${field.name}: ${value === null ? "Missing data" : `${value.toPrecision(5)} ${field.units}`}`,
       ...(field.units !== "m" && (field.description?.toLowerCase().includes("preview") || field.name.includes("interactive preview"))
         ? ["Preview values use wet-footprint overlap onto this display tile; only supported ocean contributes"]
-        : cell.nativeCellCount !== undefined ? [`Spatial aggregate · ${cell.nativeCellCount} native H-grid cells in tile; only finite supported values contribute`] : []),
+        : cell.nativeCellCount !== undefined ? [`Spatial aggregate · ${cell.nativeCellCount} source H-grid cells in tile; only finite supported values contribute`] : []),
       ...(field.timeLabel?.startsWith("Static scientific") ? [field.description, value === null ? "Support: unavailable (never interpreted as zero)" : field.units === "fraction" ? `Support/area fraction: ${(100*value).toFixed(2)}%; see field definition for denominator` : "Support: finite scientific value; colour saturation does not change it"] : []),
       ...(field.timeLabel ? [field.timeLabel] : []),
       ...(field.timestamp ? [`State timestamp: ${field.timestamp}`] : []),

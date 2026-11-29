@@ -27,9 +27,19 @@ export function validateStatic(input: unknown): StaticManifest {
     }
     return { ...m, grid };
 }
+// Presentation only: retain the source manifest and all numerical assets unchanged.
+export function staticPresentation(field: StaticDefinition): StaticDefinition {
+    return {...field,
+        name: field.name.replace(" · native 0.25°", " · source-derived"),
+        description: field.description.replace(/Native 0\.25°/g, "Source-grid").replace(/Native /g, "Source-grid ")
+            + (["depth", "active", "ocean", "velocity_support", "speed", "subduction"].includes(field.id)
+                ? " Source-derived diagnostic displayed on the 0.5° viewer grid." : ""),
+    };
+}
 export class StaticData {
     private cache = new Map<string, Promise<NumericalField>>();
     constructor(readonly manifest: StaticManifest, private fetcher: typeof fetch = fetch, private base = "/data/static") { }
+    visibleFields(): StaticDefinition[] { return this.manifest.fields.filter(f => f.id !== "native_core").map(staticPresentation); }
     population(id: string): readonly number[] { const f = this.manifest.fields.find(f => f.id === id); if (!f)
         throw new Error("Unknown static field"); return f.population; }
     async frame(id: string): Promise<NumericalField> {
@@ -48,7 +58,7 @@ export class StaticData {
                     return null; if (f.units === "fraction" && (v < 0 || v > 1))
                     throw new Error("Invalid support fraction"); if (f.colorScale === "sequential" && v < 0)
                     throw new Error("Negative nonnegative static quantity"); return v; });
-                return validateField({ gridId: this.manifest.grid.id, ...f, values, timeLabel: "Static scientific input · no simulation date" }, this.manifest.grid);
+                return validateField({ gridId: this.manifest.grid.id, ...staticPresentation(f), values, timeLabel: "Static scientific input · no simulation date" }, this.manifest.grid);
             })().catch(error => { this.cache.delete(id); throw error; }));
         return this.cache.get(id)!;
     }

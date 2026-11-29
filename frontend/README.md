@@ -22,16 +22,23 @@ npm run build
 ```
 
 For interactive simulations, start `python -m uvicorn ssta_model.api:app --reload`
-from the root. Vite proxies `/api` to port 8000. Select control, advection only or
-obduction only, set gamma/kappa and press **Run Simulation**. Combined ocean
-processes remain rejected. A validated completion appears with a concise name,
-loads automatically, and enables 24-month playback, ERA5 comparison and matched
-control differences. Static remains available. Native damping-only mode is also
-retained; it uses the same standalone geometry. Under horizontal advection,
-**Ekman forcing** defaults to fixed mean stress and can select mean plus
-PC-reconstructed monthly stress. That choice is hidden for control/obduction.
-Only validated completed simulations are listed, with concise Mean advection /
-Variable Ekman names. See the [implementation and comparisons](../docs/time_varying_ekman_implementation.md).
+from the root. Vite proxies `/api` to port 8000. **Fast 0.5° SST simulation** is
+the only simulation interface: set gamma/kappa, choose no ocean circulation,
+horizontal advection (default), or obduction, then press **Run Simulation**.
+**Advection + obduction — not yet available** is selectable for explanation,
+but disables Run and sends no request. The API independently rejects that combination.
+Horizontal advection offers fixed mean Ekman stress (default) or mean plus
+PC-reconstructed monthly stress; other processes hide that choice.
+
+Validated completions load **Model SSTA only**, in kelvin with a zero-centred
+diverging scale, and enable the existing 24-month playback and picking.
+Switching experiments resets to model SSTA. Dataset is hidden for previews;
+Static retains its fixed-field Dataset menu and hides playback. Scientific
+ERA5 comparisons, matched controls, budgets and provenance remain in stored
+results with unchanged formats and cache identities. Existing completed previews
+remain compatible; none need regeneration. The native damping UI/wiring is
+removed; its standalone legacy data adapter and Python research/API functionality remain.
+See the [scientific implementation](../docs/time_varying_ekman_implementation.md).
 
 `data/static.ts` validates fixed metadata and loads individual float32 fields on
 demand. `data/experiments.ts` validates future result geometry against Static;
@@ -40,8 +47,9 @@ wires the selected collection to the existing globe, picking, legends, controls
 and playback. Static creates no playback controller and supplies no date.
 
 The 128,762 existing half-degree tiles and their coastline membership are
-unchanged. Native scientific calculations remain quarter-degree; preview support
-is explicitly labelled half-degree. Static H, vectors, signed rates, support
+unchanged. Native scientific calculations remain quarter-degree. Source-derived Static
+diagnostics are labelled as displayed on the half-degree viewer grid; the redundant
+native-only MUSCL layer is hidden, while actual half-degree preview support remains. Static H, vectors, signed rates, support
 fractions and coarse obduction coefficients have different documented aggregation
 rules. Land is bare where tiles were never present; missing scientific values
 within tiles are grey. Colours may saturate at percentile limits, but tooltips

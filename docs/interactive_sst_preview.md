@@ -15,9 +15,9 @@ measurements and native research model are retained.
 
 The existing Cesium application can now submit a **0.5° interactive preview**
 with adjustable surface damping γ, horizontal diffusivity κ and an advection
-switch. The historical baseline remains the default displayed experiment.
-Native 0.25° damping-only interactive runs and research configurations remain
-available unchanged. There is no new frontend framework or job platform.
+switch. The current viewer defaults to Static and offers only the fast half-degree
+simulation interface. Native damping remains a research/API capability, with no
+viewer mode or native-resolution control. There is no new frontend framework or job platform.
 
 One complete default January 1979–December 1980 preview was run through the
 browser, including its matched control. **API execution took 50.23 seconds;
@@ -56,21 +56,36 @@ npm ci
 npm run dev
 ```
 
-Open the Vite URL, normally http://127.0.0.1:5173/. Under **Simulation mode**,
-select **Fast 0.5° interactive preview**. Set γ (0–40 W m⁻² K⁻¹), κ
-(0–5000 m²/s) and **Horizontal advection**, then press **Run Simulation**.
-These are supported UI bounds, not fitted physical priors. Defaults are
-γ=16.072239642825945, κ=1000 and advection on. The precise γ input is retained
-in the request and scientific metadata; compact headings round its display.
-Resolution and dates are fixed. The button and parameter controls disable
-until completion/failure. A successful run becomes selected automatically.
+Open the Vite URL, normally http://127.0.0.1:5173/. **Static** opens with its
+fixed-field Dataset menu and no timeline. **Fast 0.5° SST simulation** has no
+mode selector. Set γ (0–40 W m⁻² K⁻¹), κ (0–5000 m²/s) and Ocean process:
+no ocean circulation, horizontal advection, or obduction. Defaults retain
+γ=16.072239642825945, κ=1000 and horizontal advection. Advection offers fixed
+mean Ekman stress (default) or mean plus PC-reconstructed monthly stress.
+Other processes hide Ekman forcing. Dates and coupling policy remain fixed.
 
-Use **Dataset** for model SSTA, matching ERA5, model−ERA5, advection−matched
-control, reference late-winter H or actual applied-advection coverage. Completed
-previews also appear in **Experiment** after reload. Saved previews keep the
-controls available for another parameter choice. Selecting a saved native pilot
-retains the previous viewing behaviour. Returning to the baseline restores its
-574-month timeline; previews have exactly 24 months. Nothing pads their dates.
+**Advection + obduction — not yet available** is visible and selectable, but Run
+is disabled: horizontal and vertical transport budgets must be made consistent
+before that experiment can run. The UI submits no combined request; the API
+continues independently rejecting both flags. Selecting a supported process
+restores Run. No combined physics or placeholder result is implemented.
+
+Press **Run Simulation** for a supported process; parameter controls disable
+until completion/failure. A successful completion becomes selected automatically
+with **Model SSTA only**, kelvin, and a zero-centred diverging scale. Preview
+Dataset selection is hidden. Existing 24-month results remain selectable under
+Experiment; switching previews resets to their model field. Playback, dates,
+percentile controls, geographic picking and metadata remain available. Returning
+to Static restores its fixed-field menu and hides playback. Source-derived Static
+diagnostics retain their scientific provenance and unchanged numerical assets.
+The redundant native MUSCL support choice is hidden, while actual preview support
+remains visible. Stored ERA5 comparisons, matched controls, budgets and provenance
+are preserved; completed result formats and cache identities are unchanged.
+
+Validation of this UI cleanup used the existing control, fixed-mean advection and
+variable-Ekman previews plus synthetic request fixtures. No new scientific run or
+preprocessing was performed. Historical measurements below describe the original
+milestone and its then-available comparison layers.
 
 Run one Uvicorn worker. The existing one-active-job policy covers both modes.
 Development reloads can interrupt the API lifecycle; avoid editing/reloading it

@@ -23,3 +23,11 @@ test("Static is initial mode, hides playback, and retains future playback setup"
   assert.match(html,/<option value="static">Static<\/option>/);assert.doesNotMatch(html,/value="baseline"/);
   assert.match(main,/experimentId\s*=\s*"static"/);assert.match(main,/hidden\s*=\s*isStatic\(\)/);assert.match(main,/if\s*\(isStatic\(\)\)\s*return/);assert.match(main,/new PlaybackController/);assert.doesNotMatch(main,/loadComparison|era5_comparison/);
 });
+test("Static presentation hides redundant source core and preserves source metadata and values",async()=>{
+  const fields=[{...definition,id:"velocity_support",file:"velocity_support.bin",name:"Mean velocity availability · native 0.25°",description:"Native 0.25° supported area"},{...definition,id:"native_core",file:"native_core.bin"}];
+  const original=JSON.stringify(fields),data=new StaticData(validateStatic({...manifest,fields}),async()=>new Response(new Float32Array([0,NaN]).buffer));
+  assert.deepEqual(data.visibleFields().map(f=>f.id),["velocity_support"]);
+  assert.doesNotMatch(JSON.stringify(data.visibleFields()),/0\.25/);
+  const f=await data.frame("velocity_support");assert.deepEqual(f.values,[0,null]);assert.match(f.description,/Source-derived diagnostic displayed on the 0.5° viewer grid/);
+  assert.equal(JSON.stringify(fields),original);
+});

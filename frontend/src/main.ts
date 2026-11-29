@@ -1,8 +1,7 @@
 import "cesium/Build/Cesium/Widgets/widgets.css";
 import "./style.css";
 import { loadStatic } from "./data/static";
-import { ExperimentData, loadCatalogue, type Catalogue, type ExperimentLayer } from "./data/experiments";
-import type { InteractiveData } from "./data/interactive";
+import { ExperimentData, loadCatalogue, type Catalogue } from "./data/experiments";
 import type { GridCell } from "./data/field";
 import { GridLayer } from "./globe/GridLayer";
 import { GridPicking } from "./globe/GridPicking";
@@ -17,14 +16,14 @@ function element(id: string): HTMLElement { const e = document.getElementById(id
     throw new Error(`Missing element: ${id}`); return e; }
 async function bootstrap(): Promise<() => void> {
     const fixed = await loadStatic(), grid = fixed.manifest.grid;
-    let experiment: ExperimentData | null = null, interactive: InteractiveData | null = null, nativeData: InteractiveData | null = null;
+    let experiment: ExperimentData | null = null;
     let experimentId = "static", selected = "depth", index = 0, generation = 0, disposed = false;
     let catalogue: Catalogue = { experiments: [], responsePopulation: null };
     const isStatic = () => experimentId === "static";
-    const isFixedLayer = () => isStatic() || ["depth", "coverage", "obduction_gamma"].includes(selected);
-    const getFrame = () => isStatic() ? fixed.frame(selected) : interactive ? interactive.frame(index) : experiment!.frame(index, selected as ExperimentLayer);
+    const isFixedLayer = () => isStatic();
+    const getFrame = () => isStatic() ? fixed.frame(selected) : experiment!.frame(index, "model");
     let field = await getFrame();
-    const population = () => isStatic() ? fixed.population(selected) : selected === "coverage" ? [0, 0, 1, 1] : selected === "obduction_gamma" ? experiment!.data.manifest.obductionGammaPopulation! : selected === "response" ? experiment!.data.manifest.responsePopulation ?? [-1, 0, 1] : interactive ? [-3, -2, -1, 0, 1, 2, 3] : experiment!.data.population(selected as "model" | "era5" | "difference" | "depth");
+    const population = () => isStatic() ? fixed.population(selected) : experiment!.data.population("model");
     const viewer = createViewer("globe"), layer = new GridLayer(viewer, grid, field, population()), tooltip = new Tooltip(element("tooltip"));
     let hovered: {
         cell: GridCell;
@@ -39,7 +38,7 @@ async function bootstrap(): Promise<() => void> {
     const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(type, range); legend.show(field, layer.getColorScale()); refreshTooltip(); });
     const picking = new GridPicking(viewer, layer, (cell, x, y) => { hovered = cell ? { cell, x, y } : null; refreshTooltip(); });
     let playback: PlaybackController | undefined, playbackControls: PlaybackControls | undefined;
-    const dates = () => interactive?.manifest ?? experiment!.data.manifest;
+    const dates = () => experiment!.data.manifest;
     const showFrame = async () => {
         const ticket = ++generation;
         try {
@@ -49,12 +48,12 @@ async function bootstrap(): Promise<() => void> {
             field = next;
             layer.setPopulation(population());
             layer.setField(field);
-            controls.setType(field.colorScale, isFixedLayer() || selected === "response");
+            controls.setType(field.colorScale, true);
             element("dataset-name").textContent = field.name;
             element("description").textContent = field.description;
-            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : interactive ? "NATIVE DAMPING · 0.5° DISPLAY" : "0.5° INTERACTIVE PREVIEW";
-            document.title = `SSTA Model · ${isStatic() ? "Static" : experiment?.entry.name ?? "Native damping"}`;
-            element("experiment-metadata").textContent = isStatic() ? "Fixed fields · native diagnostics and preview support are labelled separately" : interactive ? interactive.manifest.name : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
+            element("badge").textContent = isStatic() ? "STATIC SCIENTIFIC DATASETS · 0.5° DISPLAY" : "0.5° INTERACTIVE PREVIEW";
+            document.title = `SSTA Model · ${isStatic() ? "Static" : experiment?.entry.name ?? "Model SSTA"}`;
+            element("experiment-metadata").textContent = isStatic() ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately" : `γ = ${experiment?.data.manifest.parameters?.gamma_w_m2_k} W m⁻² K⁻¹ · κ = ${experiment?.data.manifest.parameters?.kappa_m2_s} m²/s · ${experiment?.obduction ? "obduction only" : experiment?.data.manifest.parameters?.advection ? experiment?.data.manifest.parameters?.ekman_forcing === "pc" ? "mean + PC-reconstructed monthly Ekman advection" : "fixed mean advection" : "control"} · Jan 1979–Dec 1980 · coupling ≤7 days`;
             element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().months.length} monthly states · ${dates().frameLabels[index]}`;
             refreshTooltip();
         }
@@ -96,7 +95,7 @@ async function bootstrap(): Promise<() => void> {
     const selector = element("comparison-layer") as HTMLSelectElement, experimentSelector = element("experiment") as HTMLSelectElement;
     const configureLayers = () => {
         selector.replaceChildren();
-        const options = isStatic() ? fixed.manifest.fields.map(f => [f.id, f.name]) : interactive ? [["model", "Model SSTA"]] : [["model", "Model SSTA"], ["era5", "ERA5 SSTA"], ["difference", "Model − ERA5"], ["depth", "Mixed-layer depth H"], ...(experiment?.control ? [["response", "Model − matched control"]] : []), ...(experiment?.entry.coverageUrl ? [["coverage", "Process coverage"]] : []), ...(experiment?.entry.obductionGammaUrl ? [["obduction_gamma", "Equivalent obduction damping"]] : [])];
+        const options = isStatic() ? fixed.visibleFields().map(f => [f.id, f.name]) : [["model", "Model SSTA"]];
         for (const [value, name] of options) {
             const option = document.createElement("option");
             option.value = value;
@@ -104,7 +103,7 @@ async function bootstrap(): Promise<() => void> {
             selector.append(option);
         }
         selector.value = selected;
-        element("comparison-control").hidden = false;
+        element("comparison-control").hidden = !isStatic();
     };
     const changeLayer = () => { selected = selector.value; if (isFixedLayer())
         playback?.pause(); if (playback)
@@ -117,9 +116,8 @@ async function bootstrap(): Promise<() => void> {
         experimentSelector.disabled = true;
         try {
             const id = experimentSelector.value;
-            const next = id === "static" || id === "native" ? null : await ExperimentData.load(catalogue.experiments.find(e => e.id === id)!, fixed);
+            const next = id === "static" ? null : await ExperimentData.load(catalogue.experiments.find(e => e.id === id)!, fixed);
             experiment = next;
-            interactive = id === "native" ? nativeData : null;
             experimentId = id;
             selected = id === "static" ? "depth" : "model";
             index = 0;
@@ -147,19 +145,7 @@ async function bootstrap(): Promise<() => void> {
         experimentSelector.value = experimentId;
     };
     void refreshCatalogue().catch(() => { experimentSelector.title = "Static works offline; start the local API to run simulations."; });
-    const damping = new DampingControls(element("damping"), grid, async (data) => {
-        nativeData = data;
-        interactive = data;
-        experiment = null;
-        experimentId = "native";
-        selected = "model";
-        index = 0;
-        experimentSelector.append(new Option(data.manifest.name, "native"));
-        experimentSelector.value = "native";
-        configureLayers();
-        configurePlayback();
-        await showFrame();
-    }, { baseline: fixed, onComplete: async (next) => {
+    const damping = new DampingControls(element("damping"), fixed, async (next) => {
             if (disposed)
                 return;
             await refreshCatalogue();
@@ -168,7 +154,6 @@ async function bootstrap(): Promise<() => void> {
                 experimentSelector.append(new Option(next.entry.name, next.entry.id));
             }
             experiment = next;
-            interactive = null;
             experimentId = next.entry.id;
             experimentSelector.value = experimentId;
             selected = "model";
@@ -176,7 +161,7 @@ async function bootstrap(): Promise<() => void> {
             configureLayers();
             configurePlayback();
             await showFrame();
-        } });
+        });
     const visibility = () => playback?.setHidden(document.hidden);
     document.addEventListener("visibilitychange", visibility);
     configureLayers();

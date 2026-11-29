@@ -10,8 +10,8 @@ run. `interactive.py` applies the fixed tracked 24-month template, invokes the
 existing runner in a child process and reuses the display aggregation. Active status
 lives in memory; completed runs have local timestamp records and unique ignored
 directories, with five-completion retention confined to interactive outputs. Scientific core
-modules never import FastAPI or the adapter. Native damping mode still exposes
-only gamma. The explicitly selected [half-degree preview](interactive_sst_preview.md)
+modules never import FastAPI or the adapter. Native damping remains available
+through the research/API path; the viewer exposes only the [half-degree preview](interactive_sst_preview.md)
 also exposes kappa and an advection switch, on a fixed two-year/seven-day policy.
 It now offers mutually exclusive control, advection-only and
 [obduction-only](obduction_only_implementation.md) processes. Combined requests
@@ -139,8 +139,14 @@ aggregated together before their speed is derived. Source hashes accompany asset
 
 The [frontend](../frontend/) defaults to the permanent non-temporal Static
 collection, loads selected fields on demand, and has no date/playback controller
-in that mode. Future validated simulation results retain v4 monthly buffers,
-control/ERA5 differences and playback on exactly the same geometry. Preview cache
+in that mode. Presentation adapters label source-derived diagnostics on the
+half-degree viewer grid without rewriting source metadata or assets; the redundant
+native core layer is hidden. Completed previews display only Model SSTA with
+playback on exactly the same geometry; their Dataset selector is hidden. Result
+storage still retains unchanged v4 monthly buffers, control/ERA5 differences and
+budgets. The UI exposes only the fast half-degree simulation, with combined
+advection/obduction visibly unavailable and guarded before any request. Backend
+combined validation, numerical methods, cache identities and export schema are unchanged. Preview cache
 and both interactive exporters use standalone static geometry, never retired
 historical results. [experiment_history.py](../src/ssta_model/experiment_history.py)
 checks the tracked history epoch; older directory scans or protected records
