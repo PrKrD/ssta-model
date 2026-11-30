@@ -82,3 +82,34 @@ def test_invalid_relative_overrides_and_parent_paths_fail(tmp_path, monkeypatch)
         data_root(tmp_path)
     with pytest.raises(ValueError, match="cannot contain"):
         resolve_path(tmp_path, "data/../runs")
+
+
+def test_relocated_raw_sources_and_historical_location_mapping(tmp_path, monkeypatch):
+    from ssta_model.paths import partner_root, raw_root, stress_regression_root
+
+    root = tmp_path / "checkout"
+    external_data = tmp_path / "scientific-data"
+    monkeypatch.setenv("SSTA_DATA_ROOT", str(external_data))
+    assert raw_root(root) == external_data / "raw"
+    assert partner_root(root) == external_data / "raw/partner_circulation"
+    assert stress_regression_root(root) == (
+        external_data / "raw/atmosphere/mslp_wind_stress_regression"
+    )
+    for original in [
+        "data/temp/mean_wind_stress.npz",
+        root / "data/temp/mean_wind_stress.npz",
+        external_data / "temp/mean_wind_stress.npz",
+    ]:
+        assert (
+            resolve_path(root, original) == partner_root(root) / "mean_wind_stress.npz"
+        )
+    for original in [
+        "data/external/mslp_wind_stress_regression/north_eastward.nc",
+        root / "data/external/mslp_wind_stress_regression/north_eastward.nc",
+    ]:
+        assert resolve_path(root, original) == (
+            stress_regression_root(root) / "north_eastward.nc"
+        )
+    assert resolve_path(root, "data/raw/ocean.nc") == raw_root(root) / "ocean.nc"
+    assert not (root / "data/temp").exists()
+    assert not (root / "data/external").exists()

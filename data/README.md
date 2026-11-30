@@ -1,3 +1,28 @@
+# Current data directory layout
+
+This directory contains exactly `raw/`, `processed/` and this README.
+
+- `raw/`: authoritative original sources. Existing MLD/ERA5 SST remain in place;
+  `raw/atmosphere/mslp_wind_stress_regression/` holds original imported stress
+  fits and PC diagnostics; `raw/partner_circulation/` holds every original supplied
+  partner NetCDF, NPZ and script as scientific evidence.
+- `processed/`: the existing validated H, mask, SSTA, atmospheric PCs/heat
+  regressions, mean circulation and derived PC face transports. None were altered.
+
+Partner-derived archives remain **raw supplied evidence**, not validated runtime
+products. Inconsistent or unresolved Holte/subduction archives were not promoted.
+No byte-identical scientific files were found; numerical payload similarities
+alone are insufficient to delete an original file.
+
+[Relocation ledger](../docs/data_relocations.json) and
+[verification report](../docs/data_directory_reorganisation.md) record all moves,
+hashes and source-resolution rules. Historical source paths below and in original
+manifests are preserved as execution provenance; current access uses `paths.py`.
+
+---
+
+## Earlier input preparation and provenance
+
 # Local scientific inputs
 
 All raw and processed data here are Git-ignored; only this README is tracked.

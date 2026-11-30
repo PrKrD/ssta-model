@@ -9,6 +9,7 @@ import xarray as xr
 
 from ssta_model.analysis.circulation import ekman_pumping
 from ssta_model.analysis.eof_wind_stress import statistics
+from ssta_model.paths import partner_root
 
 
 def temporal_mean(values, weights=None, *, dtype=np.float64):
@@ -122,7 +123,7 @@ def read_means(path):
 def verify(old_source, new_source, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    original = [p for p in Path("data/temp").iterdir() if p.is_file()]
+    original = [p for p in partner_root().iterdir() if p.is_file()]
     original += [
         Path(old_source),
         Path(new_source),
@@ -148,7 +149,7 @@ def verify(old_source, new_source, output):
     ]:
         fields, meta, lat, lon = read_means(Path(source))
         assert np.array_equal(lat, latitude) and np.array_equal(lon, longitude)
-        with np.load(f"data/temp/{archive}.npz", allow_pickle=False) as d:
+        with np.load(partner_root() / f"{archive}.npz", allow_pickle=False) as d:
             assert np.array_equal(d["latitude"], lat) and np.array_equal(
                 d["longitude"], lon
             )
@@ -171,7 +172,7 @@ def verify(old_source, new_source, output):
         _, _, reference = ekman_pumping(
             recovered[name]["tau_x"], recovered[name]["tau_y"], lat, lon, ocean=ocean
         )
-        with np.load(f"data/temp/{pumping}.npz", allow_pickle=False) as d:
+        with np.load(partner_root() / f"{pumping}.npz", allow_pickle=False) as d:
             assert np.array_equal(d["latitude"], lat) and np.array_equal(
                 d["longitude"], lon
             )
@@ -199,8 +200,8 @@ def verify(old_source, new_source, output):
         for key in ["tau_x", "tau_y"]
     }
     with (
-        np.load("data/temp/mean_wind_stress.npz") as old,
-        np.load("data/temp/mean_wind_stress_new.npz") as new,
+        np.load(partner_root() / "mean_wind_stress.npz") as old,
+        np.load(partner_root() / "mean_wind_stress_new.npz") as new,
     ):
         for key in ["tau_x", "tau_y"]:
             report["source_difference_vs_archive_difference"][key] = paired(

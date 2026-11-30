@@ -1,66 +1,57 @@
-# Repository structure and safe local paths
+# Repository structure and current local paths
 
-This reorganisation changes access paths and documentation organisation, not
-physics, parameters, scientific inputs, saved results or experiment registrations.
-The practical choice is to retain established scientific locations rather than
-move gigabytes whose absolute paths appear in historical execution records.
-
-## Directory guide
+Scientific data have exactly **two** top-level directories. Original imports and
+partner-provided evidence live under raw; validated derived model inputs remain
+under processed. [The data relocation report](data_directory_reorganisation.md)
+and [per-file hash ledger](data_relocations.json) document the actual moves.
 
 ```text
 configs/                         tracked scientific definitions and registries
-  baseline_sst.toml              permanent baseline definition
-  pinned_experiments.toml        protected baseline and four paint drops
-  pc_ekman_*.json                original stress import/working-input identities
-data/                            ignored scientific inputs; optional SSTA_DATA_ROOT
-  raw/                           authoritative ERA5 SST and original MLD
-  external/                      imported original stress regressions and PCs
-  processed/                     H, ERA5 mask/SSTA, PCs, heat regressions, circulation
-    pc_ekman/                    verified derived PC face-transport products
-  temp/                          original supplied partner sources and legacy arrays
-runs/                            ignored outputs; retained existing paths
-  pinned_experiments/            protected baseline_sst and four regional paint drops
+data/
+  README.md                      input guidance and historical preparation provenance
+  raw/                           original ERA5 SST and MLD
+    atmosphere/mslp_wind_stress_regression/  original stress fits/PC diagnostics
+    partner_circulation/         all original supplied partner data and scripts
+  processed/                     H, mask, SSTA, atmospheric PCs, heat regressions
+    pc_ekman/                    verified derived PC face transports
+runs/                            ignored results and validation; existing paths retained
+  pinned_experiments/            protected baseline_sst and four paint drops
   interactive_damping/           disposable UUID previews; existing five-run policy
-  application_cache/             source-bound preview, heating and exchange caches
+  application_cache/             source-bound preview/heating/exchange caches
   advection_kernel_cache/        source/compiler-keyed acceleration
-  *_validation/, *_audit/        unique validation/diagnostic evidence, retained
-  local_storage_cleanup/         prior inventory, deletion ledger and archive proposal
-  repository_architecture_cleanup/ before/after inventory, hashes and functional checks
+  *_validation/, *_audit/        unique diagnostic evidence
+  local_storage_cleanup/         original storage audit and deletion ledger
+  repository_architecture_cleanup/  preceding architectural audit
+  data_directory_reorganisation/    actual data moves and current verification
 src/ssta_model/
-  paths.py                       canonical current locations, without file mutation
-  physics/, forcing/, core/      unchanged scientific responsibilities/public imports
+  paths.py                       canonical locations and historical access mapping
+  physics/, forcing/, core/      scientific kernels and integration
   data/, analysis/               preparation/validation and offline diagnostics
   api.py, interactive*.py         optional local execution/retention adapters
-experiments/                     unchanged thin command names, rooted at project
-frontend/                        Cesium/Vite; Static assets and API URLs unchanged
+experiments/                     thin scientific commands with stable entry points
 tests/                           numerical, input, API, integrity and path tests
+frontend/                        Cesium/Vite; Static assets and API URLs unchanged
 docs/
   model_data_and_process_provenance.md  current scientific lineage and limitations
   baseline_sst.md                 protected baseline verification instructions
   archive/investigations/         indexed historical circulation/advection reports
-  archive/experiment_evidence/    pre-existing compact results and provenance
+  archive/experiment_evidence/    retained compact results and provenance
 ```
 
-No empty conceptual `viewer/`, `parameters/`, `ocean/` or `atmosphere/` directories
-were created. Public Python imports remain compatible. Existing API asset URLs,
-Static membership, source manifests, pinned paths and scientific configurations
-remain unchanged. `data/temp/` is an authoritative supplied-data collection despite
-its misleading historical name; it is **not** disposable temporary storage.
+No empty conceptual source/configuration folders or new frameworks are introduced.
+Public imports, numerical kernels, scientific parameters, API URLs and the
+protected/disposable storage boundary remain compatible. Pinned packages were
+not moved. Original partner products are supplied scientific evidence, not
+production circulation or a replacement for the selected H.
 
-## Dependency map and preservation decisions
-
-The pre-move audit used the current architecture, process provenance, baseline
-verification, prior cleanup ledger, configuration/source references and a fresh
-whole-checkout inventory (including ignored dependencies, caches and Git metadata).
-No Git object or unresolved temporary pack was opened for scientific processing,
-relocated or deleted. The 15 unresolved packs remain outside this task.
+## Dependencies and preservation
 
 ```mermaid
 flowchart TD
   raw[Raw ERA5 SST and original MLD] --> processed[Processed H, ocean mask and SSTA]
   heat[Original atmospheric PCs and heat regressions] --> processed
-  partner[Supplied stress, MDT-derived currents and partner archives] --> circ[Prepared mean circulation]
-  regression[Original external stress regressions and PC diagnostics] --> pc[Derived PC face transports]
+  partner[Raw partner circulation sources and archives] --> circ[Prepared mean circulation]
+  regression[Raw original stress regressions and PC diagnostics] --> pc[Derived PC face transports]
   processed --> preview[Source-bound half-degree preview cache]
   circ --> preview
   processed --> heating[Ekman gradient-heating cache]
@@ -73,80 +64,55 @@ flowchart TD
   runtime --> pinned[Protected scientific baseline and paint drops]
   circ --> static[Permanent Static assets]
   pinned --> registry[Explicit pinned registry and integrity seals]
-  registry --> api[Unchanged API URLs and Cesium playback]
+  registry --> api[Stable API URLs and Cesium playback]
   disposable --> api
   static --> api
-  historical[Archived methods and compact evidence] -. reproduction commands .-> runtime
 ```
 
-- **Authoritative:** all raw/external/partner inputs, original PCs/regressions,
-  scientific manifests/configurations. Leave in place with before/after hashes.
-- **Required derived inputs:** processed H (including original comparison variants),
-  ERA5 mask/SSTA, circulation and PC face products. Leave in place; do not regenerate.
-- **Source-bound caches:** preview/heating/exchange and compiler caches. Retain;
-  changing adapter source may legitimately select a new cache identity on a future
-  explicit run. Old identities/results are not rewritten or relabelled.
-- **Protected evidence:** all pinned packages and unique validation/audit/historical
-  results. Leave in place. Historical retirement records remain immutable evidence.
-- **Disposable previews:** only the existing API policy determines eligibility;
-  this task does not clear or prune them.
-- **Temporary/build/dependency products:** inventoried and retained. No cleanup
-  deletion is necessary for this architectural change.
+- Raw/processed science, source manifests, original PCs/regressions and unique
+  partner evidence are never disposable preview storage.
+- Pinned baseline and all four paint drops remain under their established paths,
+  hash-verified and excluded from Clear Experiments and retention.
+- Source-bound caches retain their identities and existing products. Adapter/source
+  changes may select new cache keys on future explicit runs; old evidence is not
+  relabelled. No data were regenerated as part of the reorganisation.
+- Unique validation and historical evidence remain accessible under their existing
+  locations. No historical result, source manifest or scientific configuration was
+  rewritten to claim it originally ran using a later location.
+- The 15 unresolved temporary Git packs remain untouched.
 
-## Current path resolution
+## Canonical access
 
-[paths.py](../src/ssta_model/paths.py) provides `project_root`, `data_root`,
-`processed_root`, `cache_root`, `pinned_root`, `interactive_root`, `validation_root`,
-`resolve_path` and `source_key`. Defaults exactly preserve the existing layout.
-Entry points no longer independently derive the checkout from their own filenames.
-Runtime/preparation input consumers resolve repository-relative `data/...` paths
-through the same small module. Configured absolute input paths remain explicit.
-`validation_root` deliberately means the existing `runs/` parent of named packages;
-no validation evidence was relocated merely to satisfy a conceptual tree.
+[paths.py](../src/ssta_model/paths.py) exposes `project_root`, `data_root`,
+`raw_root`, `partner_root`, `stress_regression_root`, `processed_root`, `cache_root`,
+`pinned_root`, `interactive_root`, `validation_root`, `resolve_path` and `source_key`.
+The former external/temp directory prefixes are current-access aliases to raw
+subdirectories, not filesystem compatibility folders. Historical manifests retain
+original values; the [data ledger](data_relocations.json) is the separate mapping.
 
-To use an **already populated** alternative data directory:
+To use another **already populated** data root with the same two-directory layout:
 
 ```sh
 export SSTA_DATA_ROOT=/absolute/path/to/data
 python -m uvicorn ssta_model.api:app --reload
 ```
 
-The directory must contain the existing `raw/`, `external/`, `processed/` and
-supplied `temp/` hierarchy and compatible source manifests. Nothing is copied,
-created, fitted or downloaded by path resolution. Relative overrides are rejected.
-Results, configs, Static assets, pinned packages and retention boundaries stay
-in the checkout. Omit/unset the variable for the original local layout. Legacy
-standalone investigation commands with explicit CLI paths retain their documented
-root-relative conventions; pass their source/output arguments explicitly when
-using another data directory. This is not automatic migration of old records.
+Relative overrides are rejected. No copy/download/fitting occurs during path
+resolution. Configurations, results, Static assets, pinned packages and retention
+boundaries stay in the checkout. Other explicit absolute input paths retain their
+meaning. Standalone historical commands with explicit source arguments keep their
+CLI conventions; pass current paths or use the documented resolver.
 
-`source_key` retains logical `data/...` hash keys when a current input is external.
-Historical manifests retain their original absolute execution paths and hashes;
-this is separate from resolving current access. No symlinks are introduced.
+## Audit records and verification
 
-## Relocation and audit records
+The preceding [architecture ledger](architecture_relocations.json) records seven
+historical Markdown report moves (227,354 original bytes) and repaired links. Its
+snapshot predates actual data relocation and is retained as historical evidence.
+[The current data ledger](data_relocations.json) records all 24 actual input moves
+(1,849,187,370 bytes), verified before/after hashes and the removal of Finder
+metadata. No scientific file duplicates were found, and none were deleted.
 
-[architecture_relocations.json](architecture_relocations.json) is the tracked
-machine-readable relocation ledger: seven historical Markdown reports,
-**227,354 original bytes**, zero scientific files/bytes. Each record includes old
-absolute/relative paths, new paths, original hash, byte-identical relocation hash,
-current post-link-repair hash and updated incoming-reference files. Markdown links
-were resolved against the old document directory and repaired for the new one.
-Scientific conclusions and recorded execution identities were not rewritten.
-The [archive index](archive/investigations/README.md) links every moved report.
-
-The local ignored audit directory contains full file-by-file before/after
-inventories and classifications, protected SHA-256 maps, source reference scan,
-full baseline/four-region integrity results, test logs and bounded model checks.
-The initial snapshot contains **18,628 files, 17,609,309,316 logical bytes**;
-1,286 original scientific/configuration/protected asset files were hashed.
-Installed dependencies and unrelated Git objects are size-inventoried rather than
-misrepresented as disposable science. No file was deleted or compressed.
-
-## Verification
-
-See the local `validation.json` for final counts and commands. Verify existing
-pinned science without regenerating it:
+Run tests and read-only package verification with:
 
 ```sh
 python experiments/run_baseline_sst.py --verify
@@ -162,38 +128,10 @@ npm test
 npm run build
 ```
 
-The bounded actual-data check reads existing caches directly, avoiding scientific
-preparation and long reruns. It checks both hemispheres and mean/PC circulation
-with atmospheric and Ekman heating, advection, diffusion and paired exchange;
-mean-flow first-month results are compared with the protected float64 baseline.
-It publishes no experiment and modifies no existing result. Synthetic numerical,
-API/default, original-PC, source-identity and clear/pinned isolation tests remain
-part of the complete suite.
-
-### Completed validation
-
-- **286 Python tests**, Ruff lint/format, **70 frontend tests**, production build
-  and relocation-ledger verification pass. Existing Starlette deprecation and
-  Cesium bundle-size advisories remain non-failing.
-- Of the 1,286 initial hash records, **1,284 are byte-identical**. The only two
-  differences are the deliberately updated directory guides `data/README.md` and
-  `configs/README.md`; both old/new hashes remain in the audit. All scientific
-  sources, JSON/TOML configurations, Static assets and pinned files are unchanged.
-- Full baseline verification and all **1,203 pinned integrity records** pass
-  before and after. No stored provenance, five-year output or colour asset changed.
-- The bounded actual-data check took **5.42 seconds** for February 1979 in both
-  hemispheres under both mean and PC-variable circulation. Mean-flow SST matches
-  the protected baseline **bitwise (maximum difference 0 K)**. All four solves
-  remain finite with unchanged support; maximum physical solver budget residual
-  is **4.54×10⁻⁸ W/m²**, within the unchanged 10⁻⁶ W/m² limit. The original
-  24-state PC prefixes match exactly. No long simulation was run.
-- Real browser checks load Static, the baseline initial/final months and all four
-  paint-drop regions with their unchanged 0–1 K scale. The actual preview submit
-  handler sends the original gamma/kappa, four tendencies ON, mean circulation
-  and three-day paired coupling. That request was intercepted with a controlled
-  validation response; it did not start another simulation. The live clear-plan
-  lists zero eligible runs and excludes all pinned products; isolation/retention
-  behaviour also passes the API tests.
-- **Zero scientific files moved; zero files deleted.** All seven report moves
-  and repaired incoming links are tracked. No symlink dependency was introduced,
-  no scientific input was regenerated, and all 15 unresolved Git packs remain.
+The bounded actual-data check validates relocated original regression/PC files
+against their original hashes and existing face/heating caches, then advances
+February 1979 in both hemispheres with mean and PC-variable circulation, heating,
+diffusion, advection and paired exchange. It compares mean-flow states with the
+protected float64 baseline, without publishing experiments or rerunning five years.
+The [data verification report](data_directory_reorganisation.md) points to current
+ignored numerical, integrity, browser and test evidence.

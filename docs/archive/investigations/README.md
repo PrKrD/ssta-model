@@ -21,3 +21,8 @@ Some historical result cubes were retired by an earlier, separately documented
 [history reset](../../experiment_reset_and_static_viewer.md). This reorganisation
 deleted no results or code. Retained compact figures, metrics and execution
 identities live in [experiment evidence](../experiment_evidence/README.md).
+
+Historical references to `data/temp/` now resolve to `data/raw/partner_circulation/`;
+imported stress fits formerly under `data/external/` now live under
+`data/raw/atmosphere/`. Original report text/source paths remain historical
+records. See the [current-location ledger](../../data_relocations.json).

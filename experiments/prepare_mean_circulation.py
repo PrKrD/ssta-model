@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from ssta_model.data.mean_circulation import prepare
+from ssta_model.paths import project_root, resolve_path
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
@@ -25,4 +26,10 @@ if __name__ == "__main__":
     a = p.parse_args()
     if not a.diagnostics.resolve().is_relative_to(Path("runs").resolve()):
         p.error("Diagnostics must stay under ignored runs/")
-    prepare(a.wind_source, a.mdt_source, a.output, a.diagnostics, a.config)
+    prepare(
+        resolve_path(project_root(), a.wind_source),
+        resolve_path(project_root(), a.mdt_source),
+        a.output,
+        a.diagnostics,
+        a.config,
+    )

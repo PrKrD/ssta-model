@@ -115,3 +115,7 @@ investigations and provenance. Scientific locations and public imports are
 preserved. An optional absolute `SSTA_DATA_ROOT` changes current input access,
 while results and retention remain local to the checkout. Historical source
 records are never rewritten to describe a later execution.
+
+Scientific data have exactly two top-level folders: `data/raw/` for original
+observations/imports/partner evidence, and `data/processed/` for validated derived
+inputs. See the [verified data relocation](docs/data_directory_reorganisation.md).

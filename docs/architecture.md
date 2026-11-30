@@ -286,9 +286,14 @@ baseline folder lies outside UUID clearing and retention. See the
 protected/disposable result locations, preserving all default paths and public
 imports. Optional `SSTA_DATA_ROOT` affects current repository-relative data access;
 absolute configured inputs remain explicit. Stable logical source keys are separate
-from immutable historical execution paths. No scientific product or pinned package
-was moved. The [directory/dependency guide](repository_structure.md) documents
+from immutable historical execution paths. Scientific data now live only under `data/raw/` and `data/processed/`; original
+imported regressions and supplied partner evidence were byte-verified into raw
+subdirectories. Pinned packages remain in place. The [directory/dependency guide](repository_structure.md) documents
 retained locations, cache identity implications, validation and the byte-verified
 [relocation ledger](architecture_relocations.json). Historical circulation and
 advection reports now have an [indexed archive](archive/investigations/README.md);
 current scientific methods and their evidence remain linked and executable.
+
+Current raw-input access and historical path translation are documented in the
+[data relocation report](data_directory_reorganisation.md). No compatibility
+folders or symlinks remain at the former external/temp locations.

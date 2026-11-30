@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
+from ssta_model.paths import partner_root
+
 
 def mean_prediction(coefficient, intercept, pcs):
     """Mean b + beta PC in the original PC units; intercept added once.
@@ -128,14 +130,16 @@ def investigate(old_repository, output):
         lat, lon = ds.latitude.values, ds.longitude.values
         ocean = ds.ocean.values == 1
     archives = {
-        n: dict(np.load(f"data/temp/mean_wind_stress{n}.npz", allow_pickle=False))
+        n: dict(
+            np.load(partner_root() / f"mean_wind_stress{n}.npz", allow_pickle=False)
+        )
         for n in ["", "_new"]
     }
     for a in archives.values():
         assert np.array_equal(a["latitude"], lat) and np.array_equal(
             a["longitude"], lon
         )
-    protected = [Path(f"data/temp/mean_wind_stress{n}.npz") for n in archives]
+    protected = [Path(partner_root() / f"mean_wind_stress{n}.npz") for n in archives]
     protected += [raw_path, Path("data/processed/era5_ocean_mask.nc")]
     for h in ["northern", "southern"]:
         for method in ["joint", "individual"]:

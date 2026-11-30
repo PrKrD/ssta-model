@@ -21,7 +21,7 @@ from .prepare import checksum
 from .preview import block_layout, cache_identity
 from .preview_cache import load_cached
 
-EXTERNAL = "data/external/mslp_wind_stress_regression"
+EXTERNAL = "data/raw/atmosphere/mslp_wind_stress_regression"
 
 
 def validate_fit(dataset, hemisphere, component, latitude=None, longitude=None):

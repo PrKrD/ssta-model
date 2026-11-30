@@ -23,6 +23,7 @@ from ssta_model.analysis.circulation import (
     strict_periodic_interpolation,
     subduction,
 )
+from ssta_model.paths import partner_root
 
 INTERVALS = [
     ("1979-01", "2026-10"),
@@ -134,10 +135,10 @@ def reconstruct(old, output, cached=False):
     stress_source = source / "3fa99ca792816ec2a9b65bf822235b4a.nc"
     partner = {
         p.stem: dict(np.load(p, allow_pickle=False))
-        for p in Path("data/temp").glob("*.npz")
+        for p in partner_root().glob("*.npz")
     }
     protected = [
-        *Path("data/temp").glob("*"),
+        *partner_root().glob("*"),
         raw,
         stress_source,
         *Path("data/processed").glob("*.nc"),
@@ -384,7 +385,9 @@ def plot_diagnostics(output):
     stress_panels = []
     for version in ["", "_new"]:
         tau = dict(
-            np.load(f"data/temp/mean_wind_stress{version}.npz", allow_pickle=False)
+            np.load(
+                partner_root() / f"mean_wind_stress{version}.npz", allow_pickle=False
+            )
         )
         for key in ["tau_x", "tau_y"]:
             stress_panels.append(

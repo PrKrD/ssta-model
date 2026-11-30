@@ -26,6 +26,7 @@ from ssta_model.analysis.circulation import (
 from ssta_model.analysis.mean_stress_verification import fingerprint
 from ssta_model.data.model_inputs import spherical_cell_areas
 from ssta_model.data.runtime import initial_temperature, load_hemisphere
+from ssta_model.paths import partner_root
 
 RHO = 1025.0
 CP = 3990.0
@@ -164,7 +165,7 @@ def prepare(source, mdt, output, diagnostics, config_path):
         Path(config["surface_damping"]["configuration"]),
     ]
     protected += sorted(processed.glob("*.nc")) + sorted(processed.glob("*.json"))
-    protected += sorted(p for p in Path("data/temp").iterdir() if p.is_file())
+    protected += sorted(p for p in partner_root().iterdir() if p.is_file())
     implementation = [Path(__file__), Path("src/ssta_model/analysis/circulation.py")]
     hashes = {str(p): fingerprint(p) for p in protected}
     manifest = {

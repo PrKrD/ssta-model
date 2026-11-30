@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "relocations": [
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/manifest.json",
+      "old_path": "data/external/mslp_wind_stress_regression/manifest.json",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/manifest.json",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/manifest.json",
+      "bytes": 2647,
+      "sha256_before": "99e9bd52400812e5f49f26a83c917c75b6cd627b3d9e82b8a4e4cac4c9f0ca03",
+      "sha256_after": "99e9bd52400812e5f49f26a83c917c75b6cd627b3d9e82b8a4e4cac4c9f0ca03",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/north_eastward.nc",
+      "old_path": "data/external/mslp_wind_stress_regression/north_eastward.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/north_eastward.nc",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/north_eastward.nc",
+      "bytes": 156500303,
+      "sha256_before": "9a88a0e494fbef6b2e351ca53decee60cdcb97a86d2175601a7b5a6c1a17446d",
+      "sha256_after": "9a88a0e494fbef6b2e351ca53decee60cdcb97a86d2175601a7b5a6c1a17446d",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/north_northward.nc",
+      "old_path": "data/external/mslp_wind_stress_regression/north_northward.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/north_northward.nc",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/north_northward.nc",
+      "bytes": 157296194,
+      "sha256_before": "cae527ba040b0852f8029286e0c0da0f76d62eec5f03f35f150e5fd45cec75b5",
+      "sha256_after": "cae527ba040b0852f8029286e0c0da0f76d62eec5f03f35f150e5fd45cec75b5",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/north_pc_diagnostics.nc",
+      "old_path": "data/external/mslp_wind_stress_regression/north_pc_diagnostics.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/north_pc_diagnostics.nc",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/north_pc_diagnostics.nc",
+      "bytes": 73136,
+      "sha256_before": "046eec506edb9a16e8528d7427275b28bce9f192beafdc3859e9e951bad5ae62",
+      "sha256_after": "046eec506edb9a16e8528d7427275b28bce9f192beafdc3859e9e951bad5ae62",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/south_eastward.nc",
+      "old_path": "data/external/mslp_wind_stress_regression/south_eastward.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/south_eastward.nc",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/south_eastward.nc",
+      "bytes": 156369357,
+      "sha256_before": "a5edb54c7afe56a39d3fa46530a29744d413c0faaa6aece429ec99963c610c35",
+      "sha256_after": "a5edb54c7afe56a39d3fa46530a29744d413c0faaa6aece429ec99963c610c35",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/south_northward.nc",
+      "old_path": "data/external/mslp_wind_stress_regression/south_northward.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/south_northward.nc",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/south_northward.nc",
+      "bytes": 157104589,
+      "sha256_before": "2cad19389ab34c1c2e8fa94a76462381a39b85ab6e898b04b774211343ea4b41",
+      "sha256_after": "2cad19389ab34c1c2e8fa94a76462381a39b85ab6e898b04b774211343ea4b41",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/external/mslp_wind_stress_regression/south_pc_diagnostics.nc",
+      "old_path": "data/external/mslp_wind_stress_regression/south_pc_diagnostics.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/atmosphere/mslp_wind_stress_regression/south_pc_diagnostics.nc",
+      "new_path": "data/raw/atmosphere/mslp_wind_stress_regression/south_pc_diagnostics.nc",
+      "bytes": 73136,
+      "sha256_before": "4c87967c04b1209230f61fc5d7ef1b34270d92991a90ecac873b69f0567b7b8d",
+      "sha256_after": "4c87967c04b1209230f61fc5d7ef1b34270d92991a90ecac873b69f0567b7b8d",
+      "verified": true,
+      "classification": "original imported atmospheric regression/PC input and source manifest"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/Combined_H_Velocity.npz",
+      "old_path": "data/temp/Combined_H_Velocity.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/Combined_H_Velocity.npz",
+      "new_path": "data/raw/partner_circulation/Combined_H_Velocity.npz",
+      "bytes": 2466176,
+      "sha256_before": "d50c5be999bb58f359fd69754e0d0d5cb8f6c45bdcda5628339bcd52264431b0",
+      "sha256_after": "d50c5be999bb58f359fd69754e0d0d5cb8f6c45bdcda5628339bcd52264431b0",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/Geostrophic_Subduction.npz",
+      "old_path": "data/temp/Geostrophic_Subduction.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/Geostrophic_Subduction.npz",
+      "new_path": "data/raw/partner_circulation/Geostrophic_Subduction.npz",
+      "bytes": 3347183,
+      "sha256_before": "5522039739276c83349f2a9ec6d74f49f5981c36168dd65942beffd3c706180c",
+      "sha256_after": "5522039739276c83349f2a9ec6d74f49f5981c36168dd65942beffd3c706180c",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/Geostrophic_Velocity.npz",
+      "old_path": "data/temp/Geostrophic_Velocity.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/Geostrophic_Velocity.npz",
+      "new_path": "data/raw/partner_circulation/Geostrophic_Velocity.npz",
+      "bytes": 2713546,
+      "sha256_before": "07c731f984722b4a3d6b4619b03821a8f91134cc478d3232f9d844c3164f397a",
+      "sha256_after": "07c731f984722b4a3d6b4619b03821a8f91134cc478d3232f9d844c3164f397a",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/combine_subduction.py",
+      "old_path": "data/temp/combine_subduction.py",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/combine_subduction.py",
+      "new_path": "data/raw/partner_circulation/combine_subduction.py",
+      "bytes": 3496,
+      "sha256_before": "065af8498a00822fde742dd9bed62e05e5e633324f51039a4abe2ef243a3fa04",
+      "sha256_after": "065af8498a00822fde742dd9bed62e05e5e633324f51039a4abe2ef243a3fa04",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/ekman_pumping.npz",
+      "old_path": "data/temp/ekman_pumping.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/ekman_pumping.npz",
+      "new_path": "data/raw/partner_circulation/ekman_pumping.npz",
+      "bytes": 13166828,
+      "sha256_before": "1f767a460c1a5ae3b644025d501f0f45f3bf44bae0dff6b06f0c6cd5a9c300a9",
+      "sha256_after": "1f767a460c1a5ae3b644025d501f0f45f3bf44bae0dff6b06f0c6cd5a9c300a9",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/ekman_pumping_new.npz",
+      "old_path": "data/temp/ekman_pumping_new.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/ekman_pumping_new.npz",
+      "new_path": "data/raw/partner_circulation/ekman_pumping_new.npz",
+      "bytes": 8090352,
+      "sha256_before": "0f480224dd55b642c8af90acb011cc76e55d227ee248e135b8f7347f5e98f0e0",
+      "sha256_after": "0f480224dd55b642c8af90acb011cc76e55d227ee248e135b8f7347f5e98f0e0",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/ekman_pumping_new.py",
+      "old_path": "data/temp/ekman_pumping_new.py",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/ekman_pumping_new.py",
+      "new_path": "data/raw/partner_circulation/ekman_pumping_new.py",
+      "bytes": 2788,
+      "sha256_before": "c6337775c9a76bcd871f619efcccd577eb224402d3b31c1bbaabe171b386286c",
+      "sha256_after": "c6337775c9a76bcd871f619efcccd577eb224402d3b31c1bbaabe171b386286c",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/ekman_pumping_ocean.npz",
+      "old_path": "data/temp/ekman_pumping_ocean.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/ekman_pumping_ocean.npz",
+      "new_path": "data/raw/partner_circulation/ekman_pumping_ocean.npz",
+      "bytes": 8090793,
+      "sha256_before": "90d142a13904650925747f1a7a83b2be2a680a28d7eaf2341e5985eecccbb66c",
+      "sha256_after": "90d142a13904650925747f1a7a83b2be2a680a28d7eaf2341e5985eecccbb66c",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/era5_land_sea_mask.nc",
+      "old_path": "data/temp/era5_land_sea_mask.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/era5_land_sea_mask.nc",
+      "new_path": "data/raw/partner_circulation/era5_land_sea_mask.nc",
+      "bytes": 780600,
+      "sha256_before": "b1601f0513d08d61b5e0054a12028c11768dd0681ceb061804a4467530ae8ccd",
+      "sha256_after": "b1601f0513d08d61b5e0054a12028c11768dd0681ceb061804a4467530ae8ccd",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/era5_mean_wind_stress.nc",
+      "old_path": "data/temp/era5_mean_wind_stress.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/era5_mean_wind_stress.nc",
+      "new_path": "data/raw/partner_circulation/era5_mean_wind_stress.nc",
+      "bytes": 571743076,
+      "sha256_before": "aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471",
+      "sha256_after": "aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/era5_wind_stress.nc",
+      "old_path": "data/temp/era5_wind_stress.nc",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/era5_wind_stress.nc",
+      "new_path": "data/raw/partner_circulation/era5_wind_stress.nc",
+      "bytes": 570338406,
+      "sha256_before": "c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b",
+      "sha256_after": "c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/holte_H.npz",
+      "old_path": "data/temp/holte_H.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/holte_H.npz",
+      "new_path": "data/raw/partner_circulation/holte_H.npz",
+      "bytes": 228450,
+      "sha256_before": "16948086388dbeca1d7197fa1abb090ad5d283961359d4da0d1a43287dcb71b9",
+      "sha256_after": "16948086388dbeca1d7197fa1abb090ad5d283961359d4da0d1a43287dcb71b9",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/holte_H_corrected.npz",
+      "old_path": "data/temp/holte_H_corrected.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/holte_H_corrected.npz",
+      "new_path": "data/raw/partner_circulation/holte_H_corrected.npz",
+      "bytes": 877260,
+      "sha256_before": "ace107a47366ad2a66a615ac187e2702d2533fa1e17411862679a2146cbf6e95",
+      "sha256_after": "ace107a47366ad2a66a615ac187e2702d2533fa1e17411862679a2146cbf6e95",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/holte_geostrophic_comparison.npz",
+      "old_path": "data/temp/holte_geostrophic_comparison.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/holte_geostrophic_comparison.npz",
+      "new_path": "data/raw/partner_circulation/holte_geostrophic_comparison.npz",
+      "bytes": 3347852,
+      "sha256_before": "42e520009af43a2a299a4ff0ba188f8b72a7c70ff3f663e2b0ea76af24647405",
+      "sha256_after": "42e520009af43a2a299a4ff0ba188f8b72a7c70ff3f663e2b0ea76af24647405",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/mean_wind_stress.npz",
+      "old_path": "data/temp/mean_wind_stress.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/mean_wind_stress.npz",
+      "new_path": "data/raw/partner_circulation/mean_wind_stress.npz",
+      "bytes": 16630132,
+      "sha256_before": "204abc8369e45ecac316782dcbaf8616b46c75791dc233a12bbbd2be5fef65df",
+      "sha256_after": "204abc8369e45ecac316782dcbaf8616b46c75791dc233a12bbbd2be5fef65df",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/mean_wind_stress_new.npz",
+      "old_path": "data/temp/mean_wind_stress_new.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/mean_wind_stress_new.npz",
+      "new_path": "data/raw/partner_circulation/mean_wind_stress_new.npz",
+      "bytes": 16630132,
+      "sha256_before": "b240bb3fc0f6aebafabb90d2409dac977b8c2fbc48aebf9615803a11fbe994f7",
+      "sha256_after": "b240bb3fc0f6aebafabb90d2409dac977b8c2fbc48aebf9615803a11fbe994f7",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/data/temp/total_subduction.npz",
+      "old_path": "data/temp/total_subduction.npz",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/data/raw/partner_circulation/total_subduction.npz",
+      "new_path": "data/raw/partner_circulation/total_subduction.npz",
+      "bytes": 3310938,
+      "sha256_before": "4275e7eb8a965401f2ef64f484bc04040fca1a3f6cd47cd850e949946fdcacf5",
+      "sha256_after": "4275e7eb8a965401f2ef64f484bc04040fca1a3f6cd47cd850e949946fdcacf5",
+      "verified": true,
+      "classification": "original partner-supplied input or legacy evidence; not promoted as model-ready"
+    }
+  ],
+  "relocated_files": 24,
+  "relocated_bytes": 1849187370,
+  "scientific_duplicates_removed": [],
+  "deduplication": "All original data-tree files were SHA-256 compared; none were byte-identical. Array-only similarities do not justify deletion.",
+  "disposable_metadata_removed": [
+    {
+      "path": "data/.DS_Store",
+      "absolute_path": "/Users/keisha/Desktop/ssta-model/data/.DS_Store",
+      "bytes": 8196,
+      "sha256": "3ad5a2f779f269db65f07c91a6968b36aa8b7acf1aa55fcaf3bc7d4b415f448c",
+      "reason": "Disposable macOS Finder metadata; exact data-root membership required"
+    }
+  ],
+  "historical_provenance": "Original source manifests and execution records retain original paths and hashes. Current access uses paths.resolve_path legacy-prefix mappings; no compatibility folders or symlinks.",
+  "required_old_directories_absent": true
+}

@@ -61,7 +61,7 @@ small PC diagnostics also retain exact bytes. Total copied scientific inputs:
 **627,416,715 bytes** (627.4 MB). Free disk space was about 54 GB before copying.
 No prior imported copies were found; source/destination hashes were verified,
 and the old checkout remains unchanged. Sources live under ignored
-`data/external/mslp_wind_stress_regression/`.
+`data/raw/atmosphere/mslp_wind_stress_regression/`.
 
 The compact mode-dependent face inputs add **39,192,871 bytes**, including their
 manifest, under `data/processed/pc_ekman/`. They do not duplicate full global
