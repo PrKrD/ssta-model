@@ -94,3 +94,28 @@ test("protected baseline uses ordinary diverging SST playback across all 61 real
  assert(calls.includes("/api/experiments/baseline_sst/frames/0060.bin"));
  await assert.rejects(()=>result.frame(61,"model"),/out of range/);
 });
+
+test("S02 six layers retain dates, prescribed/model labels, fixed scales and missing initialization",async()=>{
+  const base=manifest(61);
+  const stage={...base,parameters:{advection_source:"historical",obduction_source:"model"},historicalTransport:{format:"s02-layers-v1",populations:{anomaly:[-.5,-.5,.5,.5],difference:[-2,-2,2,2],advection:[-.1,-.1,.1,.1],obduction:[-.02,-.02,.02,.02]}}};
+  const e={id:"s02_a",name:"S02-A",manifestUrl:"/api/experiments/s02_a/manifest.json",controlUrl:"/api/experiments/baseline_sst/manifest.json",coverageUrl:null};
+  const fetcher=async url=>{
+    if(url.endsWith("manifest.json"))return Response.json(url.includes("s02_a")?stage:base);
+    if(url.includes("tendencies/"))return new Response(buffer(url.endsWith("0000.bin")?[NaN,NaN]:[4,NaN]));
+    return new Response(buffer(url.includes("baseline_sst")?[.5,1,2,3]:[3,NaN,2,NaN]));
+  };
+  const data=await ExperimentData.load(e,{manifest:{grid:base.grid}},fetcher);
+  assert(data.historicalTransport);
+  assert.deepEqual(data.population("model"),stage.historicalTransport.populations.anomaly);
+  assert.deepEqual(data.population("era5"),data.population("model"));
+  assert.deepEqual(data.population("baseline_difference"),data.population("difference"));
+  assert.deepEqual((await data.frame(60,"model")).values,[3,null]);
+  assert.match((await data.frame(0,"model")).timeLabel,/initialization from ERA5/);
+  assert.deepEqual((await data.frame(60,"baseline_difference")).values,[2.5,null]);
+  assert.deepEqual((await data.frame(60,"difference")).values,[1,null]);
+  const era=await data.frame(1,"era5");assert.equal(era.timestamp,"1979-02-01T00:00:00Z");assert.match(era.timeLabel,/monthly mean/);
+  const initial=await data.frame(0,"advection");assert.deepEqual(initial.values,[null,null]);assert.match(initial.timeLabel,/no applied/);
+  const a=await data.frame(1,"advection");assert.equal(a.units,"K/day");assert.match(a.name,/prescribed from ERA5/);assert.equal(a.timestamp,base.timestamps[1]);assert.deepEqual(a.values,[4,null]);
+  assert.match((await data.frame(1,"obduction")).name,/evaluated from model/);
+  const invalid=structuredClone(stage);invalid.historicalTransport.populations.anomaly=[-1,0,1];assert.throws(()=>validateComparison(invalid),/fixed S02/);
+});

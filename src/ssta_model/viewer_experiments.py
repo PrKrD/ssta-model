@@ -123,7 +123,9 @@ def install_experiment_routes(app, root, lock=None):
                         "available": error is None,
                         "error": error,
                         "manifestUrl": f"/api/experiments/{key}/manifest.json",
-                        "controlUrl": None,
+                        "controlUrl": "/api/experiments/baseline_sst/manifest.json"
+                        if entry.get("historical_transport")
+                        else None,
                         "coverageUrl": None,
                     }
                 )
@@ -157,7 +159,8 @@ def install_experiment_routes(app, root, lock=None):
         pinned = pinned_entries(root)
         definitions = {**entries(), **pinned}
         if experiment not in definitions or not re.fullmatch(
-            r"manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin", asset
+            r"manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin|tendencies/(?:advection|obduction)/[0-9]{4}\.bin",
+            asset,
         ):
             raise HTTPException(404, "Unknown experiment asset")
         entry = definitions[experiment]

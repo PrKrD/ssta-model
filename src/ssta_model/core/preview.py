@@ -64,6 +64,8 @@ def advance_month(
     max_days=7,
     ekman_mean_gradient=None,
     paired_exchange=None,
+    prescribed_transport=None,
+    prescribed_support=None,
 ):
     if (
         grid is not None
@@ -106,6 +108,8 @@ def advance_month(
         max_days,
         False,
         ekman_mean_gradient=ekman_mean_gradient,
+        prescribed_transport=prescribed_transport,
+        prescribed_support=prescribed_support,
     )
     if not np.isfinite(new[data["active"]]).all():
         raise RuntimeError("Nonfinite active preview SST")

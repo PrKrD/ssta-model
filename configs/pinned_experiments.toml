@@ -36,3 +36,24 @@ name = "📌 Baseline SST"
 directory = "runs/pinned_experiments/baseline_sst/display"
 kind = "sst"
 regenerate = "python experiments/run_baseline_sst.py --verify (preserve existing products; --preflight then --run only for a new baseline)"
+
+[experiments.s02_a]
+name = "📌 S02-A — Historical Advection"
+directory = "runs/pinned_experiments/s02_a/display"
+kind = "sst"
+historical_transport = true
+regenerate = "Preserve protected results; see docs/s02_historical_transport.md"
+
+[experiments.s02_b]
+name = "📌 S02-B — Historical Obduction"
+directory = "runs/pinned_experiments/s02_b/display"
+kind = "sst"
+historical_transport = true
+regenerate = "Preserve protected results; see docs/s02_historical_transport.md"
+
+[experiments.s02_c]
+name = "📌 S02-C — Historical Transport"
+directory = "runs/pinned_experiments/s02_c/display"
+kind = "sst"
+historical_transport = true
+regenerate = "Preserve protected results; see docs/s02_historical_transport.md"

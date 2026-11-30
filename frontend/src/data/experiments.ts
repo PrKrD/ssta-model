@@ -4,7 +4,7 @@ import { validateField, type NumericalField, type GridGeometry } from "./field";
 
 export interface GeometryReference {manifest:{grid:GridGeometry}}
 
-export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma";
+export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma" | "baseline_difference" | "advection" | "obduction";
 export interface ExperimentEntry { kind?: "paint-drop" | "sst"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
 export interface PaintDropCollection { id: string; name: string; kind: "paint-drop-collection"; pinned: true; datasets: ExperimentEntry[] }
 export interface Catalogue { experiments: (ExperimentEntry | PaintDropCollection)[]; responsePopulation: number[] | null }
@@ -27,6 +27,12 @@ export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Cata
 }
 
 export class ExperimentData {
+  private tendencyFrames = new Map<string,Promise<NumericalField>>();
+  get historicalTransport(): boolean { return !!this.data.manifest.historicalTransport; }
+  population(layer:ExperimentLayer): readonly number[] {
+    const fixed=this.data.manifest.historicalTransport?.populations;
+    return fixed ? fixed[layer === "model" || layer === "era5" ? "anomaly" : layer === "advection" || layer === "obduction" ? layer : "difference"] : this.colourReference.population;
+  }
   private coverage: Promise<NumericalField> | undefined;
   private coefficient: Promise<NumericalField> | undefined;
   get obduction(): boolean { return this.data.manifest.parameters?.obduction === true; }
@@ -44,11 +50,37 @@ export class ExperimentData {
       if (index < 0 || control.manifest.timestamps[index] !== data.manifest.timestamps[i]) throw new Error("Matched control month/timestamp missing");
       return index;
     });
-    const colours = await midpointColours(data.manifest.timestamps, index => data.frame(index, "model", true));
+    if (data.manifest.historicalTransport && !control) throw new Error("S02 requires the frozen baseline reference");
+    const reference=data.manifest.historicalTransport ? control! : data;
+    const colours = await midpointColours(reference.manifest.timestamps, index => reference.frame(index, "model", true));
     return new ExperimentData(entry, data, control, indices, fetcher, colours);
   }
 
   async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
+    if (layer === "advection" || layer === "obduction") {
+      if (!this.historicalTransport || !Number.isInteger(index) || index<0 || index>=this.data.manifest.frames.length) throw new Error("S02 tendency unavailable");
+      const key=`${layer}/${index}`;
+      if (!this.tendencyFrames.has(key)) {
+        const request=this.fetcher(`${this.data.baseUrl}/tendencies/${layer}/${String(index).padStart(4,"0")}.bin`).then(async response=>{
+          if(!response.ok) throw new Error("S02 tendency asset unavailable");
+          const buffer=await response.arrayBuffer();
+          if(buffer.byteLength!==this.data.manifest.grid.cells.length*4) throw new Error("S02 tendency size mismatch");
+          const values=Array.from(new Float32Array(buffer),v=>Number.isFinite(v)?v:null);
+          if(index===0&&values.some(v=>v!==null)) throw new Error("Initialization cannot have applied transport");
+          const prescribed=this.data.manifest.parameters?.[`${layer}_source`]==="historical";
+          return validateField({gridId:this.data.manifest.grid.id,name:`${layer === "advection" ? "Advection" : "Obduction"} tendency · ${prescribed ? "prescribed from ERA5" : "evaluated from model"}`,units:"K/day",colorScale:"diverging",timestamp:this.data.manifest.timestamps[index],timeLabel:index===0 ? "Initialization · no applied monthly tendency" : `${this.data.manifest.months[index]} · ${prescribed ? "actual monthly-constant source" : "saved interval-end snapshot; baseline endpoint inflow"}`,description:"Supported wet-footprint mean; incomplete transport tiles are missing. Instantaneous prognostic snapshots are distinct from integrated process budgets.",values},this.data.manifest.grid);
+        });
+        this.tendencyFrames.set(key,request);
+        while(this.tendencyFrames.size>6)this.tendencyFrames.delete(this.tendencyFrames.keys().next().value!);
+        request.catch(()=>this.tendencyFrames.delete(key));
+      }
+      return this.tendencyFrames.get(key)!;
+    }
+    if (layer === "baseline_difference") {
+      if(!this.historicalTransport||!this.control)throw new Error("Frozen baseline unavailable");
+      const [model,base]=await Promise.all([this.data.frame(index,"model",true),this.control.frame(this.controlIndices[index],"model",true)]);
+      return {...model,name:"Difference from baseline · experiment − Baseline SST",values:model.values.map((v,i)=>v===null||base.values[i]===null?null:v-base.values[i]!)};
+    }
     if (layer === "obduction_gamma") {
       if (!this.entry.obductionGammaUrl || !this.obduction) throw new Error("Obduction coefficient unavailable");
       this.coefficient ??= this.fetcher(this.entry.obductionGammaUrl).then(async r=>{
@@ -80,6 +112,8 @@ export class ExperimentData {
       return validateField({...model,name:`${this.obduction ? "Obduction" : "Advection"} response — model minus matched control`,description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
     }
     const field = await this.data.frame(index,layer,layer === "model");
+    if(this.historicalTransport && layer==="era5")return {...field,name:"ERA5 anomaly · historical surface reference",timestamp:`${this.data.manifest.months[index]}-01T00:00:00Z`,timeLabel:`${this.data.manifest.months[index]} monthly mean · surface temperature`};
+    if(this.historicalTransport && layer==="model")return {...field,name:"Model anomaly · fixed-layer temperature",timeLabel:`${this.data.manifest.months[index]} · ${index===0 ? "initialization from ERA5 surface anomaly" : "interval-end model state"}`};
     return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:this.entry.id.startsWith("preview_") ? field.description : `${this.entry.name}. ${field.description}`};
   }
 }

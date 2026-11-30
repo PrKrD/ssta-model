@@ -1,0 +1,22 @@
+# S02: retrospective monthly-constant K/s sources; no parameter tuning.
+[simulation]
+initial_month = "1979-01"
+first_integrated_month = "1979-02"
+last_integrated_month = "1984-01"
+states = 61
+max_coupling_days = 3.0
+
+[experiments.a]
+name = "📌 S02-A — Historical Advection"
+advection_source = "historical"
+obduction_source = "model"
+
+[experiments.b]
+name = "📌 S02-B — Historical Obduction"
+advection_source = "model"
+obduction_source = "historical"
+
+[experiments.c]
+name = "📌 S02-C — Historical Transport"
+advection_source = "historical"
+obduction_source = "historical"

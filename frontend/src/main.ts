@@ -3,7 +3,7 @@ import "./style.css";
 import { PaintDropData } from "./data/paintDrop";
 import { ClearExperiments, selectionAfterClear } from "./ui/ClearExperiments";
 import { loadStatic } from "./data/static";
-import { ExperimentData, loadCatalogue, type Catalogue } from "./data/experiments";
+import { ExperimentData, loadCatalogue, type Catalogue, type ExperimentLayer } from "./data/experiments";
 import type { GridCell } from "./data/field";
 import { GridLayer } from "./globe/GridLayer";
 import { GridPicking } from "./globe/GridPicking";
@@ -24,10 +24,11 @@ async function bootstrap(): Promise<() => void> {
     let catalogue: Catalogue = { experiments: [], responsePopulation: null };
     const isPaint = () => experiment instanceof PaintDropData;
     const isStatic = () => experimentId === "static";
+    const isS02 = () => experiment instanceof ExperimentData && experiment.historicalTransport;
     const isFixedLayer = () => isStatic();
-    const getFrame = () => isStatic() ? fixed.frame(selected) : experiment!.frame(index, "model");
+    const getFrame = () => isStatic() ? fixed.frame(selected) : experiment instanceof ExperimentData && isS02() ? experiment.frame(index, selected as ExperimentLayer) : experiment!.frame(index, "model");
     let field = await getFrame();
-    const population = () => isStatic() ? fixed.population(selected) : experiment instanceof ExperimentData ? experiment.colourReference.population : experiment!.data.population();
+    const population = () => isStatic() ? fixed.population(selected) : experiment instanceof ExperimentData ? experiment.population(selected as ExperimentLayer) : experiment!.data.population();
     const viewer = createViewer("globe"), layer = new GridLayer(viewer, grid, field, population()), tooltip = new Tooltip(element("tooltip"));
     let hovered: {
         cell: GridCell;
@@ -39,7 +40,7 @@ async function bootstrap(): Promise<() => void> {
     else
         tooltip.hide(); };
     const legend = new LayerLegend(element("legend"));
-    const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(isPaint() ? "sequential" : type, isPaint() ? {lower:0,upper:100} : range); legend.show(experiment instanceof ExperimentData ? { ...field, name: "Model SSTA" } : field, layer.getColorScale(), isPaint()); refreshTooltip(); });
+    const controls = new LayerControls(element("controls"), field.colorScale, (type, range) => { layer.setColorScale(isPaint() ? "sequential" : type, isPaint() || isS02() ? {lower:0,upper:100} : range); legend.show(experiment instanceof ExperimentData && !isS02() ? { ...field, name: "Model SSTA" } : field, layer.getColorScale(), isPaint()); refreshTooltip(); });
     const picking = new GridPicking(viewer, layer, (cell, x, y) => { hovered = cell ? { cell, x, y } : null; refreshTooltip(); });
     let playback: PlaybackController | undefined, playbackControls: PlaybackControls | undefined;
     const dates = () => experiment!.data.manifest;
@@ -52,7 +53,7 @@ async function bootstrap(): Promise<() => void> {
             field = next;
             layer.setPopulation(population());
             layer.setField(field);
-            controls.setFixedRange(isPaint());
+            controls.setFixedRange(isPaint() || isS02());
             controls.setType(field.colorScale, true);
             const summary = experiment instanceof ExperimentData && !isStatic()
                 ? sstInformation(experiment.entry.name, experiment.data.manifest) : null;
@@ -66,7 +67,7 @@ async function bootstrap(): Promise<() => void> {
             element("experiment-metadata").textContent = summary?.metadata ?? (isStatic()
                 ? "Source-derived diagnostics on the 0.5° viewer grid; preview support labelled separately"
                 : experiment instanceof PaintDropData ? experiment.metadataLabel : "");
-            element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().timestamps.length} ${isPaint() ? "snapshots" : "monthly states"} · ${dates().frameLabels[index]}`;
+            element("status").textContent = isStatic() ? `Static · ${grid.cells.length} unchanged display tiles · no monthly data loaded` : `${dates().timestamps.length} ${isPaint() ? "snapshots" : "monthly states"} · ${isS02() ? field.timeLabel : dates().frameLabels[index]}`;
             refreshTooltip();
         }
         catch (error) {
@@ -112,7 +113,7 @@ async function bootstrap(): Promise<() => void> {
     };
     const configureLayers = () => {
         selector.replaceChildren();
-        const options = isStatic() ? fixed.visibleFields().map(f => [f.id, f.name]) : paintCollection()?.datasets.map(e => [e.id, e.name]) ?? [["model", "Model SSTA"]];
+        const options = isStatic() ? fixed.visibleFields().map(f => [f.id, f.name]) : isS02() ? [["model","Model anomaly"],["era5","ERA5 anomaly"],["baseline_difference","Difference from baseline"],["difference","Difference from ERA5"],["advection","Advection tendency"],["obduction","Obduction tendency"]] : paintCollection()?.datasets.map(e => [e.id, e.name]) ?? [["model", "Model SSTA"]];
         for (const [value, name] of options) {
             const option = document.createElement("option");
             option.value = value;
@@ -120,7 +121,7 @@ async function bootstrap(): Promise<() => void> {
             selector.append(option);
         }
         selector.value = selected;
-        element("comparison-control").hidden = !isStatic() && !paintCollection();
+        element("comparison-control").hidden = !isStatic() && !paintCollection() && !isS02();
     };
     const changeLayer = async () => {
         const previous = selected;
@@ -160,14 +161,17 @@ async function bootstrap(): Promise<() => void> {
             const entry = catalogue.experiments.find(e => e.id === id);
             const dataset = entry?.kind === "paint-drop-collection" ? entry.datasets[0] : entry;
             const next = id === "static" ? null : dataset?.kind === "paint-drop" ? await PaintDropData.load(dataset, fixed) : await ExperimentData.load(dataset!, fixed);
+            const compatible = next instanceof ExperimentData && experiment instanceof ExperimentData && (next.historicalTransport || experiment.historicalTransport) && JSON.stringify(next.data.manifest.timestamps) === JSON.stringify(experiment.data.manifest.timestamps);
+            const previousLayer = selected;
+            const retainLayer = compatible && next.historicalTransport && experiment instanceof ExperimentData && experiment.historicalTransport;
             experiment = next;
             experimentId = id;
-            selected = id === "static" ? "depth" : entry?.kind === "paint-drop-collection" ? dataset!.id : "model";
-            index = 0;
+            selected = retainLayer ? previousLayer : id === "static" ? "depth" : entry?.kind === "paint-drop-collection" ? dataset!.id : "model";
+            if (!compatible) index = 0;
             configureLayers();
             configurePlayback();
             await showFrame();
-            if (next instanceof ExperimentData) controls.resetRange();
+            if (next instanceof ExperimentData && !next.historicalTransport) controls.resetRange();
         }
         catch (error) {
             experimentSelector.value = previous;

@@ -23,6 +23,8 @@ def refined_month(
     reverse,
     *,
     ekman_mean_gradient=None,
+    prescribed_transport=None,
+    prescribed_support=None,
 ):
     pieces = int(np.ceil(duration / (max_days * 86400)))
     delta = duration / pieces
@@ -38,6 +40,33 @@ def refined_month(
         forcing = forcing.copy()
         support = valid & np.isfinite(q)
         forcing[support] += q[support]
+    prescribed_fluxes = {}
+    if prescribed_transport:
+        mask = np.asarray(prescribed_support, bool)
+        if mask.shape != valid.shape or np.any(mask & ~valid):
+            raise ValueError("Prescribed transport support differs from active domain")
+        forcing = forcing.copy()
+        for name, tendency in prescribed_transport.items():
+            if name not in ("advection", "obduction"):
+                raise ValueError("Unknown prescribed transport process")
+            tendency = np.asarray(tendency, float)
+            if tendency.shape != valid.shape or not np.isfinite(tendency[mask]).all():
+                raise ValueError("Missing prescribed tendency within transport support")
+            if name == "advection" and advection is not None:
+                raise ValueError(
+                    "Prescribed advection must replace prognostic advection"
+                )
+            if (
+                name == "obduction"
+                and getattr(diffusion, "additional_rate", None) is not None
+            ):
+                raise ValueError(
+                    "Prescribed obduction must replace prognostic relaxation"
+                )
+            flux = np.zeros_like(forcing)
+            flux[mask] = rho_cp * depth[mask] * tendency[mask]
+            forcing[mask] += flux[mask]
+            prescribed_fluxes[name] = flux
     physical_source = 0.0
     records = []
     iterations = 0
@@ -54,6 +83,8 @@ def refined_month(
             "obduction_damping_J",
         ]
     }
+    for name in prescribed_fluxes:
+        heat_terms[f"prescribed_{name}_J"] = 0.0
     obduction_warm = obduction_cold = 0.0
     for k in range(pieces):
 
@@ -106,6 +137,10 @@ def refined_month(
         heat_terms["air_sea_damping_J"] -= delta * float(
             np.sum(area[valid] * gamma * state[valid])
         )
+        for name, flux in prescribed_fluxes.items():
+            heat_terms[f"prescribed_{name}_J"] += delta * float(
+                np.sum(area[valid] * flux[valid])
+            )
         if ekman_mean_gradient is not None:
             heat_terms["ekman_mean_gradient_J"] += delta * float(
                 np.sum(area[support] * q[support])
