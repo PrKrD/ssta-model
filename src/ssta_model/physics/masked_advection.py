@@ -219,7 +219,8 @@ class MaskedMUSCL(TransportGrid):
             "divergence_correction_K_m3_s": float(np.sum(t * self.divergence)),
         }
 
-    def rhs_numpy(self, t, boundary, order=2):
+    def reconstructed_faces(self, t, boundary, order=2):
+        """Instantaneous shared MUSCL traces; also available to offline diagnostics."""
         if order != 2 or not np.isfinite(t).all():
             raise ValueError("Finite MUSCL tracer required")
         west, east, north, south = self.slope_neighbours
@@ -236,6 +237,10 @@ class MaskedMUSCL(TransportGrid):
         if g.shape != self.outward.shape or not np.isfinite(g).all():
             raise ValueError("Unsupported baseline boundary state")
         q[self.open] = np.where(self.outward >= 0, t[self.open_cell], g)
+        return q
+
+    def rhs_numpy(self, t, boundary, order=2):
+        q = self.reconstructed_faces(t, boundary, order)
         n = len(t)
         rate = np.bincount(
             self.left_cell,
