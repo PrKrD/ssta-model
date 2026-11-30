@@ -31,3 +31,13 @@ test("Static presentation hides redundant source core and preserves source metad
   const f=await data.frame("velocity_support");assert.deepEqual(f.values,[0,null]);assert.match(f.description,/Source-derived diagnostic displayed on the 0.5° viewer grid/);
   assert.equal(JSON.stringify(fields),original);
 });
+
+test("Static equation notation is display-only and preserves scientific source metadata", async()=>{
+  const field={...definition,description:"Gamma=rho cp H lambda; unavailable support is missing"};
+  const original=JSON.stringify(field);
+  const data=new StaticData(validateStatic({...manifest,fields:[field]}),async()=>new Response(new Float32Array([0,NaN]).buffer));
+  const displayed=await data.frame(field.id);
+  assert.match(displayed.description,/Γ_obd = ρₒcₒ H λ_obd/);
+  assert.deepEqual(displayed.values,[0,null]);
+  assert.equal(JSON.stringify(field),original);
+});

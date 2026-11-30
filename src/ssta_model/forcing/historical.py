@@ -1,4 +1,8 @@
-"""Prescribed historical forcing, independently reconstructed per hemisphere."""
+"""Prescribed historical forcing, independently reconstructed per hemisphere.
+
+The reconstructed source is F'_turb in W/m²: turbulent-only historical-PC
+forcing, distinct from Czaja's broader F' and separately applied Q'_Ek.
+"""
 
 import numpy as np
 

@@ -35,7 +35,7 @@ hindcast metrics do not validate decadal ocean exchange.
 The supplied convention is used exactly:
 
 \[
-S_u=-w_{Ek}-\nabla_h\cdot(H\mathbf v_{geo}),\quad
+S_u=-w_{\mathrm{Ek}}-\nabla_h\cdot(H\mathbf v_{\mathrm{geo}}),\quad
 \lambda_{obd}=\max(-S_u,0)/H,\quad
 \partial_t\Theta'|_{obd}=-\lambda_{obd}\Theta'.
 \]
@@ -51,12 +51,12 @@ not invent or attribute additional details to them.
 Case C integrates
 
 \[
-\partial_t\Theta'=(Q'-\gamma\Theta')/(\rho_0c_pH)
+\partial_t\Theta'=(F'_{\mathrm{turb}}-\gamma\Theta')/(\rho_oc_oH)
  + H^{-1}\nabla_h\cdot(\kappa H\nabla_h\Theta')-\lambda_{obd}\Theta'.
 \]
 
 Defaults remain γ=16.072239642825945 W m⁻² K⁻¹, κ=1000 m²/s,
-ρ₀=1025 kg/m³ and cₚ=3990 J/(kg K). The original standardized historical PCs,
+ρₒ=1025 kg/m³ and cₒ=3990 J/(kg K). The original standardized historical PCs,
 raw year-round turbulent regression maps, fixed ERA5-targeted bilinear H,
 observed January initialization, active wet areas and diffusion graph are reused.
 January is initialization at 1 February, followed by 23 integrated intervals;
@@ -105,7 +105,7 @@ mapping and volume-consistent H. For a completely supported coarse active cell:
 \[
 V_c=\sum_iA_iH_i,\quad A_c=\sum_iA_i,\quad
 \lambda_c=\frac{\sum_i A_i\max(-S_{u,i},0)}{V_c},\quad
-\Gamma_c=\rho_0c_pH_c\lambda_c.
+\Gamma_c=\rho_oc_oH_c\lambda_c.
 \]
 
 The positive incoming part is formed **before** aggregation. Averaging signed Sᵤ
@@ -173,7 +173,7 @@ clipped, smoothed or rescaled. Coefficient/support maps are linked below.
 [DiffusionStepper](../src/ssta_model/core/diffusion.py) accepts optional
 `additional_rate` in s⁻¹, defaulting to None. The supported applied λ is copied
 and frozen per stepper. On each reduced degree of freedom its diagonal gains
-`Σ V_i λ_i` (m³/s), alongside `V/dt + A*gamma/(rho*cp)`. This is equivalent to
+`Σ 𝒱_i λ_i` (m³/s), alongside `𝒱/dt + A*gamma/(rho_o*c_o)`. This is equivalent to
 adding Γθ in surface heat-flux units, while retaining surface γ separately.
 The face graph, κ, matrix scaling, CG and preconditioner construction are unchanged.
 Nonnegative λ preserves symmetry and positive definiteness. The pole reduction
@@ -232,7 +232,7 @@ The monthly accumulator separately records atmospheric forcing, air–sea dampin
 horizontal diffusion and obduction at every implicit substep. The new term is
 
 \[
-\Delta E_{obd}=-\rho_0c_p\sum_{steps}\Delta t\sum_iV_i\lambda_i\Theta_i^{new}.
+\Delta E_{obd}=-\rho_oc_o\sum_{steps}\Delta t\sum_i\mathcal V_i\lambda_i\Theta'^{new}_i.
 \]
 
 Warm and cold signed subterms are stored independently and sum to this total.
@@ -261,7 +261,7 @@ independently reproduce that residual precision. No tolerance was weakened.
 The default run is `5a39b570607c4560a59400da439eaa08`. The registered previous
 control in [obduction_only.toml](../configs/obduction_only.toml) is the protected
 preview `55fe4fae816a4600b1231ef030bc617a`. Reuse checks its file hashes, source
-static identity, γ/κ/ρ/cₚ, resolution, dates/coupling, coordinates, H, area, active
+static identity, γ/κ/ρ/cₒ, resolution, dates/coupling, coordinates, H, area, active
 mask and initialization, plus a fresh **single February** compatibility check.
 All 24 saved control states in C match that prior control bitwise. Neither its
 fields nor its original experiment were modified. If a compatible control is

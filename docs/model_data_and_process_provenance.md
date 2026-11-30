@@ -35,16 +35,16 @@ Four five-year regional paint-drop numerical experiments have been completed and
 
 | Model element | Original source or origin | Essential transformations | Runtime quantity | Status |
 |---|---|---|---|---|
-| Atmospheric forcing | ERA5 monthly MSLP; ERA5 latent and sensible turbulent heat-flux products | MSLP climatology removal → weighted EOFs → 12 standardised PCs per hemisphere → joint spatial regressions of turbulent flux anomalies | `F'(x,y,t)` in W m⁻² | Historical PC reconstruction; **not** newly generated stochastic forcing |
+| Atmospheric forcing | ERA5 monthly MSLP; ERA5 latent and sensible turbulent heat-flux products | MSLP climatology removal → weighted EOFs → 12 standardised PCs per hemisphere → joint spatial regressions of turbulent flux anomalies | `F′_turb(x,y,t)` in W m⁻² | Historical PC reconstruction; **not** newly generated stochastic forcing |
 | Surface damping | Supplied spatial SST–turbulent-flux feedback diagnostic (`SST damping.nc`) | Select primary, SST-leading lag-1, turbulent estimate → reliable positive extratropical ocean area-weighted mean | Uniform `γ ≈ 16.1` W m⁻² K⁻¹ (full numerical value preserved in configuration) | Provisional empirical parameter; independence from turbulent regression unverified |
 | Fixed mixed-layer depth | de Boyer Montégut (2023) MLD climatology | Maximum valid monthly 1° MLD → ERA5-targeted, mask-aware bilinear remapping, limited polar exception | `H(x,y)` in m | Fixed in time; approximate late-winter maximum |
 | Domain, geometry and wet area | ERA5 land–sea fraction, processed valid inputs and January 1979 SST | Ocean `lsm < 0.5`, extratropics, finite H/12 regressions; observed-initialisation intersection; spherical cell areas | Active mask, `A`, `V = AH` | Fixed modelling domain and heat capacity |
 | Horizontal diffusion | Parameter choice, not a measured field | Constant `κ` and harmonic face H on spherical grid | `H⁻¹ ∇·(κH∇Θ')` | Implicit finite-volume process |
-| Ekman transport/pumping | **Direct** ERA5 eastward/northward turbulent stress, 1979–2025 | Equal-month mean stress → `τ/(ρf)` → spherical divergence | `M_Ek`, `w_Ek`, `M_Ek/H` | Prepared, partial support |
+| Ekman transport/pumping | **Direct** ERA5 eastward/northward turbulent stress, 1979–2025 | Equal-month mean stress → `τ/(ρf)` → spherical divergence | `V_Ek`, `w_Ek`, `V_Ek/H` | Prepared, partial support |
 | Geostrophic circulation | Maximenko/Niiler mean dynamic topography, nominal 1992–2002 | cm→m; geostrophic gradients; strict periodic bilinear remapping | `u_geo`, `v_geo` | Prepared, incomplete at source boundaries |
-| PC-reconstructed stress variability | The same original NH/SH MSLP PCs; upstream joint annual eastward/northward stress maps, 1979–October 2026 | Slope-only stress anomalies → add direct 1979–2025 mean once → Ekman transport anomalies → native summed coarse faces | Monthly `M_Ek(t)`; no stochastic PCs | Optional **advection-only** circulation variant; see §7.4 |
+| PC-reconstructed stress variability | The same original NH/SH MSLP PCs; upstream joint annual eastward/northward stress maps, 1979–October 2026 | Slope-only stress anomalies → add direct 1979–2025 mean once → Ekman transport anomalies → native summed coarse faces | Monthly `V_Ek + V′_Ek(t)`; no stochastic PCs | Optional **advection-only** circulation variant; see §7.4 |
 | Horizontal anomaly advection | Fixed geostrophic velocity + selected Ekman transport + fixed H | Fixed or monthly mixed-layer circulation → supported shared face volume transports → MUSCL-MC/SSP-RK2 | `−v·∇Θ'` | Implemented; transports **existing** anomalies, with incomplete geographic support |
-| Anomalous Ekman transport of mean temperature | Czaja (25 Nov 2026), equation (4), original stress slopes/PCs and 1979–2025 ERA5 SST climatology | Equal mean of all twelve calendar-month climatologies → strict spherical gradient → native area-summed source | `Q'_{Ek}=−ρ₀cₚ M'_{Ek}·∇\bar\Theta` in W m⁻² | **Optional, default off** in PC-advection previews; provisional surface proxy, not measured depth-average; not part of paint drops (§8.1) |
+| Anomalous Ekman transport of mean temperature | Czaja (25 Nov 2026), equation (4), original stress slopes/PCs and 1979–2025 ERA5 SST climatology | Equal mean of all twelve calendar-month climatologies → strict spherical gradient → native area-summed source | `Q'_{\mathrm{Ek}}=−ρₒcₒ V'_{\mathrm{Ek}}·∇\bar\Theta` in W m⁻² | **Optional, default off** in PC-advection previews; provisional surface proxy, not measured depth-average; not part of paint drops (§8.1) |
 | Subduction/obduction rate | Prepared geostrophic transport divergence and Ekman pumping | `S_geo = −∇·(Hv_geo)`; `S_u = S_geo − w_Ek` | `S_u` in m s⁻¹ | Derived diagnostic; **subduction itself is not an independent prognostic sink** |
 | Obduction temperature exchange | `S_u`, H and an assumed subsurface temperature anomaly | `λ_obd = max(−S_u,0)/H`; incoming anomaly set to zero | `−λ_obd Θ'` | Optional **obduction-only** experiment; physical closure unvalidated |
 | Initialization and SST-proxy comparison | ERA5 monthly SST | Subtract 1979–2025 calendar-month climatology | Initial January 1979 SST anomaly; later SST reference fields | Reanalysis-based, in-sample retrospective comparison of **different vertical temperature definitions**; not independent forecast validation |
@@ -58,33 +58,39 @@ Four five-year regional paint-drop numerical experiments have been completed and
 \qquad \Theta'=\Theta-\overline\Theta.
 \]
 
-`Θ'` is therefore a **fixed-layer mean temperature anomaly** (K) used as an *SST-anomaly proxy*. It may differ substantially from actual SST, especially in summer when the seasonal surface mixed layer is shallower than fixed `H`; winter surface anomalies are a more physically relevant, though still approximate, observational comparator. The model currently **initialises this fixed-layer proxy using an ERA5 surface SST anomaly**, another explicit approximation, not an observed vertical mean. `H(x,y)` varies geographically but not in time. The project currently uses `ρ₀ = 1025 kg m⁻³` and `cₚ = 3990 J kg⁻¹ K⁻¹`.
+`Θ'` is therefore a **fixed-layer mean temperature anomaly** (K) used as an *SST-anomaly proxy*. It may differ substantially from actual SST, especially in summer when the seasonal surface mixed layer is shallower than fixed `H`; winter surface anomalies are a more physically relevant, though still approximate, observational comparator. The model currently **initialises this fixed-layer proxy using an ERA5 surface SST anomaly**, another explicit approximation, not an observed vertical mean. `H(x,y)` varies geographically but not in time. The project currently uses `ρₒ = 1025 kg m⁻³` and `cₒ = 3990 J kg⁻¹ K⁻¹`.
 
-The **proposed assembled physical equation**, showing the optional circulation terms together for clarity, is
+The following notes-notation summary lists the implemented tendencies; the paired coarse exchange approximates the notes’ mass-budget principle (see [notation](notation.md)):
 
 \[
 \frac{\partial\Theta'}{\partial t}
-=\underbrace{\frac{F'-\gamma\Theta'}{\rho_0c_pH}}_{\text{historical turbulent forcing and surface damping}}
-+\underbrace{\frac{Q'_{\rm Ek}}{\rho_0c_pH}}_{\text{optional anomalous Ekman mean-gradient heating}}
+=\underbrace{\frac{F'_{\mathrm{turb}}-\gamma\Theta'}{\rho_oc_oH}}_{\text{historical turbulent forcing and surface damping}}
++\underbrace{\frac{Q'_{\mathrm{Ek}}}{\rho_oc_oH}}_{\text{optional anomalous Ekman mean-gradient heating}}
 +\underbrace{\frac1H\nabla_h\cdot(\kappa H\nabla_h\Theta')}_{\text{horizontal diffusion}}
 -\underbrace{\mathbf v\cdot\nabla_h\Theta'}_{\text{horizontal advection}}
--\underbrace{\lambda_{\rm obd}\Theta'}_{\text{obduction-only closure}},
+-\underbrace{\lambda_{\rm obd}\Theta'}_{\text{selected exchange closure}},
 \qquad
-\mathbf v=\mathbf v_{\rm geo}+\frac{\mathbf M_{\rm Ek}}{H}.
+\mathbf v=\mathbf v_{\mathrm{geo}}+\frac{\mathbf V_{\mathrm{Ek}}}{H}.
 \]
 
-**This assembled equation is an inventory of implemented individual operators, not a physically complete anomaly equation or evidence that the combined simulation exists.** Task 2A now includes optional anomalous Ekman mean-gradient heating using an explicitly provisional annual ERA5 surface-temperature proxy (§8.1); the actual fixed-layer mean is not observed. This remains a reference-state formulation, not a strict temporal-mean nonlinear anomaly equation (§2.1). The combined preview now reconciles horizontal and vertical volume fluxes through the shared-face net-exchange closure in §9.3. The old independent native-derived obduction coefficient cannot be used alongside advection.
+The combined preview and pinned baseline implement these process terms. This
+is not a claim of observational validation or identity with Czaja's native
+subduction field. Here mean circulation is the notes-aligned baseline; the optional
+PC-variable extension replaces it by the time-dependent velocity in §7.4.
+The paired coarse exchange uses its own face-consistent coefficient (§9.3), not
+an independently substituted native subduction diagnostic. The background remains
+a provisional ERA5 surface-temperature proxy (§8.1).
 
 | Symbol | Units | Meaning and sign |
 |---|---|---|
 | `Θ'` | K | Warm anomaly positive, cold anomaly negative |
-| `F'` | W m⁻² | Prescribed **downward-positive** turbulent surface-flux anomaly proxy |
+| `F′_turb` | W m⁻² | Prescribed **downward-positive** turbulent surface-flux anomaly proxy |
 | `Q′_Ek` | W m⁻² | Effective horizontal transport heating, positive warming; not turbulent surface flux |
 | `γ` | W m⁻² K⁻¹ | Positive coefficient damps either sign of the modelled fixed-layer temperature anomaly |
 | `H` | m | Fixed maximum-month climatological mixed-layer depth |
 | `κ` | m² s⁻¹ | Positive horizontal diffusivity |
 | `v_geo` | m s⁻¹ | Eastward/northward mean geostrophic current |
-| `M_Ek` | m² s⁻¹ | Depth-integrated Ekman transport, eastward/northward components |
+| `V_Ek` | m² s⁻¹ | Depth-integrated Ekman transport, eastward/northward components |
 | `w_Ek` | m s⁻¹ | Ekman pumping; **positive upward** |
 | `S_u` | m s⁻¹ | **Positive downward subduction**; negative upward obduction |
 | `λ_obd` | s⁻¹ | Nonnegative coefficient applied only where source exchange is supported |
@@ -93,28 +99,28 @@ All temperature tendencies have units K s⁻¹. A zero value must not be confuse
 
 ### 2.1 Reference-state expansion and optional anomalous Ekman mean-gradient forcing
 
-For `\mathbf v=\overline{\mathbf v}+\mathbf v'_{Ek}` and `\Theta=\overline\Theta+\Theta'`, expanding the **instantaneous** advective tendency relative to its prescribed reference-state term, `−\overline{\mathbf v}\cdot\nabla_h\overline\Theta`, gives
+For `\mathbf v=\overline{\mathbf v}+\mathbf v'_{\mathrm{Ek}}` and `\Theta=\overline\Theta+\Theta'`, expanding the **instantaneous** advective tendency relative to its prescribed reference-state term, `−\overline{\mathbf v}\cdot\nabla_h\overline\Theta`, gives
 
 \[
 -\mathbf v\cdot\nabla_h\Theta
 +\overline{\mathbf v}\cdot\nabla_h\overline\Theta
 =-\overline{\mathbf v}\cdot\nabla_h\Theta'
--\mathbf v'_{Ek}\cdot\nabla_h\overline\Theta
--\mathbf v'_{Ek}\cdot\nabla_h\Theta'.
+-\mathbf v'_{\mathrm{Ek}}\cdot\nabla_h\overline\Theta
+-\mathbf v'_{\mathrm{Ek}}\cdot\nabla_h\Theta'.
 \]
 
-This is an algebraic reference-state expansion, **not exactly a time-mean anomaly equation**: defining the anomaly by subtracting the temporal mean of the full nonlinear advective tendency also subtracts the mean covariance `\overline{\mathbf v'_{Ek}\cdot\nabla_h\Theta'}`. The **first two terms are first order**; the last is the anomaly–anomaly product, included in the current variable-velocity advection of `Θ'` but omitted by a strictly linearised model. The **middle term was missing** before Task 2A and is now opt-in using the provisional background defined in §8.1: a wind anomaly can create a fixed-layer temperature anomaly by moving water across the climatological horizontal temperature gradient even when `Θ'=0`.
+This is an algebraic reference-state expansion, **not exactly a time-mean anomaly equation**: defining the anomaly by subtracting the temporal mean of the full nonlinear advective tendency also subtracts the mean covariance `\overline{\mathbf v'_{\mathrm{Ek}}\cdot\nabla_h\Theta'}`. The **first two terms are first order**; the last is the anomaly–anomaly product, included in the current variable-velocity advection of `Θ'` but omitted by a strictly linearised model. The **middle term was missing** before Task 2A and is now opt-in using the provisional background defined in §8.1: a wind anomaly can create a fixed-layer temperature anomaly by moving water across the climatological horizontal temperature gradient even when `Θ'=0`.
 
 In Czaja's notes (25 November 2026, page 3, equation (4), with the Appendix's heat-budget form), this is represented as anomalous Ekman effective heating
 
 \[
-\boxed{Q'_{Ek}=-\rho_0c_p\,\mathbf M'_{Ek}\cdot\nabla_h\overline\Theta},
+\boxed{Q'_{\mathrm{Ek}}=-\rho_oc_o\,\mathbf V'_{\mathrm{Ek}}\cdot\nabla_h\overline\Theta},
 \qquad
 \left.\partial_t\Theta'\right|_{Ek,\,mean\ gradient}
-=-\frac{\mathbf M'_{Ek}}{H}\cdot\nabla_h\overline\Theta.
+=-\frac{\mathbf V'_{\mathrm{Ek}}}{H}\cdot\nabla_h\overline\Theta.
 \]
 
-Here `M'_Ek` is m² s⁻¹, `∇\bar\Theta` is K m⁻¹ and `Q'_Ek` is W m⁻², matching the model's downward-positive heating convention. The actual mean **fixed-layer** temperature field has not been observed or validated. Task 2A explicitly substitutes the annual, equal-twelve-month ERA5 surface-temperature climatology as a **provisional proxy**, not summertime SST or a measured depth-average. Its source, strict spherical stencil, support and original-PC perturbation convention are specified in §8.1. The extra W/m² source is added separately from turbulent `F'` to the surface/diffusion solver when enabled; paint drops remain source-free. No temporal-mean nonlinear covariance correction is introduced, and the existing anomaly-advection operator is unchanged.
+Here `V'_Ek` is m² s⁻¹, `∇\bar\Theta` is K m⁻¹ and `Q'_Ek` is W m⁻², matching the model's downward-positive heating convention. The actual mean **fixed-layer** temperature field has not been observed or validated. Task 2A explicitly substitutes the annual, equal-twelve-month ERA5 surface-temperature climatology as a **provisional proxy**, not summertime SST or a measured depth-average. Its source, strict spherical stencil, support and original-PC perturbation convention are specified in §8.1. The extra W/m² source is added separately from turbulent `F′_turb` to the surface/diffusion solver when enabled; paint drops remain source-free. No temporal-mean nonlinear covariance correction is introduced, and the existing anomaly-advection operator is unchanged.
 
 The fixed-depth conceptual framework is motivated by A. Czaja, *Notes on slab mixed layer heat and salt budgets: long timescales* (updated 25 November 2026), especially its depth-dependent horizontal diffusion and circulation/exchange interpretation. The equations and closure **actually implemented** are the project's documented decisions, not automatically all prescribed by the notes. See [`docs/surface_flux_model.md`](../docs/surface_flux_model.md), [`docs/mean_circulation_preparation.md`](../docs/mean_circulation_preparation.md) and [`docs/obduction_only_implementation.md`](../docs/obduction_only_implementation.md).
 
@@ -174,14 +180,14 @@ The preparation checks month continuity, the exact 1–12 mode order, source sca
 The monthly forcing is constructed as
 
 \[
-\boxed{F'(x,y,t)=\sum_{k=1}^{12}\beta_k(x,y)PC_k(t)}.
+\boxed{F'_{\mathrm{turb}}(x,y,t)=\sum_{k=1}^{12}\beta_k(x,y)PC_k(t)}.
 \]
 
-**The original fitted intercept is intentionally omitted**, as are seasonal radiative components and any explicit feedback adjustment. The original 574-month PC means are essentially zero, so the retained sum of slopes times PCs has a near-zero training-period mean; **that does not establish that the omitted heat-flux regression intercept is negligible**. The preparation audit reports its actual value and the resulting offset explicitly. This is a specified model offset policy, not an algebraic identity for arbitrary future samples. With historical PCs prescribed, `F'` is a reproducible historical forcing reconstruction, **not a stochastic realisation sampled during integration**.
+**The original fitted intercept is intentionally omitted**, as are seasonal radiative components and any explicit feedback adjustment. The original 574-month PC means are essentially zero, so the retained sum of slopes times PCs has a near-zero training-period mean; **that does not establish that the omitted heat-flux regression intercept is negligible**. The preparation audit reports its actual value and the resulting offset explicitly. This is a specified model offset policy, not an algebraic identity for arbitrary future samples. With historical PCs prescribed, `F′_turb` is a reproducible historical forcing reconstruction, **not a stochastic realisation sampled during integration**.
 
-In code, [`src/ssta_model/forcing/historical.py`](../src/ssta_model/forcing/historical.py) implements the twelve-term sum via `np.einsum`; [`src/ssta_model/data/model_inputs.py`](../src/ssta_model/data/model_inputs.py), [`data/runtime.py`](../src/ssta_model/data/runtime.py) and [`data/prepare.py`](../src/ssta_model/data/prepare.py) check and prepare its inputs. The forcing is held constant within a forcing month. It is independent of the simulated SST trajectory: no feedback is recalculated as an evolving function of `Θ'` inside `F'`.
+In code, [`src/ssta_model/forcing/historical.py`](../src/ssta_model/forcing/historical.py) implements the twelve-term sum via `np.einsum`; [`src/ssta_model/data/model_inputs.py`](../src/ssta_model/data/model_inputs.py), [`data/runtime.py`](../src/ssta_model/data/runtime.py) and [`data/prepare.py`](../src/ssta_model/data/prepare.py) check and prepare its inputs. The forcing is held constant within a forcing month. It is independent of the simulated SST trajectory: no feedback is recalculated as an evolving function of `Θ'` inside `F′_turb`.
 
-**Scientific qualification:** The regression uses **raw turbulent heat-flux anomalies**, which may themselves include a response to observed SST anomalies. Consequently `F'−γΘ'` could partially count temperature feedback twice; the magnitude and even the effective sign of any statistical overlap have **not** been quantified. The historical EOF predictors and flux observations share the regression period. Neither an atmospheric-only causal forcing estimate nor independent out-of-sample prediction has been established. Missing radiative forcing, sea-ice-dependent flux interpretation and overlap with separate damping `γ` remain unresolved. A feedback-adjusted regression target is an *alternative to test*, not an established replacement (§4).
+**Scientific qualification:** The regression uses **raw turbulent heat-flux anomalies**, which may themselves include a response to observed SST anomalies. Consequently `F′_turb−γΘ'` could partially count temperature feedback twice; the magnitude and even the effective sign of any statistical overlap have **not** been quantified. The historical EOF predictors and flux observations share the regression period. Neither an atmospheric-only causal forcing estimate nor independent out-of-sample prediction has been established. Missing radiative forcing, sea-ice-dependent flux interpretation and overlap with separate damping `γ` remain unresolved. A feedback-adjusted regression target is an *alternative to test*, not an established replacement (§4).
 
 ### 3.5 Two branches of the same prescribed atmospheric variability
 
@@ -191,9 +197,9 @@ The existing heat-flux branch remains:
 
 The new, independently selected wind branch is:
 
-`the same PCs → annual joint eastward/northward stress maps → τ′(month) → direct ERA5 annual mean + τ′ → M_Ek(month) → velocity / native face transports → SST advection`.
+`the same PCs → annual joint eastward/northward stress maps → τ′(month) → direct ERA5 annual mean + τ′ → (V_Ek + V′_Ek(month)) → velocity / native face transports → SST advection`.
 
-The stress branch does not replace, add a second copy of, or retune Q′. It uses historical prescribed PCs, not generated stochastic forcing. Each hemisphere uses its own predictor system; the two globally fitted predictions are **never added**. The offline diagnostic branch is `M_Ek(month) → upward pumping → candidate S_u(month)`; it does not change the fixed obduction temperature tendency. Details and provenance are in §7.4.
+The stress branch does not replace, add a second copy of, or retune Q′. It uses historical prescribed PCs, not generated stochastic forcing. Each hemisphere uses its own predictor system; the two globally fitted predictions are **never added**. The offline diagnostic branch is `(V_Ek + V′_Ek(month)) → upward pumping → candidate S_u(month)`; it does not change the fixed obduction temperature tendency. Details and provenance are in §7.4.
 
 ## 4. Air–sea temperature feedback: supplied damping to uniform gamma
 
@@ -217,14 +223,14 @@ This value is stored in [`configs/surface_damping.toml`](../configs/surface_damp
 The surface heat-flux feedback is represented as `−γΘ'`, corresponding to the local temperature tendency
 
 \[
-\left.\partial_t\Theta'\right|_{\rm air\!−\!sea\ damping}= -\frac{\gamma}{\rho_0c_pH}\Theta'.
+\left.\partial_t\Theta'\right|_{\rm air\!−\!sea\ damping}= -\frac{\gamma}{\rho_oc_oH}\Theta'.
 \]
 
-The corresponding local surface relaxation timescale is `τ_surf = ρ₀cₚH/γ`: deeper H implies slower damping for fixed gamma. Positive gamma damps both positive and negative temperature anomalies.
+The corresponding local surface relaxation timescale is `τ_surf = ρₒcₒH/γ`: deeper H implies slower damping for fixed gamma. Positive gamma damps both positive and negative temperature anomalies.
 
 This is a **provisional empirical effective coefficient**. The original regression target is turbulent heat flux and is not explicitly corrected for SST feedback; their statistical independence is unproven. The empirical damping also does not constitute an observed spatially uniform fundamental property of the ocean. No automatic recalibration occurs when advection or obduction is enabled.
 
-**Potential feedback-adjusted forcing experiment (not implemented):** With downward-positive turbulent heat flux, a candidate statistical target is `Q'_{turb}+γΘ'_{obs}`, regressed against the same atmospheric PCs and then combined with the explicit model feedback `−γΘ'`. This follows from a provisional decomposition `Q'_{turb}=F'_{atm}−γΘ'_{obs}`. It is **not automatically a correction**: the supplied lagged `γ` must first be checked against the same flux component, sign, reference temperature definition, season, lag, and regression period. The candidate may still be correlated with atmospheric circulation or ocean dynamics. Retain the existing raw-flux regression unchanged as the baseline until controlled comparisons quantify the difference.
+**Potential feedback-adjusted forcing experiment (not implemented):** With downward-positive turbulent heat flux, a candidate statistical target is `Q'_{turb}+γΘ'_{obs}`, regressed against the same atmospheric PCs and then combined with the explicit model feedback `−γΘ'`. This follows from a provisional decomposition `Q'_{turb}=F′_turb_{atm}−γΘ'_{obs}`. It is **not automatically a correction**: the supplied lagged `γ` must first be checked against the same flux component, sign, reference temperature definition, season, lag, and regression period. The candidate may still be correlated with atmospheric circulation or ocean dynamics. Retain the existing raw-flux regression unchanged as the baseline until controlled comparisons quantify the difference.
 
 Primary references: [`data/README.md`](../data/README.md), [`src/ssta_model/data/model_inputs.py`](../src/ssta_model/data/model_inputs.py), [`configs/surface_damping.toml`](../configs/surface_damping.toml).
 
@@ -261,10 +267,10 @@ Cell areas use spherical coordinate bounds, clipped at the poles:
 
 \[
 A_i=R^2\Delta\lambda_i\left|\sin\phi_{N,i}-\sin\phi_{S,i}\right|,
-\qquad V_i=A_i H_i.
+\qquad \mathcal V_i=A_i H_i.
 \]
 
-The model's saved area convention uses `R = 6,371,229 m`; historical circulation calculation uses `R = 6,371,000 m`. Both are explicit and should not silently be mixed in a claimed exact common discrete volume budget. `ρ₀cₚV_iΘ'_i` is a cell's anomalous heat content (J).
+The model's saved area convention uses `R = 6,371,229 m`; historical circulation calculation uses `R = 6,371,000 m`. Both are explicit and should not silently be mixed in a claimed exact common discrete volume budget. `ρₒcₒ𝒱_iΘ'_i` is a cell's anomalous heat content (J).
 
 The exact northern polar row is represented as one area–depth-weighted degree of freedom in the implicit diffusion solve. Longitude wraps; inactive coast and artificial tropical edges have no diffusive exchange.
 
@@ -297,11 +303,11 @@ g_{ij}=\kappa H_{ij}^{\rm harm}\frac{L_{ij}}{d_{ij}},
 
 East–west and north–south lengths/distances use spherical metrics; face exchanges are shared and equal/opposite. There are no diagonal shortcuts or land-crossing links. The resulting graph Laplacian is symmetric, conserves integrated anomaly heat under pure diffusion over a complete closed hemisphere, and is zero on spatially constant temperature.
 
-Surface forcing/damping and diffusion are integrated **together** using backward Euler. With `M_i=A_iH_i` and positive Laplacian L, the implicit system in the solver's heat-capacity-scaled units is
+Surface forcing/damping and diffusion are integrated **together** using backward Euler. With `𝒱_i=A_iH_i`, diagonal volume matrix `𝒱=diag(𝒱_i)` and positive Laplacian L, the implicit system in the solver's heat-capacity-scaled units is
 
 \[
-\left[\frac{M}{\Delta t}+\frac{\gamma A}{\rho_0c_p}+L\right]\Theta'^{n+1}
-=\frac{M}{\Delta t}\Theta'^n+\frac{A F'}{\rho_0c_p}.
+\left[\frac{\operatorname{diag}(\mathcal V_i)}{\Delta t}+\frac{\gamma A}{\rho_oc_o}+L\right]\Theta'^{n+1}
+=\frac{\operatorname{diag}(\mathcal V_i)}{\Delta t}\Theta'^n+\frac{A F'_{\mathrm{turb}}}{\rho_oc_o}.
 \]
 
 The system is solved by conjugate gradient with the documented area scaling and longitude-line block preconditioner. The original model tests symmetry, budgets, uniform fields, coast/seam/polar conditions and solver residuals. The default `γ` and `κ` are not fitted by the diffusion algorithm. `κ=0` and disabled diffusion preserve the earlier independent-cell update.
@@ -328,22 +334,22 @@ The selected climatology is the **564 equal-weight months January 1979–Decembe
 
 Equal-month weighting is deliberate; it differs slightly from duration-weighted averaging. ERA5 has 0.25° native coordinates, so this stress field requires no target-grid interpolation. Missing source values are not silently set to zero.
 
-With Coriolis parameter `f=2Ωsinφ`, `Ω=7.2921×10⁻⁵ s⁻¹`, and `ρ₀=1025 kg m⁻³`, the saved depth-integrated transport is
+With Coriolis parameter `f=2Ωsinφ`, `Ω=7.2921×10⁻⁵ s⁻¹`, and `ρₒ=1025 kg m⁻³`, the saved depth-integrated transport is
 
 \[
-M_x=\frac{\overline\tau_y}{\rho_0 f},\qquad
-M_y=-\frac{\overline\tau_x}{\rho_0 f},
+V_{\mathrm{Ek},x}=\frac{\overline\tau_y}{\rho_o f},\qquad
+V_{\mathrm{Ek},y}=-\frac{\overline\tau_x}{\rho_o f},
 \]
 
 and positive-upward Ekman pumping is
 
 \[
-w_{\rm Ek}=\frac{\partial_\lambda M_x+\partial_\phi(M_y\cos\phi)}{R\cos\phi}.
+w_{\mathrm{Ek}}=\frac{\partial_\lambda V_{\mathrm{Ek},x}+\partial_\phi(V_{\mathrm{Ek},y}\cos\phi)}{R\cos\phi}.
 \]
 
 These are m² s⁻¹ and m s⁻¹ respectively. Differentiating `τ/f` includes changes in f with latitude; it is not equivalent to blindly dividing a stress curl by constant f. Longitude is cyclic and latitude ordering/metrics are handled explicitly. Transport is restricted to `10°≤|latitude|≤85°`; pumping requires supported neighbours, so support is narrower. Physical land stencils and unsupported ocean are distinguished.
 
-If the Ekman contribution is expressed as a mean mixed-layer velocity, it is `u_Ek=M_x/H`, `v_Ek=M_y/H`. This assumes transport distributed uniformly over the fixed H, a deliberate simplification rather than an observed vertical profile.
+If the Ekman contribution is expressed as a mean mixed-layer velocity, it is \(u_{\mathrm{Ek}}=V_{\mathrm{Ek},x}/H\), \(v_{\mathrm{Ek}}=V_{\mathrm{Ek},y}/H\). This assumes transport distributed uniformly over the fixed H, a deliberate simplification rather than an observed vertical profile.
 
 ### 7.2 Maximenko dynamic topography → geostrophic velocity
 
@@ -352,9 +358,9 @@ The geostrophic component comes from the original **Maximenko/Niiler mean dynami
 With gravitational acceleration `g=9.81 m s⁻²`, the source geostrophic components are derived from the mean dynamic topography `η`:
 
 \[
-u_{\rm geo}=-\frac{g}{Rf}\,\partial_\phi\eta,
+u_{\mathrm{geo}}=-\frac{g}{Rf}\,\partial_\phi\eta,
 \qquad
-v_{\rm geo}=\frac{g}{Rf\cos\phi}\,\partial_\lambda\eta.
+v_{\mathrm{geo}}=\frac{g}{Rf\cos\phi}\,\partial_\lambda\eta.
 \]
 
 The variables `u_geo`/`v_geo` above are eastward/northward velocity, not the speed magnitude. Source-centre and derivative support must be valid. A mask-aware **strict bilinear interpolation** maps each component to the ERA5 0.25° grid; positive-weight source corners must be finite. Missing components, polar source gaps and open-ocean boundary gaps remain **missing**, without latitude extrapolation or artificial nearest-neighbour velocities. The existing model active domain is not expanded to match the circulation data.
@@ -364,7 +370,7 @@ The variables `u_geo`/`v_geo` above are eastward/northward velocity, not the spe
 The model's candidate mean horizontal transport velocity is
 
 \[
-\boxed{\mathbf v=\mathbf v_{\rm geo}+\frac{\mathbf M_{\rm Ek}}{H}.}
+\boxed{\mathbf v=\mathbf v_{\mathrm{geo}}+\frac{\mathbf V_{\mathrm{Ek}}}{H}.}
 \]
 
 The fixed H, 1979–2025 stress mean and nominal 1992–2002 geostrophic mean are **not coeval**. This produces a defensible simplified diagnostic circulation, not a fully observed, mass-balanced common-period mean flow. Complete native combined velocity is available over approximately **81.07% of active model area**; the additional face/stencil requirements of actual advection reduce coverage further.
@@ -411,9 +417,9 @@ The direct observed mean is added exactly once. No monthly climatology, seasonal
 The established Rho, Omega and supported Coriolis convention remain:
 
 \[
-M_x(t)=\frac{\bar\tau_y+\tau'_y(t)}{\rho_0f}=\bar M_x+M'_x(t),\quad
-M_y(t)=-\frac{\bar\tau_x+\tau'_x(t)}{\rho_0f}=\bar M_y+M'_y(t),\quad
-\mathbf v_{Ek}(t)=\mathbf M(t)/H.
+V_{\mathrm{Ek},x}+V'_{\mathrm{Ek},x}(t)=\frac{\bar\tau_y+\tau'_y(t)}{\rho_o f},\quad
+V_{\mathrm{Ek},y}+V'_{\mathrm{Ek},y}(t)=-\frac{\bar\tau_x+\tau'_x(t)}{\rho_o f},\quad
+\mathbf v_{\mathrm{Ek}}(t)=[\mathbf V_{\mathrm{Ek}}+\mathbf V'_{\mathrm{Ek}}(t)]/H.
 \]
 
 Transport is m² s⁻¹ and velocity m s⁻¹. Mean geostrophy and fixed H are unchanged. The existing 10–85° latitude cutoff, land/missing masks, variable f and supported derivative stencil are reused from [analysis/circulation.py](../src/ssta_model/analysis/circulation.py). No current is extrapolated near the equator, poles or Maximenko limits. Zero reconstructed anomaly recovers the original mean transport and pumping exactly; mean-plus-anomaly algebra holds within documented float64 roundoff, including upward-positive spherical divergence.
@@ -421,14 +427,14 @@ Transport is m² s⁻¹ and velocity m s⁻¹. Mean geostrophy and fixed H are u
 For requested diagnostic months only,
 
 \[
-w_{Ek}(t)=\nabla_h\cdot\mathbf M(t),\qquad S_u(t)=S_{geo}-w_{Ek}(t).
+w_{\mathrm{Ek}}(t)=\nabla_h\cdot[\mathbf V_{\mathrm{Ek}}+\mathbf V'_{\mathrm{Ek}}(t)],\qquad S_u(t)=S_{\mathrm{geo}}-w_{\mathrm{Ek}}(t).
 \]
 
-Pumping is upward-positive; S_u is downward-positive. `diagnose_month` provides these native fields with explicit missing support and a derivative halo at the model edge. **No new lambda is derived or passed to the SST obduction solver.** The saved fixed obduction candidate remains unchanged. Merely inserting a time-dependent pumping-derived sink would not reconcile fixed-H volume continuity, the advection divergence correction, source/halo support, inflow boundary conditions and the assumed incoming reservoir. Those require a separately designed discrete tracer/mass budget; combined advection/obduction remains rejected.
+Pumping is upward-positive; S_u is downward-positive. `diagnose_month` provides these native fields with explicit missing support and a derivative halo at the model edge. **No new lambda is derived or passed to the SST obduction solver.** The saved fixed obduction candidate remains unchanged. Merely inserting a time-dependent pumping-derived sink would not reconcile fixed-H volume continuity, the advection divergence correction, source/halo support, inflow boundary conditions and the assumed incoming reservoir. Those require a separately designed discrete tracer/mass budget; the historical branch rejects coupling to the independent native coefficient. The current paired coarse closure instead shares the actual horizontal faces (§9.3).
 
 #### 7.4.4 Monthly advection transports and numerical boundaries
 
-The optional velocity is fixed geostrophy plus `(mean M_Ek + reconstructed M′_Ek)/H`. This changes how the solver advects **existing** `Θ'` and its gradients; it does **not** construct or apply the anomalous mean-temperature-gradient forcing `−(M′_Ek/H)·∇\bar\Theta` (§2.1). Its depth-integrated native face flux anomalies are computed first, then **summed on the original native boundary faces** into preview faces. Velocity vectors are not averaged and multiplied by coarse H. Because face construction and sums are linear on fixed support, twelve face-basis coefficients can be cached and contracted with the current month's PCs. This is algebraically equivalent to constructing each monthly native transport and summing it, with checked float64 precision.
+The optional velocity is fixed geostrophy plus `(mean V_Ek + reconstructed V′_Ek)/H`. This changes how the solver advects **existing** `Θ'` and its gradients; it does **not** construct or apply the anomalous mean-temperature-gradient forcing `−(V′_Ek/H)·∇\bar\Theta` (§2.1). Its depth-integrated native face flux anomalies are computed first, then **summed on the original native boundary faces** into preview faces. Velocity vectors are not averaged and multiplied by coarse H. Because face construction and sums are linear on fixed support, twelve face-basis coefficients can be cached and contracted with the current month's PCs. This is algebraically equivalent to constructing each monthly native transport and summing it, with checked float64 precision.
 
 Common support requires fixed geostrophy, mean Ekman transport, finite original stress coefficients for all twelve modes and both components, H, native faces and complete MUSCL neighbours. Actual imported maps cover every existing mean-flow source cell. All finite face patterns and the 0.5° MUSCL core are identical for all experiment months; support is not guessed or changed seasonally. A mismatch fails preparation rather than becoming zero stress/current. Unsupported SST cells remain active under the original surface/diffusion equation.
 
@@ -449,17 +455,17 @@ Implemented horizontal advection transports fixed-layer **temperature-anomaly gr
 
 The `0.5°` preview now allows advection independently or paired with net obduction (§9.3); atmospheric heat, Ekman heating, damping and diffusion can each be isolated. Paint drops retain their original source-free behaviour. It uses the prepared velocity and the existing active ocean, rather than integrating a full ocean circulation model. **The PC-variable preview applies `−v′_Ek·∇\bar\Theta` only when the new opt-in flag is enabled** (§8.1); paint drops intentionally remain transport of a prescribed initial anomaly with no continuing sources (§2.1).
 
-On each active cell `i`, let `V_i=A_iH_i` (m³) and `F_if` (m³ s⁻¹) be an **outward-positive** face volume transport. Each shared internal face is calculated once from the supported depth-integrated circulation. With `q_f` the reconstructed face-side anomaly, the advection discretisation uses
+On each active cell `i`, let `𝒱_i=A_iH_i` (m³) and `F_if` (m³ s⁻¹) be an **outward-positive** face volume transport. Each shared internal face is calculated once from the supported depth-integrated circulation. With `q_f` the reconstructed face-side anomaly, the advection discretisation uses
 
 \[
-\boxed{V_i\frac{d\Theta'_i}{dt}\bigg|_{\rm adv}
+\boxed{\mathcal V_i\frac{d\Theta'_i}{dt}\bigg|_{\rm adv}
 =-\sum_fF_{if}(q_f-\Theta'_i)
 =-\sum_fF_{if}q_f+\Theta'_i\sum_fF_{if}.}
 \]
 
-The second term is the **transport-divergence correction** needed to represent `−v·∇Θ'` and preserve a spatially constant anomaly even for locally divergent prescribed horizontal transport. **It is not a separately evaluated subduction or obduction exchange.** Because the flow may diverge, the advection-only equation does not guarantee conservation of `ΣV_iΘ'_i` in all open/divergent situations; the discrete boundary flux and divergence-correction ledger must balance instead.
+The second term is the **transport-divergence correction** needed to represent `−v·∇Θ'` and preserve a spatially constant anomaly even for locally divergent prescribed horizontal transport. **It is not a separately evaluated subduction or obduction exchange.** Because the flow may diverge, the advection-only equation does not guarantee conservation of `Σ𝒱_iΘ'_i` in all open/divergent situations; the discrete boundary flux and divergence-correction ledger must balance instead.
 
-The selected spatial scheme is **MUSCL reconstruction with a monotonised-central (MC) slope limiter** and **two-stage SSP-RK2** time integration. A missing stencil near a supported-core boundary falls back to first-order reconstruction rather than inventing neighbouring data. Subcycling enforces `Δt·max_i Σ_f |F_if|/V_i ≤ 0.25`; all RK stages are checked for boundedness and budget closure. A compiled C implementation is an optional acceleration of the same kernel; it is not a different physical model. Earlier synthetic Gaussian, sharp-patch, periodic-seam, constant-tracer and real-circulation pilots validate numerical behaviour **within their tested settings**, not the source currents' physical accuracy.
+The selected spatial scheme is **MUSCL reconstruction with a monotonised-central (MC) slope limiter** and **two-stage SSP-RK2** time integration. A missing stencil near a supported-core boundary falls back to first-order reconstruction rather than inventing neighbouring data. Subcycling enforces `Δt·max_i Σ_f |F_if|/𝒱_i ≤ 0.25`; all RK stages are checked for boundedness and budget closure. A compiled C implementation is an optional acceleration of the same kernel; it is not a different physical model. Earlier synthetic Gaussian, sharp-patch, periodic-seam, constant-tracer and real-circulation pilots validate numerical behaviour **within their tested settings**, not the source currents' physical accuracy.
 
 For the interactive preview, the **active SST domain remains entire**, but MUSCL advection operates only where currents, faces, active children and a required exterior support ring are valid. Its applied coverage is approximately **60.32% of northern and 79.78% of southern active area** on 0.5°, compared with **66.13%/83.62%** on the earlier native scheme. Unsupported active cells continue to receive surface forcing/damping and diffusion; they must not be called physically stagnant ocean.
 
@@ -474,9 +480,9 @@ Primary references: [`docs/advection_scheme_comparison.md`](archive/investigatio
 The separately reconstructed horizontal heating is
 
 \[
-Q'_{\rm Ek}=-\rho_0c_p\mathbf M'_{\rm Ek}\cdot\nabla_h\overline\Theta,
+Q'_{\mathrm{Ek}}=-\rho_oc_o\mathbf V'_{\mathrm{Ek}}\cdot\nabla_h\overline\Theta,
 \qquad
-\left.\partial_t\Theta'\right|_{\rm Ek,mean}=\frac{Q'_{\rm Ek}}{\rho_0c_pH}.
+\left.\partial_t\Theta'\right|_{\rm Ek,mean}=\frac{Q'_{\mathrm{Ek}}}{\rho_oc_oH}.
 \]
 
 `overlineTheta` is the **provisional ERA5 surface-temperature proxy for fixed-layer
@@ -495,7 +501,7 @@ of missing geostrophy; it is a local heating source, not an extension of the
 MUSCL advection core.
 
 The original twelve annual joint stress slopes and original NH/SH PCs form
-`M′_x=τ′_y/(ρ₀f)` and `M′_y=−τ′_x/(ρ₀f)`. Neither mean transport, intercept nor
+\(V'_{\mathrm{Ek},x}=\tau'_y/(\rho_o f)\) and \(V'_{\mathrm{Ek},y}=-\tau'_x/(\rho_o f)\). Neither mean transport, intercept nor
 climatological stress enters this additional term. Twelve W/m² coefficient
 maps are precomputed and contracted with each calendar month's PCs. They are
 held fixed within that month. H division occurs once in the existing implicit
@@ -535,14 +541,14 @@ in the paired combined workflow without changing its proxy or coefficients.
 **Subduction/obduction rates are not independent observational measurements.** They are diagnostic quantities calculated from the same fixed geostrophic circulation, Ekman transport and H already described. The model first forms shared native geostrophic face transports from `H u_geo`/`H v_geo` and calculates their finite-volume horizontal divergence:
 
 \[
-S_{\rm geo}=-\nabla_h\cdot(H\mathbf v_{\rm geo}).
+S_{\mathrm{geo}}=-\nabla_h\cdot(H\mathbf v_{\mathrm{geo}}).
 \]
 
 The prepared total rate is
 
 \[
-\boxed{S_u=S_{\rm geo}-w_{\rm Ek}
-=-w_{\rm Ek}-\nabla_h\cdot(H\mathbf v_{\rm geo}).}
+\boxed{S_u=S_{\mathrm{geo}}-w_{\mathrm{Ek}}
+=-w_{\mathrm{Ek}}-\nabla_h\cdot(H\mathbf v_{\mathrm{geo}}).}
 \]
 
 **Positive `S_u` is downward subduction (water leaving the mixed layer); negative `S_u` is upward obduction (water entering it).** The Ekman pumping contribution is counted once here; Ekman horizontal transport is **not** also inserted into the geostrophic divergence term in this preparation. The original product stores `w_Ek`, `S_geo`, `S_u`, `H`, current components, independent support flags and diagnostics, all with native SI units.
@@ -568,8 +574,8 @@ The resulting local obduction-only tendency is
 The equivalent surface damping coefficient is
 
 \[
-\Gamma_{\rm obd}=\rho_0c_pH\lambda_{\rm obd}
-=\rho_0c_p\max(-S_u,0)
+\Gamma_{\rm obd}=\rho_oc_oH\lambda_{\rm obd}
+=\rho_oc_o\max(-S_u,0)
 \quad[\mathrm{W\,m^{-2}\,K^{-1}}].
 \]
 
@@ -586,7 +592,7 @@ This conserves `ΣVλ` for a block-uniform anomaly over **fully supported** nati
 
 The supported coarse area is about **77.29%** of the active model area. Valid physical zero-obduction cells are recorded separately from positive-obduction and unsupported cells. The strongest native positive `λ` corresponds to about **3.87 days**, and the strongest coarse positive value to about **5.89 days**, rates short enough to warrant temporal accuracy checks.
 
-Numerically, `DiffusionStepper` adds the nonnegative `V_i λ_i` contribution to the implicit matrix diagonal. It is evaluated with the new temperature **jointly** with forcing, surface damping and horizontal diffusion—not as a new explicit stiff step. This ensures numerical stability for strong positive λ and allows a separate obduction heat-budget ledger.
+Numerically, `DiffusionStepper` adds the nonnegative `𝒱_i λ_i` contribution to the implicit matrix diagonal. It is evaluated with the new temperature **jointly** with forcing, surface damping and horizontal diffusion—not as a new explicit stiff step. This ensures numerical stability for strong positive λ and allows a separate obduction heat-budget ledger.
 
 However, the established **seven-day backward-Euler default is not quantitatively converged at fast hotspots**. A February seven-/three-/one-day audit found a global **0.002368 K RMS** difference in the *matched obduction-minus-control response* between seven and one day, while maximum local response differences were larger. Well-supported interior regions generated about **91.97% of the measured quadratic exchange sink** in that one-month audit, so the widespread damping cannot be dismissed as only a few source-edge artifacts. The report recommends **at most one day for the next quantitative obduction comparison**, while maintaining seven days as the then-current exploratory UI default. Task 2B uses three days for its new complete workflow, still exploratory and not a replacement for quantitative one-day convergence.
 
@@ -679,14 +685,14 @@ Primary references: [`docs/era5_comparison.md`](../docs/era5_comparison.md), [`s
 
 ### 11.1 Which processes run together today?
 
-| Configuration | Forcing `F'` | Air–sea damping `γ` | Diffusion `κ` | Advection | Obduction |
+| Configuration | Forcing `F′_turb` | Air–sea damping `γ` | Diffusion `κ` | Advection | Obduction |
 |---|---|---|---|---|---|
 | Control | On | On | On | Off | Off |
 | Variable-Ekman advection (optional) | On | On | On | Monthly PC-Ekman anomaly + same mean/geostrophy | Off |
 | Mean-Ekman advection (**viewer and legacy API circulation default**) | Same | Same | Same | Fixed mean | Off |
-| PC-advection + mean-gradient heating (opt-in) | `F′ + Q′_Ek`, separate budgets | Same | Same | Monthly PC-Ekman + mean/geostrophy | Off |
+| PC-advection + mean-gradient heating (opt-in) | `F′_turb + Q′_Ek`, separate budgets | Same | Same | Monthly PC-Ekman + mean/geostrophy | Off |
 | Obduction only | On | On | On | Off | On |
-| Combined paired workflow (new viewer defaults) | `F′ + Q′_Ek`, independently switched | On | On | Fixed mean geostrophy + mean Ekman | Same-face net upward exchange |
+| Combined paired workflow (new viewer defaults) | `F′_turb + Q′_Ek`, independently switched | On | On | Fixed mean geostrophy + mean Ekman | Same-face net upward exchange |
 
 The process switches are model features; the **surface-only source/damping/diffusion** baseline is a useful comparison, not evidence that all omitted ocean mechanisms vanish physically.
 
@@ -721,7 +727,7 @@ original standardized historical PCs add monthly Ekman anomalies from February
 forcing/damping, diffusion, vertical exchange and ERA5 initialization are disabled.
 
 The unmodified MUSCL–MC/SSP-RK2 temperature-gradient operator retains
-`V_i dΘ_i/dt = −Σ_f F_if(Θ_f − Θ_i)`. Integrated anomaly-content change equals
+`𝒱_i dΘ_i/dt = −Σ_f F_if(Θ_f − Θ_i)`. Integrated anomaly-content change equals
 negative external outward tracer transport plus the divergence correction;
 conservation applies only to closed nondivergent flow. Incoming supported-core
 open-boundary anomaly is zero, outgoing transport leaves naturally, and physical
@@ -863,7 +869,7 @@ historical SST run, circulation preparation or production physics change is made
 1. **Atmospheric forcing:** Is a historical twelve-PC turbulent heat-flux proxy adequate for decadal variability, and how should independent stochastic PC variability eventually be generated and validated? This extension is **not implemented**.
 2. **Air–sea damping:** Can the empirical gamma be interpreted independently of the unadjusted flux regression and explicit ocean exchange? Do not assume this is resolved by fitting a smaller gamma to SST skill.
 3. **H and unresolved mixing:** How sensitive are persistence and spatial patterns to fixed maximum-month H, depth gradients, and constant `κ`?
-4. **Anomalous Ekman mean-gradient forcing:** Task 2A now tests `−(M′_Ek/H)·∇\bar\Theta` separately from anomaly transport and turbulent regression using a provisional annual ERA5 surface proxy (§8.1). A defensible observed **fixed-layer** background and its supported gradients still require validation. The reference-state/strict-temporal-mean distinction in §2.1 remains.
+4. **Anomalous Ekman mean-gradient forcing:** Task 2A now tests `−(V′_Ek/H)·∇\bar\Theta` separately from anomaly transport and turbulent regression using a provisional annual ERA5 surface proxy (§8.1). A defensible observed **fixed-layer** background and its supported gradients still require validation. The reference-state/strict-temporal-mean distinction in §2.1 remains.
 5. **Advection support:** The four regional five-year paint drops and numerical audit are **completed** (§11.3–11.4), but do not establish basinwide physical skill or five-year spatial convergence. How sensitive are full SST runs to incomplete mean-current coverage, prescribed matched-control inflow and coarse-flow transport?
 6. **Vertical exchange:** Can a zero-anomaly subsurface reservoir be justified for interannual/decadal variability, given that it discards re-emergence and memory? An optional prognostic or prescribed subsurface anomaly is **future work**, not the present model.
 7. **Combining circulation processes:** What compatible discrete continuity/temperature budget avoids double counting Ekman and vertical exchange and respects artificial boundaries? A deliberately provisional complete workflow should still pass dimensional, constant-state, finite-value and discrete-budget tests; the current paired combined workflow is numerically verified (§9.3), with provisional physical closure and boundary limitations; extending it requires further sensitivity tests.
@@ -908,3 +914,13 @@ surface and interval-end versus monthly-mean mismatches, historical in-sample
 fitting, short duration, three-day temporal sensitivity, artificial boundaries
 and incomplete currents remain limitations. Results were not used to tune any
 parameter, and no long historical extension or stochastic forcing was attempted.
+
+## Notation alignment
+
+The [canonical symbol reference](notation.md) is checked against the actual
+25 November PDF, including its Eq. (8) heat-flux scaling omission and Eq. (17)
+effective-velocity omission. Czaja’s general atmospheric \(F'\) includes effects
+absent from our turbulent-only \(F'_{\mathrm{turb}}\). Historical PCs continue
+driving both prescribed heat sources even in mean-circulation baseline runs;
+PC-variable advection is a project extension. Code/data identifiers and all saved
+scientific metadata remain unchanged.

@@ -74,3 +74,14 @@ Start `python -m uvicorn ssta_model.api:app --reload`, then `cd frontend && npm 
 Backend tests verify clear/restart protection and individual frame hash-serving. Browser checks verify actual 61-state loading, playback, final frame and registration after restart. Existing Static/Paint Drops, their scientific assets, fixed scales and two-year evidence remain unchanged. All 281 Python tests, 66 frontend tests, Ruff lint/format and the production build pass. Existing non-failing Starlette deprecation and Cesium bundle-size advisories remain.
 
 Outstanding limitations remain those of the Task 2B three-day split, incomplete advection support and prescribed artificial-boundary inflow; net coarse exchange versus native gross exchange; zero-anomaly subsurface closure without memory; fixed-H/surface-temperature mismatch and provisional gradient background; empirical forcing/feedback independence; and short in-sample comparison period. The baseline is a reproducible workflow reference, not a claim of exact notes implementation or optimal observational accuracy. No long 1979–2026 run, stochastic forcing, extra memory model or numerical optimization was introduced.
+
+## Canonical notation
+
+Using [Czaja-aligned notation](notation.md), the baseline advects with the mean
+\(\mathbf v_{\mathrm{geo}}+\mathbf V_{\mathrm{Ek}}/H\), while historical PCs
+continue driving both \(F'_{\mathrm{turb}}\) and
+\(Q'_{\mathrm{Ek}}=-\rho_oc_o\mathbf V'_{\mathrm{Ek}}\cdot\nabla_h\overline\Theta\).
+PC-variable advection is a separate optional extension. The baseline's paired
+coarse exchange is an approximation of the notes' mass-budget principle, not
+identity with their native subduction diagnostic. No new stochastic process is
+generated; \(\Theta'_b=0\) remains a zero-anomaly assumption.

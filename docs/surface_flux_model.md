@@ -2,20 +2,24 @@
 
 The model follows the fixed-layer diffusion term specified in equation (16) of
 A. Czaja, *Notes on slab mixed layer heat and salt budgets: long timescales*,
-25 November 2026. The default baseline omits advection and subduction/obduction.
+25 November 2026. The native historical surface-only reference described here omits advection and
+subduction/obduction; the current pinned baseline uses the combined terms
+documented in [baseline SST](baseline_sst.md).
 The separate optional [two-year global advection pilot](archive/investigations/global_muscl_advection_pilot.md)
 adds temperature advection only; it leaves the physical operators described here unchanged.
 
-```text
- dTheta/dt = (F - gamma*Theta)/(rho*cp*H) + div_h(kappa*H*grad_h(Theta))/H
- F(x,y,n)  = sum(k=1..12, beta_k(x,y)*PC_k(n))
-```
+\[
+\partial_t\Theta'=\frac{F'_{\mathrm{turb}}-\gamma\Theta'}{\rho_oc_oH}
++\frac1H\nabla_h\cdot(\kappa H\nabla_h\Theta'),\qquad
+F'_{\mathrm{turb}}(x,y,n)=\sum_{k=1}^{12}\beta_k(x,y)PC_k(n).
+\]
 
-Theta is the vertically averaged fixed-layer temperature anomaly (K), used here
-as the model SST-anomaly proxy. F is positive downward (W m-2); positive forcing
-warms, and positive gamma damps either anomaly sign. H is in m, kappa in m2 s-1,
-rho in kg m-3 and cp in J kg-1 K-1. Historical raw turbulent forcing is not the
-complete observed net surface heat flux and has no SST-feedback correction.
+Here \(\Theta'\) is the fixed-layer temperature anomaly (K), used as an SST proxy.
+\(F'_{\mathrm{turb}}\) is downward-positive turbulent forcing (W/m²), distinct
+from Czaja's broader atmospheric \(F'\) and separately enabled Ekman heating.
+The existing `rho` and `cp` parameters are \(\rho_o\) and \(c_o\); their values
+and units are unchanged. See the [canonical notation and PDF checks](notation.md),
+including the dimensional omissions in the notes' Equations (8) and (17).
 
 ## Fixed H and parameters
 
@@ -45,19 +49,25 @@ Gamma is read from [surface_damping.toml](../configs/surface_damping.toml), rema
 
 ## Conservative spherical finite volumes
 
-A native active control volume has horizontal area A_i and volume M_i=A_i H_i.
+A native active control volume has horizontal area A_i and volume 𝒱_i=A_i H_i.
 For each active shared face, conductance is
 
-```text
- g_ij = kappa * harmonic_mean(H_i,H_j) * face_length / centre_distance
- (L Theta)_i = sum_j g_ij*(Theta_i-Theta_j)
- [M/dt + gamma*A/(rho*cp) + L] Theta_new
-     = M*Theta_old/dt + A*F/(rho*cp)
-```
+\[
+g_{ij}=\kappa\,\operatorname{harmonic}(H_i,H_j)
+\frac{\text{face length}}{\text{centre distance}},\qquad
+(L\Theta')_i=\sum_jg_{ij}(\Theta'_i-\Theta'_j),
+\]
+\[
+\left[\frac{\operatorname{diag}(\mathcal V_i)}{\Delta t}
++\frac{\gamma\operatorname{diag}(A_i)}{\rho_oc_o}+L\right]\Theta'^{n+1}
+=\frac{\operatorname{diag}(\mathcal V_i)}{\Delta t}\Theta'^n
++\frac{A F'_{\mathrm{turb}}}{\rho_oc_o}.
+\]
+
 
 Conductance is symmetric/nonnegative, L has positive diagonal and nonpositive
 neighbour entries, and exchanges are equal and opposite. H inside the divergence
-makes integrated heat content proportional to sum(A*H*Theta); replacing this
+makes integrated heat content proportional to sum(A*H*Theta'); replacing this
 operator with kappa times a temperature Laplacian would not preserve that budget
 when H varies. No dense matrix is built.
 
@@ -100,9 +110,12 @@ sets CG rtol=1e-12, maxiter=500, independently verified relative flux residual
 converged status and pass both independent checks; failures abort the run.
 The unrounded physical residual is
 
-```text
- rho*cp*[M*(Theta_new-Theta_old)/dt + L*Theta_new]/A - F + gamma*Theta_new
-```
+\[
+\frac{\rho_oc_o}{A_i}\left[
+\mathcal V_i\frac{\Theta'^{n+1}_i-\Theta'^n_i}{\Delta t}
++(L\Theta'^{n+1})_i\right]-F'_{\mathrm{turb},i}+\gamma\Theta'^{n+1}_i.
+\]
+
 
 Face differences evaluate L*Theta for this check, avoiding row-sum cancellation
 for uniform fields. Checks apply to independent control volumes; the polar
@@ -114,7 +127,7 @@ With diffusion off, or kappa=0, the original independent-cell
 [backward_euler](../src/ssta_model/core/integration.py) path is used unchanged.
 Forcing/damping switches still replace their respective terms with zero.
 
-Controlled tests verify symmetry, paired fluxes, conservation of sum(A*H*Theta),
+Controlled tests verify symmetry, paired fluxes, conservation of sum(A*H*Theta'),
 uniform states, warm-anomaly spreading, no new pure-diffusion extrema, variable H,
 land/domain/seam/pole behaviour, failed-solver rejection and exact runner recovery
 for disabled/zero diffusion. Numerical verification is distinct from agreement

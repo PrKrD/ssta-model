@@ -37,7 +37,7 @@ control, API, source products and seven-day default remain untouched.
 The existing equation is retained:
 
 \[
-\partial_t\Theta' = \frac{Q'-\gamma\Theta'}{\rho_0c_pH}
+\partial_t\Theta' = \frac{Q'-\gamma\Theta'}{\rho_oc_oH}
  + D_H[\Theta'] - \lambda_{\rm obd}\Theta',
 \qquad
 \lambda_{\rm obd}=\frac{\max(-S_u,0)}{H},\quad\Theta'_b=0.
@@ -97,7 +97,7 @@ For each completely supported coarse active block:
 \[
 \lambda_c=\frac{\sum_i A_i\max(-S_{u,i},0)}{\sum_i A_iH_i},\quad
 H_c=\frac{\sum_i A_iH_i}{\sum_i A_i},\quad
-\Gamma_c=\rho_0c_pH_c\lambda_c.
+\Gamma_c=\rho_oc_oH_c\lambda_c.
 \]
 
 The positive part is taken **before** summation. The audit independently
@@ -335,9 +335,9 @@ actual −lambda Theta_new, absolute exchanged anomalous heat, and the positive
 quadratic sink. No substep temperature is saved. The latter two diagnostics are:
 
 \[
-E_{abs}=\int \rho_0c_p\sum_i V_i\lambda_i|\Theta_i^{new}|\,dt,
+E_{abs}=\int \rho_oc_o\sum_i \mathcal V_i\lambda_i|\Theta'^{new}_i|\,dt,
 \quad
-Q_{sink}=\int \rho_0c_p\sum_iV_i\lambda_i(\Theta_i^{new})^2\,dt.
+Q_{sink}=\int \rho_oc_o\sum_i\mathcal V_i\lambda_i(\Theta'^{new}_i)^2\,dt.
 \]
 
 Q_sink is the contribution to decay of the half-quadratic anomaly measure

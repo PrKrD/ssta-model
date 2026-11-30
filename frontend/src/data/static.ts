@@ -31,7 +31,7 @@ export function validateStatic(input: unknown): StaticManifest {
 export function staticPresentation(field: StaticDefinition): StaticDefinition {
     return {...field,
         name: field.name.replace(" · native 0.25°", " · source-derived"),
-        description: field.description.replace(/Native 0\.25°/g, "Source-grid").replace(/Native /g, "Source-grid ")
+        description: field.description.replace("Gamma=rho cp H lambda", "Γ_obd = ρₒcₒ H λ_obd").replace(/Native 0\.25°/g, "Source-grid").replace(/Native /g, "Source-grid ")
             + (["depth", "active", "ocean", "velocity_support", "speed", "subduction"].includes(field.id)
                 ? " Source-derived diagnostic displayed on the 0.5° viewer grid." : ""),
     };

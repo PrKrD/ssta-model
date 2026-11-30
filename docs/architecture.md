@@ -297,3 +297,8 @@ current scientific methods and their evidence remain linked and executable.
 Current raw-input access and historical path translation are documented in the
 [data relocation report](data_directory_reorganisation.md). No compatibility
 folders or symlinks remain at the former external/temp locations.
+
+Scientific descriptions use [Czaja-aligned notation](notation.md): mean
+\(\mathbf V_{\mathrm{Ek}}\), anomalous \(\mathbf V'_{\mathrm{Ek}}\),
+cell volume \(\mathcal V_i\), and turbulent-only \(F'_{\mathrm{turb}}\).
+Existing code/data names remain unchanged; archived reports retain historical notation.

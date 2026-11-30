@@ -87,13 +87,13 @@ Missing monthly support would remain missing. The independently prepared means
 match the earlier raw-source 1979–2025 reference arrays **exactly**, both components.
 
 The established constants are R=6,371,000 m, Ω=7.2921×10⁻⁵ s⁻¹,
-ρ₀=1025 kg m⁻³ and cₚ=3990 J kg⁻¹ K⁻¹. The unchanged kernel computes
+ρₒ=1025 kg m⁻³ and cₒ=3990 J kg⁻¹ K⁻¹. The unchanged kernel computes
 
 \[
 f=2\Omega\sin\phi,\quad
-M_x=\frac{\bar\tau_y}{\rho_0 f},\quad
-M_y=-\frac{\bar\tau_x}{\rho_0 f},\quad
-w_{Ek}=\frac{\partial_\lambda M_x+\partial_\phi(M_y\cos\phi)}{R\cos\phi}.
+V_{\mathrm{Ek},x}=\frac{\bar\tau_y}{\rho_o f},\quad
+V_{\mathrm{Ek},y}=-\frac{\bar\tau_x}{\rho_o f},\quad
+w_{\mathrm{Ek}}=\frac{\partial_\lambda V_{\mathrm{Ek},x}+\partial_\phi(V_{\mathrm{Ek},y}\cos\phi)}{R\cos\phi}.
 \]
 
 Transport is m² s⁻¹, pumping m s⁻¹ and **positive upward**. Longitude wraps and
@@ -108,7 +108,7 @@ The classification itself is preserved; stencil support is a separate validity m
 `w_Ek_strict` retains the partner `<0.05` stencil as a diagnostic only. No zero fill
 is used around land or missing stencils.
 
-Candidate mixed-layer velocities are `u_Ek=M_x/H`, `v_Ek=M_y/H`, requiring finite
+Candidate mixed-layer velocities are \(u_{\mathrm{Ek}}=V_{\mathrm{Ek},x}/H\), \(v_{\mathrm{Ek}}=V_{\mathrm{Ek},y}/H\), requiring finite
 transport and positive finite selected H. They are **not** added to `u_geo/v_geo`
 for geostrophic subduction and are not instructions to change future advection.
 The optional 2005–2020 sensitivity product was not newly constructed; its exact
@@ -157,7 +157,7 @@ F_n=\tfrac12[(Hv)_P+(Hv)_N]R\cos\phi_n\Delta\lambda,
 \]
 \[
 A=R^2\Delta\lambda[\sin\phi_n-\sin\phi_s],\qquad
-S_{geo}=-(F_e-F_w+F_n-F_s)/A.
+S_{\mathrm{geo}}=-(F_e-F_w+F_n-F_s)/A.
 \]
 
 The [finite-volume kernel](../src/ssta_model/analysis/circulation.py) retains its
@@ -181,7 +181,7 @@ known faces, leaving **321,623** finite S_geo values. No unknown boundary flux i
 invented. The total then uses only common support:
 
 \[
-S_u=S_{geo}-w_{Ek}.
+S_u=S_{\mathrm{geo}}-w_{\mathrm{Ek}}.
 \]
 
 One further pumping gap leaves **321,622** total-subduction cells. Positive S_u is
@@ -234,7 +234,7 @@ history, or an evolving subsurface temperature model.
 | Quantity | Stored units | Dimensional check |
 |---|---|---|
 | Stress | N m⁻² | Original source rate units; no time conversion |
-| H u_geo, M_x/M_y | m² s⁻¹ | Depth × velocity; stress/(rho f) |
+| H u_geo, V_Ek,x / V_Ek,y (stored M_x/M_y) | m² s⁻¹ | Depth × velocity; stress/(rho f) |
 | Geostrophic and candidate Ekman velocity | m s⁻¹ | Gradient geostrophy; transport/H |
 | w_Ek, S_geo, S_u | m s⁻¹ | Transport divergence, no m/year inputs |
 | lambda_obd | s⁻¹ | Downward-negative S_u divided by H |
@@ -384,3 +384,7 @@ existing implicit-diffusion tests. The empirical effective surface damping may a
 overlap processes represented by the proposed closure; potential double counting
 requires assessment before adding another tendency. No new solver term or
 historical simulation is authorized by this candidate dataset.
+
+The [notation reference](notation.md) maps mean transport components to unchanged
+`M_x` and `M_y` dataset identifiers. Native subduction is a diagnostic; the paired
+coarse model exchange is a separate mass-budget approximation.

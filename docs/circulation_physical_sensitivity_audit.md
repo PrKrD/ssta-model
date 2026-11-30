@@ -61,8 +61,11 @@ No updated Czaja notes file was found in the repository, old project workspace,
 or the targeted Desktop PDF/document search. An unrestricted claim about every
 local folder is not made. The repository cites notes dated 25 November 2026;
 this audit uses the **equations supplied in the task** as the updated specification,
-including v=v_geo+M_Ek/H. A copy of the updated notes is still useful for checking
+including v=v_geo+V_Ek/H. A copy of the updated notes is still useful for checking
 context and qualifications; no missing text or equation number is invented.
+That statement records the original audit search. The subsequent
+[notation check](notation.md) directly inspected the 25 November PDF; it
+standardises symbols without revising these saved numerical findings.
 
 Verified from the actual saved product:
 
@@ -310,7 +313,7 @@ The next temperature tendency is
 
 \[
 -\mathbf v\cdot\nabla_h\Theta',\qquad
-\mathbf v=\mathbf v_{geo}+\mathbf M_{Ek}/H,
+\mathbf v=\mathbf v_{\mathrm{geo}}+\mathbf V_{\mathrm{Ek}}/H,
 \]
 
 with units **K/s**. Available **centre velocities and H**, not valid S_u, define
@@ -415,19 +418,20 @@ For fixed H the **advective** temperature operator is
 +\frac{\Theta'}H\nabla\cdot(H\mathbf v).
 \]
 
-Let V_i=H_i A_i, F_if be outward oriented volume transport (m³/s),
+Let 𝒱_i=H_i A_i, F_if be outward oriented volume transport (m³/s),
 D_i=sum_f F_if, and Theta_up,f the donor temperature. A consistent prospective
 semi-discrete form is
 
 \[
-V_i\dot\Theta_i=-\sum_f F_{if}\Theta_{up,f}+\Theta_i D_i
-=-\sum_f F_{if}(\Theta_{up,f}-\Theta_i).
+\mathcal V_i\dot\Theta'_i=-\sum_f F_{if}\Theta'_{up,f}+\Theta'_i D_i
+=-\sum_f F_{if}(\Theta'_{up,f}-\Theta'_i).
 \]
 
 The latter difference form preserves a uniform anomaly directly, without subtracting
-two large flux divergences. It has K/s units. For an outflow face the donor is the
+two large flux divergences. The displayed content tendency has K m³/s units;
+dividing by 𝒱_i gives the temperature tendency in K/s. For an outflow face the donor is the
 cell itself, giving zero difference; inflow faces give nonnegative neighbour weights
-for forward Euler. The stability bound is dt sum_in |F|/V_i≤1. The proposed 0.8
+for forward Euler. The stability bound is dt sum_in |F|/𝒱_i≤1. The proposed 0.8
 margin is a **recommended numerical target**, not a newly installed parameter.
 No tracer update or this advection operator has been implemented in this audit.
 
@@ -444,7 +448,7 @@ velocity would test the wrong equation. Pairwise fluxes remain conservative; the
 explicit correction is a documented source term. With nondivergent transports and
 closed boundaries, ordinary volume-weighted tracer conservation is recovered.
 
-For consistent future faces, div(Hv_total)=div(Hv_geo)+div(M_Ek) and its negative
+For consistent future faces, div(Hv_total)=div(Hv_geo)+div(V_Ek) and its negative
 would define a matching S_u. The prepared product mixes FV geostrophic divergence
 with the validated **point** Ekman pumping. Recomputing a combined FV transport
 divergence from the saved velocities gives `div_FV(Hv_total)+saved_S_u` with area

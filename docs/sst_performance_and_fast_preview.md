@@ -34,7 +34,7 @@ circulation and original baseline-conditioned inflow. The prescribed monthly
 boundary is interpolated at each RK2 stage time, including shared subintervals.
 
 Fixed parameters: γ=16.072239642825945 W m⁻² K⁻¹, κ=1000 m² s⁻¹,
-ρ=1025 kg m⁻³, cₚ=3990 J kg⁻¹ K⁻¹; MC reconstruction, SSP-RK2 and CFL=0.25.
+ρ=1025 kg m⁻³, cₒ=3990 J kg⁻¹ K⁻¹; MC reconstruction, SSP-RK2 and CFL=0.25.
 No source dataset, scientific run or production mask was changed. Hardware is
 this local Apple Silicon Mac, CPython 3.11, Apple clang 14. Measurements are
 single sequential runs, not statistically repeated performance estimates.

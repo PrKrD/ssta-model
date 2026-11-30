@@ -61,7 +61,7 @@ no extra monthly-mean approximation or timestamp correction is implemented.
 The no-diffusion baseline retains its governing equation, independent ordered
 12-mode hemispheric forcing, raw turbulent coefficients, fixed H and backward
 Euler. Parameters
-remain ρ=1025 kg m⁻³, cₚ=3990 J kg⁻¹ K⁻¹; γ comes from the unchanged
+remain ρₒ=1025 kg m⁻³, cₒ=3990 J kg⁻¹ K⁻¹; γ comes from the unchanged
 [baseline](../configs/surface_damping.toml). No recalibration, intercept,
 feedback correction, new forcing or transport is introduced in that baseline.
 The original seven processed products are preserved. The full historical run is
@@ -93,7 +93,7 @@ antimeridian-crossing ranges wrap explicitly:
 Sensitivity starts **January 1981**, excluding the first 24 calendar months
 counting initialized January 1979. This removes 23 integrated months, as January
 was already excluded. It is arbitrary, not proof of complete spin-up. Memory
-depends on H through ρcₚH/γ and can persist much longer in deep cells.
+depends on H through ρₒcₒH/γ and can persist much longer in deep cells.
 
 Generated figures under the run's `comparison/` are `maps_1980-05.png` (three
 native panels, shared model/ERA5 limits), `hemispheric_means.png`,

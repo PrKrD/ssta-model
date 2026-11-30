@@ -8,12 +8,17 @@ For each supported coarse cell, the actual monthly `MaskedMUSCL` graph supplies 
 
 At the same instantaneous state, the tested equivalent temperature-content tendencies are:
 
-```text
-−Σ F (Theta_face − Theta_cell) + Bup (Theta_b − Theta_cell)
-= −Σ F Theta_face + Bup Theta_b − Bdown Theta_cell.
-```
+\[
+-\sum_f F_{if}(\Theta'_f-\Theta'_i)
++B_{\mathrm{up},i}(\Theta'_b-\Theta'_i)
+=-\sum_f F_{if}\Theta'_f+B_{\mathrm{up},i}\Theta'_b
+-B_{\mathrm{down},i}\Theta'_i.
+\]
 
-`Theta_b=0` means **zero subsurface temperature anomaly**, not zero absolute temperature. Divergent cells (D>0) receive upward zero-anomaly water and relax warm and cold anomalies toward zero. Convergent cells export local anomaly downward; no extra local gradient-form sink is imposed. The advection divergence correction is not a second independent water source. Both coefficients come from the same face sums.
+This is \(\mathcal V_i\,\partial_t\Theta'_i\) for the transport/exchange
+subproblem, in K m³/s; \(\mathcal V_i=A_iH_i\), not vector Ekman transport.
+
+`Θ′_b=0` means **zero subsurface temperature anomaly**, not zero absolute temperature. Divergent cells (D>0) receive upward zero-anomaly water and relax warm and cold anomalies toward zero. Convergent cells export local anomaly downward; no extra local gradient-form sink is imposed. The advection divergence correction is not a second independent water source. Both coefficients come from the same face sums.
 
 **Net coarse approximation:** taking the positive part after coarse-face aggregation cancels unresolved simultaneous upward/downward native exchange. It is not the old native-derived gross-obduction estimate. No independent pumping-derived lambda is substituted, and no native gross terms are invented. Old mean obduction-only datasets, closures and evidence remain unchanged.
 
@@ -113,3 +118,13 @@ ERA5 variance on this same area-time sample is 0.344816 K². Combined/advection/
 All 272 Python numerical/API tests and 65 frontend tests pass; `ruff check .`, `ruff format --check .` and production build pass. Non-failing existing Starlette deprecation and Cesium bundle-size advisories remain. Browser checks cover all seven displayed inputs, independent toggles with no silent reset, real full combined submission, automatic loading, playback, final December frame, and switching through Static/Paint Drops while controls remain visible. Original paint-drop data and fixed 0–1 K scale are preserved; ordinary midpoint p2–p98 is unchanged. Existing single-process tests now explicitly reject unsafe **legacy** combinations while accepting the newly verified paired path; no tolerances are relaxed.
 
 The workflow is complete enough to serve as a reproducible exploratory baseline. It is not a quantitatively converged or observationally validated full ocean model. Unresolved issues include native gross exchange cancellation, the zero-anomaly reservoir and lack of subsurface memory, artificial open-core inflow, incomplete circulation support, fixed-H versus seasonal surface temperature, provisional annual surface proxy, regressions/feedback independence and nonlinear reference-state versus strict temporal-mean covariance. No full historical extension is attempted here.
+
+## Notation and notes alignment
+
+See [notation](notation.md). Mean advection uses
+\(\mathbf v=\mathbf v_{\mathrm{geo}}+\mathbf V_{\mathrm{Ek}}/H\);
+PC-variable advection adds \(\mathbf V'_{\mathrm{Ek}}(t)/H\) as a project
+extension. Both prescribed historical-PC heat sources remain independent:
+\(F'_{\mathrm{turb}}\) excludes separately applied \(Q'_{\mathrm{Ek}}\).
+The paired coarse closure approximates the mass-budget principle of notes
+Eq. (12); it is not identical to the native diagnostic of Eq. (7).

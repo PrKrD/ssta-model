@@ -94,21 +94,23 @@ The result can subsequently be selected from the completed-experiment list.
 
 ## Physics and numerical convention
 
-The preview retains surface turbulent forcing, surface damping, horizontal
-diffusion and optional horizontal temperature advection:
+The surface/diffusion/advection subproblem retains turbulent forcing, damping
+and the conservative fixed-H diffusion operator. Separately enabled Ekman heating
+adds \(Q'_{\mathrm{Ek}}/(\rho_oc_oH)\); paired exchange is described in
+[combined preview](combined_preview.md). Using [canonical notation](notation.md):
 
 \[
-\partial_t\Theta' = (Q'-\gamma\Theta')/(\rho_0c_pH)
+\partial_t\Theta' = (F'_{\mathrm{turb}}-\gamma\Theta')/(\rho_oc_oH)
  + H^{-1}\nabla_h\cdot(\kappa H\nabla_h\Theta')
  - \mathbf v\cdot\nabla_h\Theta',\qquad
-\mathbf v=\mathbf v_{geo}+\mathbf M_{Ek}/H.
+\mathbf v=\mathbf v_{\mathrm{geo}}+\mathbf V_{\mathrm{Ek}}/H.
 \]
 
-ρ₀=1025 kg/m³ and cₚ=3990 J/(kg K). Historical standardized PCs and raw
+ρₒ=1025 kg/m³ and cₒ=3990 J/(kg K). Historical standardized PCs and raw
 year-round regression maps are reused, without fitting or changing forcing.
 H remains geographically varying, temporally fixed maximum-month de Boyer
-Montégut MLD, using the selected ERA5-targeted bilinear product. There is no
-obduction, subduction exchange, evolving H or subsurface memory.
+Montégut MLD, using the selected ERA5-targeted bilinear product. This historical subproblem has no exchange; the current combined preview can
+enable paired obduction. H never evolves and no subsurface memory is introduced.
 
 [core/preview.py](../src/ssta_model/core/preview.py) adapts arrays to the
 existing [coupling](../src/ssta_model/core/coupling.py),

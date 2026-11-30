@@ -4,7 +4,7 @@ Task 2A was implemented and validated locally on 29 November 2026. This report r
 
 ## Definition and provenance
 
-`Q′_Ek = −ρ₀cₚ M′_Ek · ∇ₕ Θ̄` is effective horizontal transport heating in W/m². Positive values warm the layer. The temperature source is `Q′_Ek/(ρ₀cₚH)` in K/s; it is not an air–sea turbulent flux.
+`Q′_Ek = −ρₒcₒ V′_Ek · ∇ₕ Θ̄` is effective horizontal transport heating in W/m². Positive values warm the layer. The temperature source is `Q′_Ek/(ρₒcₒH)` in K/s; it is not an air–sea turbulent flux.
 
 Θ̄ is the equally weighted mean of all twelve existing calendar-month `sst_climatology` maps in `data/processed/{north,south}_era5_ssta.nc`, with the 1979–2025 reference. It is a **provisional ERA5 surface-temperature proxy for the fixed-layer mean**, not a measured depth-average. All twelve months must be finite. No smoothing, ocean filling or seasonal background evolution is introduced.
 
@@ -90,3 +90,7 @@ In the existing viewer choose Horizontal advection → Mean + PC-reconstructed m
 Launch from repository root: `python -m uvicorn ssta_model.api:app --reload`; in `frontend/`, `npm run dev`. Preflight: `python experiments/validate_ekman_mean_gradient.py`. Read-only comparison: `python experiments/validate_ekman_mean_gradient.py --enabled runs/ekman_mean_gradient_validation/enabled --disabled runs/ekman_mean_gradient_validation/disabled`. Existing evidence is protected against accidental overwrite.
 
 Limitations: a surface climatology is only a provisional proxy for fixed-layer temperature; gradients near fronts/ice/coasts can be noisy and large, with no observational depth-average validation. Strict support leaves gaps, especially northern high latitudes. Partial coarse cells omit unsupported source rather than estimating it. The 10–85° convention is inherited, not newly physically validated. PC variability, historical interval-end/monthly-mean mismatch, seven-day splitting, limited two-year sample, prescribed control inflow and incomplete advection core remain. No combined advection/obduction, subsurface memory or vertical exchange is implemented. The small retrospective metric improvement does not establish physical completeness or justify a long historical run by itself.
+
+Notation follows [Czaja](notation.md): anomalous transport is V′_Ek (m²/s),
+while the independent turbulent source is F′_turb (W/m²). Historical PCs drive
+both sources; PC-variable anomaly advection is an extension of mean advection.

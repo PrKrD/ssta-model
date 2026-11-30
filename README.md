@@ -119,3 +119,7 @@ records are never rewritten to describe a later execution.
 Scientific data have exactly two top-level folders: `data/raw/` for original
 observations/imports/partner evidence, and `data/processed/` for validated derived
 inputs. See the [verified data relocation](docs/data_directory_reorganisation.md).
+
+Scientific equations follow the [canonical Czaja notation](docs/notation.md),
+with explicit code/data mappings and dimensional corrections; model-specific
+PC-variable advection and paired coarse exchange remain labelled extensions.

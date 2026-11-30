@@ -48,7 +48,10 @@ def spherical_gradient(temperature, latitude, longitude, ocean):
 
 
 def transport_heating(mx, my, gradient_east, gradient_north, *, rho=1025.0, cp=3990.0):
-    """Q'=-rho cp M' dot grad(Tbar); positive heats the fixed layer.
+    """Q'_Ek=-rho_o c_o V'_Ek dot grad_h(Theta_bar); positive warms.
+
+    V'_Ek is anomalous depth-integrated transport (m²/s); Q'_Ek is W/m².
+    The unchanged mx/my and rho/cp arguments map to the notes' V'_Ek and rho_o/c_o.
 
     No mean transport, intercept, H division or vertical exchange is included.
     Unsupported inputs propagate as missing, including zero times missing.

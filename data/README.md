@@ -106,7 +106,7 @@ disk space; their subsequent deliberate removal is separate from compression.
 - Each hemisphere retains its own 12 unchanged standardized monthly MSLP PCs,
   January 1979–October 2026 (574 continuous months). No refitting, detrending,
   restandardisation, sign changes or combined 24-PC basis is performed.
-- The intended forcing is `F' = sum(beta_k * PC_k)` independently in each
+- The intended forcing is `F′_turb = sum(beta_k * PC_k)` independently in each
   hemisphere, in W m⁻², positive downward. The supplied coefficients are **raw
   year-round joint latent-plus-sensible turbulent heat-flux anomaly regressions**.
   They are not SST-feedback-adjusted. No intercept is included in the runtime

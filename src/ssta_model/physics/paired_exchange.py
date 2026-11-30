@@ -13,7 +13,8 @@ def paired_exchange(grid, area, depth):
     """Return supported monthly maps from exactly grid.divergence, including opens.
 
     D is outward horizontal m³/s; Su=-D/A is downward-positive m/s.
-    Upward exchange Bup/V is a nonnegative implicit relaxation rate in s⁻¹.
+    Upward exchange Bup/mathcal_V is an implicit relaxation rate in s⁻¹.
+    mathcal_V=A*H is scalar cell volume, not vector Ekman transport V_Ek.
     Missing cells remain NaN. Known zero land faces already contribute zero to D.
     """
     area, depth = np.asarray(area), np.asarray(depth)

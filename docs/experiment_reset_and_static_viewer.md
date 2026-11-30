@@ -88,7 +88,7 @@ The obduction closure is unchanged:
 \[
 \lambda_{\rm obd,c}=\frac{\sum_{i\in c} A_i\max(-S_{u,i},0)}{\sum_{i\in c} A_iH_i},
 \qquad
-\Gamma_{\rm obd,c}=\rho_0 c_p H_c\lambda_{\rm obd,c}.
+\Gamma_{\rm obd,c}=\rho_o c_o H_c\lambda_{\rm obd,c}.
 \]
 
 It requires all active native children to have valid support. Opposing signs of
@@ -98,7 +98,7 @@ tiles uses supported overlap area, with unavailable support excluded rather than
 replaced by zero. Exactly zero remains a valid physical coefficient.
 
 Signed S_u is the existing
-\(S_u=-\nabla_h\cdot(H\mathbf v_{\rm geo})-w_{\rm Ek}\).
+\(S_u=-\nabla_h\cdot(H\mathbf v_{\mathrm{geo}})-w_{\mathrm{Ek}}\).
 The display mean is not a new conservative divergence operator on the display
 grid and must not be used as a replacement solver input.
 

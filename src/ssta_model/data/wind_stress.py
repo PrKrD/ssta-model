@@ -2,6 +2,9 @@
 
 NH/SH predictors are alternatives: each is used only in its own model hemisphere.
 No regressions are fitted and no monthly full-history cube is constructed.
+
+Notes notation: mean V_Ek and anomalous V'_Ek are depth-integrated m²/s.
+Saved M_x/M_y and internal mx/my identifiers retain their original schemas.
 """
 
 import json
