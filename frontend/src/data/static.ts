@@ -10,6 +10,7 @@ export interface StaticDefinition {
     population: number[];
 }
 export interface StaticManifest {
+    timeLabel?: string;
     format: "sst-static-f32-v1";
     grid: GridGeometry;
     fields: StaticDefinition[];
@@ -58,14 +59,14 @@ export class StaticData {
                     return null; if (f.units === "fraction" && (v < 0 || v > 1))
                     throw new Error("Invalid support fraction"); if (f.colorScale === "sequential" && v < 0)
                     throw new Error("Negative nonnegative static quantity"); return v; });
-                return validateField({ gridId: this.manifest.grid.id, ...staticPresentation(f), values, timeLabel: "Static scientific input · no simulation date" }, this.manifest.grid);
+                return validateField({ gridId: this.manifest.grid.id, ...staticPresentation(f), values, timeLabel: this.manifest.timeLabel ?? "Static scientific input · no simulation date" }, this.manifest.grid);
             })().catch(error => { this.cache.delete(id); throw error; }));
         return this.cache.get(id)!;
     }
 }
-export async function loadStatic(fetcher: typeof fetch = fetch): Promise<StaticData> {
-    const response = await fetcher("/data/static/manifest.json", { cache: "no-cache" });
+export async function loadStatic(fetcher: typeof fetch = fetch, manifestUrl = "/data/static/manifest.json"): Promise<StaticData> {
+    const response = await fetcher(manifestUrl, { cache: "no-cache" });
     if (!response.ok)
         throw new Error("Static assets missing: run python experiments/export_static_viewer.py");
-    return new StaticData(validateStatic(await response.json()), (input, init) => fetcher(input, init));
+    return new StaticData(validateStatic(await response.json()), (input, init) => fetcher(input, init),manifestUrl.slice(0,manifestUrl.lastIndexOf("/")));
 }

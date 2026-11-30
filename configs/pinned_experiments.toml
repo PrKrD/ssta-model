@@ -57,3 +57,30 @@ directory = "runs/pinned_experiments/s02_c/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s02_historical_transport.md"
+
+[experiments.s03_audit]
+name = "📌 S03 — Transport Audit"
+directory = "runs/pinned_experiments/s03_audit/display"
+kind = "transport-audit"
+regenerate = "Preserve protected results; see docs/s03_historical_transport_audit.md"
+
+[experiments.s04_a]
+name = "📌 S04-A — Alpha 0.10 · 10% Historical"
+directory = "runs/pinned_experiments/s04_a/display"
+kind = "sst"
+historical_transport = true
+regenerate = "Preserve protected results; see docs/s04_blended_advection.md"
+
+[experiments.s04_b]
+name = "📌 S04-B — Alpha 0.25 · 25% Historical"
+directory = "runs/pinned_experiments/s04_b/display"
+kind = "sst"
+historical_transport = true
+regenerate = "Preserve protected results; see docs/s04_blended_advection.md"
+
+[experiments.s04_c]
+name = "📌 S04-C — Alpha 0.50 · 50% Historical"
+directory = "runs/pinned_experiments/s04_c/display"
+kind = "sst"
+historical_transport = true
+regenerate = "Preserve protected results; see docs/s04_blended_advection.md"

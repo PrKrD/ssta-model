@@ -195,7 +195,8 @@ def integrate(context, p, h, *, days=3, months=60):
         item[k] for k in ["data", "baseline", "grid", "exchange"]
     )
     prognostic_o = p["obduction_source"] == "model"
-    prognostic_a = p["advection_source"] == "model"
+    alpha = p.get("historical_advection_weight")
+    prognostic_a = p["advection_source"] == "model" if alpha is None else alpha < 1
     rate = (
         np.where(exchange["supported"], exchange["lambda"], 0) if prognostic_o else None
     )
@@ -207,6 +208,15 @@ def integrate(context, p, h, *, days=3, months=60):
     states, budgets = [state.copy()], []
     for i in range(1, months + 1):
         source = prescribed_month(item, p, i)
+        if alpha is not None:
+            if alpha > 0:
+                field = np.full(grid.shape, np.nan)
+                field.ravel()[grid.active] = (
+                    alpha * item["original"].historical_tendency.values[i - 1, 0]
+                )
+                source["advection"] = field
+            else:
+                source.pop("advection", None)
         forcing = np.einsum(
             "k,kij->ij", context["history"][h + "_pcs"][i], data["beta"]
         )
@@ -225,6 +235,7 @@ def integrate(context, p, h, *, days=3, months=60):
             paired_exchange=exchange if prognostic_o else None,
             prescribed_transport=source,
             prescribed_support=exchange["supported"],
+            historical_advection_weight=alpha,
         )
         duration = float(
             (

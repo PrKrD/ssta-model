@@ -66,6 +66,7 @@ def advance_month(
     paired_exchange=None,
     prescribed_transport=None,
     prescribed_support=None,
+    historical_advection_weight=None,
 ):
     if (
         grid is not None
@@ -90,7 +91,39 @@ def advance_month(
     start = month.astype("datetime64[s]")
     end = (month + 1).astype("datetime64[s]")
     duration = float((end - start) / np.timedelta64(1, "s"))
-    inflow = None if grid is None else MonthlyInflow(grid, previous, following)
+    transport_grid = grid
+    if historical_advection_weight is not None:
+        alpha = historical_advection_weight
+        if (
+            type(alpha) not in (int, float)
+            or not np.isfinite(alpha)
+            or not 0 <= alpha <= 1
+        ):
+            raise ValueError("Historical advection weight must be between zero and one")
+        if paired_exchange is None:
+            raise ValueError("Blending requires unchanged paired prognostic obduction")
+        sources = prescribed_transport or {}
+        if (
+            "obduction" in sources
+            or (alpha == 0 and "advection" in sources)
+            or (alpha > 0 and "advection" not in sources)
+        ):
+            raise ValueError("Blended source configuration differs from alpha")
+        if alpha == 1:
+            transport_grid = None
+        elif grid is None:
+            raise ValueError(
+                "Blending retains prognostic advection for alpha below one"
+            )
+        elif alpha > 0:
+            from .weighted_advection import WeightedAdvection
+
+            transport_grid = WeightedAdvection(grid, 1 - alpha)
+    inflow = (
+        None
+        if transport_grid is None
+        else MonthlyInflow(transport_grid, previous, following)
+    )
     new, solver, budget = refined_month(
         state,
         forcing,
@@ -110,6 +143,7 @@ def advance_month(
         ekman_mean_gradient=ekman_mean_gradient,
         prescribed_transport=prescribed_transport,
         prescribed_support=prescribed_support,
+        historical_advection_weight=historical_advection_weight,
     )
     if not np.isfinite(new[data["active"]]).all():
         raise RuntimeError("Nonfinite active preview SST")
@@ -128,5 +162,12 @@ def advance_month(
             paired_boundary_adjacent_area_m2=float(data["area"][boundary].sum()),
             paired_boundary_up_volume_m3=duration
             * float(np.nansum(paired_exchange["up_m3_s"][boundary])),
+        )
+    if historical_advection_weight is not None:
+        budget.update(
+            historical_advection_weight=float(historical_advection_weight),
+            weighted_prognostic_advection_J=budget["horizontal_advective_flux_J"]
+            + budget["advection_divergence_correction_J"],
+            weighted_historical_advection_J=budget.get("prescribed_advection_J", 0.0),
         )
     return new, {**solver, **budget}

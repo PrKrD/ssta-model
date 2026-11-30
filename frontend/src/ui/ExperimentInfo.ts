@@ -22,7 +22,7 @@ export function sstInformation(name: string, manifest: ComparisonData["manifest"
       `${date(manifest.timestamps[0])} – ${date(manifest.timestamps[manifest.timestamps.length - 1])} · ${number(resolution)}°`,
       `γ = ${number(p?.gamma_w_m2_k)} W m⁻² K⁻¹ · κ = ${number(p?.kappa_m2_s)} m²/s`,
       ...processes.map(([label, enabled]) => `${label}: ${enabled ? "ON" : "OFF"}`),
-      ...(manifest.historicalTransport ? [`Advection source: ${p?.advection_source === "historical" ? "ERA5 prescribed monthly tendency" : "prognostic model"}`,`Obduction source: ${p?.obduction_source === "historical" ? "ERA5 prescribed monthly tendency" : "prognostic model"}`,"Retrospective surface proxy · no independent forecast skill"] : []),
+      ...(manifest.historicalTransport ? [`Advection source: ${p?.advection_source === "blended" ? `${100*(p.prognostic_advection_weight??0)}% prognostic + ${100*(p.historical_advection_weight??0)}% historical (empirical)` : p?.advection_source === "historical" ? "ERA5 prescribed monthly tendency" : "prognostic model"}`,`Obduction source: ${p?.obduction_source === "historical" ? "ERA5 prescribed monthly tendency" : "prognostic model"}`,"Retrospective surface proxy · no independent forecast skill"] : []),
     ].join("\n"),
   };
 }

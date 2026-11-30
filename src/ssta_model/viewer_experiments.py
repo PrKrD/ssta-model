@@ -159,7 +159,7 @@ def install_experiment_routes(app, root, lock=None):
         pinned = pinned_entries(root)
         definitions = {**entries(), **pinned}
         if experiment not in definitions or not re.fullmatch(
-            r"manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin|tendencies/(?:advection|obduction)/[0-9]{4}\.bin",
+            r"manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin|precision/[0-9]{4}\.bin|tendencies/(?:advection|obduction|prognostic_advection|historical_advection)/[0-9]{4}\.bin|(?:historical_mean|historical_rms|cumulative_source|open_boundary|interior|maximum_a|maximum_c|transport_coverage)\.bin",
             asset,
         ):
             raise HTTPException(404, "Unknown experiment asset")

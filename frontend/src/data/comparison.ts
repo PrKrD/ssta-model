@@ -8,8 +8,8 @@ export const layerNames: Record<ComparisonLayer, string> = {
   difference: "Difference — Model − ERA5", depth: "Mixed-layer depth H",
 };
 interface Manifest {
-  parameters?: {advection_source?:"model"|"historical";obduction_source?:"model"|"historical";atmospheric_forcing?:boolean;obduction_scheme?:"paired"|"legacy";max_coupling_days?:number;ekman_mean_gradient?:boolean;obduction?: boolean;advection?:boolean;gamma_w_m2_k?:number;ekman_forcing?:"mean"|"pc";kappa_m2_s?:number};
-  historicalTransport?: {format:"s02-layers-v1";populations:Record<"anomaly"|"difference"|"advection"|"obduction",number[]>};
+  parameters?: {historical_advection_weight?:number;prognostic_advection_weight?:number;advection_source?:"model"|"historical"|"blended";obduction_source?:"model"|"historical";atmospheric_forcing?:boolean;obduction_scheme?:"paired"|"legacy";max_coupling_days?:number;ekman_mean_gradient?:boolean;obduction?: boolean;advection?:boolean;gamma_w_m2_k?:number;ekman_forcing?:"mean"|"pc";kappa_m2_s?:number};
+  historicalTransport?: {format:"s02-layers-v1"|"s04-layers-v1";precision?:"float64-triplet";populations:Record<"anomaly"|"difference"|"advection"|"obduction",number[]>};
   obductionGammaPopulation?: number[];
   responsePopulation?: number[];
   grid: GridGeometry;
@@ -54,8 +54,9 @@ export function validateComparison(input: unknown): Manifest {
     }
   }
   if (m.historicalTransport) {
-    if (m.historicalTransport.format !== "s02-layers-v1" || count !== 61 || m.months[0] !== "1979-01" || m.months[60] !== "1984-01" ||
-      !["model","historical"].includes(m.parameters?.advection_source ?? "") || !["model","historical"].includes(m.parameters?.obduction_source ?? "")) throw new Error("Invalid S02 configuration or calendar");
+    const blended=m.historicalTransport.format === "s04-layers-v1";
+    if ((!blended && m.historicalTransport.format !== "s02-layers-v1") || count !== 61 || m.months[0] !== "1979-01" || m.months[60] !== "1984-01" ||
+      !(blended ? m.parameters?.advection_source==="blended" && m.parameters?.obduction_source==="model" && [.1,.25,.5].includes(m.parameters?.historical_advection_weight ?? -1) && m.parameters?.prognostic_advection_weight===1-m.parameters!.historical_advection_weight! && m.historicalTransport.precision==="float64-triplet" : ["model","historical"].includes(m.parameters?.advection_source ?? "") && ["model","historical"].includes(m.parameters?.obduction_source ?? ""))) throw new Error("Invalid S02/S04 configuration or calendar");
     for (const key of ["anomaly","difference","advection","obduction"] as const) {
       const values=m.historicalTransport.populations[key];
       if (!Array.isArray(values)||values.length!==4||values.some(v=>!Number.isFinite(v))||values[0]>=0||values[0]!==values[1]||values[2]!==values[3]||values[0]!==-values[3]) throw new Error("Invalid fixed S02 colour population");

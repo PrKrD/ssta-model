@@ -1,5 +1,18 @@
 # Architecture
 
+The [S03 audit](s03_historical_transport_audit.md) and
+[S04 empirical blends](s04_blended_advection.md) are independent offline scientific
+workflows. The array-only `core/weighted_advection.py` scales complete MUSCL
+temperature RHS evaluations and tracer ledgers while retaining the original
+physical volume graph, CFL rates and full prognostic obduction. This deliberately
+breaks the original full single-tracer temperature closure; actual integrated
+heat budgets account for the empirical correction explicitly. Default/omitted
+options remain unchanged. Read-only static audit layers and pinned monthly
+blend layers reuse the existing display loaders and registry. Float64 optional
+anomaly buffers support unrounded picking; no new interactive simulation request
+controls, input preparation, API-dependent scientific kernel or general
+experiment manager is introduced.
+
 The scientific core remains independent of the Cesium frontend and optional
 local API. Implement only processes required by the research experiment; no
 general run manager, database or solver registry is introduced.

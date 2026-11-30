@@ -1,0 +1,12 @@
+# Empirical sensitivity weights, not estimated physical constants.
+[experiments.a]
+name = "📌 S04-A — Alpha 0.10 · 10% Historical"
+alpha = 0.10
+
+[experiments.b]
+name = "📌 S04-B — Alpha 0.25 · 25% Historical"
+alpha = 0.25
+
+[experiments.c]
+name = "📌 S04-C — Alpha 0.50 · 50% Historical"
+alpha = 0.50

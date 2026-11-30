@@ -4,8 +4,8 @@ import { validateField, type NumericalField, type GridGeometry } from "./field";
 
 export interface GeometryReference {manifest:{grid:GridGeometry}}
 
-export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma" | "baseline_difference" | "advection" | "obduction";
-export interface ExperimentEntry { kind?: "paint-drop" | "sst"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
+export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma" | "baseline_difference" | "advection" | "obduction" | "prognostic_advection" | "historical_advection";
+export interface ExperimentEntry { kind?: "paint-drop" | "sst" | "transport-audit"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
 export interface PaintDropCollection { id: string; name: string; kind: "paint-drop-collection"; pinned: true; datasets: ExperimentEntry[] }
 export interface Catalogue { experiments: (ExperimentEntry | PaintDropCollection)[]; responsePopulation: number[] | null }
 
@@ -28,10 +28,16 @@ export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Cata
 
 export class ExperimentData {
   private tendencyFrames = new Map<string,Promise<NumericalField>>();
+  private preciseFrames = new Map<number,Promise<ArrayBuffer>>();
+  get blendedAdvection(): boolean {return this.data.manifest.historicalTransport?.format==="s04-layers-v1";}
+  layerOptions(): [string,string][] {
+    const temperatures:[string,string][]=[["model","Model anomaly"],["era5","ERA5 anomaly"],["baseline_difference","Difference from baseline"],["difference","Difference from ERA5"]];
+    return [...temperatures,...(this.blendedAdvection ? [["advection","Total blended advection tendency"],["prognostic_advection","Weighted prognostic advection tendency"],["historical_advection","Weighted historical advection tendency"],["obduction","Prognostic obduction tendency"]] as [string,string][] : [["advection","Advection tendency"],["obduction","Obduction tendency"]] as [string,string][])];
+  }
   get historicalTransport(): boolean { return !!this.data.manifest.historicalTransport; }
   population(layer:ExperimentLayer): readonly number[] {
     const fixed=this.data.manifest.historicalTransport?.populations;
-    return fixed ? fixed[layer === "model" || layer === "era5" ? "anomaly" : layer === "advection" || layer === "obduction" ? layer : "difference"] : this.colourReference.population;
+    return fixed ? fixed[layer === "model" || layer === "era5" ? "anomaly" : layer === "prognostic_advection" || layer === "historical_advection" ? "advection" : layer === "advection" || layer === "obduction" ? layer : "difference"] : this.colourReference.population;
   }
   private coverage: Promise<NumericalField> | undefined;
   private coefficient: Promise<NumericalField> | undefined;
@@ -57,7 +63,23 @@ export class ExperimentData {
   }
 
   async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
-    if (layer === "advection" || layer === "obduction") {
+    if(this.blendedAdvection && ["model","era5","baseline_difference","difference"].includes(layer)) {
+      if(!Number.isInteger(index)||index<0||index>=this.data.manifest.frames.length)throw new Error("Frame index out of range");
+      const count=this.data.manifest.grid.cells.length;
+      if(!this.preciseFrames.has(index)){
+        const request=this.fetcher(`${this.data.baseUrl}/precision/${String(index).padStart(4,"0")}.bin`).then(async r=>{if(!r.ok)throw new Error("Float64 anomaly frame unavailable");const buffer=await r.arrayBuffer();if(buffer.byteLength!==count*3*8)throw new Error("Float64 anomaly size mismatch");return buffer;});
+        this.preciseFrames.set(index,request);while(this.preciseFrames.size>3)this.preciseFrames.delete(this.preciseFrames.keys().next().value!);request.catch(()=>this.preciseFrames.delete(index));
+      }
+      const view=new DataView(await this.preciseFrames.get(index)!);
+      const values=Array.from({length:count},(_,i)=>{const m=view.getFloat64(i*8,true),o=view.getFloat64((count+i)*8,true),b=view.getFloat64((2*count+i)*8,true);const v=layer==="model"?m:layer==="era5"?o:layer==="difference"?m-o:m-b;return Number.isFinite(v)?v:null;});
+      const month=this.data.manifest.months[index];
+      return validateField({gridId:this.data.manifest.grid.id,name:layer==="model"?"Model anomaly · fixed-layer temperature":layer==="era5"?"ERA5 anomaly · surface reference":layer==="difference"?"Difference from ERA5":"Difference from baseline",units:"K",valuePrecision:"float64",colorScale:"diverging",values,timestamp:layer==="era5"?`${month}-01T00:00:00Z`:this.data.manifest.timestamps[index],timeLabel:layer==="era5"?`${month} monthly mean · surface temperature`:`${month} · ${index===0?"initialization from ERA5 surface anomaly":"interval-end model state"}`,description:"Float64 wet-footprint value; picking retains unrounded anomaly values regardless of colour saturation. Full computational states remain in the scientific NetCDF."},this.data.manifest.grid);
+    }
+    if(this.blendedAdvection && layer==="advection"){
+      const [m,o]=await Promise.all([this.frame(index,"prognostic_advection"),this.frame(index,"historical_advection")]);
+      return {...m,name:"Total blended advection tendency · weighted model + weighted historical",values:m.values.map((v,i)=>v===null||o.values[i]===null?null:v+o.values[i]!)};
+    }
+    if (layer === "advection" || layer === "obduction" || layer === "prognostic_advection" || layer === "historical_advection") {
       if (!this.historicalTransport || !Number.isInteger(index) || index<0 || index>=this.data.manifest.frames.length) throw new Error("S02 tendency unavailable");
       const key=`${layer}/${index}`;
       if (!this.tendencyFrames.has(key)) {
@@ -67,8 +89,10 @@ export class ExperimentData {
           if(buffer.byteLength!==this.data.manifest.grid.cells.length*4) throw new Error("S02 tendency size mismatch");
           const values=Array.from(new Float32Array(buffer),v=>Number.isFinite(v)?v:null);
           if(index===0&&values.some(v=>v!==null)) throw new Error("Initialization cannot have applied transport");
-          const prescribed=this.data.manifest.parameters?.[`${layer}_source`]==="historical";
-          return validateField({gridId:this.data.manifest.grid.id,name:`${layer === "advection" ? "Advection" : "Obduction"} tendency · ${prescribed ? "prescribed from ERA5" : "evaluated from model"}`,units:"K/day",colorScale:"diverging",timestamp:this.data.manifest.timestamps[index],timeLabel:index===0 ? "Initialization · no applied monthly tendency" : `${this.data.manifest.months[index]} · ${prescribed ? "actual monthly-constant source" : "saved interval-end snapshot; baseline endpoint inflow"}`,description:"Supported wet-footprint mean; incomplete transport tiles are missing. Instantaneous prognostic snapshots are distinct from integrated process budgets.",values},this.data.manifest.grid);
+          const prescribed=layer==="historical_advection" || (layer==="advection"&&this.data.manifest.parameters?.advection_source==="historical") || (layer==="obduction"&&this.data.manifest.parameters?.obduction_source==="historical");
+          const alpha=this.data.manifest.parameters?.historical_advection_weight;
+          const name=layer==="prognostic_advection"?`Weighted prognostic advection · weight ${1-alpha!}`:layer==="historical_advection"?`Weighted historical advection · alpha ${alpha}`:`${layer === "advection" ? "Advection" : "Obduction"} tendency · ${prescribed ? "prescribed from ERA5" : "evaluated from model"}`;
+          return validateField({gridId:this.data.manifest.grid.id,name,units:"K/day",colorScale:"diverging",timestamp:this.data.manifest.timestamps[index],timeLabel:index===0 ? "Initialization · no applied monthly tendency" : `${this.data.manifest.months[index]} · ${prescribed ? "actual monthly-constant source" : "saved interval-end snapshot; baseline endpoint inflow"}`,description:"Supported wet-footprint mean; incomplete transport tiles are missing. Instantaneous prognostic snapshots are distinct from integrated process budgets.",values},this.data.manifest.grid);
         });
         this.tendencyFrames.set(key,request);
         while(this.tendencyFrames.size>6)this.tendencyFrames.delete(this.tendencyFrames.keys().next().value!);

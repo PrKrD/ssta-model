@@ -18,6 +18,7 @@ export type ColorScaleType = "sequential" | "diverging";
 
 /** Values follow grid.cells order. null means unavailable, with no implied land mask. */
 export interface NumericalField {
+  valuePrecision?: "float64";
   gridId: string;
   name: string;
   units: string;
@@ -140,6 +141,7 @@ export function validateField(input: unknown, grid: GridGeometry): NumericalFiel
     field.timestamp = timestamp(raw.timestamp);
   }
   if (raw.timeLabel !== undefined) field.timeLabel = text(raw.timeLabel, "timeLabel");
+  if(raw.valuePrecision!==undefined){if(raw.valuePrecision!=="float64")throw new Error("Unknown value precision");field.valuePrecision="float64";}
   return field;
 }
 

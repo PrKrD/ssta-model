@@ -41,3 +41,10 @@ test("Static equation notation is display-only and preserves scientific source m
   assert.deepEqual(displayed.values,[0,null]);
   assert.equal(JSON.stringify(field),original);
 });
+
+test("protected audit summaries use the generic static loader with no monthly timestamp",async()=>{
+ const {loadStatic}=await loadModule("../src/data/static.ts");
+ const m={format:"sst-static-f32-v1",grid:{id:"audit",cells:[{id:"a",west:0,east:.5,south:40,north:40.5}]},description:"S03 audit",timeLabel:"Static five-year summary · no monthly playback",fields:[{id:"historical_mean",name:"Historical mean",units:"K/day",colorScale:"diverging",description:"Supported overlap",file:"historical_mean.bin",population:[-1,1]}]};
+ const calls=[];const data=await loadStatic(async url=>{calls.push(url);return url.endsWith("manifest.json")?Response.json(m):new Response(new Float32Array([.125]).buffer);},"/api/experiments/s03_audit/manifest.json");
+ const field=await data.frame("historical_mean");assert.equal(field.timestamp,undefined);assert.match(field.timeLabel,/no monthly playback/);assert.equal(field.values[0],.125);assert(calls.includes("/api/experiments/s03_audit/historical_mean.bin"));
+});

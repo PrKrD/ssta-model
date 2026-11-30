@@ -25,6 +25,7 @@ def refined_month(
     ekman_mean_gradient=None,
     prescribed_transport=None,
     prescribed_support=None,
+    historical_advection_weight=None,
 ):
     pieces = int(np.ceil(duration / (max_days * 86400)))
     delta = duration / pieces
@@ -53,9 +54,15 @@ def refined_month(
             if tendency.shape != valid.shape or not np.isfinite(tendency[mask]).all():
                 raise ValueError("Missing prescribed tendency within transport support")
             if name == "advection" and advection is not None:
-                raise ValueError(
-                    "Prescribed advection must replace prognostic advection"
-                )
+                alpha = historical_advection_weight
+                if (
+                    alpha is None
+                    or not 0 < alpha < 1
+                    or getattr(advection.grid, "tendency_weight", None) != 1 - alpha
+                ):
+                    raise ValueError(
+                        "Prescribed advection must replace prognostic advection unless explicitly blended"
+                    )
             if (
                 name == "obduction"
                 and getattr(diffusion, "additional_rate", None) is not None

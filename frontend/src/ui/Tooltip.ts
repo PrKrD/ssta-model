@@ -11,7 +11,7 @@ export class Tooltip {
       `Centre: ${latitude.toFixed(2)}° N, ${longitude.toFixed(2)}° E`,
       `Latitude bounds: ${cell.south}° to ${cell.north}°`,
       `Longitude bounds: ${cell.west}° to ${cell.east}°`,
-      `${field.name}: ${value === null ? "Missing data" : `${value.toPrecision(5)} ${field.units}`}`,
+      `${field.name}: ${value === null ? "Missing data" : `${field.valuePrecision==="float64" ? String(value) : value.toPrecision(5)} ${field.units}`}`,
       ...(field.units !== "m" && (field.description?.toLowerCase().includes("preview") || field.name.includes("interactive preview") || field.timeLabel?.startsWith("Day "))
         ? ["Preview values use wet-footprint overlap onto this display tile; only supported ocean contributes"]
         : cell.nativeCellCount !== undefined ? [`Spatial aggregate · ${cell.nativeCellCount} source H-grid cells in tile; only finite supported values contribute`] : []),

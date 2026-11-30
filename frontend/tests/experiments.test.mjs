@@ -119,3 +119,26 @@ test("S02 six layers retain dates, prescribed/model labels, fixed scales and mis
   assert.match((await data.frame(1,"obduction")).name,/evaluated from model/);
   const invalid=structuredClone(stage);invalid.historicalTransport.populations.anomaly=[-1,0,1];assert.throws(()=>validateComparison(invalid),/fixed S02/);
 });
+
+test("S04 eight layers sum weighted components and retain float64 picking values",async()=>{
+  const base=manifest(61),pop={anomaly:[-.5,-.5,.5,.5],difference:[-2,-2,2,2],advection:[-.1,-.1,.1,.1],obduction:[-.02,-.02,.02,.02]};
+  const stage={...base,parameters:{advection_source:"blended",obduction_source:"model",historical_advection_weight:.25,prognostic_advection_weight:.75},historicalTransport:{format:"s04-layers-v1",precision:"float64-triplet",populations:pop}};
+  const e={id:"s04_b",name:"S04-B",manifestUrl:"/api/experiments/s04_b/manifest.json",controlUrl:"/api/experiments/baseline_sst/manifest.json",coverageUrl:null};
+  const precise=1.2345678901234567;
+  const fetcher=async url=>{
+    if(url.endsWith("manifest.json"))return Response.json(url.includes("s04_b")?stage:base);
+    if(url.includes("precision/"))return new Response(new Float64Array([precise,NaN,.25,NaN,.125,NaN]).buffer);
+    if(url.includes("tendencies/"))return new Response(buffer(url.endsWith("0000.bin")?[NaN,NaN]:url.includes("/prognostic_advection/")?[1.5,NaN]:[-.25,NaN]));
+    return new Response(buffer([.1,NaN,.2,NaN]));
+  };
+  const data=await ExperimentData.load(e,{manifest:{grid:base.grid}},fetcher);
+  assert.equal(data.layerOptions().length,8);
+  const m=await data.frame(60,"model");assert.equal(m.values[0],precise);assert.equal(m.valuePrecision,"float64");
+  assert.equal((await data.frame(60,"baseline_difference")).values[0],precise-.125);
+  assert.equal((await data.frame(60,"difference")).values[0],precise-.25);
+  const p=await data.frame(60,"prognostic_advection"),h=await data.frame(60,"historical_advection"),total=await data.frame(60,"advection");
+  assert.deepEqual(p.values,[1.5,null]);assert.deepEqual(h.values,[-.25,null]);assert.deepEqual(total.values,[p.values[0]+h.values[0],null]);assert.equal(total.units,"K/day");
+  assert.deepEqual((await data.frame(0,"advection")).values,[null,null]);
+  assert.deepEqual(data.population("historical_advection"),data.population("advection"));
+  const bad=structuredClone(stage);bad.parameters.prognostic_advection_weight=.7;assert.throws(()=>validateComparison(bad),/configuration/);
+});
