@@ -44,10 +44,17 @@ Four five-year regional paint-drop numerical experiments have been completed and
 | Geostrophic circulation | Maximenko/Niiler mean dynamic topography, nominal 1992–2002 | cm→m; geostrophic gradients; strict periodic bilinear remapping | `u_geo`, `v_geo` | Prepared, incomplete at source boundaries |
 | PC-reconstructed stress variability | The same original NH/SH MSLP PCs; upstream joint annual eastward/northward stress maps, 1979–October 2026 | Slope-only stress anomalies → add direct 1979–2025 mean once → Ekman transport anomalies → native summed coarse faces | Monthly `V_Ek + V′_Ek(t)`; no stochastic PCs | Optional **advection-only** circulation variant; see §7.4 |
 | Horizontal anomaly advection | Fixed geostrophic velocity + selected Ekman transport + fixed H | Fixed or monthly mixed-layer circulation → supported shared face volume transports → MUSCL-MC/SSP-RK2 | `−v·∇Θ'` | Implemented; transports **existing** anomalies, with incomplete geographic support |
-| Anomalous Ekman transport of mean temperature | Czaja (25 Nov 2026), equation (4), original stress slopes/PCs and 1979–2025 ERA5 SST climatology | Equal mean of all twelve calendar-month climatologies → strict spherical gradient → native area-summed source | `Q'_{\mathrm{Ek}}=−ρₒcₒ V'_{\mathrm{Ek}}·∇\bar\Theta` in W m⁻² | **Optional, default off** in PC-advection previews; provisional surface proxy, not measured depth-average; not part of paint drops (§8.1) |
+| Anomalous Ekman transport of mean temperature | Czaja (25 Nov 2026), equation (4), original stress slopes/PCs and 1979–2025 ERA5 SST climatology | Equal mean of all twelve calendar-month climatologies → strict spherical gradient → native area-summed source | `Q'_{\mathrm{Ek}}=−ρₒcₒ V'_{\mathrm{Ek}}·∇\bar\Theta` in W m⁻² | **ON in the pinned Baseline SST and new viewer defaults**; independently switchable. Earlier previews defaulted off; omitted legacy API flags still default off; provisional surface proxy, not measured depth-average; not part of paint drops (§8.1) |
 | Subduction/obduction rate | Prepared geostrophic transport divergence and Ekman pumping | `S_geo = −∇·(Hv_geo)`; `S_u = S_geo − w_Ek` | `S_u` in m s⁻¹ | Derived diagnostic; **subduction itself is not an independent prognostic sink** |
 | Obduction temperature exchange | `S_u`, H and an assumed subsurface temperature anomaly | `λ_obd = max(−S_u,0)/H`; incoming anomaly set to zero | `−λ_obd Θ'` | Optional **obduction-only** experiment; physical closure unvalidated |
 | Initialization and SST-proxy comparison | ERA5 monthly SST | Subtract 1979–2025 calendar-month climatology | Initial January 1979 SST anomaly; later SST reference fields | Reanalysis-based, in-sample retrospective comparison of **different vertical temperature definitions**; not independent forecast validation |
+
+**Native gross versus paired coarse net obduction:** the native-derived diagnostic
+and the paired model closure are distinct (§9.3). The latter takes positive and
+negative parts **after spatial aggregation of horizontal face transports**.
+Unresolved simultaneous upward and downward exchange can cancel within a coarse
+cell, so paired net obduction can lose gross exchange represented at native scale.
+It must not be interpreted as the same field as native gross obduction.
 
 ## 2. Governing equations and conventions
 
@@ -193,13 +200,13 @@ In code, [`src/ssta_model/forcing/historical.py`](../src/ssta_model/forcing/hist
 
 The existing heat-flux branch remains:
 
-`ERA5 MSLP → monthly anomalies → separate NH/SH EOFs → 12 original standardized PCs → joint turbulent heat-flux maps → Q′`.
+`ERA5 MSLP → monthly anomalies → separate NH/SH EOFs → 12 original standardized PCs → joint turbulent heat-flux maps → F′_turb`.
 
 The new, independently selected wind branch is:
 
 `the same PCs → annual joint eastward/northward stress maps → τ′(month) → direct ERA5 annual mean + τ′ → (V_Ek + V′_Ek(month)) → velocity / native face transports → SST advection`.
 
-The stress branch does not replace, add a second copy of, or retune Q′. It uses historical prescribed PCs, not generated stochastic forcing. Each hemisphere uses its own predictor system; the two globally fitted predictions are **never added**. The offline diagnostic branch is `(V_Ek + V′_Ek(month)) → upward pumping → candidate S_u(month)`; it does not change the fixed obduction temperature tendency. Details and provenance are in §7.4.
+The stress branch does not replace, add a second copy of, or retune F′_turb. It uses historical prescribed PCs, not generated stochastic forcing. Each hemisphere uses its own predictor system; the two globally fitted predictions are **never added**. The offline diagnostic branch is `(V_Ek + V′_Ek(month)) → upward pumping → candidate S_u(month)`; it does not change the fixed obduction temperature tendency. Details and provenance are in §7.4.
 
 ## 4. Air–sea temperature feedback: supplied damping to uniform gamma
 
@@ -642,8 +649,9 @@ save Su, D, Bup, Bdown, lambda, support and boundary-adjacency flags. A new mont
 PC faces update both advection and exchange, with no change to H or core.
 
 **Approximation:** positive/negative parts are taken after coarse face summation.
-Native simultaneous upward/downward exchanges can cancel; this is a provisional
-**net coarse-cell closure**, distinct from native-derived gross obduction. Rates
+Unresolved simultaneous upward/downward exchanges can cancel within each coarse
+cell during spatial aggregation. The resulting **net coarse-cell closure can lose
+native gross exchange**; it is not equivalent to native-derived gross obduction. Rates
 near artificial core edges are separately diagnosed and are not observations.
 
 The implicit surface/diffusion/exchange stage precedes unchanged MUSCL-MC/SSP-RK2
