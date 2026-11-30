@@ -12,10 +12,10 @@ could be established before these source files were supplied.
 value, coordinate and finite-value mask, by averaging the corresponding supplied
 monthly stresses in float64 with equal weight per month:
 
-- [Old archive](../data/temp/mean_wind_stress.npz): `iews` and `inss` from
-  [era5_wind_stress.nc](../data/temp/era5_wind_stress.nc).
-- [New archive](../data/temp/mean_wind_stress_new.npz): `avg_iews` and `avg_inss`
-  from [era5_mean_wind_stress.nc](../data/temp/era5_mean_wind_stress.nc).
+- [Old archive](../../../data/temp/mean_wind_stress.npz): `iews` and `inss` from
+  [era5_wind_stress.nc](../../../data/temp/era5_wind_stress.nc).
+- [New archive](../../../data/temp/mean_wind_stress_new.npz): `avg_iews` and `avg_inss`
+  from [era5_mean_wind_stress.nc](../../../data/temp/era5_mean_wind_stress.nc).
 
 Both sources cover **January 2005–December 2020, 192 months**. They use different
 ERA5 stress parameter families, not different dates: monthly averages of
@@ -51,10 +51,10 @@ verification independent of that incidental location.
 
 | Source | Bytes | SHA-256 |
 |---|---:|---|
-| [era5_wind_stress.nc](../data/temp/era5_wind_stress.nc) | 570,338,406 | `c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b` |
-| [era5_mean_wind_stress.nc](../data/temp/era5_mean_wind_stress.nc) | 571,743,076 | `aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471` |
+| [era5_wind_stress.nc](../../../data/temp/era5_wind_stress.nc) | 570,338,406 | `c435af5eceed33729d461a9eaee704a7f780d09fc9027b5a4a72339cd46ca25b` |
+| [era5_mean_wind_stress.nc](../../../data/temp/era5_mean_wind_stress.nc) | 571,743,076 | `aae7f5d986f9305bd072a82ef98208c7c32871e7578ddf107c039c9bdbc32471` |
 
-[verification.json](archive/experiment_evidence/runs/era5_mean_stress_verification/verification.json)
+[verification.json](../experiment_evidence/runs/era5_mean_stress_verification/verification.json)
 records complete inspected attributes, raw-field counts, comparisons, and
 before/after hashes for the supplied sources, every partner input, current
 ERA5 mask, existing circulation kernel and verification implementation. The
@@ -140,8 +140,8 @@ The saved comparisons provide separate statistics for ERA5 ocean cells.
 Neither **calculate_ekman.py** nor **calculate_mean_stress_new.py** was found
 in the current repository, the supplied folder, or the old workspace's backend.
 Searches included ignored data paths. The supplied folder still contains only
-the previously audited [ekman_pumping_new.py](../data/temp/ekman_pumping_new.py)
-and [combine_subduction.py](../data/temp/combine_subduction.py) as Python scripts.
+the previously audited [ekman_pumping_new.py](../../../data/temp/ekman_pumping_new.py)
+and [combine_subduction.py](../../../data/temp/combine_subduction.py) as Python scripts.
 Neither named mean-building script was executed or imported.
 
 Consequently, a line-by-line comparison of those two scripts is **not possible**.
@@ -171,7 +171,7 @@ climatological-anomaly subtraction, EOF projection, seconds conversion or
 fitted scaling is used. These are absolute stresses, not stress anomalies or
 stress calculated from mean winds; neither source contains wind-velocity inputs.
 
-[temporal_mean](../src/ssta_model/analysis/mean_stress_verification.py#L14)
+[temporal_mean](../../../src/ssta_model/analysis/mean_stress_verification.py#L14)
 implements this calculation independently. It preserves missing support rather
 than replacing missing months with zero. Since these actual files have no
 missing samples, skip-NaN and strict finite means would be observationally
@@ -265,7 +265,7 @@ New minus old source means:
 | τy, ERA5 ocean | −0.00003288 | 0.00187528 | 0.04935823 | 0.99880240 |
 
 Units are N m⁻²; statistics are finite-cell, unweighted spatial comparisons.
-The [source-difference figure](archive/experiment_evidence/runs/era5_mean_stress_verification/source_differences.png)
+The [source-difference figure](../experiment_evidence/runs/era5_mean_stress_verification/source_differences.png)
 shows ocean stress differences and the corresponding pumping difference under
 each coastal-mask policy. Colour limits saturate for readability; numerical
 arrays are not clipped.
@@ -285,7 +285,7 @@ NetCDF products. No new global long-record mean experiment was run.
 
 ## 7. Ekman pumping: complete source-to-output verification
 
-The existing [Ekman kernel](../src/ssta_model/analysis/circulation.py#L93) was
+The existing [Ekman kernel](../../../src/ssta_model/analysis/circulation.py#L93) was
 imported **without modification**. Its density, spherical geometry, cyclic
 longitude derivative, variable Coriolis parameter, cutoff and signs remain:
 
@@ -389,12 +389,12 @@ implementation, unobserved missing-data branches, forecast-step selection and
 retrieval settings. It does **not** prevent exact recovery of the supplied mean
 fields or near-exact recovery of their pumping chain.
 
-The [verification module](../src/ssta_model/analysis/mean_stress_verification.py)
-and [thin command](../experiments/verify_mean_stress.py) are standalone analysis
+The [verification module](../../../src/ssta_model/analysis/mean_stress_verification.py)
+and [thin command](../../../experiments/verify_mean_stress.py) are standalone analysis
 code. They use the existing circulation kernel without editing it, validate
 metadata/coordinates, test float64/float32/day-weighted means, and fingerprint
 all original inputs before and after reading. Generated products stay under
-[runs/era5_mean_stress_verification/](archive/experiment_evidence/runs/era5_mean_stress_verification).
+[runs/era5_mean_stress_verification/](../experiment_evidence/runs/era5_mean_stress_verification).
 
 ```sh
 .venv/bin/python experiments/verify_mean_stress.py \
@@ -410,7 +410,7 @@ N m⁻², pumping fields in m s⁻¹; `w_strict` and `w_reference` distinguish c
 mask policies. The source-difference summary is also saved locally. All outputs
 are Git-ignored, and no original NetCDF is duplicated.
 
-[Five focused tests](../tests/test_mean_stress_verification.py) cover equal/month-
+[Five focused tests](../../../tests/test_mean_stress_verification.py) cover equal/month-
 duration weighting, preservation of rate units, float32/float64 output behavior,
 non-finite monthly support, invalid weights/dimensions and separate global/ocean
 comparison masks. Final validation: **103 Python tests passed**, including all

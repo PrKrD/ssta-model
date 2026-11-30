@@ -337,7 +337,7 @@ complete experiments or restart checkpoints**: float32 output is not an exact
 float64 continuation, and no resumption is claimed. No partial files were
 removed or automatically restarted. The saved monthly pilot and viewer selector
 from the interrupted task are preserved; the earlier
-[review](global_advection_visualisation_and_timestep_review.md) now states these
+[review](archive/investigations/global_advection_visualisation_and_timestep_review.md) now states these
 completion limits explicitly.
 
 ## Recommended workflow and next milestone

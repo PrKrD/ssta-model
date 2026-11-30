@@ -13,6 +13,7 @@ from ssta_model.core.preview import advance_month, diffusion_stepper
 from ssta_model.data.obduction import load_obduction, prepare_obduction
 from ssta_model.data.preview_cache import load_cached, prepare_cache
 from ssta_model.interactive import DEFAULT_GAMMA
+from ssta_model.paths import resolve_path
 
 
 def distribution(rate, gamma, area, active, support):
@@ -77,7 +78,7 @@ def audit(root):
         "hemispheres": {},
     }
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as original:
         for hemisphere in ["north", "south"]:
             data, geometry, _ = load_cached(cache, hemisphere)
@@ -216,7 +217,7 @@ def compare_run(root, run_id):
     }
     figures = {}
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as circulation:
         for hemisphere in ["north", "south"]:
             data, _, _ = load_cached(cache, hemisphere)
@@ -251,7 +252,7 @@ def compare_run(root, run_id):
             from ssta_model.data.preview import aggregate
 
             with xr.open_dataset(
-                root / f"data/processed/{hemisphere}_era5_ssta.nc"
+                resolve_path(root, f"data/processed/{hemisphere}_era5_ssta.nc")
             ) as observations:
                 for i in range(24):
                     era.append(

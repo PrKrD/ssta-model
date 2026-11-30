@@ -369,7 +369,7 @@ The model's candidate mean horizontal transport velocity is
 
 The fixed H, 1979–2025 stress mean and nominal 1992–2002 geostrophic mean are **not coeval**. This produces a defensible simplified diagnostic circulation, not a fully observed, mass-balanced common-period mean flow. Complete native combined velocity is available over approximately **81.07% of active model area**; the additional face/stencil requirements of actual advection reduce coverage further.
 
-Primary references: [`docs/era5_mean_stress_verification.md`](../docs/era5_mean_stress_verification.md), [`docs/mean_circulation_preparation.md`](../docs/mean_circulation_preparation.md), [`src/ssta_model/data/mean_circulation.py`](../src/ssta_model/data/mean_circulation.py), [`src/ssta_model/analysis/circulation.py`](../src/ssta_model/analysis/circulation.py).
+Primary references: [`docs/era5_mean_stress_verification.md`](archive/investigations/era5_mean_stress_verification.md), [`docs/mean_circulation_preparation.md`](../docs/mean_circulation_preparation.md), [`src/ssta_model/data/mean_circulation.py`](../src/ssta_model/data/mean_circulation.py), [`src/ssta_model/analysis/circulation.py`](../src/ssta_model/analysis/circulation.py).
 
 ### 7.4 Optional PC-reconstructed monthly Ekman circulation
 
@@ -467,7 +467,7 @@ An important numerical boundary approximation is **parameter-matched control inf
 
 The standard coupled advection preview uses surface/diffusion followed by advection in a **Lie split** with equal calendar-month pieces no longer than seven days. The much shorter internal advection CFL substeps ensure transport stability but do not themselves remove operator-splitting error. The coarse preview is for exploration; it can smooth fronts, merge small connected wet features, and cancel unresolved counterflows.
 
-Primary references: [`docs/advection_scheme_comparison.md`](../docs/advection_scheme_comparison.md), [`docs/global_muscl_advection_pilot.md`](../docs/global_muscl_advection_pilot.md), [`docs/interactive_sst_preview.md`](../docs/interactive_sst_preview.md), [`src/ssta_model/physics/masked_advection.py`](../src/ssta_model/physics/masked_advection.py).
+Primary references: [`docs/advection_scheme_comparison.md`](archive/investigations/advection_scheme_comparison.md), [`docs/global_muscl_advection_pilot.md`](archive/investigations/global_muscl_advection_pilot.md), [`docs/interactive_sst_preview.md`](../docs/interactive_sst_preview.md), [`src/ssta_model/physics/masked_advection.py`](../src/ssta_model/physics/masked_advection.py).
 
 ### 8.1 Optional anomalous Ekman mean-temperature-gradient forcing (Task 2A)
 
@@ -853,8 +853,8 @@ historical SST run, circulation preparation or production physics change is made
 2. [`globetest MSLP EOF guide`](https://github.com/PrKrD/globetest/blob/f3fb7ef74073ab21adeb0b186fdd4b01cc774795/backend/MSLP_EOF.md) and [`surface regression guide`](https://github.com/PrKrD/globetest/blob/f3fb7ef74073ab21adeb0b186fdd4b01cc774795/backend/MSLP_SURFACE_REGRESSION.md): upstream statistical construction.
 3. [`docs/era5_comparison.md`](../docs/era5_comparison.md): observed SST preprocessing, initial condition, diagnostic metrics and time alignment.
 4. [`docs/h_era5_candidate.md`](../docs/h_era5_candidate.md): selected bilinear H and preserved active domain.
-5. [`docs/era5_mean_stress_verification.md`](../docs/era5_mean_stress_verification.md) and [`docs/mean_circulation_preparation.md`](../docs/mean_circulation_preparation.md): ERA5 stress, Maximenko currents, Ekman pumping, geostrophic subduction and total S_u.
-6. [`docs/advection_scheme_comparison.md`](../docs/advection_scheme_comparison.md), [`docs/global_muscl_advection_pilot.md`](../docs/global_muscl_advection_pilot.md) and [`docs/interactive_sst_preview.md`](../docs/interactive_sst_preview.md): transported temperatures, face budgets, numerical integration and coarse preview boundary policies.
+5. [`docs/era5_mean_stress_verification.md`](archive/investigations/era5_mean_stress_verification.md) and [`docs/mean_circulation_preparation.md`](../docs/mean_circulation_preparation.md): ERA5 stress, Maximenko currents, Ekman pumping, geostrophic subduction and total S_u.
+6. [`docs/advection_scheme_comparison.md`](archive/investigations/advection_scheme_comparison.md), [`docs/global_muscl_advection_pilot.md`](archive/investigations/global_muscl_advection_pilot.md) and [`docs/interactive_sst_preview.md`](../docs/interactive_sst_preview.md): transported temperatures, face budgets, numerical integration and coarse preview boundary policies.
 7. [`docs/obduction_only_implementation.md`](../docs/obduction_only_implementation.md) and [`docs/obduction_sensitivity_and_timestep_audit.md`](../docs/obduction_sensitivity_and_timestep_audit.md): vertical exchange closure, numerical accuracy and physical sensitivity.
 8. [`docs/architecture.md`](../docs/architecture.md) and [`docs/experiment_reset_and_static_viewer.md`](../docs/experiment_reset_and_static_viewer.md): code organisation, current supported modes, static fields and removal of older experiment history.
 

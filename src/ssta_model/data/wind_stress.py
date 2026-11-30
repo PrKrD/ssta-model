@@ -14,6 +14,7 @@ import xarray as xr
 
 from ssta_model.analysis.circulation import ekman_pumping
 from ssta_model.forcing.historical import reconstruct_month
+from ssta_model.paths import resolve_path
 from ssta_model.physics.masked_advection import supported_geometry
 
 from .prepare import checksum
@@ -66,7 +67,7 @@ def validate_fit(dataset, hemisphere, component, latitude=None, longitude=None):
 
 def import_sources(root, upstream):
     root, upstream = Path(root).resolve(), Path(upstream).resolve()
-    destination = root / EXTERNAL
+    destination = resolve_path(root, EXTERNAL)
     paths = {
         f"{h}_{c}.nc": upstream
         / f"backend/diagnostics/mslp_surface_regression/{long}_hemisphere/joint/{c}_stress.nc"
@@ -86,12 +87,14 @@ def import_sources(root, upstream):
             "Insufficient disk space for exact imports and compact working faces"
         )
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as mean:
         for h in ["north", "south"]:
             with (
                 xr.open_dataset(paths[h + "_pc_diagnostics.nc"]) as pc,
-                xr.open_dataset(root / f"data/processed/{h}_pcs.nc") as existing,
+                xr.open_dataset(
+                    resolve_path(root, f"data/processed/{h}_pcs.nc")
+                ) as existing,
             ):
                 if (
                     pc.attrs.get("scaling")
@@ -126,7 +129,7 @@ def import_sources(root, upstream):
         else:
             duplicates = [
                 p
-                for p in (root / "data").rglob(name)
+                for p in (resolve_path(root, "data")).rglob(name)
                 if p != target
                 and p.is_file()
                 and checksum(p) == records[name]["sha256"]
@@ -180,7 +183,7 @@ def monthly_faces(prepared, pc, mean_east, mean_south):
 
 def prepare_faces(root, base_cache, base_identity):
     root, base_cache = Path(root), Path(base_cache)
-    external = root / EXTERNAL
+    external = resolve_path(root, EXTERNAL)
     provenance = json.loads((external / "manifest.json").read_text())
     paths = [external / name for name in provenance["sources"]]
     fingerprints = {p.name: checksum(p) for p in paths}
@@ -197,7 +200,7 @@ def prepare_faces(root, base_cache, base_identity):
             "code": checksum(Path(__file__)),
         }
     )
-    folder = root / "data/processed/pc_ekman" / identity
+    folder = resolve_path(root, "data/processed/pc_ekman") / identity
     if (folder / "manifest.json").is_file():
         manifest = json.loads((folder / "manifest.json").read_text())
         if not all(
@@ -208,7 +211,7 @@ def prepare_faces(root, base_cache, base_identity):
     folder.mkdir(parents=True, exist_ok=False)
     report = {}
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as source:
         for h in ["north", "south"]:
             data, _, _ = load_cached(base_cache, h)
@@ -309,7 +312,7 @@ def diagnose_month(root, hemisphere, pc):
     """Native monthly Ekman/pumping/Su diagnostics only; never an obduction rate."""
     root = Path(root)
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as full:
         latitude = full.latitude.values
         indices = np.flatnonzero(
@@ -318,7 +321,9 @@ def diagnose_month(root, hemisphere, pc):
         mean = full.isel(latitude=indices).load()
     anomaly = []
     for component in ["eastward", "northward"]:
-        with xr.open_dataset(root / EXTERNAL / f"{hemisphere}_{component}.nc") as fit:
+        with xr.open_dataset(
+            resolve_path(root, EXTERNAL) / f"{hemisphere}_{component}.nc"
+        ) as fit:
             anomaly.append(
                 reconstruct_month(pc, fit.coefficient.isel(latitude=indices).values)
             )

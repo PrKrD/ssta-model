@@ -90,7 +90,7 @@ is protected separately. No native research configuration is changed.
 - [experiments](../experiments/) provides thin runners/export commands using the
   tracked [configurations](../configs/).
 
-The isolated [regional advection comparison](advection_scheme_comparison.md)
+The isolated [regional advection comparison](archive/investigations/advection_scheme_comparison.md)
 uses array-only `physics/advection.py` for shared spherical transports, donor-cell
 explicit/implicit updates and MUSCL–MC/RK2. Its analysis driver reuses the existing
 forcing and diffusion kernels on a fixed two-year regional experiment, with
@@ -99,7 +99,7 @@ regional comparison does not enable advection in default model configurations;
 no exchange/obduction is applied. Its benchmarks and generated results remain
 separate from runtime inputs and historical exports.
 
-The optional [global-grid MUSCL pilot](global_muscl_advection_pilot.md) reuses
+The optional [global-grid MUSCL pilot](archive/investigations/global_muscl_advection_pilot.md) reuses
 that limiter and RK2 integrator through a packed supported-face topology.
 `core/advection.py` validates the prepared circulation and saved baseline inflow;
 the monthly runner calls this stage only when explicitly enabled. The original
@@ -111,7 +111,7 @@ Optional shared coupling intervals reuse the same physical kernels with monthly
 forcing held fixed; only monthly states are saved. The original read-only saved-experiment routes and monthly loader remain for
 reproduction; the explicit history reset retires their old registrations. New
 completed previews use the same unchanged geometry and bounded retention.
-See the [visualisation/timestep review](global_advection_visualisation_and_timestep_review.md).
+See the [visualisation/timestep review](archive/investigations/global_advection_visualisation_and_timestep_review.md).
 
 Physics/forcing must not import the orchestrator, and the package must not import
 experiments or frontend code. Parameter estimation/preparation is distinct from
@@ -279,3 +279,16 @@ the pinned asset protocol. The registry's `sst` kind selects the existing ordina
 SST/midpoint-colour loader, while paint-drop collections remain separate. The
 baseline folder lies outside UUID clearing and retention. See the
 [configuration and validation](baseline_sst.md).
+
+## Canonical paths and research archive
+
+[paths.py](../src/ssta_model/paths.py) centralises project/data/input/cache and
+protected/disposable result locations, preserving all default paths and public
+imports. Optional `SSTA_DATA_ROOT` affects current repository-relative data access;
+absolute configured inputs remain explicit. Stable logical source keys are separate
+from immutable historical execution paths. No scientific product or pinned package
+was moved. The [directory/dependency guide](repository_structure.md) documents
+retained locations, cache identity implications, validation and the byte-verified
+[relocation ledger](architecture_relocations.json). Historical circulation and
+advection reports now have an [indexed archive](archive/investigations/README.md);
+current scientific methods and their evidence remain linked and executable.

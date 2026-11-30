@@ -14,6 +14,7 @@ from ssta_model.core.advection_acceleration import load_kernel
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_cache import load_cached, prepare_cache
 from ssta_model.data.wind_stress import load_faces, monthly_faces, prepare_faces
+from ssta_model.paths import resolve_path, source_key
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 START = np.datetime64("1979-02-01", "s")
@@ -59,7 +60,7 @@ def load_inputs(root, hemisphere, cache, wind_path):
     data, _, weights = load_cached(cache, hemisphere)
     wind = load_faces(wind_path, hemisphere)
     np.testing.assert_array_equal(data["core"], wind["core"])
-    pc_source = root / f"data/processed/{hemisphere}_pcs.nc"
+    pc_source = resolve_path(root, f"data/processed/{hemisphere}_pcs.nc")
     with xr.open_dataset(pc_source) as original:
         if original.attrs.get("hemisphere") != hemisphere:
             raise ValueError("PC hemisphere mismatch")
@@ -467,7 +468,7 @@ def run(root, region="atlantic"):
         "static": base,
         "wind": wind_manifest,
         "code_sha256": {
-            str(p.relative_to(root)): checksum(p)
+            source_key(root, p): checksum(p)
             for p in [
                 Path(__file__),
                 root / "src/ssta_model/physics/masked_advection.py",

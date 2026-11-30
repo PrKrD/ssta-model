@@ -9,6 +9,7 @@ import xarray as xr
 from scipy.sparse import coo_matrix, load_npz, save_npz
 
 from ssta_model.core.configuration import load_configuration
+from ssta_model.paths import cache_root, resolve_path, source_key
 from ssta_model.physics.horizontal_diffusion import DiffusionGeometry
 from ssta_model.physics.masked_advection import supported_geometry
 
@@ -63,7 +64,7 @@ def footprint_weights(latitude, longitude, area, active, mapping, keys):
 
 def sources(root):
     paths = [
-        root / "data/processed" / name
+        resolve_path(root, "data/processed") / name
         for name in [
             "era5_ocean_mask.nc",
             "mean_circulation_era5_1979_2025.nc",
@@ -100,12 +101,11 @@ def sources(root):
 def prepare_cache(root):
     root = Path(root).resolve()
     started = perf_counter()
-    base = root / "runs/application_cache/preview"
+    base = cache_root(root) / "preview"
     base.mkdir(parents=True, exist_ok=True)
     paths = sources(root)
     stamps = {
-        str(p.relative_to(root)): [p.stat().st_size, p.stat().st_mtime_ns]
-        for p in paths
+        source_key(root, p): [p.stat().st_size, p.stat().st_mtime_ns] for p in paths
     }
     index = base / "index.json"
     prior = json.loads(index.read_text()) if index.exists() else {}
@@ -121,7 +121,7 @@ def prepare_cache(root):
                 manifest,
                 {"seconds": perf_counter() - started, "reused": True},
             )
-    fingerprints = {str(p.relative_to(root)): checksum(p) for p in paths}
+    fingerprints = {source_key(root, p): checksum(p) for p in paths}
     identity = cache_identity(
         {"schema": "half-degree-wet-footprints-v1", "sources": fingerprints}
     )
@@ -155,22 +155,25 @@ def prepare_cache(root):
     )
     era = np.zeros((24, len(keys)), dtype="f8")
     display_area = np.zeros(len(keys))
-    with xr.open_dataset(root / "data/processed/era5_ocean_mask.nc") as ds:
+    with xr.open_dataset(resolve_path(root, "data/processed/era5_ocean_mask.nc")) as ds:
         ocean = ds.load()
     areas = spherical_cell_areas(ocean)
     for hemisphere in ["north", "south"]:
         products = load_hemisphere(
-            root / "data/processed", hemisphere, ocean, "era5_bilinear"
+            resolve_path(root, "data/processed"), hemisphere, ocean, "era5_bilinear"
         )
         surface = products["surface"]
         initial, active = initial_temperature(
             surface,
-            {**config["initial_conditions"], "directory": str(root / "data/processed")},
+            {
+                **config["initial_conditions"],
+                "directory": str(resolve_path(root, "data/processed")),
+            },
             hemisphere,
         )
         area = extratropics(areas, hemisphere).values
         with xr.open_dataset(
-            root / "data/processed/mean_circulation_era5_1979_2025.nc"
+            resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
         ) as original:
             circulation = original.sel(latitude=surface.latitude).load()
         if not np.array_equal(
@@ -237,7 +240,7 @@ def prepare_cache(root):
         denominator = np.asarray(native_weights.sum(axis=1)).ravel()
         display_area += denominator
         with xr.open_dataset(
-            root / f"data/processed/{hemisphere}_era5_ssta.nc"
+            resolve_path(root, f"data/processed/{hemisphere}_era5_ssta.nc")
         ) as observations:
             for i in range(24):
                 if str(observations.time.values[i].astype("datetime64[M]")) != str(

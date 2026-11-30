@@ -3,6 +3,8 @@
 import json
 import tomllib
 
+from ssta_model.paths import interactive_root
+
 
 def history_epoch(root):
     path = root / "configs/viewer_experiments.toml"
@@ -42,7 +44,7 @@ def display_slots(root):
     """
     from ssta_model.interactive_storage import completed_runs
 
-    base = root / "runs/interactive_damping"
+    base = interactive_root(root)
     candidates = [
         folder.name
         for _, folder, state in completed_runs(base)

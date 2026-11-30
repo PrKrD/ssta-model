@@ -51,8 +51,8 @@ been clipped or substituted here.
 
 This audit reads the saved candidate and [manifest](../data/processed/mean_circulation_era5_1979_2025.manifest.json),
 [preparation report](mean_circulation_preparation.md),
-[earlier reconstruction](circulation_reconstruction.md),
-[stress verification](era5_mean_stress_verification.md), and current
+[earlier reconstruction](archive/investigations/circulation_reconstruction.md),
+[stress verification](archive/investigations/era5_mean_stress_verification.md), and current
 [numerical model](surface_flux_model.md), [architecture](architecture.md),
 [input boundary](../src/ssta_model/data/runtime.py) and
 [historical timing](../src/ssta_model/core/simulation.py).

@@ -2,9 +2,9 @@
 
 import argparse
 import json
-from pathlib import Path
 
 from ssta_model.paint_drop import run
+from ssta_model.paths import project_root
 from ssta_model.pinned_experiments import verify_pinned
 
 if __name__ == "__main__":
@@ -15,7 +15,7 @@ if __name__ == "__main__":
         help="Check existing hashes without integrating or overwriting",
     )
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = project_root()
     if args.verify:
         folder = root / "runs/pinned_experiments/atlantic_paint_drop"
         for case in ["variable"]:

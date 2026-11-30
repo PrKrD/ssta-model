@@ -6,8 +6,8 @@ inputs, partner files, atmospheric forcing, circulation routines, SST model,
 API or viewer were modified. No EOF or regression was refitted, no simulation
 was run, and no data were downloaded.
 
-“Old” denotes [mean_wind_stress.npz](../data/temp/mean_wind_stress.npz); “new”
-denotes [mean_wind_stress_new.npz](../data/temp/mean_wind_stress_new.npz).
+“Old” denotes [mean_wind_stress.npz](../../../data/temp/mean_wind_stress.npz); “new”
+denotes [mean_wind_stress_new.npz](../../../data/temp/mean_wind_stress_new.npz).
 
 ## 1. Finding
 
@@ -46,7 +46,7 @@ not prepare or install a new production stress field.
 The old workspace remains `/Users/keisha/Desktop/globetest`, inspected at
 revision `f3fb7ef74073ab21adeb0b186fdd4b01cc774795`. Relative paths in this section
 refer to its `backend/` directory. Product hashes and exact file sizes are in
-[the investigation record](archive/experiment_evidence/runs/eof_wind_stress_investigation/investigation.json).
+[the investigation record](../experiment_evidence/runs/eof_wind_stress_investigation/investigation.json).
 
 ### Stress coefficient files
 
@@ -287,7 +287,7 @@ small differences do not identify the partner's source period or processing.
 | Best SH 1979–2025 / new / τy | −0.00013907 | 0.00207947 | 0.04642593 | 0.99786278 |
 
 All other candidate/region bias, RMS, maximum and correlation values are in
-[the comparison record](archive/experiment_evidence/runs/eof_wind_stress_investigation/investigation.json).
+[the comparison record](../experiment_evidence/runs/eof_wind_stress_investigation/investigation.json).
 No candidate has exact equality to either archive on the common mask.
 
 ### Anomaly-only and intercept hypotheses
@@ -326,8 +326,8 @@ extratropics (centres ≥20°N) are old 0.00368644/0.00315532 and new
 old 0.00525489/0.00280664 and new 0.00364228/0.00220072. Thus the residual is
 not confined to an arbitrary NH/SH overlap band.
 
-[Old-archive maps](archive/experiment_evidence/runs/eof_wind_stress_investigation/differences_old.png) and
-[new-archive maps](archive/experiment_evidence/runs/eof_wind_stress_investigation/differences__new.png)
+[Old-archive maps](../experiment_evidence/runs/eof_wind_stress_investigation/differences_old.png) and
+[new-archive maps](../experiment_evidence/runs/eof_wind_stress_investigation/differences__new.png)
 show east/north residuals for the full absolute reconstruction, the best SH
 1979–2025 reconstruction, and the full anomaly-only mean. Absolute residual
 panels share ±0.015 N m⁻² colour limits; the anomaly-only residual uses ±0.2.
@@ -361,7 +361,7 @@ Spatial correlations of this total correction with **partner minus full
 background** are old 0.3561/0.3084 and new 0.1725/0.3659 (east/north). The
 correction does not match the discrepancy in amplitude or spatial pattern, and
 the explicit residuals in section 5 remain. These checks are recorded in
-[matched-year fingerprints](archive/experiment_evidence/runs/eof_wind_stress_investigation/matched_year_fingerprints.json).
+[matched-year fingerprints](../experiment_evidence/runs/eof_wind_stress_investigation/matched_year_fingerprints.json).
 No scaling or offset was fitted to turn a correlation into a match.
 
 **Ruled out by these calculations:** the recovered full-period anomaly mean,
@@ -409,10 +409,10 @@ The partner's upstream stress provenance remains unresolved.
 
 ## 8. Reproducibility, checks and scope
 
-The independent [analysis module](../src/ssta_model/analysis/eof_wind_stress.py)
+The independent [analysis module](../../../src/ssta_model/analysis/eof_wind_stress.py)
 contains mean-prediction/climatology arithmetic, common-mask statistics and the
 read-only investigation. It imports no circulation or model-integration code.
-The [thin runner](../experiments/investigate_eof_wind_stress.py) takes the old
+The [thin runner](../../../experiments/investigate_eof_wind_stress.py) takes the old
 workspace explicitly. It hashes original regression/PC/source files and both
 partner archives before and after inspection, checking they remain unchanged.
 The previous direct-mean cache is optional and fingerprinted when available.
@@ -426,12 +426,12 @@ The previous direct-mean cache is optional and fingerprinted when available.
 
 The existing visualization extra supplies matplotlib; no dependencies were
 added. Generated means, comparison JSON, maps and logs stay ignored under
-[runs/eof_wind_stress_investigation/](archive/experiment_evidence/runs/eof_wind_stress_investigation).
+[runs/eof_wind_stress_investigation/](../experiment_evidence/runs/eof_wind_stress_investigation).
 `candidate_means.npz` contains numerical mean fields in N m⁻², not a monthly
 simulation or new production forcing file. No raw global monthly data copy is
 written. The original 3.8-GB file remains in its original location.
 
-[Six focused tests](../tests/test_eof_wind_stress.py) check the explicit versus
+[Six focused tests](../../../tests/test_eof_wind_stress.py) check the explicit versus
 analytic prediction mean, correct intercept cancellation with nonzero PC means,
 sample-count-weighted climatology, NaN preservation, invalid dimensions/months,
 and common-mask statistics with undefined constant-field correlation.

@@ -13,6 +13,7 @@ from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_cache import prepare_cache
 from ssta_model.data.wind_stress import prepare_faces
 from ssta_model.paint_drop import REGIONS, load_inputs, snapshot_times
+from ssta_model.paths import resolve_path
 from ssta_model.physics.masked_advection import MaskedMUSCL
 from ssta_model.pinned_experiments import verify_pinned
 
@@ -120,7 +121,9 @@ def boundary_distances(root, data):
     source = ~domain & ~inactive
     points = xyz(data["latitude"][:, None], data["longitude"][None, :])
     faces = xyz(face_lat, face_lon)
-    with xr.open_dataset(root / "data/processed/era5_ocean_mask.nc") as mask:
+    with xr.open_dataset(
+        resolve_path(root, "data/processed/era5_ocean_mask.nc")
+    ) as mask:
         land = mask.ocean.values == 0
         native = xyz(mask.latitude.values[:, None], mask.longitude.values[None, :])[
             land
@@ -173,7 +176,7 @@ def audit(root, region="atlantic"):
         )
     for name, digest in saved["sources"]["code_sha256"].items():
         if "/physics/" in name or name.endswith("data/wind_stress.py"):
-            if checksum(root / name) != digest:
+            if checksum(resolve_path(root, name)) != digest:
                 raise ValueError("Scientific kernel differs from saved run")
     distances, boundary = boundary_distances(root, data)
     with np.load(source / "variable/states.npz") as archive:

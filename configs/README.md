@@ -43,3 +43,6 @@ then February 1979–October 2026 forcing. Scalar/zero initialization remains an
 option in the runner. Paths inside TOML are repository-root relative. Choose new
 output directories under `runs/` for reruns or sensitivities. Retired demonstration
 configurations are no longer shipped. See [execution](../experiments/README.md).
+
+See the [repository directory/dependency guide](../docs/repository_structure.md)
+for current path resolution, preservation rules and the historical report index.

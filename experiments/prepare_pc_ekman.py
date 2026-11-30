@@ -4,9 +4,10 @@ from pathlib import Path
 
 from ssta_model.data.preview_cache import prepare_cache
 from ssta_model.data.wind_stress import import_sources, prepare_faces
+from ssta_model.paths import project_root
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
+    root = project_root()
     provenance = import_sources(root, Path.home() / "Desktop/globetest")
     cache, base, _ = prepare_cache(root)
     folder, manifest = prepare_faces(root, cache, base["identity"])

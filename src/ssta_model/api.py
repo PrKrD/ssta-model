@@ -7,7 +7,6 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
-from pathlib import Path
 from threading import Lock
 from time import perf_counter
 from typing import Literal
@@ -35,6 +34,7 @@ from ssta_model.interactive_storage import (
     remove_completed,
     write_state,
 )
+from ssta_model.paths import interactive_root, project_root
 
 
 class RunRequest(BaseModel):
@@ -90,8 +90,8 @@ class ClearRequest(BaseModel):
 
 
 def create_app(root=None, execute=execute_run, preview_execute=execute_preview):
-    root = Path(root or Path(__file__).resolve().parents[2]).resolve()
-    base = root / "runs/interactive_damping"
+    root = project_root(root)
+    base = interactive_root(root)
     records = {
         folder.name: state
         for _, folder, state in completed_runs(base)

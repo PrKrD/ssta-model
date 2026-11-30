@@ -40,3 +40,6 @@ baseline with `python experiments/run_historical_surface_flux.py --config
 configs/historical_surface_flux_bilinear_h.toml`. That costly research action is
 not required for Static or new parameter-matched fast previews. See the reset
 report and preserved original experiment reports for exact dependencies.
+
+See the [repository directory/dependency guide](../docs/repository_structure.md)
+for current path resolution, preservation rules and the historical report index.

@@ -31,7 +31,7 @@ revision is `f3fb7ef74073ab21adeb0b186fdd4b01cc774795`. The scientific files bel
 were read without modification; its unrelated existing `.gitignore` change was
 left alone. Scientific-source hashes, partner hashes, software versions and
 implementation hashes are saved in the local
-[reconstruction record](archive/experiment_evidence/runs/circulation_reconstruction/reconstruction.json).
+[reconstruction record](../experiment_evidence/runs/circulation_reconstruction/reconstruction.json).
 
 | Source in old `backend/data/` | Bytes | Confirmed contents and interpretation |
 |---|---:|---|
@@ -78,7 +78,7 @@ for the NPZ archive has been proved.
 ## 3. Velocity reproduction and dateline diagnosis
 
 The recovered exact method is implemented independently in
-[legacy_geostrophy](../src/ssta_model/analysis/circulation.py#L46):
+[legacy_geostrophy](../../../src/ssta_model/analysis/circulation.py#L46):
 
 \[
 f=2\Omega\sin\phi,\quad
@@ -123,7 +123,7 @@ A cyclic derivative alone also yields 183 component-only estimates at missing
 MDT centres; these are explicitly discarded. The candidate requires the MDT
 centre itself to be valid, as well as derivative support. Neither missing
 coastal currents nor source-centre gaps are filled.
-[periodic_geostrophy](../src/ssta_model/analysis/circulation.py#L234) implements
+[periodic_geostrophy](../../../src/ssta_model/analysis/circulation.py#L234) implements
 this explicit diagnostic revision; it is not installed in the SST solver.
 
 For comparison, calling today's old-repository reconstruction on its own MDT
@@ -186,7 +186,7 @@ N m⁻²; 1,038,240 global and 686,392 ocean samples in every row):
 | New τx | +0.00047827 | 0.00375217 | 0.13619572 | 0.99938756 | +0.00026883 | 0.00308534 | 0.04404740 |
 | New τy | −0.00006867 | 0.00277957 | 0.06031811 | 0.99895705 | −0.00014166 | 0.00213741 | 0.04934127 |
 
-[Stress discrepancy maps](archive/experiment_evidence/runs/circulation_reconstruction/stress_discrepancies.png)
+[Stress discrepancy maps](../experiment_evidence/runs/circulation_reconstruction/stress_discrepancies.png)
 show the spatial structure of full-record-minus-archive differences with the
 same ±0.015 N m⁻² display limits. Raw differences remain unclipped in the
 arrays/statistics. These comparisons do not distinguish a different sampling
@@ -196,7 +196,7 @@ archive can be called a recovered ERA5 climatology.
 
 ## 5. Ekman transport and pumping
 
-[The independent kernel](../src/ssta_model/analysis/circulation.py#L93) uses
+[The independent kernel](../../../src/ssta_model/analysis/circulation.py#L93) uses
 
 \[
 M_x=\frac{\tau_y}{\rho_0 f},\quad
@@ -219,7 +219,7 @@ then loses the cutoff-adjacent rows; finite unmasked results occupy
 mask, and the pole is not extrapolated. A later justified high-latitude
 calculation could reconsider the 85° cutoff separately.
 
-The partner's [script](../data/temp/ekman_pumping_new.py#L60) requires lsm<0.05
+The partner's [script](../../../data/temp/ekman_pumping_new.py#L60) requires lsm<0.05
 at the centre and the four derivative neighbours. Its `Data/` mask path is
 incorrect for the supplied flat folder. The script was neither imported nor
 executed. Equivalent array operations were used independently.
@@ -256,7 +256,7 @@ outside ±10°. Broader mask coverage admits very large near-coastal derivatives
 more coverage is not proof of better physics. Land-fraction mixing, sharp
 stress gradients and unresolved nearshore processes require review. The raw
 unmasked product even retains 294,939 ERA5 land nodes and must not be used as
-an ocean product. [Ekman support maps](archive/experiment_evidence/runs/circulation_reconstruction/ekman_masks.png)
+an ocean product. [Ekman support maps](../experiment_evidence/runs/circulation_reconstruction/ekman_masks.png)
 separate gained support from changed values.
 
 ## 6. Geostrophic subduction: archived and reconstructed
@@ -277,7 +277,7 @@ horizontal transport convergence/downward export under this convention.
 ### Archived point-derivative calculation recovered
 
 Using the **stored** H and promoted float32 u/v from
-[Geostrophic_Subduction.npz](../data/temp/Geostrophic_Subduction.npz), dropping
+[Geostrophic_Subduction.npz](../../../data/temp/Geostrophic_Subduction.npz), dropping
 the duplicate +180° column, applying cyclic centred longitude differences and
 `np.gradient(Hv cosφ,φ)` reproduces:
 
@@ -296,8 +296,8 @@ float32-related differences have not been traced to an original writer.
 
 ### New diagnostic using our current H and reference ocean classification
 
-The chosen [north](../data/processed/north_surface_h_era5_bilinear.nc) and
-[south](../data/processed/south_surface_h_era5_bilinear.nc) H files are sampled
+The chosen [north](../../../data/processed/north_surface_h_era5_bilinear.nc) and
+[south](../../../data/processed/south_surface_h_era5_bilinear.nc) H files are sampled
 at their **exact shared 0.5° coordinate centres**, restricted to inclusive
 extratropical domains. No H is reconstructed, substituted, spatially averaged,
 or extrapolated. This is an offline 0.5° diagnostic, not a change to the native
@@ -333,7 +333,7 @@ S_{geo}=-(F_e-F_w+F_n-F_s)/A.
 \]
 
 Its useful conservation property is retained in the new
-[offline kernel](../src/ssta_model/analysis/circulation.py#L124). The dateline
+[offline kernel](../../../src/ssta_model/analysis/circulation.py#L124). The dateline
 has one shared cyclic face. However, the old routine uses wet-side transport
 at oceanic missing-data faces and open north/south edges. Those values are a
 boundary closure assumption, not measurements at the absent neighbour.
@@ -366,7 +366,7 @@ rates through its wet-side boundary assumptions and closes its own categorized
 budget. It is not the preferred strict candidate. Both methods agree on shared
 interior construction apart from the old radius 6,371,008.8 versus recovered
 6,371,000 m (about 1.38×10⁻⁶ relative difference). The exact old-reference budget
-and face counts are in [extra checks](archive/experiment_evidence/runs/circulation_reconstruction/extra_checks.json).
+and face counts are in [extra checks](../experiment_evidence/runs/circulation_reconstruction/extra_checks.json).
 
 On **80,091** common FV/point cells, RMS FV−point is **1.85363×10⁻⁷ m s⁻¹**
 (**5.850 m yr⁻¹**), maximum **7.01833×10⁻⁶ m s⁻¹** (**221.48 m yr⁻¹**), with
@@ -401,7 +401,7 @@ conditional diagnostic, not a validated physical dataset.
 
 There are **80,091** finite total cells, range −19,896.37…+20,398.97 m yr⁻¹,
 mean +4.847, RMS 551.53; these are finite-node, not area-weighted means.
-[Field maps](archive/experiment_evidence/runs/circulation_reconstruction/subduction_fields.png) share
+[Field maps](../experiment_evidence/runs/circulation_reconstruction/subduction_fields.png) share
 ±1500 m yr⁻¹ limits for point/FV/total, with a separate ±150 m yr⁻¹ Ekman scale.
 Figure saturation does not truncate saved values.
 
@@ -418,7 +418,7 @@ samples at this coarse grid but changes no common value. The saved total's
 extra geostrophic mask—not a new wind formula—controls its 75,000 total cells.
 
 For both saved branches, `Su = S_geo − w_Ek` holds **exactly** on all 75,000
-cells. [combine_subduction.py lines 88–89](../data/temp/combine_subduction.py#L88)
+cells. [combine_subduction.py lines 88–89](../../../data/temp/combine_subduction.py#L88)
 instead add w. Its present comparison input has identical “Holte” and “de Boyer”
 components and would give 106,729 common cells with new pumping; neither its
 mask nor its two distinct saved total branches follow from these supplied
@@ -509,12 +509,12 @@ losing evidence before the missing provenance is resolved.
 ## 10. Checks, artifacts and reproducibility
 
 Reusable numerical operations live in
-[analysis/circulation.py](../src/ssta_model/analysis/circulation.py), independent
+[analysis/circulation.py](../../../src/ssta_model/analysis/circulation.py), independent
 of runtime physics and all file I/O. The separate
-[reconstruction workflow](../src/ssta_model/analysis/circulation_reconstruction.py)
+[reconstruction workflow](../../../src/ssta_model/analysis/circulation_reconstruction.py)
 loads sources, hashes protected files, streams stress means, samples existing H,
 compares arrays, and writes only diagnostics. The
-[thin command](../experiments/reconstruct_circulation.py) accepts the recovered
+[thin command](../../../experiments/reconstruct_circulation.py) accepts the recovered
 old repository explicitly; the installed SST model has no dependency on it.
 No dependencies were added.
 
@@ -533,7 +533,7 @@ mean hashes are then recorded and this mode is explicitly labelled. The final
 reported run read the raw monthly source rather than using cached means.
 
 Generated files are all ignored under
-[runs/circulation_reconstruction/](archive/experiment_evidence/runs/circulation_reconstruction):
+[runs/circulation_reconstruction/](../experiment_evidence/runs/circulation_reconstruction):
 
 - `reconstruction.json`: source/implementation hashes, versions, exact-match
   checks, global/ocean stress comparisons, mask support, budgets and coverage.
@@ -553,7 +553,7 @@ Generated files are all ignored under
   safe diagnostic scripts/logs: the independent investigation, current-old-code
   comparison, old FV boundary-budget comparison and input-integrity evidence.
 
-[Focused tests](../tests/test_circulation.py) cover nine controlled cases:
+[Focused tests](../../../tests/test_circulation.py) cover nine controlled cases:
 zero stress; constant eastward stress with variable-f spherical pumping;
 cyclic analytic differentiation and duplicate-endpoint rejection; constant H
 with nondivergent zonal flow; variable H with a sinusoidal known slope;

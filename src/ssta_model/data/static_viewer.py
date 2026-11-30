@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
+from ssta_model.paths import resolve_path, source_key
 from ssta_model.physics.masked_advection import supported_geometry
 
 from .comparison_export import comparison_bins
@@ -24,9 +25,13 @@ def display_geometry(root):
     counts = np.zeros(259200, int)
     for hemisphere in ("north", "south"):
         with (
-            xr.open_dataset(root / f"data/processed/{hemisphere}_surface.nc") as old,
             xr.open_dataset(
-                root / f"data/processed/{hemisphere}_surface_h_era5_bilinear.nc"
+                resolve_path(root, f"data/processed/{hemisphere}_surface.nc")
+            ) as old,
+            xr.open_dataset(
+                resolve_path(
+                    root, f"data/processed/{hemisphere}_surface_h_era5_bilinear.nc"
+                )
             ) as selected,
         ):
             for coordinate in ("latitude", "longitude"):
@@ -75,13 +80,13 @@ def build_static(root):
         accum[key][0] += numerator
         accum[key][1] += denominator
 
-    sources = [root / "data/processed/mean_circulation_era5_1979_2025.nc"]
+    sources = [resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")]
     sources += [
-        root / f"data/processed/{h}_{kind}.nc"
+        resolve_path(root, f"data/processed/{h}_{kind}.nc")
         for h in ("north", "south")
         for kind in ("surface", "surface_h_era5_bilinear")
     ]
-    fingerprints = {str(p.relative_to(root)): checksum(p) for p in sources}
+    fingerprints = {source_key(root, p): checksum(p) for p in sources}
     with xr.open_dataset(sources[0]) as original:
         if original.S_u.attrs["units"] != "m s-1" or original.H.attrs["units"] != "m":
             raise ValueError("Unexpected authoritative circulation units")
@@ -95,7 +100,9 @@ def build_static(root):
             area, H = d.model_cell_area.values, d.H.values
             active, ocean = d.model_active.values == 1, d.ocean.values == 1
             with xr.open_dataset(
-                root / f"data/processed/{hemisphere}_surface_h_era5_bilinear.nc"
+                resolve_path(
+                    root, f"data/processed/{hemisphere}_surface_h_era5_bilinear.nc"
+                )
             ) as selected:
                 np.testing.assert_array_equal(selected.H, H)
             u, v = (d.u_geo + d.u_Ek).values, (d.v_geo + d.v_Ek).values
@@ -304,7 +311,7 @@ def build_static(root):
         json.dumps(manifest, separators=(",", ":"), allow_nan=False)
     )
     for p in sources:
-        if checksum(p) != fingerprints[str(p.relative_to(root))]:
+        if checksum(p) != fingerprints[source_key(root, p)]:
             raise ValueError("Scientific input changed during static export")
     return manifest
 

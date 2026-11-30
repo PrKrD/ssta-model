@@ -6,6 +6,7 @@ import tomllib
 from pathlib import Path
 
 from ssta_model.data.prepare import checksum
+from ssta_model.paths import pinned_root
 
 
 def pinned_entries(root):
@@ -14,7 +15,7 @@ def pinned_entries(root):
     if not config.is_file():
         return {}
     result = tomllib.loads(config.read_text()).get("experiments", {})
-    protected = root / "runs/pinned_experiments"
+    protected = pinned_root(root)
     for key, entry in result.items():
         directory = root / entry["directory"]
         if (

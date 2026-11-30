@@ -3,8 +3,8 @@
 > History reset (2026-11-29): this report preserves the original experiment and
 > measurements. Old default-viewer, retained-output and protection statements
 > describe that earlier milestone. Generated runs are now retired; important
-> evidence is [archived](archive/experiment_evidence/README.md). See the
-> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+> evidence is [archived](../experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](../../experiment_reset_and_static_viewer.md).
 
 ## Finding and recommendation
 
@@ -69,7 +69,7 @@ the unchanged \(\rho_0c_p\) gives its heat-content equivalent. It is not a claim
 that HΘ is conserved for arbitrary divergent flow. Closed, nondivergent cases
 do conserve it. Shared interior face fluxes cancel exactly in the global sum.
 
-[Transport construction](../src/ssta_model/physics/advection.py#L274) uses
+[Transport construction](../../../src/ssta_model/physics/advection.py#L274) uses
 \(\tfrac12[(Hu)_L+(Hu)_R]R\Delta\phi\) for eastward face transport and
 \(-\tfrac12[(Hv)_N+(Hv)_S]R\cos\phi_f\Delta\lambda\) for southward transport.
 Latitude is descending, so northward v requires that minus sign. This amounts
@@ -86,7 +86,7 @@ synthetic box; it does not connect the regional edges to each other.
 
 ## Numerical methods and stability
 
-[TransportGrid](../src/ssta_model/physics/advection.py#L17) accepts positive finite
+[TransportGrid](../../../src/ssta_model/physics/advection.py#L17) accepts positive finite
 volumes and finite face transports. Unsupported geometry is rejected. No missing
 velocity is replaced by zero. The kernels have no file or model-runner dependency.
 
@@ -108,7 +108,7 @@ uses duration/n, completing the interval exactly without extrapolating inflow.
 
 ### B1 and B2: implicit donor cell
 
-The [sparse matrix](../src/ssta_model/physics/advection.py#L61) is exactly A1's
+The [sparse matrix](../../../src/ssta_model/physics/advection.py#L61) is exactly A1's
 first-order spatial operator: inward-neighbour off-diagonals are nonnegative,
 and its diagonal is minus total inward rate. Boundary inflow is a separate
 source. Backward Euler solves
@@ -128,7 +128,7 @@ and spatial differencing to A1. Large implicit steps add temporal smoothing.
 
 ### C1: MUSCL–MC and SSP-RK2
 
-For neighbouring differences a and b, the [MC slope](../src/ssta_model/physics/advection.py#L88)
+For neighbouring differences a and b, the [MC slope](../../../src/ssta_model/physics/advection.py#L88)
 is zero for opposite signs, otherwise
 \(\operatorname{sign}(a)\min(2|a|,2|b|,|a+b|/2)\).
 The upwind state is reconstructed with half a limited slope at each internal
@@ -155,7 +155,7 @@ evidence on the tested grids and flows, not a universal multidimensional proof.
 
 ## Frozen domain and boundary prescription
 
-The [selector](../src/ssta_model/analysis/advection_comparison.py#L41) first
+The [selector](../../../src/ssta_model/analysis/advection_comparison.py#L41) first
 examined the proposed centre rectangle 50–55°S, 170–190°E. Its 25×85 array
 including a two-cell exterior halo had **34 unsupported cells**. Nearby
 same-size candidates were searched at native 0.25° spacing: north edge
@@ -223,9 +223,9 @@ days with monthly forcing held fixed, and refine the corresponding no-advection
 control. Other sensitivities refine C's absolute CFL to 0.1, B to half-day and
 A to inward CFL 0.05. All remain within the same two years.
 
-The [tracked definition](../configs/advection_scheme_pilot.toml) and
-[thin command](../experiments/compare_advection_schemes.py) invoke the separate
-[analysis driver](../src/ssta_model/analysis/advection_comparison.py). The
+The [tracked definition](../../../configs/advection_scheme_pilot.toml) and
+[thin command](../../../experiments/compare_advection_schemes.py) invoke the separate
+[analysis driver](../../../src/ssta_model/analysis/advection_comparison.py). The
 production runner does not import or enable advection. From the repository root,
 with the existing local processed inputs and baseline trajectory available:
 
@@ -237,7 +237,7 @@ with the existing local processed inputs and baseline trajectory available:
 
 Choose a new output directory: existing directories are rejected, never silently
 overwritten. The authoritative results for this report are under
-[runs/advection_scheme_comparison/validated/](archive/experiment_evidence/runs/advection_scheme_comparison/validated).
+[runs/advection_scheme_comparison/validated/](../experiment_evidence/runs/advection_scheme_comparison/validated).
 Earlier development products are separate and preserved. Generated NetCDF,
 NPZ, JSON, logs and PNG files remain Git-ignored.
 
@@ -254,7 +254,7 @@ preceded its commit.
 
 ## Synthetic validation and numerical diffusion
 
-[Benchmarks](../src/ssta_model/analysis/advection_benchmarks.py) use a controlled
+[Benchmarks](../../../src/ssta_model/analysis/advection_benchmarks.py) use a controlled
 32° periodic zonal box at 52.5°S, constant H=100 m, and angular transport that
 completes one circuit in 360 days. These are prescribed synthetic values, not
 new scientific input estimates. Gaussian and sharp-patch **cell averages** have
@@ -320,7 +320,7 @@ The method is nominally second-order in smooth unlimited regions, but the
 limiter reduces this measured global order near extrema. The experiment does
 not demonstrate uniform second-order convergence at sharp fronts.
 
-[Tests](../tests/test_advection.py) also cover zero flow, uniform anomalies in
+[Tests](../../../tests/test_advection.py) also cover zero flow, uniform anomalies in
 divergent variable-volume flow, two-dimensional sharp data with open boundaries,
 both velocity signs, spherical metrics, invalid halo rejection, time-varying
 inflow, exact interval completion, matrix/RHS agreement and nonsymmetry, and
@@ -448,7 +448,7 @@ three cell rows cannot make the assessment independent of boundary forcing.
 
 ## Saved diagnostics and figures
 
-The authoritative ignored [output directory](archive/experiment_evidence/runs/advection_scheme_comparison/validated)
+The authoritative ignored [output directory](../experiment_evidence/runs/advection_scheme_comparison/validated)
 contains per-case monthly float64 NetCDF states and JSON budgets/costs,
 `shared_geometry.npz`, frozen `inputs.npz`, `metadata.json`, `completion.json`,
 `real_geometry_constant_checks.json`, `synthetic.json`, synthetic profiles,
@@ -458,11 +458,11 @@ not only final-state maps.
 
 | Figure | Purpose |
 |---|---|
-| [Synthetic translation](archive/experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png) | Gaussian and sharp tracer, same analytic reference |
-| [Convergence and cost](archive/experiment_evidence/runs/advection_scheme_comparison/validated/convergence_runtime.png) | Spatial/temporal convergence and measured runtimes |
-| [Regional SST](archive/experiment_evidence/runs/advection_scheme_comparison/validated/regional_SST.png) | Common-scale model/control and ERA5 endpoint maps |
-| [Scheme differences](archive/experiment_evidence/runs/advection_scheme_comparison/validated/scheme_differences.png) | Scheme-minus-control and inter-scheme patterns |
-| [Skill, variance and boundaries](archive/experiment_evidence/runs/advection_scheme_comparison/validated/skill_variance_boundaries.png) | Monthly metrics, regional means and distance-to-edge diagnostics |
+| [Synthetic translation](../experiment_evidence/runs/advection_scheme_comparison/final/synthetic_translation.png) | Gaussian and sharp tracer, same analytic reference |
+| [Convergence and cost](../experiment_evidence/runs/advection_scheme_comparison/validated/convergence_runtime.png) | Spatial/temporal convergence and measured runtimes |
+| [Regional SST](../experiment_evidence/runs/advection_scheme_comparison/validated/regional_SST.png) | Common-scale model/control and ERA5 endpoint maps |
+| [Scheme differences](../experiment_evidence/runs/advection_scheme_comparison/validated/scheme_differences.png) | Scheme-minus-control and inter-scheme patterns |
+| [Skill, variance and boundaries](../experiment_evidence/runs/advection_scheme_comparison/validated/skill_variance_boundaries.png) | Monthly metrics, regional means and distance-to-edge diagnostics |
 
 ## Limitations and next milestone
 
@@ -478,7 +478,7 @@ not only final-state maps.
    Baseline-conditioned inflow and no-normal diffusion are explicit limitations
    of this small comparison, not a production open-boundary solution.
 4. Carry the already documented global support gaps from the
-   [physical sensitivity audit](circulation_physical_sensitivity_audit.md)
+   [physical sensitivity audit](../../circulation_physical_sensitivity_audit.md)
    forward. A completely supported 1,701-cell patch does not establish global
    coverage, polar validity or safe missing-velocity treatment. Unknown faces
    must remain unsupported rather than becoming invented zero velocities.

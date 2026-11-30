@@ -7,7 +7,7 @@ horizontal diffusion (kappa=1000 m²/s), damping gamma=16.072239642825945 W/m²/
 and January 1979 ERA5 SSTA initialisation. This is retrospective comparison,
 not independent forecast validation. The primary run omits advection, subduction,
 seasonal H and stochastic forcing. A separate, explicitly enabled
-[two-year MUSCL pilot](docs/global_muscl_advection_pilot.md) tests partial-coverage
+[two-year MUSCL pilot](docs/archive/investigations/global_muscl_advection_pilot.md) tests partial-coverage
 advection on the same global grid. Its generated results have since been
 retired through the documented history reset.
 
@@ -106,3 +106,12 @@ New previews default to fixed mean geostrophic and mean Ekman circulation; histo
 scientific outputs remain compatible. Ordinary model-only colours use a fixed
 midpoint-derived p2–p98 population; the sparse paint drop keeps a 0–1 K exception.
 See the [viewer instructions](frontend/README.md).
+
+## Repository organisation
+
+See the [directory and dependency guide](docs/repository_structure.md) for raw and
+processed inputs, caches, protected experiments, disposable previews, archived
+investigations and provenance. Scientific locations and public imports are
+preserved. An optional absolute `SSTA_DATA_ROOT` changes current input access,
+while results and retention remain local to the checkout. Historical source
+records are never rewritten to describe a later execution.

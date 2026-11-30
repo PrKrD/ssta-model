@@ -2,9 +2,9 @@
 
 import argparse
 import json
-from pathlib import Path
 
 from ssta_model.paint_drop import REGIONS, run
+from ssta_model.paths import project_root
 from ssta_model.pinned_experiments import verify_pinned
 
 if __name__ == "__main__":
@@ -14,7 +14,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = project_root()
     destination = root / f"runs/pinned_experiments/{args.region}_paint_drop"
     if args.verify:
         verify_pinned(destination / "variable")

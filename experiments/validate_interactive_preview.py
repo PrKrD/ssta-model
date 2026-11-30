@@ -1,8 +1,7 @@
 """Bounded two-month validation; never starts a new native experiment."""
 
-from pathlib import Path
-
 from ssta_model.analysis.preview_validation import validate
+from ssta_model.paths import project_root
 
 if __name__ == "__main__":
-    validate(Path(__file__).resolve().parents[1])
+    validate(project_root())

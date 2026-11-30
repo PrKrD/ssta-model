@@ -10,6 +10,7 @@ import xarray as xr
 from ssta_model.data.model_inputs import spherical_cell_areas
 from ssta_model.data.prepare import checksum
 from ssta_model.data.wind_stress import EXTERNAL, validate_fit
+from ssta_model.paths import resolve_path
 
 
 def pattern_correlation(a, b, weights):
@@ -29,7 +30,7 @@ def validate_observations(root, raw_path):
         )
     started = perf_counter()
     source_hash = checksum(raw_path)
-    with xr.open_dataset(root / "data/processed/era5_ocean_mask.nc") as d:
+    with xr.open_dataset(resolve_path(root, "data/processed/era5_ocean_mask.nc")) as d:
         area = spherical_cell_areas(d).values
     result = {
         "source": str(raw_path),
@@ -55,7 +56,7 @@ def validate_observations(root, raw_path):
             raise ValueError("Stress dates differ from original regression sample")
         for h in ["north", "south"]:
             pc = stack.enter_context(
-                xr.open_dataset(root / f"data/processed/{h}_pcs.nc")
+                xr.open_dataset(resolve_path(root, f"data/processed/{h}_pcs.nc"))
             )
             np.testing.assert_array_equal(
                 pc.time.values.astype("datetime64[M]"), labels
@@ -64,7 +65,7 @@ def validate_observations(root, raw_path):
             result["hemispheres"][h] = {}
             for c in ["eastward", "northward"]:
                 fits[h, c] = stack.enter_context(
-                    xr.open_dataset(root / EXTERNAL / f"{h}_{c}.nc")
+                    xr.open_dataset(resolve_path(root, EXTERNAL) / f"{h}_{c}.nc")
                 )
                 validate_fit(fits[h, c], h, c, raw.latitude, raw.longitude)
         for component, variable, param in [

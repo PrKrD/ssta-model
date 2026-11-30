@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "scientific_files_relocated": 0,
+  "scientific_bytes_relocated": 0,
+  "relocations": [
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/partner_circulation_audit.md",
+      "old_path": "docs/partner_circulation_audit.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/partner_circulation_audit.md",
+      "new_path": "docs/archive/investigations/partner_circulation_audit.md",
+      "bytes": 64592,
+      "original_sha256": "257e824c812e0cac6b3f9958765e645c49820e9cd171f8875c46dd7cb4b4ed93",
+      "relocation_sha256": "257e824c812e0cac6b3f9958765e645c49820e9cd171f8875c46dd7cb4b4ed93",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "docs/archive/investigations/circulation_reconstruction.md",
+        "docs/archive/investigations/era5_mean_stress_verification.md",
+        "docs/mean_circulation_preparation.md"
+      ],
+      "current_sha256": "c1dcb1eea1b59c4a797f0e9937fc4983c7245768be458218612b0c52392f056d",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/circulation_reconstruction.md",
+      "old_path": "docs/circulation_reconstruction.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/circulation_reconstruction.md",
+      "new_path": "docs/archive/investigations/circulation_reconstruction.md",
+      "bytes": 41689,
+      "original_sha256": "10e5dee3f0fd5c9db97626bb6006d2673379462a6b1cd4e300687641d7e8141a",
+      "relocation_sha256": "10e5dee3f0fd5c9db97626bb6006d2673379462a6b1cd4e300687641d7e8141a",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "docs/circulation_physical_sensitivity_audit.md",
+        "docs/archive/investigations/eof_wind_stress_investigation.md",
+        "docs/archive/investigations/era5_mean_stress_verification.md",
+        "docs/mean_circulation_preparation.md"
+      ],
+      "current_sha256": "c4e50b589fb47d87915f4924407f7cd2726b7660d0f5dfdd99dd655f8ee54434",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/eof_wind_stress_investigation.md",
+      "old_path": "docs/eof_wind_stress_investigation.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/eof_wind_stress_investigation.md",
+      "new_path": "docs/archive/investigations/eof_wind_stress_investigation.md",
+      "bytes": 25630,
+      "original_sha256": "4108dc8db8fb395937f3c8b56062bb84c6df9918af3b76181868da4b33b2d9a3",
+      "relocation_sha256": "4108dc8db8fb395937f3c8b56062bb84c6df9918af3b76181868da4b33b2d9a3",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "docs/archive/investigations/era5_mean_stress_verification.md",
+        "docs/mean_circulation_preparation.md"
+      ],
+      "current_sha256": "f289d9db07ae3d204e3b874185eb0433228a4cd355232dfeced9f437f16e77e8",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/era5_mean_stress_verification.md",
+      "old_path": "docs/era5_mean_stress_verification.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/era5_mean_stress_verification.md",
+      "new_path": "docs/archive/investigations/era5_mean_stress_verification.md",
+      "bytes": 23531,
+      "original_sha256": "5ea38ad9251b16e3076f597f34d5bd2e7a0dd94fbb3615162c18d3836539bf26",
+      "relocation_sha256": "5ea38ad9251b16e3076f597f34d5bd2e7a0dd94fbb3615162c18d3836539bf26",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "docs/circulation_physical_sensitivity_audit.md",
+        "docs/mean_circulation_preparation.md",
+        "docs/model_data_and_process_provenance.md"
+      ],
+      "current_sha256": "e41c54fcaf3fd887f0dbe97ed440e0c922242717d67dd7995326c379645b7956",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/advection_scheme_comparison.md",
+      "old_path": "docs/advection_scheme_comparison.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/advection_scheme_comparison.md",
+      "new_path": "docs/archive/investigations/advection_scheme_comparison.md",
+      "bytes": 27600,
+      "original_sha256": "cd9815618ce875b2b4a503fe6a4947c64f18e2bf32f4a6c7fb8674c6dec830b2",
+      "relocation_sha256": "cd9815618ce875b2b4a503fe6a4947c64f18e2bf32f4a6c7fb8674c6dec830b2",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "docs/architecture.md",
+        "docs/archive/investigations/global_muscl_advection_pilot.md",
+        "docs/model_data_and_process_provenance.md"
+      ],
+      "current_sha256": "c964e7bebf30a1740e2f85f5db2414d509b9207a1c08f4bc1c129b171d5530e0",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/global_muscl_advection_pilot.md",
+      "old_path": "docs/global_muscl_advection_pilot.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/global_muscl_advection_pilot.md",
+      "new_path": "docs/archive/investigations/global_muscl_advection_pilot.md",
+      "bytes": 29090,
+      "original_sha256": "8ed0aed59fc45d3ee266eb41a472699cb1ea4e0edb3ce57f14dbd4f06294b2eb",
+      "relocation_sha256": "8ed0aed59fc45d3ee266eb41a472699cb1ea4e0edb3ce57f14dbd4f06294b2eb",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/model_data_and_process_provenance.md",
+        "docs/surface_flux_model.md",
+        "experiments/README.md"
+      ],
+      "current_sha256": "35d385bcf8fcd2f76d74166475c52a2dde873e462dd51374e938a268ac669739",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    },
+    {
+      "old_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/global_advection_visualisation_and_timestep_review.md",
+      "old_path": "docs/global_advection_visualisation_and_timestep_review.md",
+      "new_absolute_path": "/Users/keisha/Desktop/ssta-model/docs/archive/investigations/global_advection_visualisation_and_timestep_review.md",
+      "new_path": "docs/archive/investigations/global_advection_visualisation_and_timestep_review.md",
+      "bytes": 15222,
+      "original_sha256": "b64bf18008c4489ce2b38a6221a9a4b82c4a242a5d5cda9a354e5cb06f6211bc",
+      "relocation_sha256": "b64bf18008c4489ce2b38a6221a9a4b82c4a242a5d5cda9a354e5cb06f6211bc",
+      "relocation_verified": true,
+      "scientific_data": false,
+      "reference_updates": [
+        "docs/architecture.md",
+        "docs/sst_performance_and_fast_preview.md"
+      ],
+      "current_sha256": "f5bb41add078261b767835e794c27fd44dd28177d6cc05bdd29768f63e639b37",
+      "content_change": "Relative documentation links updated after byte-verified move; scientific content unchanged"
+    }
+  ],
+  "preserved_locations": [
+    "data/raw",
+    "data/external",
+    "data/processed",
+    "data/temp",
+    "runs/pinned_experiments",
+    "runs/interactive_damping",
+    "runs/application_cache",
+    "frontend/public/data/static"
+  ],
+  "historical_provenance_policy": "Saved scientific manifests/configurations retain original paths and hashes; paths.resolve_path is current-location access only."
+}

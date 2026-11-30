@@ -25,6 +25,7 @@ from ssta_model.data.obduction import (
 )
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_cache import load_cached, prepare_cache
+from ssta_model.paths import resolve_path, source_key
 
 
 def weighted_quantile(values, area, valid, q):
@@ -255,14 +256,14 @@ def run_audit(root):
     preserved += [
         root / "configs/viewer_experiments.toml",
         root / "frontend/public/data/static/manifest.json",
-        root / "data/processed/mean_circulation_era5_1979_2025.nc",
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc"),
         spec_path,
     ]
-    before = {str(p.relative_to(root)): checksum(p) for p in preserved}
+    before = {source_key(root, p): checksum(p) for p in preserved}
     cache, static, cache_timing = prepare_cache(root)
     obd_folder, obd_manifest = prepare_obduction(root, cache, static["identity"])
     cache_hashes = {
-        str(p.relative_to(root)): checksum(p)
+        source_key(root, p): checksum(p)
         for p in [*cache.iterdir(), *obd_folder.iterdir()]
         if p.is_file()
     }
@@ -272,7 +273,7 @@ def run_audit(root):
     original = {}
     native = {}
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as opened:
         source = opened.load()
     for name, units in [
@@ -672,7 +673,7 @@ def run_audit(root):
         "february_forcing": forcing_hashes,
     }
     for p, digest in {**before, **cache_hashes}.items():
-        if checksum(root / p) != digest:
+        if checksum(resolve_path(root, p)) != digest:
             raise RuntimeError("Protected source/cache/history changed: " + p)
     result["protected_files_unchanged"] = len(before) + len(cache_hashes)
     result["seconds"] = perf_counter() - started
@@ -941,7 +942,9 @@ def summarize_saved_audit(root):
 
 def c2_components(root, result, data):
     """Explain C2 proximity without conflating missing geostrophy with domain cuts."""
-    source_path = root / "data/processed/mean_circulation_era5_1979_2025.nc"
+    source_path = resolve_path(
+        root, "data/processed/mean_circulation_era5_1979_2025.nc"
+    )
     if not source_path.is_file():
         return {
             "status": "Authoritative source unavailable for component classification"

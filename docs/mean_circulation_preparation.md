@@ -30,10 +30,10 @@ rates prevent declaring the field scientifically ready for unqualified global us
 
 ## 2. Sources, H and unchanged model domain
 
-This preparation follows the [source audit](partner_circulation_audit.md),
-[circulation reconstruction](circulation_reconstruction.md),
-[EOF check](eof_wind_stress_investigation.md) and
-[verified stress chain](era5_mean_stress_verification.md).
+This preparation follows the [source audit](archive/investigations/partner_circulation_audit.md),
+[circulation reconstruction](archive/investigations/circulation_reconstruction.md),
+[EOF check](archive/investigations/eof_wind_stress_investigation.md) and
+[verified stress chain](archive/investigations/era5_mean_stress_verification.md).
 
 | Input | Identification and use |
 |---|---|

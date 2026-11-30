@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
+from ssta_model.paths import cache_root, resolve_path
+
 from .prepare import checksum
 from .preview import cache_identity
 from .preview_cache import load_cached
@@ -52,7 +54,7 @@ def coarse_obduction(
 
 def prepare_obduction(root, cache, static_identity):
     root, cache = Path(root), Path(cache)
-    source = root / "data/processed/mean_circulation_era5_1979_2025.nc"
+    source = resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     specification = {
         "closure": CLOSURE,
         "static": static_identity,
@@ -60,7 +62,7 @@ def prepare_obduction(root, cache, static_identity):
         "code": checksum(Path(__file__)),
     }
     identity = cache_identity(specification)
-    folder = root / "runs/application_cache/obduction" / identity
+    folder = cache_root(root) / "obduction" / identity
     if (folder / "manifest.json").exists():
         manifest = json.loads((folder / "manifest.json").read_text())
         if not all(

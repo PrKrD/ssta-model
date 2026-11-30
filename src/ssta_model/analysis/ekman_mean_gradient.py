@@ -13,6 +13,7 @@ from ssta_model.data.preview_cache import load_cached, prepare_cache
 from ssta_model.data.wind_stress import load_faces, monthly_faces, prepare_faces
 from ssta_model.interactive import DEFAULT_GAMMA
 from ssta_model.interactive_preview import verify_result
+from ssta_model.paths import resolve_path
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 
@@ -179,7 +180,7 @@ def paired_comparison(root, enabled, disabled):
         with (
             xr.open_dataset(folder / f"{h}_native.nc") as native,
             xr.open_dataset(
-                root / "data/processed/mean_circulation_era5_1979_2025.nc"
+                resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
             ) as source,
             xr.open_dataset(enabled / f"model/{h}.nc") as output,
         ):

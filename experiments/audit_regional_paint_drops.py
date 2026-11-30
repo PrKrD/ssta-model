@@ -1,14 +1,14 @@
 """Verify and interpret saved regional evidence; no five-year reintegration."""
 
 import json
-from pathlib import Path
 
 from ssta_model.analysis.paint_drop_accuracy import analytical, spatial, timestep
 from ssta_model.analysis.paint_drop_audit import audit, figures
 from ssta_model.paint_drop import REGIONS
+from ssta_model.paths import project_root
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[1]
+    root = project_root()
     summaries = []
     for region in REGIONS:
         summary = audit(root, region)

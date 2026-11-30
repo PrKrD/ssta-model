@@ -1,9 +1,9 @@
 """Create the approved protected five-year notes-aligned baseline, without overwrites."""
 
 import argparse
-from pathlib import Path
 
 from ssta_model.baseline_sst import DESTINATION, preflight, run, verify_baseline
+from ssta_model.paths import project_root
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -12,7 +12,7 @@ if __name__ == "__main__":
     action.add_argument("--run", action="store_true")
     action.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = project_root()
     if args.preflight:
         preflight(root)
     elif args.run:

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from ssta_model.paths import resolve_path
+
 
 def load_configuration(path, root=Path(".")):
     """Resolve repository-relative paths and scalar damping, preserving overrides."""
@@ -60,7 +62,7 @@ def load_configuration(path, root=Path(".")):
         if initial_config["month"] != config["experiment"]["start_month"]:
             raise ValueError("ERA5 initial month must equal experiment start month")
         initial_config["directory"] = str(
-            (root / initial_config.get("directory", "data/processed")).resolve()
+            resolve_path(root, initial_config.get("directory", "data/processed"))
         )
     elif initial_config.get("kind", "scalar") != "scalar":
         raise ValueError("Unknown initial-condition kind")
@@ -76,7 +78,7 @@ def load_configuration(path, root=Path(".")):
     damping["gamma_w_m2_k"] = float(gamma)
     damping["configuration"] = str(damping_path.resolve())
     config.setdefault("inputs", {})["directory"] = str(
-        (root / config.get("inputs", {}).get("directory", "data/processed")).resolve()
+        resolve_path(root, config.get("inputs", {}).get("directory", "data/processed"))
     )
     depth = config.setdefault("mixed_layer_depth", {})
     variant = depth.setdefault("variant", "baseline")
@@ -144,5 +146,5 @@ def load_configuration(path, root=Path(".")):
             if type(adv.get("held_boundary", False)) is not bool:
                 raise ValueError("held_boundary must be boolean")
             for name in ("circulation", "baseline_directory"):
-                adv[name] = str((root / adv[name]).resolve())
+                adv[name] = str(resolve_path(root, adv[name]))
     return config

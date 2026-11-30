@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from ssta_model.paths import resolve_path
+
 DEFAULT_GAMMA = 16.072239642825945
 
 
@@ -46,9 +48,9 @@ def execute_run(root, folder, gamma):
         )
     ]
     missing = [
-        str(root / "data/processed" / name)
+        str(resolve_path(root, "data/processed") / name)
         for name in required
-        if not (root / "data/processed" / name).is_file()
+        if not (resolve_path(root, "data/processed") / name).is_file()
     ]
     for path in (
         root / "configs/interactive_damping.toml",

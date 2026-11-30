@@ -15,6 +15,7 @@ from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import cache_identity
 from ssta_model.data.preview_cache import load_cached
 from ssta_model.data.wind_stress import EXTERNAL, validate_fit
+from ssta_model.paths import cache_root, resolve_path, source_key
 from ssta_model.physics.ekman_mean_gradient import spherical_gradient, transport_heating
 
 BACKGROUND = (
@@ -51,17 +52,20 @@ def coarse_heating(coefficient, area, active, mapping, shape):
 
 def prepare_heating(root, base_cache, base_identity):
     root = Path(root)
-    external = root / EXTERNAL
+    external = resolve_path(root, EXTERNAL)
     provenance = json.loads((external / "manifest.json").read_text())
-    paths = [root / f"data/processed/{h}_era5_ssta.nc" for h in ["north", "south"]]
+    paths = [
+        resolve_path(root, f"data/processed/{h}_era5_ssta.nc")
+        for h in ["north", "south"]
+    ]
     paths += [
         external / f"{h}_{c}.nc"
         for h in ["north", "south"]
         for c in ["eastward", "northward"]
     ]
-    hashes = {str(p.relative_to(root)): checksum(p) for p in paths}
+    hashes = {source_key(root, p): checksum(p) for p in paths}
     for p in paths[2:]:
-        if hashes[str(p.relative_to(root))] != provenance["sources"][p.name]["sha256"]:
+        if hashes[source_key(root, p)] != provenance["sources"][p.name]["sha256"]:
             raise ValueError("Imported stress source identity changed")
     identity = cache_identity(
         {
@@ -78,7 +82,7 @@ def prepare_heating(root, base_cache, base_identity):
             },
         }
     )
-    folder = root / "runs/application_cache/ekman_mean_gradient" / identity
+    folder = cache_root(root) / "ekman_mean_gradient" / identity
     if (folder / "manifest.json").exists():
         manifest = json.loads((folder / "manifest.json").read_text())
         if not all(
@@ -89,12 +93,12 @@ def prepare_heating(root, base_cache, base_identity):
     folder.mkdir(parents=True, exist_ok=False)
     report = {}
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as circulation:
         for h in ["north", "south"]:
             data, _, _ = load_cached(base_cache, h)
             with xr.open_dataset(
-                root / f"data/processed/{h}_era5_ssta.nc"
+                resolve_path(root, f"data/processed/{h}_era5_ssta.nc")
             ) as observations:
                 climatology = observations.sst_climatology
                 meta = json.loads(observations.attrs["provenance_json"])

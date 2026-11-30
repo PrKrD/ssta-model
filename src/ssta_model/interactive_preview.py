@@ -24,6 +24,7 @@ from ssta_model.data.preview_cache import load_cached, prepare_cache
 from ssta_model.experiment_history import current_history
 from ssta_model.interactive import DEFAULT_GAMMA, validate_gamma
 from ssta_model.interactive_storage import completed_runs
+from ssta_model.paths import cache_root, interactive_root
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 
@@ -249,7 +250,7 @@ def reusable_control(
     legacy = {}
     if registration.exists():
         legacy = tomllib.loads(registration.read_text()).get("control_reuse", {})
-    for _, folder, state in completed_runs(root / "runs/interactive_damping"):
+    for _, folder, state in completed_runs(interactive_root(root)):
         if not current_history(root, state):
             continue
         if state.get("mode") != "preview":
@@ -312,7 +313,7 @@ def reusable_control(
             continue
         # Rebuild only the first month as a bounded solver-compatibility check.
         _, geometry, _ = load_cached(
-            root / "runs/application_cache/preview" / static_identity, hemisphere
+            cache_root(root) / "preview" / static_identity, hemisphere
         )
         stepper = diffusion_stepper(
             geometry, data, settings["gamma_w_m2_k"], settings["kappa_m2_s"]
@@ -424,7 +425,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         if k not in ["compiled", "compile_load_seconds"]
     }
     run_identity = identity(root, settings, manifest["identity"], stable_engine)
-    for _, prior, state in completed_runs(root / "runs/interactive_damping"):
+    for _, prior, state in completed_runs(interactive_root(root)):
         if not current_history(root, state):
             continue
         if (

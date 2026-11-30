@@ -209,3 +209,6 @@ masks, coverage fields and source files are not regenerated or modified by the
 diffusion experiment. The new static display/map reads processed H only. Native
 H remains geographically varying and temporally fixed; harmonic face depths
 are numerical diffusion conductances, not replacement H data.
+
+See the [repository directory/dependency guide](../docs/repository_structure.md)
+for current path resolution, preservation rules and the historical report index.

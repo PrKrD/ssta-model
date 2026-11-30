@@ -22,6 +22,7 @@ from ssta_model.data.wind_stress import (
 )
 from ssta_model.forcing.historical import reconstruct_month
 from ssta_model.interactive_preview import verify_result
+from ssta_model.paths import resolve_path
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 
@@ -34,7 +35,7 @@ def validate_physics(root):
     started = perf_counter()
     cache, static, _ = prepare_cache(root)
     folder, wind = prepare_faces(root, cache, static["identity"])
-    source = root / "data/processed/mean_circulation_era5_1979_2025.nc"
+    source = resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     before = checksum(source)
     kernel, engine = load_kernel(root / "runs/advection_kernel_cache")
     result = {
@@ -87,7 +88,9 @@ def validate_physics(root):
             actual = diagnose_month(root, h, data["pcs"][i])
             beta = []
             for component in ["eastward", "northward"]:
-                with xr.open_dataset(root / EXTERNAL / f"{h}_{component}.nc") as fit:
+                with xr.open_dataset(
+                    resolve_path(root, EXTERNAL) / f"{h}_{component}.nc"
+                ) as fit:
                     beta.append(
                         reconstruct_month(
                             data["pcs"][i],
@@ -269,13 +272,15 @@ def compare_runs(root, mean_id, variable_id):
                 "C": c.sst_anomaly.values.astype(float),
                 "A": b.control.values.astype(float),
             }
-        with xr.open_dataset(root / f"data/processed/{h}_era5_ssta.nc") as obs:
+        with xr.open_dataset(
+            resolve_path(root, f"data/processed/{h}_era5_ssta.nc")
+        ) as obs:
             # Native observations are aggregated with the same conservative coarse areas.
             from ssta_model.data.preview import aggregate
 
             area_native = None
             with xr.open_dataset(
-                root / "data/processed/mean_circulation_era5_1979_2025.nc"
+                resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
             ) as source:
                 lat = (
                     np.arange(90, 19.9, -0.25)

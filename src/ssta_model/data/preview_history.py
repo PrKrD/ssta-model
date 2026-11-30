@@ -13,6 +13,7 @@ import xarray as xr
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import cache_identity
 from ssta_model.data.preview_cache import footprint_weights, load_cached
+from ssta_model.paths import resolve_path
 
 BASELINE_MONTHS = np.arange("1979-01", "1984-02", dtype="datetime64[M]")
 
@@ -46,13 +47,17 @@ def prepare_history(root, destination, cache, static):
     pcs = {}
     missing = {}
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as circulation:
         for h in ["north", "south"]:
             data, _, _ = load_cached(cache, h)
-            with xr.open_dataset(root / f"data/processed/{h}_pcs.nc") as source:
+            with xr.open_dataset(
+                resolve_path(root, f"data/processed/{h}_pcs.nc")
+            ) as source:
                 pcs[h + "_pcs"] = historical_pcs(source, h, months, data["pcs"])
-            with xr.open_dataset(root / f"data/processed/{h}_era5_ssta.nc") as source:
+            with xr.open_dataset(
+                resolve_path(root, f"data/processed/{h}_era5_ssta.nc")
+            ) as source:
                 latitude, longitude = source.latitude.values, source.longitude.values
                 native = circulation.sel(latitude=latitude)
                 active = native.model_active.values == 1

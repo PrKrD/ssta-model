@@ -20,6 +20,7 @@ from ssta_model.data.wind_stress import (
 )
 from ssta_model.forcing.historical import reconstruct_month
 from ssta_model.paint_drop import REGIONS, START, advance, integrate, load_inputs
+from ssta_model.paths import resolve_path
 from ssta_model.physics.masked_advection import MaskedMUSCL, supported_geometry
 
 
@@ -137,7 +138,7 @@ def spatial(root, region):
     h = REGIONS[region]["hemisphere"]
     data, wind, _, _ = load_inputs(root, h, cache, wind_path)
     with xr.open_dataset(
-        root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        resolve_path(root, "data/processed/mean_circulation_era5_1979_2025.nc")
     ) as source:
         variables = [
             "H",
@@ -167,7 +168,9 @@ def spatial(root, region):
         raise ValueError("Native mapping shape mismatch")
     beta = []
     for component in ["eastward", "northward"]:
-        with xr.open_dataset(root / EXTERNAL / f"{h}_{component}.nc") as source:
+        with xr.open_dataset(
+            resolve_path(root, EXTERNAL) / f"{h}_{component}.nc"
+        ) as source:
             beta.append(source.coefficient.sel(latitude=mean.latitude).values)
     common = np.isfinite(beta[0]).all(0) & np.isfinite(beta[1]).all(0)
     tx, ty = [reconstruct_month(data["pcs"][1], b) for b in beta]

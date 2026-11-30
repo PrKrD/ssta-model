@@ -62,21 +62,21 @@ summarises the principal physical fields.
 
 | File | Bytes | Role/content | Dependencies/provenance |
 |---|---:|---|---|
-| [Combined_H_Velocity.npz](../data/temp/Combined_H_Velocity.npz) | 2,466,176 | Merged intermediate: H, u/v, lat/lon on G721. | Unknown writer; u/v equal velocity archive and H equals geostrophic-subduction H. Candidate input to missing geostrophic calculation; no supplied reader. |
-| [Geostrophic_Subduction.npz](../data/temp/Geostrophic_Subduction.npz) | 3,347,183 | Legacy geostrophic diagnostic: H, u/v, S_geo, S_year on G721. | Unknown writer; H matches Combined, velocities are a slightly different revision. No supplied reader; not identical to the geostrophic terms in total. |
-| [Geostrophic_Velocity.npz](../data/temp/Geostrophic_Velocity.npz) | 2,713,546 | Velocity input/intermediate: u, v, speed on G721. | Unknown original source/writer. u/v numerically reused in Combined; no supplied reader. |
-| [combine_subduction.py](../data/temp/combine_subduction.py) | 3,496 | Combination/regridding/plotting executable script. | Reads CLI-selected Ekman archive and fixed holte_geostrophic_comparison.npz; writes total_subduction.npz and PNG. Current code does not reproduce saved total. |
-| [ekman_pumping.npz](../data/temp/ekman_pumping.npz) | 13,166,828 | Old, unmasked pumping intermediate on E025. | Unknown writer; agrees with old ocean field on its support. Possible CLI input to combine, but does not match the saved total wind array. |
-| [ekman_pumping_new.npz](../data/temp/ekman_pumping_new.npz) | 8,090,352 | Revised masked pumping output on E025. | Written by ekman_pumping_new.py, lines 84–90. Its aligned samples exactly equal the wind component in total_subduction.npz. |
-| [ekman_pumping_new.py](../data/temp/ekman_pumping_new.py) | 2,788 | Spherical transport-divergence executable script. | Reads new stresses, mask and old ocean pumping; writes pumping plus an absent transport archive. See section 3. |
-| [ekman_pumping_ocean.npz](../data/temp/ekman_pumping_ocean.npz) | 8,090,793 | Old ocean/stencil-masked pumping on E025. | Explicit comparison input to ekman_pumping_new.py, line 93. Unknown original writer; old-stress reconstruction verifies the operator. |
-| [era5_land_sea_mask.nc](../data/temp/era5_land_sea_mask.nc) | 780,600 | ERA5 static land-fraction input; single timestamp. | Read by ekman_pumping_new.py, lines 52–60, but with a mismatched relative path. Exactly matches our processed land fractions. |
-| [holte_H.npz](../data/temp/holte_H.npz) | 228,450 | Legacy H input/experiment on H1; incomplete month support. | Unknown writer/reader. Relationship to corrected file is unrecorded, not a verified transformation. |
-| [holte_H_corrected.npz](../data/temp/holte_H_corrected.npz) | 877,260 | Alternative H input/comparison on H1; includes 12-month subsets. | Unknown writer/reader. A plausible upstream Holte candidate, but not traced to either saved subduction branch. |
-| [holte_geostrophic_comparison.npz](../data/temp/holte_geostrophic_comparison.npz) | 3,347,852 | Purported H sensitivity output on G720; duplicated branches. | Explicit input to combine_subduction.py, lines 16 and 22–26. Generating script absent. |
-| [mean_wind_stress.npz](../data/temp/mean_wind_stress.npz) | 16,630,132 | Old static stress input on E025. | Unknown averaging source. Reconstructs old raw/ocean Ekman products numerically; current script does not read this stress file. |
-| [mean_wind_stress_new.npz](../data/temp/mean_wind_stress_new.npz) | 16,630,132 | Revised static stress input on E025. | Explicit input to ekman_pumping_new.py, lines 6–11. Distinct values despite same archive size. |
-| [total_subduction.npz](../data/temp/total_subduction.npz) | 3,310,938 | Saved final diagnostic, with separate wind and two geostrophic/total branches on G720. | Named output of combine script, but actual contents require a different code/input revision. No supplied downstream reader. |
+| [Combined_H_Velocity.npz](../../../data/temp/Combined_H_Velocity.npz) | 2,466,176 | Merged intermediate: H, u/v, lat/lon on G721. | Unknown writer; u/v equal velocity archive and H equals geostrophic-subduction H. Candidate input to missing geostrophic calculation; no supplied reader. |
+| [Geostrophic_Subduction.npz](../../../data/temp/Geostrophic_Subduction.npz) | 3,347,183 | Legacy geostrophic diagnostic: H, u/v, S_geo, S_year on G721. | Unknown writer; H matches Combined, velocities are a slightly different revision. No supplied reader; not identical to the geostrophic terms in total. |
+| [Geostrophic_Velocity.npz](../../../data/temp/Geostrophic_Velocity.npz) | 2,713,546 | Velocity input/intermediate: u, v, speed on G721. | Unknown original source/writer. u/v numerically reused in Combined; no supplied reader. |
+| [combine_subduction.py](../../../data/temp/combine_subduction.py) | 3,496 | Combination/regridding/plotting executable script. | Reads CLI-selected Ekman archive and fixed holte_geostrophic_comparison.npz; writes total_subduction.npz and PNG. Current code does not reproduce saved total. |
+| [ekman_pumping.npz](../../../data/temp/ekman_pumping.npz) | 13,166,828 | Old, unmasked pumping intermediate on E025. | Unknown writer; agrees with old ocean field on its support. Possible CLI input to combine, but does not match the saved total wind array. |
+| [ekman_pumping_new.npz](../../../data/temp/ekman_pumping_new.npz) | 8,090,352 | Revised masked pumping output on E025. | Written by ekman_pumping_new.py, lines 84–90. Its aligned samples exactly equal the wind component in total_subduction.npz. |
+| [ekman_pumping_new.py](../../../data/temp/ekman_pumping_new.py) | 2,788 | Spherical transport-divergence executable script. | Reads new stresses, mask and old ocean pumping; writes pumping plus an absent transport archive. See section 3. |
+| [ekman_pumping_ocean.npz](../../../data/temp/ekman_pumping_ocean.npz) | 8,090,793 | Old ocean/stencil-masked pumping on E025. | Explicit comparison input to ekman_pumping_new.py, line 93. Unknown original writer; old-stress reconstruction verifies the operator. |
+| [era5_land_sea_mask.nc](../../../data/temp/era5_land_sea_mask.nc) | 780,600 | ERA5 static land-fraction input; single timestamp. | Read by ekman_pumping_new.py, lines 52–60, but with a mismatched relative path. Exactly matches our processed land fractions. |
+| [holte_H.npz](../../../data/temp/holte_H.npz) | 228,450 | Legacy H input/experiment on H1; incomplete month support. | Unknown writer/reader. Relationship to corrected file is unrecorded, not a verified transformation. |
+| [holte_H_corrected.npz](../../../data/temp/holte_H_corrected.npz) | 877,260 | Alternative H input/comparison on H1; includes 12-month subsets. | Unknown writer/reader. A plausible upstream Holte candidate, but not traced to either saved subduction branch. |
+| [holte_geostrophic_comparison.npz](../../../data/temp/holte_geostrophic_comparison.npz) | 3,347,852 | Purported H sensitivity output on G720; duplicated branches. | Explicit input to combine_subduction.py, lines 16 and 22–26. Generating script absent. |
+| [mean_wind_stress.npz](../../../data/temp/mean_wind_stress.npz) | 16,630,132 | Old static stress input on E025. | Unknown averaging source. Reconstructs old raw/ocean Ekman products numerically; current script does not read this stress file. |
+| [mean_wind_stress_new.npz](../../../data/temp/mean_wind_stress_new.npz) | 16,630,132 | Revised static stress input on E025. | Explicit input to ekman_pumping_new.py, lines 6–11. Distinct values despite same archive size. |
+| [total_subduction.npz](../../../data/temp/total_subduction.npz) | 3,310,938 | Saved final diagnostic, with separate wind and two geostrophic/total branches on G720. | Named output of combine script, but actual contents require a different code/input revision. No supplied downstream reader. |
 
 ### Grid and metadata conventions
 
@@ -127,7 +127,7 @@ GRIB metadata gives 0.25° increments, Nx=1440, Ny=721 and missing-value sentine
 3.4028234663852886e38; no actual sentinel/missing values were found. The raw mask
 snapshot date does **not** establish the averaging period of the wind stresses.
 Full attributes, including the GRIB scanning flags, are retained in the ignored
-[inventory JSON](archive/experiment_evidence/runs/partner_circulation_audit/inventory.json).
+[inventory JSON](../experiment_evidence/runs/partner_circulation_audit/inventory.json).
 
 ## 3. Walkthrough of every Python script
 
@@ -137,14 +137,14 @@ Full attributes, including the GRIB scanning flags, are retained in the ignored
 wind-driven, depth-integrated Ekman transport. “Transport” here is volume flow
 per unit width, m²/s, not a horizontal velocity in m/s.
 
-1. [Lines 6–11](../data/temp/ekman_pumping_new.py#L6) load the new static `tau_x`,
+1. [Lines 6–11](../../../data/temp/ekman_pumping_new.py#L6) load the new static `tau_x`,
    `tau_y` arrays and their global E025 coordinates. There is no temporal
    preprocessing: any averaging occurred elsewhere and its script is absent.
-2. [Lines 14–28](../data/temp/ekman_pumping_new.py#L14) hard-code spherical radius
+2. [Lines 14–28](../../../data/temp/ekman_pumping_new.py#L14) hard-code spherical radius
    R=6.371×10⁶ m, rotation Ω=7.2921×10⁻⁵ s−1, rho=1025 kg/m³ and a 365.25-day
    conversion year. They convert degrees to radians and set f=2Ω sinφ to NaN
    outside 10° ≤ |latitude| ≤ 85°.
-3. [Lines 31–49](../data/temp/ekman_pumping_new.py#L31) implement
+3. [Lines 31–49](../../../data/temp/ekman_pumping_new.py#L31) implement
 
    $$M_x=\frac{\tau_y}{\rho f},\qquad M_y=-\frac{\tau_x}{\rho f},$$
 
@@ -161,19 +161,19 @@ per unit width, m²/s, not a horizontal velocity in m/s.
    variation term. Masking f before differentiation also contaminates adjacent
    rows: pumping is unavailable at exactly ±10° and ±85°, not merely outside
    the stated latitude interval.
-4. [Lines 52–72](../data/temp/ekman_pumping_new.py#L52) read
+4. [Lines 52–72](../../../data/temp/ekman_pumping_new.py#L52) read
    **`Data/era5_land_sea_mask.nc`**, squeeze its time dimension, assert matching
    coordinates, and require `lsm < 0.05` at the centre and four neighbours.
    Longitude mask neighbours wrap; latitude neighbours do not. This deliberately
    erodes coastal support by one grid cell to avoid differencing through land.
    Derivatives are formed first, but only ocean-only stencils survive. Valid
    rows actually span −78° to +84.75° after the ocean mask, with an equatorial gap.
-5. [Lines 74–90](../data/temp/ekman_pumping_new.py#L74) save an intended
+5. [Lines 74–90](../../../data/temp/ekman_pumping_new.py#L74) save an intended
    `Mean_Ekman_Transport.npz` (Mx/My, intended units `m^2/s`) and
    `ekman_pumping_new.npz` (w and annualised w). **The transport file is absent**
    from the supplied folder. Its transport mask would be centre-ocean only,
    broader than the pumping stencil mask; those masks must not be confused.
-6. [Lines 93–116](../data/temp/ekman_pumping_new.py#L93) compare against old ocean
+6. [Lines 93–116](../../../data/temp/ekman_pumping_new.py#L93) compare against old ocean
    pumping on shared finite cells. The reconstructed statistics are RMS old
    49.506735, RMS new 52.989042, RMS difference **5.700947 m/year**, or **11.5155%**
    of old RMS. These are unweighted cell statistics, not area-weighted fluxes.
@@ -192,14 +192,14 @@ later failure could leave overwritten products. This is why it was not run.
 **Intended quantity:** total subduction for two choices of H. It computes no
 horizontal velocities, H gradients or geostrophic divergence itself.
 
-1. [Lines 8–26](../data/temp/combine_subduction.py#L8) accept a mandatory
+1. [Lines 8–26](../../../data/temp/combine_subduction.py#L8) accept a mandatory
    `--ekman` path, but hard-code `holte_geostrophic_comparison.npz` relative to
    the current working directory. They read its `S_deboyer_m_per_s`,
    `S_holte_m_per_s` and later `common_valid`; no stress/H source is checked.
-2. [Lines 30–43](../data/temp/combine_subduction.py#L30) reverse descending ERA5
+2. [Lines 30–43](../../../data/temp/combine_subduction.py#L30) reverse descending ERA5
    latitude along with the field. They extend the unique 0–359.75° longitude
    grid with cyclic ghost columns and wrap target longitude modulo 360.
-3. [Lines 47–78](../data/temp/combine_subduction.py#L47) use linear
+3. [Lines 47–78](../../../data/temp/combine_subduction.py#L47) use linear
    `RegularGridInterpolator` on values and a finite-data coverage array.
    Missing values are temporarily represented by zero **for interpolation
    bookkeeping**, not accepted as physical zero. Results require interpolated
@@ -213,7 +213,7 @@ horizontal velocities, H gradients or geostrophic divergence itself.
    aligned source nodes, rather than creating new spatial detail or performing
    area-conservative aggregation. The periodic extension is appropriate for
    the supplied unique ERA5 longitude axis.
-4. [Lines 81–89](../data/temp/combine_subduction.py#L81) intersect the common
+4. [Lines 81–89](../../../data/temp/combine_subduction.py#L81) intersect the common
    geostrophic mask with finite wind and both finite S arrays. They then execute
 
    ```python
@@ -223,11 +223,11 @@ horizontal velocities, H gradients or geostrophic divergence itself.
 
    **This plus sign differs from the specified target's minus wind term.** It
    also differs from the saved total's exact algebra; see sections 5 and 8.
-5. [Lines 92–101](../data/temp/combine_subduction.py#L92) overwrite the fixed
+5. [Lines 92–101](../../../data/temp/combine_subduction.py#L92) overwrite the fixed
    total filename. Geostrophic and total arrays are masked by `valid`, but
    `w_Ek_m_per_s` is deliberately saved over its wider interpolation support.
    Hence its all-finite-cell mean is not the mean wind contribution used by Su.
-6. [Lines 104–140](../data/temp/combine_subduction.py#L104) print finite common-mask
+6. [Lines 104–140](../../../data/temp/combine_subduction.py#L104) print finite common-mask
    means/RMS/medians using a 365.25-day year, then plot the de Boyer total with
    symmetric 98th-percentile colour clipping. They save `total_subduction.png`
    (absent from the supplied folder), then call interactive `plt.show()`.
@@ -399,10 +399,10 @@ not a universal physical rejection criterion or corrections to the data.
 | Numerics | Existing backward-Euler surface-flux/conservative-diffusion solver | Offline point-derivative diagnostics | Existing implicit diffusion does not establish safe/conservative advection |
 
 The current input boundary explicitly enforces the ERA5 classification and
-selected H without expanding the domain; see [runtime.py](../src/ssta_model/data/runtime.py#L17),
-[H selection](../src/ssta_model/data/runtime.py#L90),
-[primary configuration](../configs/historical_surface_flux_bilinear_h.toml),
-and [architecture](architecture.md). Saved primary-model masks contain
+selected H without expanding the domain; see [runtime.py](../../../src/ssta_model/data/runtime.py#L17),
+[H selection](../../../src/ssta_model/data/runtime.py#L90),
+[primary configuration](../../../configs/historical_surface_flux_bilinear_h.toml),
+and [architecture](../../architecture.md). Saved primary-model masks contain
 232,211 active northern and 274,670 southern cells, **506,881 combined**.
 
 ### Same mask values, different filtering
@@ -848,8 +848,8 @@ Generated diagnostics are under ignored `runs/partner_circulation_audit/`:
 - Standalone inspection/diagnostic scripts: independent array calculations,
   never imports or execution of the supplied scripts. NPZ reads used
   `allow_pickle=False`; no object-pickle loading was needed.
-- [Physical-field diagnostic](archive/experiment_evidence/runs/partner_circulation_audit/physical_fields.png)
-  and [support masks](archive/experiment_evidence/runs/partner_circulation_audit/support_masks.png).
+- [Physical-field diagnostic](../experiment_evidence/runs/partner_circulation_audit/physical_fields.png)
+  and [support masks](../experiment_evidence/runs/partner_circulation_audit/support_masks.png).
   Pumping/geostrophic/total labels distinguish intended or assumed units;
   geostrophic/total panels share colour limits. Clipped colours do not change
   data. Missing values remain missing.

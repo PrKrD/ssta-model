@@ -3,8 +3,8 @@
 > History reset (2026-11-29): this report preserves the original experiment and
 > measurements. Old default-viewer, retained-output and protection statements
 > describe that earlier milestone. Generated runs are now retired; important
-> evidence is [archived](archive/experiment_evidence/README.md). See the
-> [Static viewer and reproduction prerequisites](experiment_reset_and_static_viewer.md).
+> evidence is [archived](../experiment_evidence/README.md). See the
+> [Static viewer and reproduction prerequisites](../../experiment_reset_and_static_viewer.md).
 
 ## Scope and launch
 
@@ -35,7 +35,7 @@ coverage**. Saved experimental views hide the damping-run controls, which still
 operate normally on the default no-advection model.
 
 Baseline viewing remains available without Python. Experimental assets require
-the local API. [viewer_experiments.toml](../configs/viewer_experiments.toml)
+the local API. [viewer_experiments.toml](../../../configs/viewer_experiments.toml)
 allowlists existing export directories. Read-only `/api/experiments` and asset
 routes serve only manifests, monthly binaries, depth and coverage; they do not
 run a model or participate in interactive-run retention. No database, new
@@ -43,7 +43,7 @@ framework, scientific API parameter or general run manager was introduced.
 
 ## Visual validation and colour conventions
 
-The original [B/display](archive/experiment_evidence/runs/global_muscl_advection_pilot/B/display) assets
+The original [B/display](../experiment_evidence/runs/global_muscl_advection_pilot/B/display) assets
 are reused directly. The viewer's comparison loader now accepts a base URL;
 the experiment adapter rejects different geometry and unmatched control dates.
 The grid remains exactly the existing 128,762-cell grid. Each pilot has only
@@ -73,9 +73,9 @@ also advanced playback from April to June, paused, loaded December, switched H
 and coverage, and loaded the seven-day model, without page errors. This isolated
 browser did not alter the user's open page.
 
-Evidence is retained under [viewer/](archive/experiment_evidence/runs/global_advection_timestep_review/viewer):
-[response screenshot](archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_response.png),
-[coverage screenshot](archive/experiment_evidence/runs/global_advection_timestep_review/viewer/validated_coverage.png)
+Evidence is retained under [viewer/](../experiment_evidence/runs/global_advection_timestep_review/viewer):
+[response screenshot](../experiment_evidence/runs/global_advection_timestep_review/viewer/validated_response.png),
+[coverage screenshot](../experiment_evidence/runs/global_advection_timestep_review/viewer/validated_coverage.png)
 and `browser_validation.json`. Default SST limits were ±1.176 K; default response
 limits were ±0.3579 K; coverage limits were 0 and 1. The initial B export's frame
 hashes and unchanged grid were checked before any new simulation started.
@@ -102,9 +102,9 @@ the calendar month. No Strang split or diffusion-solver replacement is used.
 | ≤7 days | Four or five intervals; actual lengths 7, 5.8, 6, 6.2 days |
 | ≤3 days | Ten or eleven intervals; actual lengths 2.8, 2.9, 3, 31/11 days |
 
-[core/coupling.py](../src/ssta_model/core/coupling.py) orchestrates repeated calls
+[core/coupling.py](../../../src/ssta_model/core/coupling.py) orchestrates repeated calls
 to the unchanged physical kernels. The original monthly path remains separate.
-[AdvectionStepper](../src/ssta_model/core/advection.py) loads each pair of original
+[AdvectionStepper](../../../src/ssta_model/core/advection.py) loads each pair of original
 baseline endpoints once and interpolates inflow at `(shared_offset + RK_time) /
 month_duration`. It checks contiguous subintervals and prohibits extrapolation.
 The original monthly baseline remains the prescribed exterior for **all** policies;
@@ -146,7 +146,7 @@ not known errors against an exact coupled solution.
 .venv/bin/python experiments/compare_advection_timesteps.py
 ```
 
-The [tracked study definition](../configs/global_advection_timestep_review.toml)
+The [tracked study definition](../../../configs/global_advection_timestep_review.toml)
 fixes the two-year period and output root. The three-day command requires a
 completed seven-day analysis. Completed native cases are reused only after
 summary, file-hash, period and coupling-policy checks. Existing incomplete or
@@ -157,12 +157,12 @@ export. Existing exports are reused only after frame/source integrity checks.
 There are 23 compressed float32 native integrated frames plus the original
 float64 initial field, and 24 display buffers. No daily fields, RK stages or
 coupling-substep temperature files are saved. New configurations/results live
-under [global_advection_timestep_review/](archive/experiment_evidence/runs/global_advection_timestep_review),
+under [global_advection_timestep_review/](../experiment_evidence/runs/global_advection_timestep_review),
 separate from the original pilot and default viewer assets.
 
 ## Storage inventory and cleanup recommendations
 
-The read-only [inventory command](../experiments/inventory_generated_storage.py)
+The read-only [inventory command](../../../experiments/inventory_generated_storage.py)
 records all immediate generated directories, apparent/stat-block bytes and report
 references. It hashes only relevant scientific pilot copies; browser profiles
 are measured without reading their personal/cache contents. It has **no deletion
@@ -229,5 +229,5 @@ The completed comparisons found global-core operator-order RMS sensitivity of
 shared intervals reduce that sensitivity, but this does not establish convergence
 or remove prescribed-boundary limitations. No physical parameter was tuned.
 All partial outputs are preserved. See the subsequent
-[performance study](sst_performance_and_fast_preview.md) for bounded one-month
+[performance study](../../sst_performance_and_fast_preview.md) for bounded one-month
 measurements; it does not complete or restart these two-year runs.

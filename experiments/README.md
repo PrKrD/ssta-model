@@ -47,7 +47,7 @@ circulation and saved baseline inflow. `analyse_global_muscl_pilot.py` reads the
 completed monthly outputs. Both default to the ignored
 `runs/global_muscl_advection_pilot/`; existing runs are never overwritten.
 The default historical model and current viewer remain unchanged. See the
-[coverage, boundaries and numerical limitations](../docs/global_muscl_advection_pilot.md)
+[coverage, boundaries and numerical limitations](../docs/archive/investigations/global_muscl_advection_pilot.md)
 before considering a longer experiment.
 
 ## Archived sensitivity workflows
@@ -78,3 +78,6 @@ see [candidate provenance](../docs/h_era5_candidate.md) and
 [H reconstruction](../docs/h_rebuild.md). Existing processed H/mask comparison
 products, original raw MLD and ERA5 SST are preserved. Do not recalculate H,
 climatology, forcing regressions or damping simply to regenerate the viewer.
+
+See the [repository directory/dependency guide](../docs/repository_structure.md)
+for current path resolution, preservation rules and the historical report index.
