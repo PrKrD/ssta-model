@@ -1,0 +1,27 @@
+# Only maximum coupling interval varies; all physics and numerical guards fixed.
+[screen]
+first_index = 1
+coupling_days = [5.0, 7.5, 10.0, 15.0, 30.0]
+reference_days = [0.125, 0.25, 1.0, 3.0]
+hemispheres = ["north", "south"]
+
+[acceptance]
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+
+[performance]
+threads = 1
+production_repeats = 2
+minimum_meaningful_speedup = 1.05
+selection = "Only a screen-wide accuracy pass and matched production speedup >=1.05 can trigger confirmation; otherwise stop. Benchmark the least-error longer policy if none passes, without confirmation or controls."
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+cg_rtol = 1e-14
+cfl = 0.25
+physical_maximum_W_m2 = 1e-6
+physical_relative = 1e-10
+stage_heat_relative = 1e-10
+monthly_heat_relative = 1e-8
