@@ -142,3 +142,23 @@ test("S04 eight layers sum weighted components and retain float64 picking values
   assert.deepEqual(data.population("historical_advection"),data.population("advection"));
   const bad=structuredClone(stage);bad.parameters.prognostic_advection_weight=.7;assert.throws(()=>validateComparison(bad),/configuration/);
 });
+
+test("N03 reuses four precise comparison layers, final state and frozen reference",async()=>{
+  const m=manifest(61);m.parameters={max_coupling_days:3,ekman_forcing:"mean",obduction_scheme:"paired"};
+  m.refinedBaseline={format:"n03-layers-v1",precision:"float64-triplet",populations:{anomaly:[-2,-2,2,2],difference:[-3,-3,3,3]}};
+  const ref=manifest(61);const e={...entry,id:"n03_refined_baseline",name:"N03",manifestUrl:"/api/experiments/n03_refined_baseline/manifest.json",controlUrl:"/api/experiments/baseline_sst/manifest.json"};
+  const exact=1.00000000012345;
+  const fetcher=async url=>String(url).endsWith("manifest.json")?new Response(JSON.stringify(String(url).includes("n03_refined")?m:ref)):String(url).includes("precision")?new Response(new Float64Array([exact,NaN,.5,NaN,.75,NaN]).buffer):new Response(buffer([1,NaN,.5,NaN]));
+  const data=await ExperimentData.load(e,{manifest:{grid:m.grid}},fetcher);
+  assert.deepEqual(data.layerOptions().map(([id])=>id),["model","era5","baseline_difference","difference"]);
+  assert.equal(data.historicalTransport,true,"compatible timeline path is reused");
+  assert.equal(data.blendedAdvection,false);
+  for(const [layer,value] of [["model",exact],["era5",.5],["baseline_difference",exact-.75],["difference",exact-.5]]){
+    const field=await data.frame(60,layer);assert.equal(field.values[0],value);assert.equal(field.values[1],null);assert.equal(field.valuePrecision,"float64");assert.equal(field.units,"K");
+  }
+  assert.deepEqual(data.population("model"),m.refinedBaseline.populations.anomaly);
+  assert.deepEqual(data.population("difference"),m.refinedBaseline.populations.difference);
+  assert.deepEqual(data.population("baseline_difference"),data.population("difference"));
+  const invalid=structuredClone(m);invalid.refinedBaseline.precision="float32";assert.throws(()=>validateComparison(invalid),/N03/);
+  const short=structuredClone(m);short.refinedBaseline.populations.difference=[-1,1];assert.throws(()=>validateComparison(short),/N03/);
+});

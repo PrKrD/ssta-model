@@ -1,0 +1,23 @@
+# Explicit refined reference; original baseline/default numerical policy unchanged.
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+maximum_coupling_days = 3.0
+cfl = 0.25
+cg_rtol = 1e-14
+maximum_cg_iterations = 500
+physical_maximum_W_m2 = 1e-6
+physical_relative = 1e-10
+monthly_heat_relative = 1e-8
+stage_heat_relative = 1e-10
+threads = 1
+
+[simulation]
+name = "📌 N03 — Refined Baseline SST"
+initial_month = "1979-01"
+first_integrated_month = "1979-02"
+last_integrated_month = "1984-01"
+integrations = 60
+states = 61
+matched_control = "Same CN three-day policy, no advection/no obduction; original surface sources, damping and diffusion"
+physics = "Exact configs/baseline_sst.toml physical settings"

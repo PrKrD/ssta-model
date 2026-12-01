@@ -9,6 +9,7 @@ export const layerNames: Record<ComparisonLayer, string> = {
 };
 interface Manifest {
   parameters?: {historical_advection_weight?:number;prognostic_advection_weight?:number;advection_source?:"model"|"historical"|"blended";obduction_source?:"model"|"historical";atmospheric_forcing?:boolean;obduction_scheme?:"paired"|"legacy";max_coupling_days?:number;ekman_mean_gradient?:boolean;obduction?: boolean;advection?:boolean;gamma_w_m2_k?:number;ekman_forcing?:"mean"|"pc";kappa_m2_s?:number};
+  refinedBaseline?: {format:"n03-layers-v1";precision:"float64-triplet";populations:Record<"anomaly"|"difference",number[]>};
   historicalTransport?: {format:"s02-layers-v1"|"s04-layers-v1";precision?:"float64-triplet";populations:Record<"anomaly"|"difference"|"advection"|"obduction",number[]>};
   obductionGammaPopulation?: number[];
   responsePopulation?: number[];
@@ -52,6 +53,11 @@ export function validateComparison(input: unknown): Manifest {
     if (!Array.isArray(values) || !values.length || values.some((v,i)=>!Number.isFinite(v) || (i>0 && v<values[i-1]))) {
       throw new Error("Invalid fixed colour population");
     }
+  }
+  if (m.refinedBaseline) {
+    const r=m.refinedBaseline;
+    if(r.format!=="n03-layers-v1"||r.precision!=="float64-triplet"||m.historicalTransport||count!==61||m.months[0]!=="1979-01"||m.months[60]!=="1984-01"||m.parameters?.max_coupling_days!==3||m.parameters?.ekman_forcing!=="mean"||m.parameters?.obduction_scheme!=="paired")throw new Error("Invalid N03 configuration or calendar");
+    for(const key of ["anomaly","difference"] as const){const values=r.populations[key];if(!Array.isArray(values)||values.length!==4||values.some(v=>!Number.isFinite(v))||values[0]>=0||values[0]!==values[1]||values[2]!==values[3]||values[0]!==-values[3])throw new Error("Invalid fixed N03 colour population");}
   }
   if (m.historicalTransport) {
     const blended=m.historicalTransport.format === "s04-layers-v1";

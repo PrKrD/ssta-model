@@ -86,3 +86,10 @@ directory = "runs/pinned_experiments/s04_c/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s04_blended_advection.md"
+
+[experiments.n03_refined_baseline]
+name = "📌 N03 — Refined Baseline SST"
+directory = "runs/pinned_experiments/n03_refined_baseline/display"
+kind = "sst"
+baseline_reference = true
+regenerate = "Preserve existing products; python experiments/run_n03_refined_baseline.py verify"

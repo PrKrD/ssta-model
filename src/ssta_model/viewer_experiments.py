@@ -125,6 +125,7 @@ def install_experiment_routes(app, root, lock=None):
                         "manifestUrl": f"/api/experiments/{key}/manifest.json",
                         "controlUrl": "/api/experiments/baseline_sst/manifest.json"
                         if entry.get("historical_transport")
+                        or entry.get("baseline_reference")
                         else None,
                         "coverageUrl": None,
                     }

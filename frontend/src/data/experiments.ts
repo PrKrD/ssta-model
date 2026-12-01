@@ -30,12 +30,16 @@ export class ExperimentData {
   private tendencyFrames = new Map<string,Promise<NumericalField>>();
   private preciseFrames = new Map<number,Promise<ArrayBuffer>>();
   get blendedAdvection(): boolean {return this.data.manifest.historicalTransport?.format==="s04-layers-v1";}
+  get refinedBaseline(): boolean {return !!this.data.manifest.refinedBaseline;}
   layerOptions(): [string,string][] {
     const temperatures:[string,string][]=[["model","Model anomaly"],["era5","ERA5 anomaly"],["baseline_difference","Difference from baseline"],["difference","Difference from ERA5"]];
+    if(this.refinedBaseline)return temperatures;
     return [...temperatures,...(this.blendedAdvection ? [["advection","Total blended advection tendency"],["prognostic_advection","Weighted prognostic advection tendency"],["historical_advection","Weighted historical advection tendency"],["obduction","Prognostic obduction tendency"]] as [string,string][] : [["advection","Advection tendency"],["obduction","Obduction tendency"]] as [string,string][])];
   }
-  get historicalTransport(): boolean { return !!this.data.manifest.historicalTransport; }
+  get historicalTransport(): boolean { return !!(this.data.manifest.historicalTransport || this.data.manifest.refinedBaseline); }
   population(layer:ExperimentLayer): readonly number[] {
+    const refined=this.data.manifest.refinedBaseline?.populations;
+    if(refined)return refined[layer === "model" || layer === "era5" ? "anomaly" : "difference"];
     const fixed=this.data.manifest.historicalTransport?.populations;
     return fixed ? fixed[layer === "model" || layer === "era5" ? "anomaly" : layer === "prognostic_advection" || layer === "historical_advection" ? "advection" : layer === "advection" || layer === "obduction" ? layer : "difference"] : this.colourReference.population;
   }
@@ -56,14 +60,14 @@ export class ExperimentData {
       if (index < 0 || control.manifest.timestamps[index] !== data.manifest.timestamps[i]) throw new Error("Matched control month/timestamp missing");
       return index;
     });
-    if (data.manifest.historicalTransport && !control) throw new Error("S02 requires the frozen baseline reference");
-    const reference=data.manifest.historicalTransport ? control! : data;
+    if ((data.manifest.historicalTransport || data.manifest.refinedBaseline) && !control) throw new Error("S02 requires the frozen baseline reference");
+    const reference=(data.manifest.historicalTransport || data.manifest.refinedBaseline) ? control! : data;
     const colours = await midpointColours(reference.manifest.timestamps, index => reference.frame(index, "model", true));
     return new ExperimentData(entry, data, control, indices, fetcher, colours);
   }
 
   async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
-    if(this.blendedAdvection && ["model","era5","baseline_difference","difference"].includes(layer)) {
+    if((this.blendedAdvection || this.refinedBaseline) && ["model","era5","baseline_difference","difference"].includes(layer)) {
       if(!Number.isInteger(index)||index<0||index>=this.data.manifest.frames.length)throw new Error("Frame index out of range");
       const count=this.data.manifest.grid.cells.length;
       if(!this.preciseFrames.has(index)){
