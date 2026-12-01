@@ -29,8 +29,9 @@ def diffusion_stepper(geometry, data, gamma, kappa, obduction_rate=None):
 class MonthlyInflow:
     """One matched monthly control pair, interpolated at physical RK stage times."""
 
-    def __init__(self, grid, previous, following):
+    def __init__(self, grid, previous, following, *, diagnostics=None):
         self.grid = grid
+        self.diagnostics = diagnostics
         left, right = grid.native_left[grid.open], grid.native_right[grid.open]
         self.before = 0.5 * (previous.ravel()[left] + previous.ravel()[right])
         self.after = 0.5 * (following.ravel()[left] + following.ravel()[right])
@@ -44,7 +45,20 @@ class MonthlyInflow:
                 raise ValueError("Boundary extrapolation forbidden")
             return ((1 - fraction) * self.before + fraction * self.after,)
 
+        if self.diagnostics is not None:
+            from time import perf_counter
+
+            started = perf_counter()
         new, info = self.grid.step(state, duration, boundary, cfl=0.25)
+        if self.diagnostics is not None:
+            self.diagnostics(
+                {
+                    **info,
+                    "wall_seconds": perf_counter() - started,
+                    "coupling_dt_seconds": duration,
+                    "offset_seconds": offset,
+                }
+            )
         if info["relative_budget_residual"] > 1e-10:
             raise RuntimeError("Preview advection budget failed")
         return new, {"advection_" + key: value for key, value in info.items()}
@@ -67,6 +81,7 @@ def advance_month(
     prescribed_transport=None,
     prescribed_support=None,
     historical_advection_weight=None,
+    advection_diagnostics=None,
 ):
     if (
         grid is not None
@@ -122,7 +137,9 @@ def advance_month(
     inflow = (
         None
         if transport_grid is None
-        else MonthlyInflow(transport_grid, previous, following)
+        else MonthlyInflow(
+            transport_grid, previous, following, diagnostics=advection_diagnostics
+        )
     )
     new, solver, budget = refined_month(
         state,

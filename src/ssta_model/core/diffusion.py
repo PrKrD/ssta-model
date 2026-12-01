@@ -20,6 +20,7 @@ class DiffusionStepper:
         relative_limit=1e-10,
         budget_limit=1e-6,
         additional_rate=None,
+        diagnostics=None,
     ):
         if not (
             np.isfinite(rho)
@@ -42,6 +43,7 @@ class DiffusionStepper:
         self.relative_limit = relative_limit
         self.budget_limit = budget_limit
         self.systems = {}
+        self.diagnostics = diagnostics
         self.additional_rate = None
         if additional_rate is not None:
             rate = np.array(additional_rate, dtype="f8", copy=True)
@@ -57,6 +59,10 @@ class DiffusionStepper:
             self.additional_mass_rate = geometry.reduce(rate, self.native_mass)
 
     def step(self, temperature, forcing, dt):
+        if self.diagnostics is not None:
+            from time import perf_counter
+
+            started = perf_counter()
         g = self.geometry
         temperature = np.asarray(temperature, dtype="f8")
         forcing = np.asarray(forcing, dtype="f8")
@@ -101,7 +107,7 @@ class DiffusionStepper:
             maxiter=self.maxiter,
             callback=count,
         )
-        if info != 0:
+        if info != 0 and self.diagnostics is None:
             raise RuntimeError(
                 f"Diffusion CG failed: info={info}, iterations={iterations}"
             )
@@ -122,6 +128,34 @@ class DiffusionStepper:
             else float(np.linalg.norm(residual))
         )
         maximum = float(np.max(abs(residual)))
+        rejected = (
+            info != 0
+            or not np.isfinite(new).all()
+            or relative > self.relative_limit
+            or maximum > self.budget_limit
+        )
+        if self.diagnostics is not None:
+            from .solver_diagnostics import solver_record
+
+            solve_seconds = perf_counter() - started
+            record = solver_record(self, matrix, rhs, x, old, new, source, residual, dt)
+            record.update(
+                iterations=iterations,
+                cg_status=int(info),
+                rejected=bool(rejected),
+                wall_seconds=solve_seconds,
+                diagnostics_seconds=perf_counter() - started - solve_seconds,
+                physical_norm_relative_residual=relative,
+                cg_rtol=self.rtol,
+                cg_atol=0.0,
+                physical_relative_limit=self.relative_limit,
+                physical_maximum_limit_W_m2=self.budget_limit,
+            )
+            self.diagnostics(record)
+        if info != 0:
+            raise RuntimeError(
+                f"Diffusion CG failed: info={info}, iterations={iterations}"
+            )
         if (
             not np.isfinite(new).all()
             or relative > self.relative_limit

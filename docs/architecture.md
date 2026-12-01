@@ -1,5 +1,13 @@
 # Architecture
 
+The [N01 baseline numerical audit](n01_numerical_convergence.md) is an offline,
+bounded investigation with fixed original physical inputs and no viewer/API
+dependency. Optional scalar diffusion/advection callbacks diagnose actual solver
+and stage behaviour; omitted callbacks preserve original solutions and defaults.
+N01 explicitly chooses CG tolerance and coupling intervals in its own runner,
+retains original physical guards, and writes independent sealed scientific outputs.
+The frozen baseline and stopped historical-advection sequence remain unchanged.
+
 The [S05 boundary-consistency investigation](s05_boundary_consistency.md) reuses
 S03 source reconstruction and the S02/S04 integrator through optional explicit
 source/interval inputs; omitted behaviour is unchanged. Its local numerical gate
