@@ -1,5 +1,13 @@
 # Architecture
 
+The [N02 higher-order study](n02_higher_order_coupling.md) adds an explicit
+Crank–Nicolson option to the existing sparse implicit stepper and a separate
+array-only split-composition kernel. Original backward-Euler/Lie defaults are
+unchanged. CN uses actual reduced old/new averages for residuals and process
+ledgers; symmetric advection stages retain physical-time boundary interpolation.
+Offline screening, selected refinements and scientific products are independent
+of viewer/API workflows and preserve all existing scientific packages.
+
 The [N01 baseline numerical audit](n01_numerical_convergence.md) is an offline,
 bounded investigation with fixed original physical inputs and no viewer/API
 dependency. Optional scalar diffusion/advection callbacks diagnose actual solver

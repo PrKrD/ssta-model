@@ -1,0 +1,35 @@
+[acceptance]
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+
+[numerics]
+cg_rtol = 1e-14
+maximum_cg_iterations = 500
+physical_maximum_W_m2 = 1e-6
+physical_relative = 1e-10
+cfl = 0.25
+threads = 1
+
+[screen]
+schemes = ["a", "b", "c1", "c2"]
+coupling_days = [3.0, 1.0]
+first_indices = [1, 3, 51]
+reference_days = 0.25
+maximum_refined_schemes = 2
+# Routing threshold only: five times the local interpretation target.
+# Candidates farther away at one day do not justify automatic matrix expansion.
+maximum_one_day_error_to_refine_K = 0.25
+selection = "One-day accuracy/cost Pareto frontier, ranked by maximum-error times core runtime; at most two finite, guard-passing candidates within routing threshold"
+
+[reference]
+first_index = 1
+coupling_days = 0.125
+reason = "N01 largest maximum discrepancy and strong frontal/interior response; both hemispheres, two months only"
+
+[refinement]
+coupling_days = [0.5, 0.25]
+
+[control]
+first_index = 1
+reason = "Bounded selected-policy control and end-to-end comparison; no new five-year control"

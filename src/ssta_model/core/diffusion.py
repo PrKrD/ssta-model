@@ -21,6 +21,7 @@ class DiffusionStepper:
         budget_limit=1e-6,
         additional_rate=None,
         diagnostics=None,
+        method="backward_euler",
     ):
         if not (
             np.isfinite(rho)
@@ -44,6 +45,9 @@ class DiffusionStepper:
         self.budget_limit = budget_limit
         self.systems = {}
         self.diagnostics = diagnostics
+        if method not in ["backward_euler", "crank_nicolson"]:
+            raise ValueError("Unknown implicit integration method")
+        self.method = method
         self.additional_rate = None
         if additional_rate is not None:
             rate = np.array(additional_rate, dtype="f8", copy=True)
@@ -63,6 +67,7 @@ class DiffusionStepper:
             from time import perf_counter
 
             started = perf_counter()
+            setup_seconds = 0.0
         g = self.geometry
         temperature = np.asarray(temperature, dtype="f8")
         forcing = np.asarray(forcing, dtype="f8")
@@ -77,20 +82,40 @@ class DiffusionStepper:
             raise ValueError("Non-finite active temperature or forcing")
         old = g.reduce(temperature, self.native_mass) / g.mass
         source = g.reduce(forcing, self.native_area) / self.rho_cp
-        diagonal = g.mass / dt + g.area * self.gamma / self.rho_cp
-        if self.additional_rate is not None:
-            diagonal = diagonal + self.additional_mass_rate
-        if dt not in self.systems:
+        if self.method == "backward_euler":
+            theta = 1.0
+            key = dt  # Retain original cache keys and arithmetic for the default.
+            diagonal = g.mass / dt + g.area * self.gamma / self.rho_cp
+            if self.additional_rate is not None:
+                diagonal = diagonal + self.additional_mass_rate
+            rhs = (g.mass * old / dt + source) / g.area
+        elif self.method == "crank_nicolson":
+            theta = 0.5
+            key = (self.method, dt)
+            relaxation = g.area * self.gamma / self.rho_cp
+            if self.additional_rate is not None:
+                relaxation = relaxation + self.additional_mass_rate
+            diagonal = g.mass / dt + 0.5 * relaxation
+            rhs = (
+                g.mass * old / dt - 0.5 * (g.exchange(old) + relaxation * old) + source
+            ) / g.area
+        else:
+            raise ValueError("Unknown implicit integration method")
+        reused = key in self.systems
+        if not reused:
+            if self.diagnostics is not None:
+                setup_started = perf_counter()
             scale = diags(1 / g.area)
-            matrix = (scale @ (g.matrix + diags(diagonal)) @ scale).tocsr()
-            line = (scale @ (g.line_matrix + diags(diagonal)) @ scale).tocsc()
+            matrix = (scale @ (theta * g.matrix + diags(diagonal)) @ scale).tocsr()
+            line = (scale @ (theta * g.line_matrix + diags(diagonal)) @ scale).tocsc()
             inverse = splu(line, permc_spec="NATURAL", diag_pivot_thresh=0)
             preconditioner = LinearOperator(
                 matrix.shape, matvec=inverse.solve, dtype="f8"
             )
-            self.systems[dt] = (matrix, preconditioner)
-        matrix, preconditioner = self.systems[dt]
-        rhs = (g.mass * old / dt + source) / g.area
+            self.systems[key] = (matrix, preconditioner)
+            if self.diagnostics is not None:
+                setup_seconds = perf_counter() - setup_started
+        matrix, preconditioner = self.systems[key]
         iterations = 0
 
         def count(_):
@@ -112,15 +137,18 @@ class DiffusionStepper:
                 f"Diffusion CG failed: info={info}, iterations={iterations}"
             )
         new = x / g.area
+        average = new if self.method == "backward_euler" else 0.5 * (old + new)
         # Face differences give physical flux closure without cancellation of L's row sum.
         residual = (
             self.rho_cp
-            * (g.mass * (new - old) / dt + g.exchange(new) - source)
+            * (g.mass * (new - old) / dt + g.exchange(average) - source)
             / g.area
-            + self.gamma * new
+            + self.gamma * average
         )
         if self.additional_rate is not None:
-            residual = residual + self.rho_cp * self.additional_mass_rate * new / g.area
+            residual = (
+                residual + self.rho_cp * self.additional_mass_rate * average / g.area
+            )
         denominator = np.linalg.norm(self.rho_cp * rhs)
         relative = (
             float(np.linalg.norm(residual) / denominator)
@@ -150,6 +178,9 @@ class DiffusionStepper:
                 cg_atol=0.0,
                 physical_relative_limit=self.relative_limit,
                 physical_maximum_limit_W_m2=self.budget_limit,
+                implicit_method=self.method,
+                matrix_setup_seconds=setup_seconds,
+                matrix_reused=reused,
             )
             self.diagnostics(record)
         if info != 0:
@@ -169,3 +200,12 @@ class DiffusionStepper:
             "solver_relative_residual": relative,
             "maximum_budget_residual_w_m2": maximum,
         }
+
+    def ledger_temperature(self, old, new):
+        """Actual stage temperature on the original reduced control volumes."""
+        if self.method == "backward_euler":
+            return new
+        g = self.geometry
+        before = g.reduce(old, self.native_mass) / g.mass
+        after = g.reduce(new, self.native_mass) / g.mass
+        return g.expand(0.5 * (before + after))

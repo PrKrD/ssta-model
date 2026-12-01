@@ -1,0 +1,235 @@
+"""Explicit opt-in split compositions, retaining physical operators and clocks."""
+
+import numpy as np
+
+from .preview import MonthlyInflow
+
+SCHEMES = {
+    "a": ("backward_euler", "BAB"),
+    "b": ("crank_nicolson", "BA"),
+    "c1": ("crank_nicolson", "BAB"),
+    "c2": ("crank_nicolson", "ABA"),
+}
+
+
+def schedule(order, delta, offset):
+    """Both operators advance delta; their physical clocks are not concatenated."""
+    if order == "BA":
+        return [("B", delta, offset), ("A", delta, offset)]
+    if order == "BAB":
+        return [
+            ("B", delta / 2, offset),
+            ("A", delta, offset),
+            ("B", delta / 2, offset + delta / 2),
+        ]
+    if order == "ABA":
+        return [
+            ("A", delta / 2, offset),
+            ("B", delta, offset),
+            ("A", delta / 2, offset + delta / 2),
+        ]
+    raise ValueError("Unknown split composition")
+
+
+def advance_month(
+    data,
+    stepper,
+    grid,
+    initial,
+    atmospheric,
+    month,
+    previous,
+    following,
+    *,
+    scheme,
+    max_days,
+    ekman,
+    stages=None,
+    advection_diagnostics=None,
+):
+    """Full implicit stage ledgers, with stage-average CN thermodynamic work.
+
+    This entry point is deliberately separate from the original default path.
+    It accepts no historical tendency, changed geometry or numerical clipping.
+    """
+    method, order = SCHEMES[scheme]
+    if stepper.method != method:
+        raise ValueError("Implicit method differs from split scheme")
+    if not np.isfinite(max_days) or max_days <= 0:
+        raise ValueError("Maximum coupling interval must be positive")
+    valid = data["active"]
+    area = data["area"]
+    volume = area[valid] * data["H"][valid]
+    rho_cp = stepper.rho_cp
+    month = np.datetime64(month, "M")
+    start = month.astype("datetime64[s]")
+    end = (month + 1).astype("datetime64[s]")
+    duration = float((end - start) / np.timedelta64(1, "s"))
+    pieces = int(np.ceil(duration / (max_days * 86400)))
+    delta = duration / pieces
+    ekman = np.asarray(ekman, float)
+    if ekman.shape != atmospheric.shape or np.isinf(ekman).any():
+        raise ValueError("Invalid Ekman mean-gradient heating")
+    q = np.where(np.isfinite(ekman), ekman, 0)
+    forcing = atmospheric + q
+    state = initial.copy()
+    inflow = (
+        None
+        if grid is None
+        else MonthlyInflow(grid, previous, following, diagnostics=advection_diagnostics)
+    )
+    rates = stepper.additional_rate
+    energy = {
+        key: 0.0
+        for key in [
+            "atmospheric_forcing_J",
+            "ekman_mean_gradient_J",
+            "air_sea_damping_J",
+            "horizontal_diffusion_J",
+            "obduction_damping_J",
+            "horizontal_advective_flux_J",
+            "advection_divergence_correction_J",
+        ]
+    }
+    adv = []
+    iterations = 0
+    maximum_residual = relative_residual = 0.0
+    implicit_stages = 0
+    max_iterations = 0
+    for k in range(pieces):
+        for kind, dt, offset in schedule(order, delta, k * delta):
+            old = state
+            if kind == "B":
+                state, info = stepper.step(old, forcing, dt)
+                average = stepper.ledger_temperature(old, state)
+                g = stepper.geometry
+                pooled = g.reduce(average, stepper.native_mass) / g.mass
+                ledger = {
+                    "atmospheric_forcing_J": dt
+                    * float(np.sum(area[valid] * atmospheric[valid])),
+                    "ekman_mean_gradient_J": dt * float(np.sum(area[valid] * q[valid])),
+                    "air_sea_damping_J": -dt
+                    * float(np.sum(area[valid] * stepper.gamma * average[valid])),
+                    "horizontal_diffusion_J": -rho_cp
+                    * dt
+                    * float(g.exchange(pooled).sum()),
+                    "obduction_damping_J": 0.0
+                    if rates is None
+                    else -rho_cp
+                    * dt
+                    * float(np.sum(volume * rates[valid] * average[valid])),
+                }
+                implicit_stages += 1
+                iterations += info["solver_iterations"]
+                max_iterations = max(max_iterations, info["solver_iterations"])
+                maximum_residual = max(
+                    maximum_residual, info["maximum_budget_residual_w_m2"]
+                )
+                relative_residual = max(
+                    relative_residual, info["solver_relative_residual"]
+                )
+            elif inflow is not None:
+                state, info = inflow.substep(
+                    old,
+                    month,
+                    start,
+                    end,
+                    dt,
+                    offset=offset,
+                    month_duration=duration,
+                    final=k == pieces - 1,
+                )
+                adv.append(info)
+                ledger = {
+                    "horizontal_advective_flux_J": -rho_cp
+                    * info["advection_external_outward_K_m3"],
+                    "advection_divergence_correction_J": rho_cp
+                    * info["advection_divergence_correction_K_m3"],
+                }
+            else:
+                continue
+            change = rho_cp * float(np.sum(volume * (state[valid] - old[valid])))
+            residual = change - sum(ledger.values())
+            scale = max(
+                abs(change),
+                sum(abs(v) for v in ledger.values()),
+                rho_cp * float(np.sum(volume * abs(state[valid] - old[valid]))),
+                1.0,
+            )
+            if not np.isfinite(state[valid]).all() or abs(residual) / scale > 1e-10:
+                raise RuntimeError(
+                    f"Split {kind} stage heat budget failed: {abs(residual) / scale:.6g}"
+                )
+            for key, value in ledger.items():
+                energy[key] += value
+            if stages is not None:
+                stages.append(
+                    {
+                        "month": str(month),
+                        "coupling_index": k + 1,
+                        "operator": kind,
+                        "dt_seconds": dt,
+                        "physical_offset_seconds": offset,
+                        "heat_content_change_J": change,
+                        "relative_budget_residual": abs(residual) / scale,
+                        "temperature_quadrature": "actual SSP-RK2 stages"
+                        if kind == "A"
+                        else "endpoint"
+                        if method == "backward_euler"
+                        else "reduced old/new average",
+                        **ledger,
+                    }
+                )
+    change = rho_cp * float(np.sum(volume * (state[valid] - initial[valid])))
+    residual = change - sum(energy.values())
+    physical_source = sum(
+        energy[k]
+        for k in [
+            "atmospheric_forcing_J",
+            "ekman_mean_gradient_J",
+            "air_sea_damping_J",
+            "obduction_damping_J",
+        ]
+    )
+    scale = max(
+        abs(change),
+        abs(physical_source),
+        abs(energy["horizontal_advective_flux_J"]),
+        abs(energy["advection_divergence_correction_J"]),
+        rho_cp * float(np.sum(volume * abs(state[valid] - initial[valid]))),
+        1.0,
+    )
+    relative = abs(residual) / scale
+    if relative > 1e-8:
+        raise RuntimeError("Split coupled monthly heat budget failed")
+    # Independent prescribed-energy check; split implicit halves must not double it.
+    for key, field in [
+        ("atmospheric_forcing_J", atmospheric),
+        ("ekman_mean_gradient_J", q),
+    ]:
+        exact = duration * float(np.sum(area[valid] * field[valid]))
+        normal = max(duration * float(np.sum(abs(area[valid] * field[valid]))), 1.0)
+        if abs(energy[key] - exact) / normal > 1e-12:
+            raise RuntimeError("Split prescribed-source energy or calendar differs")
+    budget = {
+        **energy,
+        "month": str(month),
+        "heat_content_change_J": change,
+        "heat_budget_residual_J": residual,
+        "whole_step_relative_budget": relative,
+        "coupling_pieces": pieces,
+        "coupling_dt_seconds": delta,
+        "implicit_stages": implicit_stages,
+        "solver_iterations": iterations,
+        "maximum_substep_solver_iterations": max_iterations,
+        "maximum_budget_residual_w_m2": maximum_residual,
+        "solver_relative_residual": relative_residual,
+        "advection_substeps": sum(v["advection_substeps"] for v in adv),
+        "advection_max_absolute_face_CFL": max(
+            (v["advection_max_absolute_face_CFL"] for v in adv), default=0.0
+        ),
+        "advection_relative_budget_residual": max(
+            (v["advection_relative_budget_residual"] for v in adv), default=0.0
+        ),
+    }
+    return state, budget

@@ -83,6 +83,10 @@ def advance_month(
     historical_advection_weight=None,
     advection_diagnostics=None,
 ):
+    if getattr(stepper, "method", "backward_euler") != "backward_euler":
+        raise ValueError(
+            "Crank–Nicolson requires the explicit stage-average coupling path"
+        )
     if (
         grid is not None
         and stepper.additional_rate is not None
