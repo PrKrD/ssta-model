@@ -1,6 +1,11 @@
 # S02 — Observation-prescribed ocean transport
 
-Three approved five-year integrations are complete and available in Cesium.
+> Viewer status after [S05](s05_boundary_consistency.md): S02 Cesium registrations
+> are retired. Scientific states, analyses, display assets and original integrity
+> records remain preserved and protected. Viewer instructions below describe the
+> original publication; read-only scientific verification remains available.
+
+Three approved five-year integrations are complete and scientifically archived.
 Every substitution increases temperature variance but worsens agreement with
 ERA5. Prescribed advection produces implausible local extremes: **42.05 K** in
 S02-A and **52.14 K** in S02-C. These results do not support replacing the frozen

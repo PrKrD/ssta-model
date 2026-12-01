@@ -1,5 +1,9 @@
 # S04 — Empirical blended advection sensitivity
 
+> Viewer status after [S05](s05_boundary_consistency.md): S04 Cesium entries are
+> retired. All scientific and sealed display assets remain protected and unchanged.
+> Viewing instructions record the original publication, not current visibility.
+
 The three approved five-year blends are complete, with 61 float64 states each
 and eight Cesium layers. Retaining prognostic transport sharply suppresses
 S02-A's large boundary response. Nevertheless, **none of the tested positive

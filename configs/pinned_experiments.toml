@@ -37,48 +37,50 @@ directory = "runs/pinned_experiments/baseline_sst/display"
 kind = "sst"
 regenerate = "python experiments/run_baseline_sst.py --verify (preserve existing products; --preflight then --run only for a new baseline)"
 
-[experiments.s02_a]
+# Archived scientific registrations remain hash-verified and outside clearing.
+# They are excluded from the Cesium catalogue and asset routes.
+[archived.s02_a]
 name = "📌 S02-A — Historical Advection"
 directory = "runs/pinned_experiments/s02_a/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s02_historical_transport.md"
 
-[experiments.s02_b]
+[archived.s02_b]
 name = "📌 S02-B — Historical Obduction"
 directory = "runs/pinned_experiments/s02_b/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s02_historical_transport.md"
 
-[experiments.s02_c]
+[archived.s02_c]
 name = "📌 S02-C — Historical Transport"
 directory = "runs/pinned_experiments/s02_c/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s02_historical_transport.md"
 
-[experiments.s03_audit]
+[archived.s03_audit]
 name = "📌 S03 — Transport Audit"
 directory = "runs/pinned_experiments/s03_audit/display"
 kind = "transport-audit"
 regenerate = "Preserve protected results; see docs/s03_historical_transport_audit.md"
 
-[experiments.s04_a]
+[archived.s04_a]
 name = "📌 S04-A — Alpha 0.10 · 10% Historical"
 directory = "runs/pinned_experiments/s04_a/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s04_blended_advection.md"
 
-[experiments.s04_b]
+[archived.s04_b]
 name = "📌 S04-B — Alpha 0.25 · 25% Historical"
 directory = "runs/pinned_experiments/s04_b/display"
 kind = "sst"
 historical_transport = true
 regenerate = "Preserve protected results; see docs/s04_blended_advection.md"
 
-[experiments.s04_c]
+[archived.s04_c]
 name = "📌 S04-C — Alpha 0.50 · 50% Historical"
 directory = "runs/pinned_experiments/s04_c/display"
 kind = "sst"

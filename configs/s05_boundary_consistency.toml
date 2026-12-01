@@ -1,0 +1,24 @@
+# Numerical interpretation criteria, fixed before inspecting S05 preflight.
+# Absolute tolerances resolve changes of order 0.01 K in global comparisons
+# and 0.05 K locally. They are not physical parameters or validity thresholds.
+[preflight]
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+signal_fraction = 0.10
+signal_floor_K = 0.05
+coupling_days = [3.0, 1.0, 0.5]
+first_indices = [1, 51] # February 1979 and April 1983; two months each
+months = 2
+
+[experiments.a]
+alpha = 1.0
+reference = "s02_a"
+
+[experiments.b]
+alpha = 0.25
+reference = "s04_b"
+
+[experiments.c]
+alpha = 0.50
+reference = "s04_c"

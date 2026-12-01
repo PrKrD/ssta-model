@@ -189,7 +189,22 @@ def prescribed_month(item, settings, i):
     return result
 
 
-def integrate(context, p, h, *, days=3, months=60):
+def integrate(
+    context,
+    p,
+    h,
+    *,
+    days=3,
+    months=60,
+    first=1,
+    initial_state=None,
+    historical_advection=None,
+):
+    """Advance a controlled interval; omitted options retain the original path.
+
+    S05 may provide a complete, verified 60-month source in packed core order.
+    Bounded warm starts require an explicit state at the preceding interval end.
+    """
     item = context["hemispheres"][h]
     data, baseline, grid, exchange = (
         item[k] for k in ["data", "baseline", "grid", "exchange"]
@@ -203,16 +218,35 @@ def integrate(context, p, h, *, days=3, months=60):
     stepper = diffusion_stepper(
         item["geometry"], data, p["gamma_w_m2_k"], p["kappa_m2_s"], rate
     )
-    state = data["initial"].copy()
-    np.testing.assert_array_equal(state, baseline.sst_anomaly.values[0])
+    if not 1 <= first <= first + months - 1 <= 60 or months < 1:
+        raise ValueError("Integration interval must lie within the original calendar")
+    if first != 1 and initial_state is None:
+        raise ValueError("A bounded warm start requires an explicit initial state")
+    if historical_advection is not None:
+        historical_advection = np.asarray(historical_advection)
+        if (
+            historical_advection.shape != (60, len(grid.active))
+            or historical_advection.dtype != np.dtype("f8")
+            or not np.isfinite(historical_advection).all()
+            or alpha is None
+        ):
+            raise ValueError("Corrected source must be complete float64 packed K/s")
+    state = data["initial"].copy() if initial_state is None else initial_state.copy()
+    if state.shape != grid.shape or not np.isfinite(state[data["active"]]).all():
+        raise ValueError("Invalid integration initial state")
+    if initial_state is None:
+        np.testing.assert_array_equal(state, baseline.sst_anomaly.values[0])
     states, budgets = [state.copy()], []
-    for i in range(1, months + 1):
+    for i in range(first, first + months):
         source = prescribed_month(item, p, i)
         if alpha is not None:
             if alpha > 0:
                 field = np.full(grid.shape, np.nan)
-                field.ravel()[grid.active] = (
-                    alpha * item["original"].historical_tendency.values[i - 1, 0]
+                original = item["original"].historical_tendency.values[i - 1, 0]
+                field.ravel()[grid.active] = alpha * (
+                    original
+                    if historical_advection is None
+                    else historical_advection[i - 1]
                 )
                 source["advection"] = field
             else:

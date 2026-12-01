@@ -1,5 +1,13 @@
 # Architecture
 
+The [S05 boundary-consistency investigation](s05_boundary_consistency.md) reuses
+S03 source reconstruction and the S02/S04 integrator through optional explicit
+source/interval inputs; omitted behaviour is unchanged. Its local numerical gate
+rejected full integrations. Source and bounded-preflight evidence is independent
+of viewer assets. Scientific preservation reads both visible and archived pinned
+registrations; only viewer routes request visible entries. Retired S02–S04 sealed
+packages retain all integrity checks outside disposable preview clearing/retention.
+
 The [S03 audit](s03_historical_transport_audit.md) and
 [S04 empirical blends](s04_blended_advection.md) are independent offline scientific
 workflows. The array-only `core/weighted_advection.py` scales complete MUSCL

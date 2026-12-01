@@ -9,12 +9,23 @@ from ssta_model.data.prepare import checksum
 from ssta_model.paths import pinned_root
 
 
-def pinned_entries(root):
+def pinned_entries(root, *, visible_only=False):
+    """Keep archived scientific registrations in preservation inventories.
+
+    Only viewer routes request visible entries. Archiving does not change package
+    paths, manifests, verification or the disposable preview namespace.
+    """
     root = Path(root).resolve()
     config = root / "configs/pinned_experiments.toml"
     if not config.is_file():
         return {}
-    result = tomllib.loads(config.read_text()).get("experiments", {})
+    catalog = tomllib.loads(config.read_text())
+    result = catalog.get("experiments", {})
+    archived = catalog.get("archived", {})
+    if result.keys() & archived.keys():
+        raise ValueError("Duplicate visible and archived scientific registration")
+    if not visible_only:
+        result = {**result, **archived}
     protected = pinned_root(root)
     for key, entry in result.items():
         directory = root / entry["directory"]

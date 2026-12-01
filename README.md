@@ -39,6 +39,15 @@ retention. It is a fixed-layer anomaly proxy, not exact native mean subduction o
 validated surface SST. Verify with `python experiments/run_baseline_sst.py --verify`.
 The interactive Run button still produces the existing two-year previews.
 
+The permanent Cesium catalogue contains only Static, the four regional Paint
+Drops cases within their collection, and Baseline SST. S02–S04 are archived
+scientific experiments: all sealed states, figures, tables, provenance and display
+assets remain protected, but their viewer entries are retired. The
+[S05 boundary-consistency report](docs/s05_boundary_consistency.md) documents the
+verified corrected sources and numerical gate that stopped its full integrations.
+S05 has no viewer assets or registration. Ordinary numbered previews remain
+available and disposable independently of these scientific archives.
+
 ## Start locally
 
 Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in

@@ -1,5 +1,9 @@
 # S03 — Historical transport source and extreme-anomaly audit
 
+> Viewer status after [S05](s05_boundary_consistency.md): the S03 Cesium entry is
+> retired. All scientific and sealed display assets remain protected and unchanged.
+> The Cesium section records the original publication, not current visibility.
+
 S03 is complete. No unresolved implementation, unit, calendar, replacement or
 conservation error was found that invalidates S04. The extreme S02 responses are
 consistent with large, persistent prescribed sources, substantial artificial

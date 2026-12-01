@@ -83,7 +83,7 @@ def install_experiment_routes(app, root, lock=None):
                     }
                 )
             pinned = []
-            for key, entry in pinned_entries(root).items():
+            for key, entry in pinned_entries(root, visible_only=True).items():
                 directory = entry["path"]
                 error = None
                 try:
@@ -156,7 +156,7 @@ def install_experiment_routes(app, root, lock=None):
 
     @app.get("/api/experiments/{experiment}/{asset:path}")
     async def experiment_asset(experiment: str, asset: str):
-        pinned = pinned_entries(root)
+        pinned = pinned_entries(root, visible_only=True)
         definitions = {**entries(), **pinned}
         if experiment not in definitions or not re.fullmatch(
             r"manifest\.json|depth\.bin|coverage\.bin|frames/[0-9]{4}\.bin|precision/[0-9]{4}\.bin|tendencies/(?:advection|obduction|prognostic_advection|historical_advection)/[0-9]{4}\.bin|(?:historical_mean|historical_rms|cumulative_source|open_boundary|interior|maximum_a|maximum_c|transport_coverage)\.bin",
