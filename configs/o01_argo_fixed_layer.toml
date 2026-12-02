@@ -1,0 +1,29 @@
+[source]
+script = "data/raw/Week4_video_deseasonalised.py"
+temperature = "data/raw/RG_ArgoClim_Temperature_2019.nc"
+quantity = "reference_relative_source_temperature"
+absolute_reconstruction_verified = false
+potential_temperature_verified = false
+
+[geometry]
+reference = "runs/scientific_analysis/v02r_fixed_layer_baseline"
+primary = "native_H_physical_volume_overlap"
+secondary = "active_area_weighted_representative_H"
+profile_assumption = "horizontally_uniform_mapped_profile_within_one_degree_footprint"
+
+[integration]
+pressure_units = "dbar"
+depth = "-gsw.z_from_p(pressure, latitude)"
+surface = "constant_shallowest_sample_including_H_shallower_than_first_depth"
+interior = "piecewise_linear_trapezoids_with_interpolated_H"
+deep_extrapolation = false
+precision = "float64"
+
+[climatology]
+primary = "full_verified_local_record"
+sensitivity_start = "2008-01"
+minimum_samples = "every_verified_year_for_each_calendar_month"
+support = "entire_active_overlap_supported_at_every_historical_month"
+detrend = false
+spatial_recentering = false
+standardise = false
