@@ -46,11 +46,16 @@ def advance_month(
     ekman,
     stages=None,
     advection_diagnostics=None,
+    stop_seconds=None,
+    start_seconds=0.0,
 ):
     """Full implicit stage ledgers, with stage-average CN thermodynamic work.
 
     This entry point is deliberately separate from the original default path.
     It accepts no historical tendency, changed geometry or numerical clipping.
+    Optional start/stop seconds select completed endpoints of the original
+    month's schedule. They never shorten its calendar or boundary clock; source
+    energy and integrated heat guards cover exactly the accepted duration.
     """
     method, order = SCHEMES[scheme]
     if stepper.method != method:
@@ -67,6 +72,25 @@ def advance_month(
     duration = float((end - start) / np.timedelta64(1, "s"))
     pieces = int(np.ceil(duration / (max_days * 86400)))
     delta = duration / pieces
+    completed = pieces
+    if stop_seconds is not None:
+        if not np.isfinite(stop_seconds) or not 0 < stop_seconds <= duration:
+            raise ValueError("Stop must be within the original calendar month")
+        completed = int(round(stop_seconds / delta))
+        if completed < 1 or not np.isclose(
+            completed * delta, stop_seconds, rtol=0, atol=1e-6
+        ):
+            raise ValueError("Stop must be a completed calendar coupling endpoint")
+    first = int(round(start_seconds / delta)) if np.isfinite(start_seconds) else -1
+    if (
+        first < 0
+        or first >= completed
+        or not np.isclose(first * delta, start_seconds, rtol=0, atol=1e-6)
+    ):
+        raise ValueError("Start must be a completed earlier calendar coupling endpoint")
+    accepted_duration = (
+        (completed - first) * delta if stop_seconds is not None or first else duration
+    )
     ekman = np.asarray(ekman, float)
     if ekman.shape != atmospheric.shape or np.isinf(ekman).any():
         raise ValueError("Invalid Ekman mean-gradient heating")
@@ -96,7 +120,7 @@ def advance_month(
     maximum_residual = relative_residual = 0.0
     implicit_stages = 0
     max_iterations = 0
-    for k in range(pieces):
+    for k in range(first, completed):
         for kind, dt, offset in schedule(order, delta, k * delta):
             old = state
             if kind == "B":
@@ -207,8 +231,10 @@ def advance_month(
         ("atmospheric_forcing_J", atmospheric),
         ("ekman_mean_gradient_J", q),
     ]:
-        exact = duration * float(np.sum(area[valid] * field[valid]))
-        normal = max(duration * float(np.sum(abs(area[valid] * field[valid]))), 1.0)
+        exact = accepted_duration * float(np.sum(area[valid] * field[valid]))
+        normal = max(
+            accepted_duration * float(np.sum(abs(area[valid] * field[valid]))), 1.0
+        )
         if abs(energy[key] - exact) / normal > 1e-12:
             raise RuntimeError("Split prescribed-source energy or calendar differs")
     budget = {
@@ -217,7 +243,7 @@ def advance_month(
         "heat_content_change_J": change,
         "heat_budget_residual_J": residual,
         "whole_step_relative_budget": relative,
-        "coupling_pieces": pieces,
+        "coupling_pieces": completed - first,
         "coupling_dt_seconds": delta,
         "implicit_stages": implicit_stages,
         "solver_iterations": iterations,
@@ -232,4 +258,11 @@ def advance_month(
             (v["advection_relative_budget_residual"] for v in adv), default=0.0
         ),
     }
+    if stop_seconds is not None or first:
+        budget.update(
+            integrated_start_seconds=start_seconds,
+            calendar_duration_seconds=duration,
+            integrated_duration_seconds=accepted_duration,
+            calendar_coupling_pieces=pieces,
+        )
     return state, budget

@@ -178,9 +178,31 @@ def prepare(root):
     return report
 
 
-def trajectory(root, context, item, h, case, days, *, control=False):
-    out = Path(root) / DESTINATION
-    label = f"{case}_{'control_' if control else ''}{h}_{days}"
+def trajectory(
+    root,
+    context,
+    item,
+    h,
+    case,
+    days,
+    *,
+    control=False,
+    destination=None,
+    evidence=None,
+    boundary=None,
+    stop_seconds=None,
+    resume=None,
+    zero_initial=False,
+    label=None,
+):
+    """Reuse the verified operators, monitors and actual process quadratures.
+
+    Optional destination, frozen control and endpoint/continuation arguments
+    support bounded follow-up verification without rewriting original evidence.
+    """
+    out = Path(root) / (DESTINATION if destination is None else destination)
+    evidence = out if evidence is None else Path(evidence)
+    label = label or f"{case}_{'control_' if control else ''}{h}_{days}"
     folder = out / label
     if folder.exists():
         return recover_completed(folder, item)
@@ -211,19 +233,26 @@ def trajectory(root, context, item, h, case, days, *, control=False):
         data["south"],
         kernel=item["grid"].kernel,
     )
-    with xr.open_dataset(out / f"{h}_initial.nc") as d:
+    with xr.open_dataset(evidence / f"{h}_initial.nc") as d:
         initial = d.temperature_anomaly.values.copy()
-    locations = json.loads((out / f"{h}_locations.json").read_text())
+    if zero_initial:
+        initial = np.where(data["active"], 0.0, np.nan)
+    locations = json.loads((evidence / f"{h}_locations.json").read_text())
+    start_seconds = 0.0
+    if resume is not None:
+        with xr.open_dataset(resume) as saved:
+            initial = saved.temperature_anomaly.values[-1].copy()
+            start_seconds = float(saved.elapsed_seconds.values[-1])
     state = initial.copy()
     snapshots = [state.copy()]
     kinds = ["initial"]
     coupled = [state.copy()]
-    times = [0.0]
+    times = [start_seconds]
     locals_ = []
     quadrature = []
     wall = {"A": 0.0, "B": 0.0}
     a_steps = 0
-    physical = 0.0
+    physical = start_seconds
 
     class Observe:
         def __init__(self, actual, kind):
@@ -316,10 +345,20 @@ def trajectory(root, context, item, h, case, days, *, control=False):
 
     previous = following = np.zeros_like(initial)
     if not control and case == "G3":
-        with xr.open_dataset(out / f"G3_control_{h}_{days}" / "states.nc") as ds:
+        with xr.open_dataset(
+            boundary
+            if boundary is not None
+            else out / f"G3_control_{h}_{days}" / "states.nc"
+        ) as ds:
             previous = ds.temperature_anomaly.values[0]
             following = ds.temperature_anomaly.values[-1]
-        np.testing.assert_array_equal(previous, initial)
+        if resume is None:
+            np.testing.assert_array_equal(previous, initial)
+        else:
+            with xr.open_dataset(evidence / f"{h}_initial.nc") as original:
+                np.testing.assert_array_equal(
+                    previous, original.temperature_anomaly.values
+                )
     atm = forcing(context, h, 1) if case == "G3" else np.zeros_like(initial)
     ek = (
         item["baseline"].ekman_mean_gradient_forcing.values[1]
@@ -336,10 +375,21 @@ def trajectory(root, context, item, h, case, days, *, control=False):
             "code_sha256": code_records(Path(root)),
             "configuration_sha256": checksum(Path(root) / CONFIG),
             "label": label,
-            "initial_sha256": checksum(out / f"{h}_initial.nc"),
+            "initial_sha256": checksum(evidence / f"{h}_initial.nc"),
+            "zero_initial": zero_initial,
+            "stop_seconds": stop_seconds,
+            "resume": None
+            if resume is None
+            else {"path": str(resume), "sha256": checksum(resume)},
+            "maximum_coupling_days": days,
+            "prescribed_control": None
+            if boundary is None
+            else {"path": str(boundary), "sha256": checksum(boundary)},
             "source_selection": item["circulation_selection"],
             "boundary": "none (control)"
             if control
+            else "Explicit fingerprinted control monthly endpoints"
+            if boundary is not None
             else "Fresh same-policy matched G3 control"
             if case == "G3"
             else "Explicit zero external anomaly reservoir",
@@ -365,6 +415,8 @@ def trajectory(root, context, item, h, case, days, *, control=False):
             ekman=ek,
             stages=stages,
             advection_diagnostics=adv.append,
+            stop_seconds=stop_seconds,
+            start_seconds=start_seconds,
         )
     except Exception as error:
         failure = repr(error)
@@ -465,7 +517,7 @@ def trajectory(root, context, item, h, case, days, *, control=False):
         )
         raise RuntimeError(label + " failed: " + failure)
     assert (
-        abs(times[-1] - 28 * 86400) < 1e-6
+        abs(times[-1] - (28 * 86400 if stop_seconds is None else stop_seconds)) < 1e-6
         and budget["advection_max_absolute_face_CFL"] <= 0.25 + 1e-12
     )
     totals = {

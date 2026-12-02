@@ -1,0 +1,9 @@
+# Only coupling duration varies; all physical settings inherited from V01-G.
+month = "1979-02"
+early_stop_days = 3
+quarter_days = 0.25
+conditional_eighth_days = 0.125
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+initial_evidence = "runs/scientific_analysis/v01g_expanded_cnes_transport"
