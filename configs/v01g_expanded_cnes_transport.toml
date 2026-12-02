@@ -1,0 +1,24 @@
+# Explicit experimental selection. Original model defaults remain unchanged.
+[circulation]
+source = "cnes_cls22_supplied"
+support = "e3_complete_known_faces"
+variable_ekman = false
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+maximum_coupling_days = [3.0, 1.0]
+conditional_finer_days = 0.5
+cfl = 0.25
+cg_rtol = 1e-14
+
+[verification]
+month = "1979-02"
+initialization = "Deterministic compact signed cosine patches; no ERA5 initialization"
+patch_radius_cells = 3.0
+g2_external_reservoir = "zero anomaly, identical at both policies"
+g3_external_reservoir = "Fresh same-policy no-advection/no-obduction float64 control; original physical-time monthly endpoint interpolation"
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+maximum_finer_cases = 1
