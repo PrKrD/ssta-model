@@ -1,0 +1,11 @@
+# Offline candidates only; no temperature integration or production selection.
+source = "data/raw/mdt_cnes_cls22_global.nc"
+source_sha256 = "7452575d07efde3280f6c1fd62d0f3fccf173b8afacc2e3d2f3f3261d2562256"
+candidate_directory = "data/processed/cnes_cls22_candidate"
+assessment_directory = "runs/scientific_analysis/v01e_modern_circulation"
+reference_directory = "runs/scientific_analysis/v01_transport_verification"
+primary_route = "supplied"
+comparison_route = "reconstructed"
+remapping = "Existing strict periodic bilinear; every positive-weight corner finite; no extrapolation"
+relaxed_support = "All active native children have complete known native faces AND all coarse outer faces known"
+boundary_distance_km = [50, 100, 250, 500]
