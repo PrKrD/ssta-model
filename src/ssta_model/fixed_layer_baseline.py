@@ -1,0 +1,684 @@
+"""V02 continuous zero-initialized fixed-layer experiment and mandatory warm gate."""
+
+import hashlib
+import os
+import shutil
+import subprocess
+import tomllib
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+import xarray as xr
+
+from ssta_model.analysis.modern_circulation import domains, weighted_stats
+from ssta_model.analysis.transport_verification import ProbeGrid, content
+from ssta_model.baseline_sst import configuration
+from ssta_model.boundary_consistency import code_records, write_json
+from ssta_model.core.higher_order_coupling import advance_month
+from ssta_model.data.prepare import checksum
+from ssta_model.data.preview_history import BASELINE_MONTHS
+from ssta_model.expanded_cnes_transport import runtime, settings
+from ssta_model.extended_coupling import StageMonitor
+from ssta_model.historical_transport import load_context, verify_records
+from ssta_model.numerical_convergence import SolverSink, forcing, stepper
+from ssta_model.targeted_convergence import OLD, compare, read
+from ssta_model.zero_initialized_policy import DESTINATION as G3
+
+DESTINATION = "runs/scientific_analysis/v02_fixed_layer_baseline"
+CONFIG = "configs/v02_fixed_layer_baseline.toml"
+PROCESSES = [
+    "atmospheric_heating",
+    "ekman_heating",
+    "surface_damping",
+    "horizontal_advection",
+    "vertical_exchange",
+    "horizontal_diffusion",
+]
+RHO_CP = 1025.0 * 3990.0
+
+
+def implicit_increments(s, old, new, atm, ek, dt):
+    """Actual CN increments on shared thermal DOFs, expanded to native cells.
+
+    A cap is one physical thermal DOF. Any existing projection of its native
+    representation is recorded separately and included in geometry redistribution.
+    """
+    g = s.geometry
+    before = g.reduce(old, s.native_mass) / g.mass
+    after = g.reduce(new, s.native_mass) / g.mass
+    avg = 0.5 * (before + after)
+    projection = g.expand(before) - old
+    values = {
+        "atmospheric_heating": g.expand(
+            dt * g.reduce(atm, s.native_area) / (s.rho_cp * g.mass)
+        ),
+        "ekman_heating": g.expand(
+            dt
+            * g.reduce(np.where(np.isfinite(ek), ek, 0.0), s.native_area)
+            / (s.rho_cp * g.mass)
+        ),
+        "surface_damping": g.expand(-dt * g.area * s.gamma * avg / (s.rho_cp * g.mass)),
+        "vertical_exchange": g.expand(
+            np.zeros_like(avg)
+            if s.additional_rate is None
+            else -dt * s.additional_mass_rate * avg / g.mass
+        ),
+        "horizontal_diffusion": g.expand(-dt * g.exchange(avg) / g.mass) + projection,
+    }
+    return values, projection
+
+
+class CellProbe(ProbeGrid):
+    """Read-only cell/face SSP-RK2 quadrature; original kernel values returned."""
+
+    def rhs(self, t, boundary, order=2):
+        result = super().rhs(t, boundary, order)
+        q = (
+            self._q
+            if self.kernel is not None
+            else self.reconstructed_faces(t, boundary, order)
+        )
+        n = len(t)
+        flux = np.bincount(
+            self.left_cell, weights=self.left_flux * q[self.left_edge], minlength=n
+        )
+        flux += np.bincount(
+            self.right_cell, weights=self.right_flux * q[self.right_edge], minlength=n
+        )
+        values = {
+            "flux": flux,
+            "divergence": self.divergence * t,
+            "up_A": np.maximum(self.divergence, 0) * t,
+            "down_A": np.maximum(-self.divergence, 0) * t,
+            "import": np.bincount(
+                self.open_cell,
+                weights=np.maximum(-self.outward, 0) * q[self.open],
+                minlength=n,
+            ),
+            "export": np.bincount(
+                self.open_cell,
+                weights=np.maximum(self.outward, 0) * q[self.open],
+                minlength=n,
+            ),
+        }
+        for k, v in values.items():
+            self.cell_sums[k] += v
+        return result
+
+    def step(self, *args, **kwargs):
+        self.cell_sums = {
+            k: np.zeros(len(self.active))
+            for k in ["flux", "divergence", "up_A", "down_A", "import", "export"]
+        }
+        new, info = super().step(*args, **kwargs)
+        self.cell_quadrature = {
+            k: 0.5 * info["dt_seconds"] * v for k, v in self.cell_sums.items()
+        }
+        old = np.asarray(args[0]).ravel()[self.active]
+        delta = new.ravel()[self.active] - old
+        reconstructed = (
+            self.cell_quadrature["flux"] + self.cell_quadrature["divergence"]
+        ) / self.volume
+        roundoff = (
+            512
+            * np.finfo(float).eps
+            * (abs(old) + abs(new.ravel()[self.active]) + abs(reconstructed) + 1)
+        )
+        if np.any(abs(delta - reconstructed) > roundoff):
+            raise RuntimeError(
+                "Cellwise SSP-RK2 quadrature differs beyond floating-point roundoff"
+            )
+        return new, info
+
+
+def geometry_identity(item):
+    data = item["data"]
+    digest = hashlib.sha256()
+    for key in ["H", "area", "active", "core", "east", "south"]:
+        digest.update(np.ascontiguousarray(data[key]).tobytes())
+    for key in ["divergence_m3_s", "lambda"]:
+        digest.update(np.ascontiguousarray(item["exchange"][key]).tobytes())
+    return digest.hexdigest()
+
+
+class MonthlyRunner:
+    def __init__(self, root, context, item, h, *, control=False, days=1.0):
+        self.root, self.context, self.item, self.h = root, context, item, h
+        self.control, self.days = control, days
+        self.data = item["data"]
+        self.sink = SolverSink(item, f"V02_{h}_{'control' if control else 'main'}")
+        self.s = stepper(
+            item, configuration(root)[1], 1e-14, self.sink, control=control
+        )
+        self.s.method = "crank_nicolson"
+        self.monitor = StageMonitor(item, self.s)
+        self.grid = CellProbe(
+            self.data["area"] * self.data["H"],
+            self.data["core"],
+            self.data["east"],
+            self.data["south"],
+            kernel=item["grid"].kernel,
+        )
+        self.identity = geometry_identity(item)
+        self.locations = read(root / OLD / f"{h}_locations.json")
+        self.masks = {
+            "full_active": self.data["active"],
+            "E3_support": self.data["core"],
+            "unsupported_active_fringe": self.data["active"] & ~self.data["core"],
+            **{
+                k: v & self.data["active"]
+                for k, v in domains(
+                    self.data["latitude"], self.data["longitude"]
+                ).items()
+            },
+        }
+
+    def month(self, index, initial, previous, following, folder, *, detailed=False):
+        if folder.exists():
+            raise FileExistsError(
+                "Completed/partial month exists; diagnose, never overwrite: "
+                + str(folder)
+            )
+        folder.mkdir(parents=True)
+        data = self.data
+        valid = data["active"]
+        volume = data["area"] * data["H"]
+        month = BASELINE_MONTHS[index]
+        self.sink.begin_month(month)
+        self.sink.records = []
+        monitor = self.monitor
+        monitor.month = str(month)
+        monitor.records = []
+        monitor.seconds = {"A": 0.0, "B": 0.0, "initial": 0.0}
+        atm = forcing(self.context, self.h, index)
+        ek = self.item["baseline"].ekman_mean_gradient_forcing.values[index]
+        increments = {k: np.where(valid, 0.0, np.nan) for k in PROCESSES}
+        transport = {
+            k: np.zeros(valid.shape)
+            for k in ["flux", "divergence", "up_A", "down_A", "import", "export"]
+        }
+        projection = np.where(valid, 0.0, np.nan)
+        initial = initial.copy()
+        daily = [initial.copy()] if detailed else []
+        times = [0.0] if detailed else []
+        saved_stages = [initial.copy()] if detailed else []
+        operators = ["initial"] if detailed else []
+        local = []
+        stages = []
+        adv = []
+        wall = {"A": 0.0, "B": 0.0, "cell_diagnostics": 0.0}
+        physical = 0.0
+        a_count = 0
+        max_cell_projection = 0.0
+        parent = self
+
+        class Observe:
+            def __init__(self, actual, kind):
+                self.actual, self.kind = actual, kind
+
+            def __getattr__(self, name):
+                return getattr(self.actual, name)
+
+            def step(self, *args, **kwargs):
+                nonlocal a_count, physical, max_cell_projection
+                old = args[0]
+                dt = args[2] if self.kind == "B" else args[1]
+                start = perf_counter()
+                new, info = self.actual.step(*args, **kwargs)
+                wall[self.kind] += perf_counter() - start
+                start = perf_counter()
+                if self.kind == "B":
+                    fields, proj = implicit_increments(parent.s, old, new, atm, ek, dt)
+                    for k, v in fields.items():
+                        increments[k] += v
+                    projection[:] += proj
+                    max_cell_projection = max(
+                        max_cell_projection, float(np.nanmax(abs(proj)))
+                    )
+                    if parent.control:
+                        physical += dt
+                else:
+                    increments["horizontal_advection"][:] += new - old
+                    for k, v in parent.grid.cell_quadrature.items():
+                        transport[k].ravel()[parent.grid.active] += v
+                    a_count += 1
+                    if a_count % 2 == 0:
+                        physical += 2 * dt
+                wall["cell_diagnostics"] += perf_counter() - start
+                monitor.sample(new, self.kind, dt)
+                local.append(
+                    {
+                        "operator": self.kind,
+                        "physical_seconds_last_completed": physical,
+                        "values_K": {
+                            loc["name"]: float(new[loc["row"], loc["column"]])
+                            for loc in parent.locations
+                        },
+                    }
+                )
+                if detailed:
+                    saved_stages.append(new.copy())
+                    operators.append(self.kind)
+                    if parent.control or self.kind == "A" and a_count % 2 == 0:
+                        daily.append(new.copy())
+                        times.append(physical)
+                return new, info
+
+        write_json(
+            folder / "execution.json",
+            {
+                "code_sha256": code_records(self.root),
+                "configuration_sha256": checksum(self.root / CONFIG),
+                "month": str(month),
+                "index": index,
+                "days": self.days,
+                "control": self.control,
+                "geometry_identity": self.identity,
+                "source_selection": self.item["circulation_selection"],
+                "boundary": "no advection"
+                if self.control
+                else "Same-policy control float64 endpoints, original full-month physical-time interpolation",
+                "threads": {
+                    k: os.environ.get(k)
+                    for k in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"]
+                },
+            },
+        )
+        started = perf_counter()
+        try:
+            state, budget = advance_month(
+                data,
+                Observe(self.s, "B"),
+                None if self.control else Observe(self.grid, "A"),
+                initial,
+                atm,
+                month,
+                previous,
+                following,
+                scheme="c2",
+                max_days=self.days,
+                ekman=ek,
+                stages=stages,
+                advection_diagnostics=adv.append,
+            )
+        except Exception as error:
+            write_json(
+                folder / "failure.json",
+                {
+                    "error": repr(error),
+                    "month": str(month),
+                    "last_completed_seconds": physical,
+                },
+            )
+            raise
+        elapsed = perf_counter() - started
+        duration = float(
+            ((month + 1).astype("datetime64[s]") - month.astype("datetime64[s]"))
+            / np.timedelta64(1, "s")
+        )
+        total = sum(increments.values())
+        residual = state - initial - total
+        g = self.s.geometry
+        tolerance = g.expand(duration * 1e-6 * g.area / (self.s.rho_cp * g.mass))
+        tolerance += (
+            256
+            * np.finfo(float).eps
+            * (sum(abs(v) for v in increments.values()) + abs(initial) + abs(state) + 1)
+        )
+        if np.any(abs(residual[valid]) > tolerance[valid]):
+            write_json(
+                folder / "cell_closure_failure.json",
+                {
+                    "maximum_K": float(abs(residual[valid]).max()),
+                    "maximum_ratio": float(
+                        np.max(abs(residual[valid]) / tolerance[valid])
+                    ),
+                },
+            )
+            raise RuntimeError(
+                "Actual cellwise increments exceed original physical residual tolerance"
+            )
+        assert (
+            geometry_identity(self.item) == self.identity
+            and np.isfinite(state[valid]).all()
+        )
+        for key, field in [
+            ("horizontal_advective_flux_J", transport["flux"]),
+            ("advection_divergence_correction_J", transport["divergence"]),
+        ]:
+            np.testing.assert_allclose(
+                RHO_CP * np.sum(field[valid]), budget[key], rtol=1e-11, atol=1e5
+            )
+        up_B = -RHO_CP * np.sum(volume[valid] * increments["vertical_exchange"][valid])
+        exchange = {
+            k + "_J": float(RHO_CP * np.sum(v[valid])) for k, v in transport.items()
+        }
+        exchange.update(
+            up_B_J=float(up_B),
+            split_quadrature_mismatch_J=exchange["up_A_J"] - float(up_B),
+        )
+        np.testing.assert_allclose(
+            -exchange["export_J"]
+            + exchange["import_J"]
+            - exchange["down_A_J"]
+            + exchange["split_quadrature_mismatch_J"],
+            budget["horizontal_advective_flux_J"]
+            + budget["advection_divergence_correction_J"]
+            + budget["obduction_damping_J"],
+            rtol=1e-10,
+            atol=1e5,
+        )
+        coords = {"latitude": data["latitude"], "longitude": data["longitude"]}
+        write_start = perf_counter()
+        if detailed:
+            array = np.array(daily)
+            timestamps = month.astype("datetime64[ns]") + np.rint(times).astype(
+                "timedelta64[s]"
+            )
+        else:
+            array = state[None]
+            timestamps = np.array([(month + 1).astype("datetime64[ns]")])
+            times = [duration]
+        ds = xr.Dataset(
+            {"temperature_anomaly": (("time", "latitude", "longitude"), array)},
+            coords={**coords, "time": timestamps, "elapsed_seconds": ("time", times)},
+            attrs={
+                "accepted": 1,
+                "variable": "Fixed-layer temperature anomaly Theta prime, K",
+                "month": str(month),
+                "days": self.days,
+                "initialization": "Exact zero only at1Feb1979; subsequent states continuous",
+            },
+        )
+        ds.temperature_anomaly.attrs["units"] = "K"
+        ds.to_netcdf(
+            folder / "states.nc",
+            encoding={"temperature_anomaly": {"zlib": True, "complevel": 4}},
+        )
+        fields = {
+            k: (("latitude", "longitude"), v / (duration / 86400))
+            for k, v in increments.items()
+        }
+        fields.update(
+            net_tendency=(
+                ("latitude", "longitude"),
+                (state - initial) / (duration / 86400),
+            ),
+            numerical_residual=(
+                ("latitude", "longitude"),
+                residual / (duration / 86400),
+            ),
+            native_cap_projection=(
+                ("latitude", "longitude"),
+                projection / (duration / 86400),
+            ),
+        )
+        td = xr.Dataset(
+            fields,
+            coords=coords,
+            attrs={
+                "interval_start": str(month.astype("datetime64[s]")),
+                "interval_end": str((month + 1).astype("datetime64[s]")),
+                "temporal_meaning": "Actual integrated operator increments divided by real-calendar duration; not snapshot tendencies",
+                "unsupported_transport": "Applied advection/vertical exchange are zero outside E3; physical transport there is unknown, not physically zero",
+                "polar_geometry": "One shared thermal DOF per full polar cap; any native representation projection recorded and included in diffusion redistribution",
+            },
+        )
+        for v in td.data_vars:
+            td[v].attrs["units"] = "K/day"
+        td.to_netcdf(
+            folder / "tendencies.nc",
+            encoding={k: {"zlib": True, "complevel": 4} for k in td.data_vars},
+        )
+        if detailed:
+            sd = xr.Dataset(
+                {
+                    "temperature_anomaly": (
+                        ("stage", "latitude", "longitude"),
+                        np.array(saved_stages),
+                    )
+                },
+                coords={**coords, "operator": ("stage", operators)},
+                attrs={
+                    "meaning": "Actual split stages; only completed coupling states are physical-time comparisons"
+                },
+            )
+            sd.to_netcdf(
+                folder / "stage_states.nc",
+                encoding={"temperature_anomaly": {"zlib": True, "complevel": 4}},
+            )
+        regional = {}
+        for name, mask in self.masks.items():
+            if not mask.any():
+                continue
+            regional[name] = {
+                "state": {
+                    **weighted_stats(state, data["area"], mask),
+                    "heat_J": float(RHO_CP * np.sum((volume * state)[mask])),
+                    "volume_mean_K": float(
+                        np.average(state[mask], weights=volume[mask])
+                    ),
+                },
+                "process_J": {
+                    k: float(RHO_CP * np.sum((volume * v)[mask]))
+                    for k, v in increments.items()
+                },
+                "transport_J": {
+                    k: float(RHO_CP * np.sum(v[mask])) for k, v in transport.items()
+                },
+                "heat_change_J": float(
+                    RHO_CP * np.sum((volume * (state - initial))[mask])
+                ),
+                "numerical_residual_J": float(
+                    RHO_CP * np.sum((volume * residual)[mask])
+                ),
+            }
+        for name, obj in [
+            ("budget", budget),
+            ("physical_exchange", exchange),
+            ("stages", stages),
+            ("solves", self.sink.records),
+            ("monitor", monitor.records),
+            ("local_histories", local),
+            ("advection", adv),
+            ("regional", regional),
+            ("heat_content", content(state, data)),
+        ]:
+            write_json(folder / f"{name}.json", obj)
+        perf = {
+            "integration_seconds": elapsed,
+            "implicit_seconds": wall["B"],
+            "advection_seconds": wall["A"],
+            "cell_diagnostic_seconds": wall["cell_diagnostics"],
+            "monitor_seconds": monitor.seconds,
+            "solver_diagnostic_seconds": sum(
+                r["diagnostics_seconds"] for r in self.sink.records
+            ),
+            "coupling_intervals": budget["coupling_pieces"],
+            "advection_substeps": sum(r["substeps"] for r in adv),
+            "CG_mean": float(np.mean([r["iterations"] for r in self.sink.records])),
+            "CG_max": max(r["iterations"] for r in self.sink.records),
+            "maximum_cell_closure_residual_K": float(np.max(abs(residual[valid]))),
+            "maximum_cell_closure_tolerance_ratio": float(
+                np.max(abs(residual[valid]) / tolerance[valid])
+            ),
+            "maximum_native_cap_projection_K": max_cell_projection,
+            "output_seconds": perf_counter() - write_start,
+        }
+        write_json(folder / "performance.json", perf)
+        return state
+
+
+def prepare(root):
+    out = root / DESTINATION
+    before = read(out / "preservation_before.json")
+    verify_records(root, before)
+    cfg = tomllib.loads((root / CONFIG).read_text())
+    assert cfg["numerics"] == {
+        "implicit_method": "crank_nicolson",
+        "splitting": "ABA",
+        "maximum_days": 1.0,
+        "cfl": 0.25,
+        "cg_rtol": 1e-14,
+    }
+    assert cfg["simulation"] == {
+        "first_month": "1979-02",
+        "last_month": "1984-01",
+        "integrations": 60,
+        "saved_states": 61,
+        "initialization": "zero",
+        "developed_check_month": "1980-02",
+        "developed_reference_days": 0.25,
+    }
+    context = load_context(root)
+    items = runtime(root, context, settings(root))
+    if not (out / "definition.json").exists():
+        for h, item in items.items():
+            assert (
+                item["circulation_selection"]
+                == read(root / OLD / f"G3_{h}_1.0/execution.json")["source_selection"]
+            )
+            data = item["data"]
+            initial = np.where(data["active"], 0.0, np.nan)
+            xr.Dataset(
+                {
+                    "temperature_anomaly": (("latitude", "longitude"), initial),
+                    **{
+                        k: (
+                            ("latitude", "longitude"),
+                            data[k].astype("i1")
+                            if k in ["active", "core"]
+                            else data[k],
+                        )
+                        for k in ["H", "area", "active", "core"]
+                    },
+                    "volume": (("latitude", "longitude"), data["area"] * data["H"]),
+                },
+                coords={"latitude": data["latitude"], "longitude": data["longitude"]},
+                attrs={
+                    "initial_time": "1979-02-01T00:00:00",
+                    "meaning": "Exact zero fixed-layer anomaly, not zero absolute temperature; initial tendencies unavailable",
+                },
+            ).to_netcdf(out / f"{h}_geometry_initial.nc")
+        code = code_records(root)
+        snapshot = out / "execution_sources"
+        snapshot.mkdir()
+        for name, digest in code.items():
+            target = snapshot / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / name, target)
+            assert checksum(target) == digest
+        write_json(
+            out / "definition.json",
+            {
+                "configuration": cfg,
+                "configuration_sha256": checksum(root / CONFIG),
+                "code_sha256": code,
+                "base_commit": subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], cwd=root, text=True
+                ).strip(),
+                "physical_parameters": configuration(root)[1],
+                "selection": {h: x["circulation_selection"] for h, x in items.items()},
+                "geometry_identity": {
+                    h: geometry_identity(x) for h, x in items.items()
+                },
+                "original_gate": str(Path(G3) / "acceptance_gate.json"),
+            },
+        )
+    return context, items
+
+
+def develop(root):
+    if any(
+        os.environ.get(k) != "1" for k in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"]
+    ):
+        raise ValueError("Use single-thread settings")
+    out = root / DESTINATION
+    context, items = prepare(root)
+    runners = {
+        (phase, h): MonthlyRunner(root, context, item, h, control=phase == "control")
+        for phase in ["control", "model"]
+        for h, item in items.items()
+    }
+    states = {
+        (phase, h): np.where(item["data"]["active"], 0.0, np.nan)
+        for phase in ["control", "model"]
+        for h, item in items.items()
+    }
+    # Month13 is February1980, after12 completed continuous months.
+    for i in range(1, 14):
+        for h in items:
+            before = states["control", h]
+            after = runners["control", h].month(
+                i,
+                before,
+                None,
+                None,
+                out / "control" / h / str(BASELINE_MONTHS[i]),
+                detailed=i == 13,
+            )
+            states["control", h] = after
+            states["model", h] = runners["model", h].month(
+                i,
+                states["model", h],
+                before,
+                after,
+                out / "model" / h / str(BASELINE_MONTHS[i]),
+                detailed=i == 13,
+            )
+            print("V02", h, i, str(BASELINE_MONTHS[i]), flush=True)
+    reports = {}
+    for h, item in items.items():
+        with xr.open_dataset(out / "model" / h / "1980-01/states.nc") as ds:
+            initial = ds.temperature_anomaly.values[-1].copy()
+        with xr.open_dataset(out / "control" / h / "1980-01/states.nc") as ds:
+            previous = ds.temperature_anomaly.values[-1].copy()
+        with xr.open_dataset(out / "control" / h / "1980-02/states.nc") as ds:
+            following = ds.temperature_anomaly.values[-1].copy()
+        fine = out / "developed_check" / h
+        MonthlyRunner(root, context, item, h, days=0.25).month(
+            13, initial, previous, following, fine, detailed=True
+        )
+        report = compare(
+            root,
+            item,
+            h,
+            out / "model" / h / "1980-02",
+            fine,
+            f"developed_{h}",
+            destination=DESTINATION,
+        )
+        reports[h] = report
+        print("Developed gate", h, report["all_passed"], report["failures"], flush=True)
+    passed = all(r["all_passed"] for r in reports.values())
+    write_json(
+        out / "developed_gate.json",
+        {
+            "passed": passed,
+            "month": "1980-02",
+            "days_compared": list(range(1, 30)),
+            "criteria": {"rms_K": 0.005, "p99_K": 0.01, "maximum_K": 0.05},
+            "failures": {h: r["failures"] for h, r in reports.items()},
+            "principal_boundary": "Same one-day control endpoints, identical original monthly interpolation",
+            "warm_starts": "Exact state after12 continuous monthly integrations; principal month13 reused, not rerun",
+            "continue_remaining_years": passed,
+            "no_policy_splicing": True,
+        },
+    )
+    if not passed:
+        write_json(
+            out / "acceptance_gate.json",
+            {
+                "authoritative_final_gate": True,
+                "accepted": False,
+                "published": False,
+                "reason": "Developed-state per-date temporal accuracy gate failed",
+                "completed_main_months": 13,
+                "completed_control_months": 13,
+                "five_year_completion": False,
+                "remaining_years_started": False,
+                "developed_gate": "developed_gate.json",
+            },
+        )
+    return passed

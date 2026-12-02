@@ -1,0 +1,14 @@
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+maximum_days = 1.0
+cfl = 0.25
+cg_rtol = 1e-14
+[simulation]
+first_month = "1979-02"
+last_month = "1984-01"
+integrations = 60
+saved_states = 61
+initialization = "zero"
+developed_check_month = "1980-02"
+developed_reference_days = 0.25
