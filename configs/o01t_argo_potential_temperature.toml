@@ -1,0 +1,19 @@
+[source]
+temperature = "data/raw/RG_ArgoClim_Temperature_2019.nc"
+salinity = "data/raw/RG_ArgoClim_Salinity_2019.nc"
+interpretation = "historical_mean_plus_anomaly; ITS90_in_situ_temperature; PSS78_Practical_Salinity"
+provider_certification = false
+
+[conversion]
+absolute_salinity = "gsw.SA_from_SP(SP, pressure, longitude, latitude)"
+potential_temperature = "gsw.pt0_from_t(SA, temperature, pressure)"
+reference_pressure_dbar = 0.0
+negative_practical_salinity = "reject_before_GSW"
+precision = "float64"
+
+[observation_operator]
+geometry = "runs/scientific_analysis/o01_argo_fixed_layer_observations/native_overlap_geometry.nc"
+weights = "runs/scientific_analysis/o01_argo_fixed_layer_observations/model_volume_weights.npz"
+support = "original_O01_common_intersect_full_record_joint_required_profile_validity"
+primary_climatology = "2004-2018"
+sensitivity_climatology = "2008-2018"

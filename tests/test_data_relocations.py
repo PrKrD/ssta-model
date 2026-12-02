@@ -36,4 +36,9 @@ def test_data_root_has_only_raw_processed_and_readme():
     root = Path(__file__).resolve().parents[1] / "data"
     assert not (root / "external").exists()
     assert not (root / "temp").exists()
-    assert {p.name for p in root.iterdir()} <= {"raw", "processed", "README.md"}
+    # Finder metadata is ignored by Git and is not a scientific data category.
+    assert {p.name for p in root.iterdir() if p.name != ".DS_Store"} <= {
+        "raw",
+        "processed",
+        "README.md",
+    }
