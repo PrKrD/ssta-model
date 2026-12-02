@@ -1,10 +1,10 @@
 import { midpointColours, type MidpointColours } from "./midpointColours";
-import { loadComparison, type ComparisonData, type ComparisonLayer } from "./comparison";
+import { loadComparison, type ComparisonData, type ComparisonLayer, type FixedLayerId } from "./comparison";
 import { validateField, type NumericalField, type GridGeometry } from "./field";
 
 export interface GeometryReference {manifest:{grid:GridGeometry}}
 
-export type ExperimentLayer = ComparisonLayer | "response" | "coverage" | "obduction_gamma" | "baseline_difference" | "advection" | "obduction" | "prognostic_advection" | "historical_advection";
+export type ExperimentLayer = FixedLayerId | ComparisonLayer | "response" | "coverage" | "obduction_gamma" | "baseline_difference" | "advection" | "obduction" | "prognostic_advection" | "historical_advection";
 export interface ExperimentEntry { kind?: "paint-drop" | "sst" | "transport-audit"; pinned?: boolean; available?: boolean; error?: string | null; id: string; name: string; manifestUrl: string; controlUrl: string | null; coverageUrl: string | null; obductionGammaUrl?: string | null }
 export interface PaintDropCollection { id: string; name: string; kind: "paint-drop-collection"; pinned: true; datasets: ExperimentEntry[] }
 export interface Catalogue { experiments: (ExperimentEntry | PaintDropCollection)[]; responsePopulation: number[] | null }
@@ -28,16 +28,20 @@ export async function loadCatalogue(fetcher: typeof fetch = fetch): Promise<Cata
 
 export class ExperimentData {
   private tendencyFrames = new Map<string,Promise<NumericalField>>();
+  private supportNotes?: Promise<Readonly<Record<string,string>>>;
+  get fixedLayer(): boolean {return !!this.data.manifest.fixedLayer;}
   private preciseFrames = new Map<number,Promise<ArrayBuffer>>();
   get blendedAdvection(): boolean {return this.data.manifest.historicalTransport?.format==="s04-layers-v1";}
   get refinedBaseline(): boolean {return !!this.data.manifest.refinedBaseline;}
   layerOptions(): [string,string][] {
+    if(this.data.manifest.fixedLayer)return this.data.manifest.fixedLayer.layers.map(l=>[l.id,l.name]);
     const temperatures:[string,string][]=[["model","Model anomaly"],["era5","ERA5 anomaly"],["baseline_difference","Difference from baseline"],["difference","Difference from ERA5"]];
     if(this.refinedBaseline)return temperatures;
     return [...temperatures,...(this.blendedAdvection ? [["advection","Total blended advection tendency"],["prognostic_advection","Weighted prognostic advection tendency"],["historical_advection","Weighted historical advection tendency"],["obduction","Prognostic obduction tendency"]] as [string,string][] : [["advection","Advection tendency"],["obduction","Obduction tendency"]] as [string,string][])];
   }
-  get historicalTransport(): boolean { return !!(this.data.manifest.historicalTransport || this.data.manifest.refinedBaseline); }
+  get historicalTransport(): boolean { return !!(this.data.manifest.historicalTransport || this.data.manifest.refinedBaseline || this.data.manifest.fixedLayer); }
   population(layer:ExperimentLayer): readonly number[] {
+    if(this.data.manifest.fixedLayer){const v=this.data.manifest.fixedLayer.populations[layer as FixedLayerId];if(!v)throw new Error("Unknown fixed-layer scale");return v;}
     const refined=this.data.manifest.refinedBaseline?.populations;
     if(refined)return refined[layer === "model" || layer === "era5" ? "anomaly" : "difference"];
     const fixed=this.data.manifest.historicalTransport?.populations;
@@ -62,11 +66,38 @@ export class ExperimentData {
     });
     if ((data.manifest.historicalTransport || data.manifest.refinedBaseline) && !control) throw new Error("S02 requires the frozen baseline reference");
     const reference=(data.manifest.historicalTransport || data.manifest.refinedBaseline) ? control! : data;
-    const colours = await midpointColours(reference.manifest.timestamps, index => reference.frame(index, "model", true));
+    const fixed=data.manifest.fixedLayer;
+    const colours:MidpointColours = fixed ? {index:0,timestamp:data.manifest.timestamps[0],p2:null,p98:null,fallback:false,population:fixed.populations.model} : await midpointColours(reference.manifest.timestamps, index => reference.frame(index, "model", true));
     return new ExperimentData(entry, data, control, indices, fetcher, colours);
   }
 
   async frame(index: number, layer: ExperimentLayer): Promise<NumericalField> {
+    const fixed=this.data.manifest.fixedLayer;
+    if(fixed){
+      if(!Number.isInteger(index)||index<0||index>=61)throw new Error("Frame index out of range");
+      const channel=fixed.layers.findIndex(l=>l.id===layer);if(channel<0)throw new Error("Unknown fixed-layer layer");
+      const count=this.data.manifest.grid.cells.length;
+      if(!this.supportNotes)this.supportNotes=this.fetcher(`${this.data.baseUrl}/${fixed.coverageFile}`).then(async r=>{
+        if(!r.ok)throw new Error("Fixed-layer support unavailable");const b=await r.arrayBuffer();if(b.byteLength!==count*4)throw new Error("Support size mismatch");
+        const view=new DataView(b),notes:Record<string,string>={};
+        this.data.manifest.grid.cells.forEach((c,i)=>{const v=view.getFloat32(i*4,true);if(!Number.isFinite(v)){notes[c.id]="No original active temperature support; value unavailable.";return;}if(v<0||v>1)throw new Error("Invalid E3 support fraction");notes[c.id]=`Applied E3 transport support: ${(100*v).toFixed(2)}% of active footprint; unsupported circulation is unknown, with no applied model advection/exchange.`;});return Object.freeze(notes);
+      });
+      let values:(number|null)[];
+      if(index===0&&channel>0)values=Array(count).fill(null);
+      else {
+        if(!this.preciseFrames.has(index)){
+          const request=this.fetcher(`${this.data.baseUrl}/${this.data.manifest.frames[index].file}`).then(async r=>{if(!r.ok)throw new Error("Fixed-layer frame unavailable");const b=await r.arrayBuffer();if(b.byteLength!==count*8*8)throw new Error("Fixed-layer frame size mismatch");return b;});
+          this.preciseFrames.set(index,request);while(this.preciseFrames.size>3)this.preciseFrames.delete(this.preciseFrames.keys().next().value!);request.catch(()=>this.preciseFrames.delete(index));
+        }
+        const view=new DataView(await this.preciseFrames.get(index)!);
+        values=Array.from({length:count},(_,i)=>{const v=view.getFloat64((channel*count+i)*8,true);if(index===0&&Number.isFinite(v)&&v!==0)throw new Error("Nonzero V02 initialization");return Number.isFinite(v)?v:null;});
+      }
+      const start=index===0?null:this.data.manifest.timestamps[index-1],end=this.data.manifest.timestamps[index];
+      return validateField({gridId:this.data.manifest.grid.id,name:fixed.layers[channel].name,units:fixed.layers[channel].units,valuePrecision:"float64",colorScale:"diverging",values,
+        timestamp:end,timeLabel:index===0 ? channel===0?"Zero initialization · 1 February 1979; fixed-layer temperature anomaly":"Unavailable · zero initialization has no preceding tendency interval" : channel===0?`Completed endpoint · ${end.slice(0,10)}`:`Actual interval mean · ${start!.slice(0,10)} to ${end.slice(0,10)}`,
+        description:"V02-R fixed-layer temperature anomaly over fixed late-winter H, not strictly SST. Tendencies are actual integrated cellwise contributions divided by the preceding real-calendar interval. Full-precision values are unchanged by colour saturation.",cellNotes:await this.supportNotes},this.data.manifest.grid);
+    }
+
     if((this.blendedAdvection || this.refinedBaseline) && ["model","era5","baseline_difference","difference"].includes(layer)) {
       if(!Number.isInteger(index)||index<0||index>=this.data.manifest.frames.length)throw new Error("Frame index out of range");
       const count=this.data.manifest.grid.cells.length;
@@ -139,7 +170,7 @@ export class ExperimentData {
       const [model,control] = await Promise.all([this.data.frame(index,"model"),this.control.frame(this.controlIndices[index],"model")]);
       return validateField({...model,name:`${this.obduction ? "Obduction" : "Advection"} response — model minus matched control`,description:`${this.entry.name}. Subtraction of matched monthly 0.5° model aggregates; January is the common observed initial state.`,values:model.values.map((v,i) => v === null || control.values[i] === null ? null : v-control.values[i]!)},this.data.manifest.grid);
     }
-    const field = await this.data.frame(index,layer,layer === "model");
+    const field = await this.data.frame(index,layer as ComparisonLayer,layer === "model");
     if(this.historicalTransport && layer==="era5")return {...field,name:"ERA5 anomaly · historical surface reference",timestamp:`${this.data.manifest.months[index]}-01T00:00:00Z`,timeLabel:`${this.data.manifest.months[index]} monthly mean · surface temperature`};
     if(this.historicalTransport && layer==="model")return {...field,name:"Model anomaly · fixed-layer temperature",timeLabel:`${this.data.manifest.months[index]} · ${index===0 ? "initialization from ERA5 surface anomaly" : "interval-end model state"}`};
     return {...field,name:layer === "depth" ? field.name : `${this.entry.name} · ${field.name}`,description:this.entry.id.startsWith("preview_") ? field.description : `${this.entry.name}. ${field.description}`};

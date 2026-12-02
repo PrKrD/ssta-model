@@ -18,6 +18,7 @@ export type ColorScaleType = "sequential" | "diverging";
 
 /** Values follow grid.cells order. null means unavailable, with no implied land mask. */
 export interface NumericalField {
+  cellNotes?: Readonly<Record<string,string>>;
   valuePrecision?: "float64";
   gridId: string;
   name: string;
@@ -142,6 +143,11 @@ export function validateField(input: unknown, grid: GridGeometry): NumericalFiel
   }
   if (raw.timeLabel !== undefined) field.timeLabel = text(raw.timeLabel, "timeLabel");
   if(raw.valuePrecision!==undefined){if(raw.valuePrecision!=="float64")throw new Error("Unknown value precision");field.valuePrecision="float64";}
+  if(raw.cellNotes!==undefined){
+    const notes=object(raw.cellNotes,"cellNotes"), ids=new Set(grid.cells.map(c=>c.id));
+    for(const [id,note] of Object.entries(notes))if(!ids.has(id)||typeof note!=="string")throw new Error("Invalid cell support note");
+    field.cellNotes=Object.isFrozen(notes)?notes as Readonly<Record<string,string>>:Object.freeze({...notes}) as Readonly<Record<string,string>>;
+  }
   return field;
 }
 

@@ -22,6 +22,7 @@ from ssta_model.expanded_cnes_transport import runtime, settings
 from ssta_model.extended_coupling import StageMonitor
 from ssta_model.historical_transport import load_context, verify_records
 from ssta_model.numerical_convergence import SolverSink, forcing, stepper
+from ssta_model.physics.masked_advection import MaskedMUSCL
 from ssta_model.targeted_convergence import OLD, compare, read
 from ssta_model.zero_initialized_policy import DESTINATION as G3
 
@@ -69,11 +70,53 @@ def implicit_increments(s, old, new, atm, ek, dt):
     return values, projection
 
 
+def checked_quadrature(samples, signed_samples, dt, expected, cells):
+    """Check signed accumulation before subtracting separately large sums.
+
+    The original physical guards are elsewhere and unchanged. Gross up/down
+    diagnostics retain their floating-point cancellation discrepancy explicitly.
+    """
+    summed = 0.5 * dt * np.sum(samples, axis=0)
+    q = dict(
+        zip(
+            ["up_A_K_m3", "down_A_K_m3", "export_K_m3", "import_K_m3"],
+            map(float, summed),
+        )
+    )
+    direct = sum(
+        dt * 0.5 * (signed_samples[i] + signed_samples[i + 1])
+        for i in range(0, len(signed_samples), 2)
+    )
+    np.testing.assert_allclose(direct, expected, rtol=1e-12, atol=1e-9)
+    error = q["up_A_K_m3"] - q["down_A_K_m3"] - direct
+    gross = 0.5 * dt * float(np.sum(np.abs(np.asarray(samples)[:, :2])))
+    bound = (
+        np.finfo(float).eps
+        * (2 * np.ceil(np.log2(max(cells, 2))) + 2 * len(signed_samples) + 16)
+        * gross
+    )
+    if abs(error) > bound:
+        raise RuntimeError(
+            "Gross/signed quadrature differs beyond floating-point summation bound"
+        )
+    return q, {
+        "gross_minus_signed_K_m3": error,
+        "floating_point_bound_K_m3": float(bound),
+        "direct_signed_error_K_m3": float(direct - expected),
+        "direct_signed_K_m3": float(direct),
+        "gross_up_K_m3": q["up_A_K_m3"],
+        "gross_down_K_m3": q["down_A_K_m3"],
+        "original_direct_check_rtol": 1e-12,
+        "original_direct_check_atol": 1e-9,
+    }
+
+
 class CellProbe(ProbeGrid):
     """Read-only cell/face SSP-RK2 quadrature; original kernel values returned."""
 
     def rhs(self, t, boundary, order=2):
         result = super().rhs(t, boundary, order)
+        self.signed_samples.append(result[1]["divergence_correction_K_m3_s"])
         q = (
             self._q
             if self.kernel is not None
@@ -111,7 +154,19 @@ class CellProbe(ProbeGrid):
             k: np.zeros(len(self.active))
             for k in ["flux", "divergence", "up_A", "down_A", "import", "export"]
         }
-        new, info = super().step(*args, **kwargs)
+        self.samples = []
+        self.signed_samples = []
+        new, info = MaskedMUSCL.step(self, *args, **kwargs)
+        self.last_quadrature, roundoff = checked_quadrature(
+            self.samples,
+            self.signed_samples,
+            info["dt_seconds"],
+            info["divergence_correction_K_m3"],
+            len(self.active),
+        )
+        if not hasattr(self, "quadrature_roundoff_records"):
+            self.quadrature_roundoff_records = []
+        self.quadrature_roundoff_records.append(roundoff)
         self.cell_quadrature = {
             k: 0.5 * info["dt_seconds"] * v for k, v in self.cell_sums.items()
         }
@@ -143,9 +198,20 @@ def geometry_identity(item):
 
 
 class MonthlyRunner:
-    def __init__(self, root, context, item, h, *, control=False, days=1.0):
+    def __init__(
+        self,
+        root,
+        context,
+        item,
+        h,
+        *,
+        control=False,
+        days=1.0,
+        configuration_path=CONFIG,
+    ):
         self.root, self.context, self.item, self.h = root, context, item, h
         self.control, self.days = control, days
+        self.configuration_path = configuration_path
         self.data = item["data"]
         self.sink = SolverSink(item, f"V02_{h}_{'control' if control else 'main'}")
         self.s = stepper(
@@ -204,6 +270,7 @@ class MonthlyRunner:
         times = [0.0] if detailed else []
         saved_stages = [initial.copy()] if detailed else []
         operators = ["initial"] if detailed else []
+        self.grid.quadrature_roundoff_records = []
         local = []
         stages = []
         adv = []
@@ -269,7 +336,7 @@ class MonthlyRunner:
             folder / "execution.json",
             {
                 "code_sha256": code_records(self.root),
-                "configuration_sha256": checksum(self.root / CONFIG),
+                "configuration_sha256": checksum(self.root / self.configuration_path),
                 "month": str(month),
                 "index": index,
                 "days": self.days,
@@ -475,6 +542,7 @@ class MonthlyRunner:
                 ),
             }
         for name, obj in [
+            ("quadrature_roundoff", self.grid.quadrature_roundoff_records),
             ("budget", budget),
             ("physical_exchange", exchange),
             ("stages", stages),

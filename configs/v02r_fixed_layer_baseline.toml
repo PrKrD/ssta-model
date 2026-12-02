@@ -1,0 +1,25 @@
+[circulation]
+source = "cnes_cls22_supplied"
+support = "e3_complete_known_faces"
+variable_ekman = false
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+candidate_days = 0.5
+fallback_days = 0.25
+conditional_reference_days = 0.125
+cfl = 0.25
+cg_rtol = 1e-14
+[simulation]
+initial_time = "1979-02-01T00:00:00"
+first_month = "1979-02"
+last_month = "1984-01"
+integrations = 60
+states = 61
+initialization = "zero"
+confirmation_month = "1980-02"

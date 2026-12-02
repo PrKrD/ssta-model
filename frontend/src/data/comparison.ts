@@ -7,7 +7,10 @@ export const layerNames: Record<ComparisonLayer, string> = {
   model: "Model SSTA", era5: "ERA5 SSTA",
   difference: "Difference — Model − ERA5", depth: "Mixed-layer depth H",
 };
+export type FixedLayerId = "model" | "atmospheric_heating" | "ekman_heating" | "surface_damping" | "horizontal_advection" | "vertical_exchange" | "horizontal_diffusion" | "net_tendency";
+export const fixedLayerIds: FixedLayerId[] = ["model","atmospheric_heating","ekman_heating","surface_damping","horizontal_advection","vertical_exchange","horizontal_diffusion","net_tendency"];
 interface Manifest {
+  fixedLayer?: {format:"v02r-eight-f64-v1";couplingDays:number;layers:{id:FixedLayerId;name:string;units:string}[];populations:Record<FixedLayerId,number[]>;coverageFile:"coverage.bin"};
   parameters?: {historical_advection_weight?:number;prognostic_advection_weight?:number;advection_source?:"model"|"historical"|"blended";obduction_source?:"model"|"historical";atmospheric_forcing?:boolean;obduction_scheme?:"paired"|"legacy";max_coupling_days?:number;ekman_mean_gradient?:boolean;obduction?: boolean;advection?:boolean;gamma_w_m2_k?:number;ekman_forcing?:"mean"|"pc";kappa_m2_s?:number};
   refinedBaseline?: {format:"n03-layers-v1";precision:"float64-triplet";populations:Record<"anomaly"|"difference",number[]>};
   historicalTransport?: {format:"s02-layers-v1"|"s04-layers-v1";precision?:"float64-triplet";populations:Record<"anomaly"|"difference"|"advection"|"obduction",number[]>};
@@ -27,7 +30,7 @@ interface Manifest {
 export function validateComparison(input: unknown): Manifest {
   if (!input || typeof input !== "object") throw new Error("Missing comparison manifest");
   const m = input as Manifest & { format: string };
-  if (m.format !== "sst-comparison-f32-v4") throw new Error("Unknown comparison format; regenerate assets with experiments/export_historical_viewer.py");
+  if (m.format !== "sst-comparison-f32-v4" && m.format !== "fixed-layer-eight-f64-v1") throw new Error("Unknown comparison format; regenerate assets with experiments/export_historical_viewer.py");
   const grid = validateGrid(m.grid);
   if (grid.cells.some(c => c.east-c.west !== 0.5 || c.north-c.south !== 0.5 ||
       !(c.north <= -20 || c.south >= 20))) throw new Error("Comparison needs extratropical 0.5° cells");
@@ -54,6 +57,12 @@ export function validateComparison(input: unknown): Manifest {
       throw new Error("Invalid fixed colour population");
     }
   }
+  if (m.fixedLayer) {
+    const f=m.fixedLayer;
+    if(m.format!=="fixed-layer-eight-f64-v1"||f.format!=="v02r-eight-f64-v1"||m.refinedBaseline||m.historicalTransport||count!==61||m.months[0]!=="1979-01"||m.months[60]!=="1984-01"||![.5,.25].includes(f.couplingDays)||m.parameters?.max_coupling_days!==f.couplingDays||f.coverageFile!=="coverage.bin")throw new Error("Invalid recovered fixed-layer policy/calendar");
+    if(!Array.isArray(f.layers)||f.layers.length!==8||f.layers.some((l,i)=>l.id!==fixedLayerIds[i]||!l.name?.trim()||l.units!==(i===0?"K":"K/day")))throw new Error("Invalid fixed-layer definitions");
+    for(const id of fixedLayerIds){const v=f.populations[id];if(!Array.isArray(v)||v.length!==4||v.some(x=>!Number.isFinite(x))||v[0]>=0||v[0]!==v[1]||v[2]!==v[3]||v[0]!==-v[3])throw new Error("Invalid fixed-layer fixed colour scale");}
+  } else if(m.format==="fixed-layer-eight-f64-v1")throw new Error("Missing fixed-layer metadata");
   if (m.refinedBaseline) {
     const r=m.refinedBaseline;
     if(r.format!=="n03-layers-v1"||r.precision!=="float64-triplet"||m.historicalTransport||count!==61||m.months[0]!=="1979-01"||m.months[60]!=="1984-01"||m.parameters?.max_coupling_days!==3||m.parameters?.ekman_forcing!=="mean"||m.parameters?.obduction_scheme!=="paired")throw new Error("Invalid N03 configuration or calendar");
@@ -86,6 +95,7 @@ export class ComparisonData {
   }
 
   async frame(index: number, layer: ComparisonLayer, modelSupportOnly = false): Promise<NumericalField> {
+    if(this.manifest.fixedLayer)throw new Error("Use the eight-layer experiment reader for recovered V02");
     if (!Number.isInteger(index) || index < 0 || index >= this.manifest.frames.length) throw new Error("Frame index out of range");
     if (isDepthLayer(layer)) {
       const filename = this.manifest.staticDepth.file;

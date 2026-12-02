@@ -148,9 +148,9 @@ def run_case(root, context, item, h, policy, *, kind="fixed"):
     return out / label
 
 
-def comparison(root, item, h, left, right, name):
-    report = compare(root, item, h, left, right, name, destination=DESTINATION)
-    target = root / DESTINATION / f"{name}_physical.json"
+def comparison(root, item, h, left, right, name, *, destination=DESTINATION):
+    report = compare(root, item, h, left, right, name, destination=destination)
+    target = root / destination / f"{name}_physical.json"
     if target.exists():
         return report
     data = item["data"]

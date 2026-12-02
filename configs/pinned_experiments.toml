@@ -93,3 +93,9 @@ directory = "runs/pinned_experiments/n03_refined_baseline/display"
 kind = "sst"
 baseline_reference = true
 regenerate = "Preserve existing products; python experiments/run_n03_refined_baseline.py verify"
+
+[experiments.v02_fixed_layer_baseline]
+name = "📌 V02 — Fixed-Layer Temperature Baseline"
+directory = "runs/pinned_experiments/v02r_fixed_layer_baseline/display"
+kind = "sst"
+regenerate = "Preserve accepted V02-R; use experiments/run_v02r_fixed_layer_baseline.py verify"
