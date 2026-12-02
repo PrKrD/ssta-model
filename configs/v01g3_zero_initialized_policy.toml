@@ -1,0 +1,23 @@
+month = "1979-02"
+initialization = "zero_on_original_active_domain"
+reference_days = 0.125
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+# Original CNES/E3 physics, CFL=.25, CG rtol=1e-14 and guards inherited.
+[[candidates]]
+id = "A"
+scheme = "c2"
+maximum_days = 3.0
+[[candidates]]
+id = "B"
+scheme = "a2"
+maximum_days = 3.0
+[[candidates]]
+id = "C"
+scheme = "c2"
+maximum_days = 1.0
+[[candidates]]
+id = "D"
+scheme = "a2"
+maximum_days = 1.0

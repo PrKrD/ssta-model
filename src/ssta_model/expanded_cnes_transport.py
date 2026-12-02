@@ -19,7 +19,7 @@ from ssta_model.analysis.transport_verification import ProbeGrid, content
 from ssta_model.baseline_sst import configuration
 from ssta_model.boundary_consistency import code_records, write_json
 from ssta_model.circulation_consistency import verify as verify_v01f
-from ssta_model.core.higher_order_coupling import advance_month
+from ssta_model.core.higher_order_coupling import SCHEMES, advance_month
 from ssta_model.data.circulation_selection import select_circulation, validate_selection
 from ssta_model.data.prepare import checksum
 from ssta_model.extended_coupling import StageMonitor
@@ -194,6 +194,7 @@ def trajectory(
     resume=None,
     zero_initial=False,
     label=None,
+    scheme="c2",
 ):
     """Reuse the verified operators, monitors and actual process quadratures.
 
@@ -212,7 +213,7 @@ def trajectory(
     sink = SolverSink(item, label)
     sink.begin_month("1979-02")
     s = stepper(item, p, 1e-14, sink, control=control)
-    s.method = "crank_nicolson"
+    s.method = SCHEMES[scheme][0]
     monitor = StageMonitor(item, s)
     monitor.month = "1979-02"
     g = s.geometry
@@ -277,14 +278,23 @@ def trajectory(
                 source_projection = float(
                     np.dot(mode, g.reduce(q, s.native_area) / s.rho_cp) / monitor.normal
                 )
-                amplification = (1 - dt * rayleigh / 2) / (1 + dt * rayleigh / 2)
+                theta = 0.5 if s.method == "crank_nicolson" else 1.0
+                amplification = (1 - (1 - theta) * dt * rayleigh) / (
+                    1 + theta * dt * rayleigh
+                )
                 monitor.records[-1].update(
                     pre_B_high_mode_projection_K=projection,
                     mode_rayleigh_s_1=rayleigh,
                     mode_relative_eigen_residual=mode_residual,
-                    scalar_CN_mode_estimate=amplification,
+                    **{
+                        (
+                            "scalar_CN_mode_estimate"
+                            if s.method == "crank_nicolson"
+                            else "scalar_BE_mode_estimate"
+                        ): amplification
+                    },
                     predicted_affine_post_B_projection_K=amplification * projection
-                    + dt * source_projection / (1 + dt * rayleigh / 2),
+                    + dt * source_projection / (1 + theta * dt * rayleigh),
                 )
             snapshots.append(new.copy())
             kinds.append(self.kind)
@@ -382,6 +392,9 @@ def trajectory(
             if resume is None
             else {"path": str(resume), "sha256": checksum(resume)},
             "maximum_coupling_days": days,
+            "implicit_method": s.method,
+            "splitting": SCHEMES[scheme][1],
+            "scheme": scheme,
             "prescribed_control": None
             if boundary is None
             else {"path": str(boundary), "sha256": checksum(boundary)},
@@ -410,7 +423,7 @@ def trajectory(
             np.datetime64("1979-02"),
             previous,
             following,
-            scheme="c2",
+            scheme=scheme,
             max_days=days,
             ekman=ek,
             stages=stages,
@@ -443,7 +456,7 @@ def trajectory(
             "label": label,
             "accepted": int(failure is None),
             "days": days,
-            "policy": "CN/ABA, CFL=.25, CG rtol=1e-14; original guards",
+            "policy": f"{s.method}/{SCHEMES[scheme][1]}, CFL=.25, CG rtol=1e-14; original guards",
             "boundary": "Physical-time monthly linear interpolation of declared float64 external reservoir",
         },
     )

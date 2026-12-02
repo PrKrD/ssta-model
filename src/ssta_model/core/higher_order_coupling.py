@@ -6,6 +6,7 @@ from .preview import MonthlyInflow
 
 SCHEMES = {
     "a": ("backward_euler", "BAB"),
+    "a2": ("backward_euler", "ABA"),
     "b": ("crank_nicolson", "BA"),
     "c1": ("crank_nicolson", "BAB"),
     "c2": ("crank_nicolson", "ABA"),

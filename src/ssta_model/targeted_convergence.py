@@ -114,9 +114,9 @@ def masks_for(root, item, h):
     return scopes(item, initial, read(root / OLD / f"{h}_locations.json"))
 
 
-def compare(root, item, h, left, right, name, *, until=None):
+def compare(root, item, h, left, right, name, *, until=None, destination=DESTINATION):
     """Every exact shared completed endpoint, excluding initialization."""
-    target = root / DESTINATION / f"{name}.json"
+    target = root / destination / f"{name}.json"
     if target.exists():
         return read(target)
     masks = masks_for(root, item, h)
