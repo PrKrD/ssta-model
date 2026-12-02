@@ -1,0 +1,12 @@
+# Offline verification of existing candidates; no new physical input or trajectory.
+candidate_directory = "data/processed/cnes_cls22_candidate"
+assessment_directory = "runs/scientific_analysis/v01f_circulation_consistency"
+reference_directory = "runs/scientific_analysis/v01e_modern_circulation"
+safe_interior_cardinal_rings = 4
+safe_interior_maximum_absolute_latitude = 80.0
+short_timescale_days = [3, 7, 30, 90]
+maximum_coupling_days = 3.0
+advective_cfl = 0.25
+cg_rtol = 1e-14
+extreme_neighbourhood_degrees = 2.0
+remapping_sensitivity = "Omitted if saved source/remapped/coarse and coastal face budgets explain extremes; no fine-grid H or wet-aperture data invented"
