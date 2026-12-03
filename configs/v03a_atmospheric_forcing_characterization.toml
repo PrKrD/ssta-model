@@ -1,0 +1,22 @@
+[inputs]
+globetest = "/Users/keisha/Desktop/globetest"
+era5 = "backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc"
+regression = "backend/diagnostics/mslp_surface_regression"
+seasonal = "backend/diagnostics/mslp_surface_regression_sensitivity"
+model = "runs/scientific_analysis/v02r_fixed_layer_baseline"
+preview_cache = "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92"
+ekman_cache = "runs/application_cache/ekman_mean_gradient/c2b27756b3685bc3e12fb0ebf22b636ff2c4b204b5710dec916ecb7d4c4d544e"
+
+[analysis]
+first_month = "1979-02"
+last_month = "1984-01"
+context_first_month = "1979-01"
+context_last_month = "2026-10"
+coarse_latitude_chunk = 60
+native_longitude_chunk = 240
+population_variance = true
+centering = "local temporal mean within each selected sample; no detrending or spatial centring"
+complexity_operator = "original O01 physical-volume operator applied to coarse prescribed K/day tendencies, on unchanged O01T joint support"
+maximum_incremental_output_estimate_bytes = 150000000
+EOF_modes = 5
+EOF_domains = ["Global", "North Atlantic", "North Pacific", "South Atlantic", "Southern Indian Ocean"]
