@@ -1,0 +1,47 @@
+[inputs]
+globetest = "/Users/keisha/Desktop/globetest"
+surface = "backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc"
+north_basis = "runs/scientific_analysis/v03b_expanded_seasonal_forcing/verified_offline/north_24_eofs.nc"
+south_basis = "runs/scientific_analysis/v03b_expanded_seasonal_forcing/verified_analysis/south_24_eofs.nc"
+v03b = "runs/scientific_analysis/v03b_expanded_seasonal_forcing/verified_analysis"
+reference = "runs/scientific_analysis/v02r_fixed_layer_baseline"
+preview_cache = "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92"
+ekman_cache = "runs/application_cache/ekman_mean_gradient/c2b27756b3685bc3e12fb0ebf22b636ff2c4b204b5710dec916ecb7d4c4d544e"
+
+[forcing]
+representation = "annual24_intercept_free"
+modes_per_hemisphere = 24
+training_first_month = "1979-01"
+training_last_month = "2026-10"
+coarse_latitude_chunk = 24
+native_longitude_chunk = 240
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+variable_ekman_advection = false
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+coupling_days = 0.5
+reference_days = 0.25
+cfl = 0.25
+cg_rtol = 1e-14
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+
+[simulation]
+initialization = "zero"
+initial_time = "1979-02-01T00:00:00"
+first_month = "1979-02"
+last_month = "1984-01"
+intervals = 60
+states = 61
+verification_months = ["1979-02", "1980-02"]
+
+[output]
+directory = "runs/scientific_analysis/v03b2_expanded_annual_forcing"

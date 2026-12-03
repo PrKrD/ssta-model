@@ -70,7 +70,9 @@ def implicit_increments(s, old, new, atm, ek, dt):
     return values, projection
 
 
-def checked_quadrature(samples, signed_samples, dt, expected, cells):
+def checked_quadrature(
+    samples, signed_samples, dt, expected, cells, native_absolute_samples=None
+):
     """Check signed accumulation before subtracting separately large sums.
 
     The original physical guards are elsewhere and unchanged. Gross up/down
@@ -89,7 +91,14 @@ def checked_quadrature(samples, signed_samples, dt, expected, cells):
     )
     np.testing.assert_allclose(direct, expected, rtol=1e-12, atol=1e-9)
     error = q["up_A_K_m3"] - q["down_A_K_m3"] - direct
-    gross = 0.5 * dt * float(np.sum(np.abs(np.asarray(samples)[:, :2])))
+    net_gross = 0.5 * dt * float(np.sum(np.abs(np.asarray(samples)[:, :2])))
+    # Error in spatial sums depends on sum(abs(cell terms)), not abs(sum(terms)).
+    # Temperature anomalies have either sign even within each up/down partition.
+    gross = (
+        net_gross
+        if native_absolute_samples is None
+        else 0.5 * dt * float(np.sum(native_absolute_samples))
+    )
     bound = (
         np.finfo(float).eps
         * (2 * np.ceil(np.log2(max(cells, 2))) + 2 * len(signed_samples) + 16)
@@ -102,6 +111,10 @@ def checked_quadrature(samples, signed_samples, dt, expected, cells):
     return q, {
         "gross_minus_signed_K_m3": error,
         "floating_point_bound_K_m3": float(bound),
+        "native_absolute_scale_K_m3": float(gross),
+        "original_net_gross_bound_K_m3": float(bound * net_gross / gross)
+        if gross
+        else 0.0,
         "direct_signed_error_K_m3": float(direct - expected),
         "direct_signed_K_m3": float(direct),
         "gross_up_K_m3": q["up_A_K_m3"],
@@ -145,6 +158,7 @@ class CellProbe(ProbeGrid):
                 minlength=n,
             ),
         }
+        self.native_absolute_samples.append(float(np.sum(np.abs(values["divergence"]))))
         for k, v in values.items():
             self.cell_sums[k] += v
         return result
@@ -156,6 +170,7 @@ class CellProbe(ProbeGrid):
         }
         self.samples = []
         self.signed_samples = []
+        self.native_absolute_samples = []
         new, info = MaskedMUSCL.step(self, *args, **kwargs)
         self.last_quadrature, roundoff = checked_quadrature(
             self.samples,
@@ -163,6 +178,7 @@ class CellProbe(ProbeGrid):
             info["dt_seconds"],
             info["divergence_correction_K_m3"],
             len(self.active),
+            self.native_absolute_samples,
         )
         if not hasattr(self, "quadrature_roundoff_records"):
             self.quadrature_roundoff_records = []
@@ -208,10 +224,12 @@ class MonthlyRunner:
         control=False,
         days=1.0,
         configuration_path=CONFIG,
+        forcing_provider=None,
     ):
         self.root, self.context, self.item, self.h = root, context, item, h
         self.control, self.days = control, days
         self.configuration_path = configuration_path
+        self.forcing_provider = forcing_provider
         self.data = item["data"]
         self.sink = SolverSink(item, f"V02_{h}_{'control' if control else 'main'}")
         self.s = stepper(
@@ -240,7 +258,17 @@ class MonthlyRunner:
             },
         }
 
-    def month(self, index, initial, previous, following, folder, *, detailed=False):
+    def month(
+        self,
+        index,
+        initial,
+        previous,
+        following,
+        folder,
+        *,
+        detailed=False,
+        completed_states=False,
+    ):
         if folder.exists():
             raise FileExistsError(
                 "Completed/partial month exists; diagnose, never overwrite: "
@@ -257,8 +285,11 @@ class MonthlyRunner:
         monitor.month = str(month)
         monitor.records = []
         monitor.seconds = {"A": 0.0, "B": 0.0, "initial": 0.0}
-        atm = forcing(self.context, self.h, index)
-        ek = self.item["baseline"].ekman_mean_gradient_forcing.values[index]
+        if self.forcing_provider is None:
+            atm = forcing(self.context, self.h, index)
+            ek = self.item["baseline"].ekman_mean_gradient_forcing.values[index]
+        else:
+            atm, ek = self.forcing_provider(index)
         increments = {k: np.where(valid, 0.0, np.nan) for k in PROCESSES}
         transport = {
             k: np.zeros(valid.shape)
@@ -266,8 +297,9 @@ class MonthlyRunner:
         }
         projection = np.where(valid, 0.0, np.nan)
         initial = initial.copy()
-        daily = [initial.copy()] if detailed else []
-        times = [0.0] if detailed else []
+        save_completed = detailed or completed_states
+        daily = [initial.copy()] if save_completed else []
+        times = [0.0] if save_completed else []
         saved_stages = [initial.copy()] if detailed else []
         operators = ["initial"] if detailed else []
         self.grid.quadrature_roundoff_records = []
@@ -327,9 +359,11 @@ class MonthlyRunner:
                 if detailed:
                     saved_stages.append(new.copy())
                     operators.append(self.kind)
-                    if parent.control or self.kind == "A" and a_count % 2 == 0:
-                        daily.append(new.copy())
-                        times.append(physical)
+                if save_completed and (
+                    parent.control or self.kind == "A" and a_count % 2 == 0
+                ):
+                    daily.append(new.copy())
+                    times.append(physical)
                 return new, info
 
         write_json(
@@ -350,6 +384,11 @@ class MonthlyRunner:
                     k: os.environ.get(k)
                     for k in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"]
                 },
+                **(
+                    {"forcing_identity": self.forcing_provider.identity}
+                    if self.forcing_provider is not None
+                    else {}
+                ),
             },
         )
         started = perf_counter()
@@ -438,7 +477,7 @@ class MonthlyRunner:
         )
         coords = {"latitude": data["latitude"], "longitude": data["longitude"]}
         write_start = perf_counter()
-        if detailed:
+        if save_completed:
             array = np.array(daily)
             timestamps = month.astype("datetime64[ns]") + np.rint(times).astype(
                 "timedelta64[s]"
