@@ -1,0 +1,45 @@
+[inputs]
+globetest = "/Users/keisha/Desktop/globetest"
+pressure = "backend/data/2374cdda86a09cf96f159388ce2d78e1.nc"
+surface = "backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc"
+original_eofs = "backend/diagnostics/mslp_eof_12"
+v03a = "runs/scientific_analysis/v03a_atmospheric_forcing_characterization/verified_analysis"
+preview_cache = "runs/application_cache/preview/59956ce365fc664677ce92f0d2fc4988a2ab6eddea3c22c61640dee1dc877c92"
+ekman_cache = "runs/application_cache/ekman_mean_gradient/c2b27756b3685bc3e12fb0ebf22b636ff2c4b204b5710dec916ecb7d4c4d544e"
+
+[environment]
+upstream_regression_reader = "h5netcdf==1.8.2"
+
+[analysis]
+first_month = "1979-01"
+last_month = "2026-10"
+eof_modes = 24
+fold_year_edges = [1979, 1989, 1999, 2009, 2018, 2027]
+configurations = ["12_annual", "12_seasonal", "24_annual", "24_seasonal"]
+pressure_latitude_chunk = 8
+coarse_latitude_chunk = 24
+native_longitude_chunk = 240
+intercept = false
+seasons = ["DJF", "MAM", "JJA", "SON"]
+regression_support = "unchanged model-active native cells; no new ocean support"
+gate = "Full-rank designs and positive held-out skill; withhold integration if area-weighted 24-seasonal held-out turbulent tendency MSE exceeds either 12-PC comparator. Examine regional/fold deterioration explicitly. No regularization or threshold tuning."
+offline_output_budget_bytes = 450000000
+conditional_full_record_and_integration_budget_bytes = 5000000000
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+variable_ekman_advection = false
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+coupling_days = 0.5
+reference_days = 0.25
+cfl = 0.25
+cg_rtol = 1e-14
+
+[output]
+directory = "runs/scientific_analysis/v03b_expanded_seasonal_forcing"
