@@ -1,0 +1,29 @@
+[inputs]
+model = "runs/scientific_analysis/v02r_fixed_layer_baseline"
+observations = "data/processed/argo_fixed_layer/potential_temperature/argo_fixed_layer_potential_temperature.nc"
+operator = "runs/scientific_analysis/o01_argo_fixed_layer_observations/model_volume_weights.npz"
+geometry = "runs/scientific_analysis/o01_argo_fixed_layer_observations/native_overlap_geometry.nc"
+
+[statistics]
+model_integration_months = ["1979-02", "1984-01"]
+window_A = ["2008-02", "2013-01"]
+window_B = ["2013-02", "2018-01"]
+annual_february_starts = [2008, 2009, 2010, 2011, 2012, 2013]
+population_variance = true
+primary = "local temporal centring; original anomalies retained separately"
+sensitivity = "own-window calendar-month means removed at each footprint"
+fully_E3_relative_area_tolerance = 1e-12
+retained_EOF_modes = 5
+observed_basis = "2008-01 through 2018-12; includes A and B, not a holdout"
+
+[coherence]
+seed = 2602
+anchor_stratum_degrees = 10
+anchors_per_stratum = 3
+maximum_partners_per_distance_bin = 25
+distance_bin_edges_km = [0, 100, 200, 400, 800, 1600, 3200]
+pair_weight = "product of active footprint areas"
+land_screen = "five intermediate great-circle points must remain in same basin common mask"
+
+[output]
+directory = "runs/scientific_analysis/o02_statistical_evaluation"
