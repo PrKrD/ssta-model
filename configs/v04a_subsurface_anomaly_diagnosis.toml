@@ -1,0 +1,24 @@
+[analysis]
+first_month = "2004-01"
+last_month = "2018-12"
+primary = "Convert absolute historical T/SP to pt0 before adjacent-level interpolation at each original native H. No shallow/deep extrapolation or missing-level bridging."
+below_base = "First recorded level strictly deeper than each native H; primary bracket and deeper sample must be finite. No fixed arbitrary depth offset."
+calendar_reference = "2004-2018, fifteen samples for each month; full-record fixed symmetric support, no detrending"
+incoming_allocation = "Local-base approximation: allocate each applied coarse net B_up uniformly per physical active area within its coarse cell; overlap contribution B=overlap_area*B_up/coarse_area. No native gross exchange inferred."
+aggregation = "Base temperature uses overlap area; incoming base uses allocated incoming volume transport; tendency uses physical overlap volume. Observed layer anomaly is original O01-T volume mean, assumed uniform within each footprint for the diagnostic sink."
+H_bin_edges_m = [50.0, 150.0]
+maximum_lag_months = 12
+interior = "Original V03-E fully supported footprints at least100km from actual open faces"
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+new_integrations = 0
+
+[output]
+directory = "runs/scientific_analysis/v04a_subsurface_anomaly_diagnosis"
+maximum_incremental_bytes = 180000000
+estimated_runtime_seconds = [180, 600]
+estimated_peak_memory_bytes = 1500000000
