@@ -39,7 +39,7 @@ PROCESSES = [
 RHO_CP = 1025.0 * 3990.0
 
 
-def implicit_increments(s, old, new, atm, ek, dt):
+def implicit_increments(s, old, new, atm, ek, dt, prescribed_sources=None):
     """Actual CN increments on shared thermal DOFs, expanded to native cells.
 
     A cap is one physical thermal DOF. Any existing projection of its native
@@ -67,6 +67,10 @@ def implicit_increments(s, old, new, atm, ek, dt):
         ),
         "horizontal_diffusion": g.expand(-dt * g.exchange(avg) / g.mass) + projection,
     }
+    for name, field in (prescribed_sources or {}).items():
+        values[name] = g.expand(
+            dt * g.reduce(field, s.native_area) / (s.rho_cp * g.mass)
+        )
     return values, projection
 
 
@@ -225,11 +229,27 @@ class MonthlyRunner:
         days=1.0,
         configuration_path=CONFIG,
         forcing_provider=None,
+        months=None,
+        prescribed_source_provider=None,
     ):
         self.root, self.context, self.item, self.h = root, context, item, h
         self.control, self.days = control, days
         self.configuration_path = configuration_path
         self.forcing_provider = forcing_provider
+        self.months = (
+            BASELINE_MONTHS
+            if months is None
+            else np.asarray(months).astype("datetime64[M]")
+        )
+        if (
+            self.months.ndim != 1
+            or len(self.months) < 2
+            or not np.all(np.diff(self.months.astype(int)) == 1)
+        ):
+            raise ValueError("Continuous real-calendar month labels required")
+        if control and prescribed_source_provider is not None:
+            raise ValueError("No-obduction control cannot receive subsurface source")
+        self.prescribed_source_provider = prescribed_source_provider
         self.data = item["data"]
         self.sink = SolverSink(item, f"V02_{h}_{'control' if control else 'main'}")
         self.s = stepper(
@@ -278,7 +298,7 @@ class MonthlyRunner:
         data = self.data
         valid = data["active"]
         volume = data["area"] * data["H"]
-        month = BASELINE_MONTHS[index]
+        month = self.months[index]
         self.sink.begin_month(month)
         self.sink.records = []
         monitor = self.monitor
@@ -290,7 +310,16 @@ class MonthlyRunner:
             ek = self.item["baseline"].ekman_mean_gradient_forcing.values[index]
         else:
             atm, ek = self.forcing_provider(index)
-        increments = {k: np.where(valid, 0.0, np.nan) for k in PROCESSES}
+        sources = (
+            {}
+            if self.prescribed_source_provider is None
+            else self.prescribed_source_provider(index)
+        )
+        if any(name in PROCESSES for name in sources):
+            raise ValueError(
+                "Prescribed source collides with original process increment"
+            )
+        increments = {k: np.where(valid, 0.0, np.nan) for k in [*PROCESSES, *sources]}
         transport = {
             k: np.zeros(valid.shape)
             for k in ["flux", "divergence", "up_A", "down_A", "import", "export"]
@@ -328,7 +357,9 @@ class MonthlyRunner:
                 wall[self.kind] += perf_counter() - start
                 start = perf_counter()
                 if self.kind == "B":
-                    fields, proj = implicit_increments(parent.s, old, new, atm, ek, dt)
+                    fields, proj = implicit_increments(
+                        parent.s, old, new, atm, ek, dt, sources
+                    )
                     for k, v in fields.items():
                         increments[k] += v
                     projection[:] += proj
@@ -389,6 +420,13 @@ class MonthlyRunner:
                     if self.forcing_provider is not None
                     else {}
                 ),
+                **(
+                    {
+                        "prescribed_source_identity": self.prescribed_source_provider.identity
+                    }
+                    if self.prescribed_source_provider is not None
+                    else {}
+                ),
             },
         )
         started = perf_counter()
@@ -407,6 +445,7 @@ class MonthlyRunner:
                 ekman=ek,
                 stages=stages,
                 advection_diagnostics=adv.append,
+                prescribed_sources=sources,
             )
         except Exception as error:
             write_json(
@@ -464,6 +503,13 @@ class MonthlyRunner:
             up_B_J=float(up_B),
             split_quadrature_mismatch_J=exchange["up_A_J"] - float(up_B),
         )
+        if sources:
+            external_incoming = sum(budget[name + "_J"] for name in sources)
+            exchange.update(
+                prescribed_subsurface_incoming_J=external_incoming,
+                generalized_vertical_exchange_J=float(-up_B + external_incoming),
+                subsurface_reservoir="Externally prescribed; no simulated subsurface heat is debited",
+            )
         np.testing.assert_allclose(
             -exchange["export_J"]
             + exchange["import_J"]
@@ -494,7 +540,9 @@ class MonthlyRunner:
                 "variable": "Fixed-layer temperature anomaly Theta prime, K",
                 "month": str(month),
                 "days": self.days,
-                "initialization": "Exact zero only at1Feb1979; subsequent states continuous",
+                "initialization": "Exact zero only at1Feb1979; subsequent states continuous"
+                if self.months is BASELINE_MONTHS
+                else f"Exact zero at{self.months[1]}-01; subsequent states continuous",
             },
         )
         ds.temperature_anomaly.attrs["units"] = "K"

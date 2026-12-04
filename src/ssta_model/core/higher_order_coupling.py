@@ -49,6 +49,7 @@ def advance_month(
     advection_diagnostics=None,
     stop_seconds=None,
     start_seconds=0.0,
+    prescribed_sources=None,
 ):
     """Full implicit stage ledgers, with stage-average CN thermodynamic work.
 
@@ -97,6 +98,17 @@ def advance_month(
         raise ValueError("Invalid Ekman mean-gradient heating")
     q = np.where(np.isfinite(ekman), ekman, 0)
     forcing = atmospheric + q
+    extras = {} if prescribed_sources is None else prescribed_sources
+    for name, field in extras.items():
+        field = np.asarray(field, float)
+        if (
+            not isinstance(name, str)
+            or not name
+            or field.shape != atmospheric.shape
+            or not np.isfinite(field[valid]).all()
+        ):
+            raise ValueError("Named finite active prescribed heat fluxes required")
+        forcing = forcing + np.where(valid, field, 0.0)
     state = initial.copy()
     inflow = (
         None
@@ -116,6 +128,9 @@ def advance_month(
             "advection_divergence_correction_J",
         ]
     }
+    if any(name + "_J" in energy for name in extras):
+        raise ValueError("Prescribed-source name collides with existing heat ledger")
+    energy.update({name + "_J": 0.0 for name in extras})
     adv = []
     iterations = 0
     maximum_residual = relative_residual = 0.0
@@ -144,6 +159,12 @@ def advance_month(
                     * dt
                     * float(np.sum(volume * rates[valid] * average[valid])),
                 }
+                ledger.update(
+                    {
+                        name + "_J": dt * float(np.sum(area[valid] * field[valid]))
+                        for name, field in extras.items()
+                    }
+                )
                 implicit_stages += 1
                 iterations += info["solver_iterations"]
                 max_iterations = max(max_iterations, info["solver_iterations"])
@@ -215,7 +236,7 @@ def advance_month(
             "air_sea_damping_J",
             "obduction_damping_J",
         ]
-    )
+    ) + sum(energy[name + "_J"] for name in extras)
     scale = max(
         abs(change),
         abs(physical_source),
@@ -231,7 +252,7 @@ def advance_month(
     for key, field in [
         ("atmospheric_forcing_J", atmospheric),
         ("ekman_mean_gradient_J", q),
-    ]:
+    ] + [(name + "_J", field) for name, field in extras.items()]:
         exact = accepted_duration * float(np.sum(area[valid] * field[valid]))
         normal = max(
             accepted_duration * float(np.sum(abs(area[valid] * field[valid]))), 1.0
