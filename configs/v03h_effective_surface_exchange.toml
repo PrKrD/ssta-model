@@ -1,0 +1,35 @@
+[inputs]
+globetest = "/Users/keisha/Desktop/globetest"
+sst = "backend/data/4ce986d5d1797bb6bdf08ae938bda114.nc"
+surface = "backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc"
+observations = "data/processed/argo_fixed_layer/potential_temperature/argo_fixed_layer_potential_temperature.nc"
+reference = "runs/scientific_analysis/v03g_surface_feedback"
+
+[analysis]
+first_month = "2004-01"
+last_month = "2018-12"
+heldout_year_edges = [2004, 2009, 2014, 2019]
+modes_per_hemisphere = 24
+intercept = false
+H_bin_edges_m = [50.0, 150.0]
+season_convention = "Four local seasons derived from DJF/MAM/JJA/SON; Southern labels shifted by two. Twelve pooled season/H coefficients total, not24 hemisphere-specific coefficients."
+temperature_primary = "Native overlap-area-weighted SST; O01-T fixed-layer volume mean"
+temperature_sensitivity = "Original native-overlap-volume-matched SST"
+flux_operator = "Sum(overlap_area*Q)/sum(overlap_area); tendency=86400*sum(overlap_area*Q)/(rho*cp*sum(overlap_volume))"
+averaging = "Complete meteorological3-month seasons, Jan–Dec years and hemisphere-local winter means; never cross a held-out block boundary"
+time_chunk = 12
+coefficient_fit = "Uncentred pooled physical-area-weighted residual least squares; no intercept, clipping, positivity constraint or heat-flux tuning"
+
+[decision]
+criteria = "Require clear joint held-out SST and identical-observed-exchange improvements versus identity/current closure, reasonably consistent across all three blocks and principal regions/H bins, stable plausible feedback signs, and examine direct raw regression as a statistical benchmark. Greater variance or negligible aggregate MSE gains do not suffice. Prefer constant B unless C adds clear consistent gains beyond B without unstable or poorly supported groups. No invented significance claims or parameter search; report all deterioration. If replacement unsupported, retain reference and recommend moving on to remaining subsurface-memory and stochastic-forcing objectives without executing them."
+
+[physics]
+gamma = 16.072239642825945
+rho = 1025.0
+cp = 3990.0
+kappa = 1000.0
+new_integrations = 0
+
+[output]
+directory = "runs/scientific_analysis/v03h_effective_surface_exchange"
+maximum_incremental_bytes = 150000000
