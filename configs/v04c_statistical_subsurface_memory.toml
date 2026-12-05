@@ -1,0 +1,29 @@
+[analysis]
+first_month = "2004-01"
+last_month = "2018-12"
+heldout_year_edges = [2004, 2009, 2014, 2019]
+closures = ["Z", "A", "M_unconstrained", "M_constrained", "AM_unconstrained", "AM_constrained"]
+H_bin_edges_m = [50.0, 150.0]
+recent_lag_months = 1
+long_lag_months = [6, 7, 8, 9, 10, 11, 12]
+fit_weighting = "Original physical overlap area; time-constant local weights. Report incoming-tendency MSE separately with exact squared86400*lambda scaling, and incoming-volume/physical-volume weighted temperature MSE."
+lag_policy = "Every required lag must be an actual contiguous month within the same training/test segment. Drop12months per segment. All six candidates share eligible targets."
+climatology = "Calendar-month means from all120 training months only; no held-out month estimates any climate or coefficient. Fixed wider-record annual24 pressure basis retained."
+joint_fit = "Frisch-Waugh-Lovell: remove local current-PC projections from target and both histories on eligible training dates, fit pooled H-bin memory by physical-area least squares, then refit local PC slopes conditional on memory."
+constraints = "Exact least-squares minimum over a1>=0,aL>=0,a1+aL<=1 via stationary interior and all bounded edges; no post-fit clipping."
+substitution_reference = "Apply the same training-only observational calendar-reference shift to supplied model anomalies as to full2004-2018 observational anomalies, without rescaling or model/test-period climatology fitting. Nominal anomaly-reference alignment is an explicit assumption, not certification of model absolute-layer climatology."
+
+[decision]
+criteria = "Require meaningful incoming-tendency MSE improvement over zero, with the same direction in each of the three folds and reasonable regional/H stability; examine atmosphere-only explicitly. Require additional complexity to add clear consistent value. Reject gross persistence, spatial-structure or exchange-covariance distortion; greater variance or reduced damping alone is insufficient. Report unconstrained negative coefficients and sums above one as feedback risks. Predictor substitution is conditional distribution sensitivity, not a closed-loop validation or a sole rejection/acceptance criterion. Prefer the simplest defensible representation; otherwise retain zero as a quantified limitation and proceed to V05. Do not invent significance or optimize thresholds after results."
+
+[physics]
+new_integrations = 0
+gamma = 16.072239642825945
+kappa = 1000.0
+
+[output]
+directory = "runs/scientific_analysis/v04c_statistical_subsurface_memory"
+maximum_incremental_bytes = 145000000
+estimated_processing_seconds = [120, 480]
+estimated_peak_memory_bytes = 1800000000
+figure_families = 3
