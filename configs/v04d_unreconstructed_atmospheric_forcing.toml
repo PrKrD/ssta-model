@@ -1,0 +1,39 @@
+[simulation]
+first_month = "2008-02"
+last_month = "2013-01"
+initial_time = "2008-02-01T00:00:00"
+intervals = 60
+states = 61
+initialization = "exact_zero"
+verification_months = ["2008-02", "2009-02"]
+trajectories = ["control", "D0", "D1"]
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+variable_ekman_advection = false
+radiation = false
+forcing = "Original ERA5 turbulent and fixed-gradient anomalous Ekman statistical targets; saved1979-01 to2026-10 monthly climates; no five-year recentering"
+subsurface_source = "Reuse V04-B model_grid_subsurface_source.nc byte-for-byte by reference for D1; zero for D0/control"
+feedback_qualification = "Raw turbulent exchange contains SST-dependent feedback; unchanged explicit gamma may overlap. This is representation sensitivity, not independent atmosphere-only forcing or a rigorous attainable-agreement upper bound."
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+coupling_days = 0.5
+reference_days = 0.25
+cfl = 0.25
+cg_rtol = 1e-14
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+
+[output]
+directory = "runs/scientific_analysis/v04d_unreconstructed_atmospheric_forcing"
+maximum_incremental_bytes = 4000000000
+estimated_source_seconds = [90, 300]
+estimated_integration_seconds = [1800, 3000]
+estimated_peak_memory_bytes = 2500000000
+figure_families = 3
