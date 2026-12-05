@@ -1,0 +1,38 @@
+[analysis]
+first_month = "1979-01"
+last_month = "2026-10"
+fold_year_edges = [1979, 1989, 1999, 2009, 2018, 2027]
+PR_additional_modes = [12, 24, 48]
+F_modes = [24, 36, 48, 72]
+flux_sensitivity = "F48 only, physical-area-weighted heat flux; same prescribed rank in every fold and full record"
+primary_norm = "sum_i (A_i/sum(A)) * (error_turbulent_K_day^2 + error_Ekman_K_day^2), per hemisphere; equal unit channel weights, no cellwise or channel variance standardization"
+centering = "Training-only calendar climatologies. EOF covariance centres training rows only; no test-period recentering or explicit restored mean/intercept. Report omitted training means."
+pressure_reuse = "Use unchanged annual24 full maps and retained V03-B training-only fold PC designs. Spatial fold coefficient maps were not retained: recover the identical original annual24 linear projection and verify saved held-out MSE maps. No pressure EOF recalculation or validation redesign."
+method = "Exact temporal Gram eigendecomposition; verify weighted orthogonality, direct-subset Gram products, saved P maps and original V03-B error maps. No approximate decomposition or rank search."
+
+[spectrum]
+samples_per_year = 12.0
+days_per_year = 365.25
+estimator = "One-sided boxcar periodogram, population normalization; remove local temporal mean only, no linear detrending. Full contiguous574-month record, never concatenated held-out folds."
+bands = "longer:0<f<1/7 cycles/year; interannual:1/7<=f<=1; subannual:1<f<=6. Empty bands are unresolved, not zero physical variability."
+qualification = "Monthly sampling omits submonthly variability; unsmoothed periodograms have high uncertainty, and fewer than48 years cannot establish robust interdecadal statistics."
+response = "Continuous sinusoidal local response; r_s=86400*gamma/(rho*cp*H) per day; omega=2*pi*f/365.25 per day. Also r_s+86400*lambda. No full-model prediction or added subsurface covariance."
+
+[decision]
+criteria = "Prefer the lowest-dimensional defensible representation among only the prescribed ranks. Require meaningful and reasonably consistent recovery of local/regional amplitude, held-out component/combined MSE, signed covariance, spatial structure, H dependence and resolved frequency-dependent power. Compare equal total mode counts, including pressure24+residual12 vsF36, PR24 vsF48, PR48 vsF72. Inspect deterioration and marginal gains; variance alone is insufficient. No arbitrary significance claim, Argo-based mode/weight optimization, additional ranks or rescue architecture. PR/F projection receives held-out heating and measures spatial-basis capacity, not pressure forecasting skill. Recommend at most one subsequent controlled historical integration, never run it here; otherwise report inadequacy at the tested dimensions."
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+new_integrations = 0
+synthetic_realizations = 0
+
+[output]
+directory = "runs/scientific_analysis/v04e_atmospheric_representation"
+estimated_processing_seconds = [900, 2700]
+estimated_peak_memory_bytes = 3500000000
+maximum_incremental_bytes = 350000000
+figure_families = 3
+retention = "No historical forcing cube or all-rank reconstruction cubes. Compact temporal factors, statistics, spectra, source fingerprints and one selected full-record physical basis/coordinates if justified."
