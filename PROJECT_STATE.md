@@ -1,7 +1,8 @@
 # Project state and scientific handover
 
 **Updated:** 5 December 2026. **Inspected source commit:**
-`d94f9785b2a7facd22a1daf334730bdad95d2ac8` (completed V04-E).
+`d3064450863e37f26c9782d8bd186f9944815a62` (accepted initial handover;
+scientific developments through V04-E at `d94f978`).
 This is the maintained entry point for current scientific decisions. Detailed
 reports, original acceptance gates, execution archives and integrity manifests
 remain authoritative evidence; this summary does not replace or rewrite them.
@@ -332,6 +333,11 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
   also need its tests/build. The V04-E receipt records 548 passing Python tests,
   Ruff on 339 files and preservation of 34,473 inherited/1,016 sealed records.
   Those are **past results**, not checks rerun for this documentation-only update.
+- Authorized documentation maintenance changes the old live-path fingerprints
+  for the cumulative provenance and agent instructions. Original bytes remain
+  retrievable at the inspected commit; [the dated hash-accounting note](docs/model_data_and_process_provenance.md#25-evidence-navigation-known-gaps-and-ongoing-maintenance)
+  records exact paths/hashes. A legacy full-chain check will flag these versions;
+  account for them explicitly, never rewrite old manifests or ignore mismatches.
 - Existing read-only verification (potentially expensive hashing; does not integrate):
   `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/assess_v04e_atmospheric_representation.py verify`.
   See [V04-E's final log](runs/scientific_analysis/v04e_atmospheric_representation/final_readonly_verification.log)
@@ -344,18 +350,50 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
   diagnosing installation. No new scientific/preservation audit is needed merely
   to add documentation; verify the Git diff is isolated and links resolve.
 
-**Documentation discrepancies to retain:** older README/data/provenance overview
-sections describe earlier annual12/Maximenko/ERA5-initialized defaults or historical
-raw-file absence as “current.” They are useful lineage, not the latest opt-in
-scientific policy; the specific reports/configs above and actual retained paths
-resolve that distinction. The notes' two dimensional omissions are already
-qualified in notation. CNES error units and Argo thermodynamic conventions remain
-unresolved scientific metadata qualifications. No historical report is edited here.
+**Documentation qualifications:** older README/data overview sections describe
+historical settings/availability. The cumulative provenance record now preserves
+that lineage with dated supersession notes and research history through V04-E;
+use its documentation hierarchy rather than treating old defaults as the current
+experimental policy. CNES error units and Argo conventions remain unresolved
+scientific metadata qualifications; V04-F has no detailed config/report yet.
 
-**At each future experiment completion:** update only affected sections of this
-file with new findings, accepted assumption/configuration changes, rejected or
-deferred alternatives, unresolved questions, revised next action and authoritative
-links. Update the date and inspected source commit. Preserve previous reports,
-failed attempts and execution fingerprints; separate execution success from
-scientific adoption and proposals from authorization. Stop at the current task's
-boundary rather than automatically launching the next roadmap item.
+## 10. Mandatory cumulative research-provenance maintenance
+
+**User decision recorded 5 December 2026:** read both this file and
+[docs/model_data_and_process_provenance.md](docs/model_data_and_process_provenance.md)
+before substantial research work. Update **both** as part of completing every
+experiment or material methodological change, without waiting for another request.
+An experiment is **not fully documented until both reflect its findings and decisions**.
+
+| Record | Purpose |
+|---|---|
+| PROJECT_STATE.md | Concise living scientific/technical state, current assumptions and next action. |
+| [Cumulative provenance](docs/model_data_and_process_provenance.md) | Principal historical research, methodological reasoning and data/process record for the master's dissertation. |
+| Individual experiment reports | Detailed scientific/technical evidence and acceptance decisions. |
+| Configurations and source code | Exact settings and implemented behaviour, including opt-in versus defaults. |
+| Execution archives/manifests | Actual executions, source/input fingerprints, recoveries and reproducibility verification. |
+| Git history | Versioned changes and corrections; commit dates do not establish execution dates. |
+
+Neither research document overrides underlying scientific evidence. Update this
+summary only in affected sections; add an incremental chronological entry or dated
+correction to cumulative provenance. Record, as applicable:
+
+- Verified date and experiment ID, scientific question/motivation, relevant
+  theory/literature and significant user-directed research decisions.
+- Data sources/versions/variables/processing, references, physical/statistical
+  assumptions and methodological/numerical changes.
+- Comparisons and principal quantitative results with periods, units, support and
+  estimators; interpretation and limitations, including negative findings.
+- Acceptance, rejection or deferral and rationale; changed accepted assumptions,
+  unresolved questions and revised next action.
+- Authoritative reports, configurations, code, Git references and execution evidence.
+
+Distinguish demonstrated results, hypotheses, proposed work and authorized work;
+original theory from approximations; numerical checks from observational validation;
+historical prescribed sources from self-contained stochastic representations.
+Do not silently revise historical conclusions: explain dated corrections or
+superseding decisions with evidence. Update this file's date/inspected commit.
+Minor engineering without scientific relevance may use a brief record or Git
+history; do not clutter provenance with routine implementation noise. No new
+automation system is needed. Stop at the authorized task boundary, before V04-F
+in this documentation-only update.
