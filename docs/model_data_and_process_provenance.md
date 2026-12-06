@@ -1951,3 +1951,242 @@ V04-G observed fixed-layer heat-budget residual diagnosis, with anomalous
 geostrophic heat transport a principal candidate for conditional V04-H assessment.
 **Neither V04-G, V04-H nor V05 was started.** Publication uses explicit intended
 tracked paths only, with no raw PDF, generated data or scientific-output ingestion.
+
+## 28. V04-G observed fixed-layer residual diagnosis (6 December 2026)
+
+### Authorization, motivation and unchanged architecture
+
+The user separately authorized V04-G after publication of V04-F at
+`857309cbdfe137950e76641838ee6c194b260eae`. This supersedes only earlier statements
+that G was proposed/not executed. Investigate where/when/by how much represented
+physical tendencies fail to explain observed fixed-layer changes, prioritizing
+intermediate/deep H, before stochastic generation. This is **offline diagnosis**:
+no ocean integration, EOF fit/search, residual forcing/closure fit, parameter or
+circulation mechanism change, evolving H, additional temperature, radiation
+implementation, tropical extension or viewer publication. Annual24, V02-R and the
+preserved F72 alternative keep their existing statuses.
+
+[Configuration](../configs/v04g_observed_heat_budget.toml),
+[full report](v04g_observed_heat_budget.md),
+[implementation](../src/ssta_model/observed_budget_diagnosis.py),
+[array kernels](../src/ssta_model/analysis/observed_heat_budget.py),
+[tests](../tests/test_observed_heat_budget.py) and
+[retained products](../runs/scientific_analysis/v04g_observed_heat_budget/)
+identify exact phases, source fingerprints and full-precision results. Reuse
+O01-T/O02 native-H geometry/volume mapping, V04-A qualified base anomalies, V04-B's
+60-month actual applied source only where available, V03-F verified radiation
+inputs, and original CNES/E3, diffusion and source-accounting infrastructure.
+Czaja fixed-layer notation, physical signs and rho/cp/gamma/kappa remain unchanged.
+No existing observational source, model equation or historical result was modified.
+
+### Temporal interpretation and observational support
+
+Actual O01-T coordinates are exact calendar midpoints, not month-end states:
+180 maps January2004–December2018,179 adjacent differences over29.5–31 days.
+Use (T_{i+1}−T_i)/actual duration. Monthly atmospheric means are represented as
+piecewise constant across their calendar bounds, with adjacent-month weights
+L_i/(L_i+L_{i+1}) and L_{i+1}/(L_i+L_{i+1}); this is a documented approximation,
+not exact integration of instantaneous observations. State-dependent tendencies
+use a consistent endpoint trapezoid. Nonlinear limiting and unresolved submonthly
+state/flux covariance remain uncertainty, not reconstructed history.
+
+One longer-interval sensitivity uses59 nonoverlapping three-midpoint-gap intervals.
+All component integrals, residuals and observed changes are processed with their
+actual constituent durations; independent longer-budget reassembly passes.
+Three original five-year blocks each have59 within-block intervals: two cross-
+block intervals remain in the whole-record analysis, not concatenated into blocks.
+Population moments/covariance are duration-weighted then original-area-weighted;
+ACF/spatial Pearson and month-index spectra retain their stated monthly-sample
+conventions and counts. Only2 spectral bins exceed7 years; no robust decadal/
+interdecadal inference is supported.
+
+The primary observed-state lift is normalized **original overlap-volume transpose**.
+It preserves constants and represented-overlap-volume integrals, not unknown
+full model-cell volume. Require complete observed volume coverage and every
+reconstruction/face neighbour used by an operator. Missing observed tracers and
+unknown incoming artificial-boundary tracer remain missing; no simulated control
+is substituted. Original S01 stencil masks and E3 MUSCL/paired instantaneous
+identity are reused; original fixed-H harmonic-face diffusion propagates missing
+endpoint dependencies. Internal numerical placeholders cannot become retained
+physical zeros. No new observational resolution is inferred from a0.5-degree grid.
+
+Only85,116 of129,365 active model cells have full observational coverage. RPT
+round-trip error is0.0480922 K RMS (maximum1.96527 K) on20,442 fully supported
+footprints. The bounded alternative uses the largest-volume-overlap footprint
+per cell; constant-preserving, not claimed globally conservative. Exact native
+tracer/transport is **not observationally identifiable**. Constant-state advection/
+diffusion and overlap-volume tests pass; paired identity discrepancy is9.53e-16.
+
+All22,052 original O02 coordinates and its original mask remain unchanged. An
+**additional** full-budget diagnostic mask retains18,513 footprints,86.4856% of
+original common area. Coverage by original group: shallow36.6025%, intermediate
+86.1483%, deep92.9877%, original supported interior96.4142%, boundary-adjacent
+only3.1321% (55 footprints). Boundary and shallow conclusions cannot be generalized
+to their original groups; deep/interior coverage is much more representative.
+Alternative lifts change advection by0.008253 K/day RMS and the full B residual
+field by0.006973 overall/0.007079 deep. This is material model-operator uncertainty.
+
+### Sources, predefined alternatives and reference accounting
+
+A uses original annual24 turbulent/Ekman fields, explicit gamma on observed
+mapped layer anomalies, mean advection, full paired zero-base relaxation and
+diffusion. B uses original raw turbulent/Ekman anomalies with the same terms.
+C omits only additional gamma: embedded SST-dependent feedback remains in raw
+exchange, not physically removed or causally separated. A_D/B_D/C_D add V04-A's
+qualified incoming contribution while retaining the full sink. B/C and their D
+counterparts receive one bounded raw net shortwave+longwave radiation sensitivity.
+No radiation regression or implementation follows from it.
+
+Atmospheric references remain1979–October2026 calendar means; fixed surface-gradient/
+mean-Ekman conventions remain1979–2025; Argo remains2004–2018 local calendar
+anomalies. Original raw/annual24 monthly fields independently reproduce saved
+2008–2013 runtime products within4.16334e-17 K/day. Radiation uses the same574-month
+calendar-reference definition from verified raw mean-rate inputs. The sole common-
+calendar sensitivity changes the raw-source2004–2018 calendar reference explicitly;
+primary means/trends are not hidden by recentering. This is an operational anomaly
+budget, not absolute/seasonal mean heat-content closure.
+
+V04-A incoming fields cover the original full180 months under their explicit
+uniform coarse-net-incoming allocation, not an observed native gross exchange.
+Original O02 allocated coverage805.353 Sv of926.438 Sv drops to654.694 Sv
+(70.6679% of full incoming) under G's additional diagnostic mask, with **no
+renormalization**. Known absent applied inflow differs from missing observations.
+The exact V04-B coarse applied product is separately evaluated on only its60
+original months/59 intervals, retaining its documented partial-coverage fallback;
+that fallback is not measured zero or a full2004–2018 product. The footprint and
+actual-coarse products, quadratures and original noncommutation are kept distinct.
+
+### Principal quantitative results and covariance qualifications
+
+| Duration/area-weighted RMS K/day | Common supported | H<50m | H50–150m | H≥150m |
+|---|---:|---:|---:|---:|
+| Observed adjacent change | .014218 | .012418 | .014214 | .014302 |
+| A annual24+gamma | .028632 | .015018 | .028392 | .029678 |
+| B raw+gamma | .028933 | .016402 | .028745 | .029827 |
+| C raw without extra gamma | .028708 | .015521 | .028483 | .029708 |
+| B plus qualified incoming | .028280 | .016203 | .028080 | .029191 |
+| B plus raw net radiation | .028979 | .016796 | .028799 | .029848 |
+
+B residual/local observed variance ratio is4.138 overall and4.349 deep. Residual
+variance may exceed observed variance because terms and residuals covary; no
+independent additive variance fractions are implied. Global signed B residual
+mean is+0.0003886 K/day, deep+0.0000723. Equivalent flux RMS is206.91 W/m² overall
+and313.00 deep, calculated **per footprint with H_eff=V/A before moments**.
+These are equivalent fixed-layer scales, not measured missing air–sea heating.
+Signed rho*cp*V rate/energy identities are verified using actual durations, but
+algebraic reassembly is not independent physical validation.
+
+Mean-advection RMS is0.023477 overall/0.025107 deep, versus raw atmospheric
+heating0.004434/0.002610 K/day. Deep B residual is11.43 times raw atmospheric RMS,
+while the restricted shallow ratio is2.00. The dominant mismatch is associated
+with applying mean transport to observed maps, not simply inadequate atmospheric
+amplitude. Mapping gradients, layer-velocity representativeness, observation
+errors and missing processes remain inseparable. Signed covariance matrices,
+local/regional moments, ACF, quadratic midpoint-temperature-times-tendency products
+and dimensional J accounting are retained. K²/day products are not signed heat
+content or causal time-mean variance allocations.
+
+The three-gap sensitivity leaves B residual RMS0.021034 overall/0.021762 deep.
+Five-year B RMS is0.023596/0.029957/0.032571 overall and
+0.023239/0.032096/0.033164 deep (59 intervals each). This persistence under the
+bounded sensitivities is demonstrated; formal separation of differentiation noise
+from real variability is unavailable without mapped observation error covariance.
+Changing Argo sampling/mapping and reference conventions preclude claiming a
+trend in missing physical transport from the apparent block growth.
+
+B RMS is0.042908 North Atlantic,0.028551 North Pacific,0.030194 South Atlantic and
+0.034094 Southern Indian K/day. Large whole-support intervals include March–May
+and July–August2016, plus June–August2017; actual bounds are retained. Supported
+interior RMS0.029417 remains large, whereas boundary RMS0.032965 concerns only55
+footprints/3.13% of the original boundary group, not a valid global boundary diagnosis.
+
+Matched2008–2013 coherence uses59 observed tendency intervals and59 B0/F0/D0
+endpoints inside the physical window, identical diagnostic support and original
+pairs. They are different measurements, not pointwise temperature/flux validation.
+North Atlantic400–800km B residual/observed-tendency/B0/F0/D0 correlations are
+.09766/.18133/.73991/.74870/.69728. All original distance/direction bins and counts
+are retained; a half-correlation *bin* is descriptive, not a continuous fitted length.
+Residual spectra include resolved interannual power relevant to deep response,
+but only2 >7yr bins. Illustrative original local slab filtering is not an ocean
+integration or a prediction: the residual is state dependent, correlated and
+uncertain, not legitimate independent stochastic forcing.
+
+C, qualified incoming and raw radiation change dominant residual RMS only modestly.
+This does not demonstrate physical irrelevance or validate a new closure. On59
+matched applied-source intervals, deep B RMS .030585→.030044 with the actual
+coarse source; its tendency differs from V04-A's approximation by.000531 K/day RMS.
+Common-calendar source matching reduces global signed mean to.0000307 K/day,
+but RMS stays.028912 and the deep variance ratio4.348: source-reference offsets
+explain much of the signed mean, not the fluctuating mismatch. Original primary
+references, means and all negative findings remain.
+
+### Transport hypothesis, decision and observational limits
+
+B residual-variance pattern correlation with original mean speed is.62365 overall/
+.61453 deep; with surface-gradient proxy magnitude .46317/.51366 and with mapped
+observed-layer mean gradient .44131/.49267. The two gradient maps correlate.90288
+on19,395 jointly finite footprints. Their source periods, vertical meaning,
+smoothing and support differ; production forcing still uses its original proxy.
+These associations are partly **mechanically expected**, because diagnosed mean
+advection itself enters the residual. They prioritize current/front regimes,
+not measured anomalous geostrophic heating or a uniquely identified cause.
+
+G is accepted as a **qualified approximate offline diagnosis**, not exact native
+or independently validated physical closure. Large supported intermediate/deep
+operator-conditioned discrepancies, short residual coherence and their persistence
+under the bounded temporal/source alternatives are demonstrated. Their true
+physical amplitude and causal decomposition remain uncertain. Shallow/boundary
+support loss, unresolved submonthly covariance, forcing–feedback overlap, coarse
+net/gross exchange, profile conventions and absent observation error covariances
+are material limitations; none is erased by algebraic closure.
+
+Anomalous geostrophic transport remains a well-motivated **conditional V04-H**
+question. A separately authorized assessment should target strong-current/front
+regimes (North Atlantic western-boundary/extension, analogous North Pacific and
+Southern Ocean bands) at resolved monthly-to-interannual scales, roughly3 months
+to5 years, with aligned independent velocity/sea-level-derived anomalies, fixed-
+layer representativeness and uncertainty, supported layer mean/anomaly gradients,
+boundary tracer information and Argo error covariances. No large archive is
+acquired here, and no empirical residual forcing is fitted. **V04-H and V05 were
+not started.** Annual24/V02-R/F72 statuses remain unchanged.
+
+### Execution, failures, retention and verification
+
+The first scalar-month source traversal repeatedly decompressed96-month file
+chunks. It was explicitly interrupted before producing a completed source file;
+its log/archive and an initial no-side-effect process-filter assertion are retained.
+Recovery changed only traversal to bounded spatial tiles, reproduced all saved
+fields independently and fitted nothing. A first residual reassembly check
+incorrectly included intentionally unsupported cells; recovery preserved missing
+outputs and the same tolerance on declared complete support. No scientific product,
+physical formula, prior manifest or acceptance criterion was overwritten.
+
+Pre-execution estimate:600–1800 s,2.5 GB peak memory and800 MB output. Successful
+mapping/source/main analysis took26.899/67.179/212.051 s, excluding failed traversal,
+review and supplementary/report/verification work. A sampled RSS was about2.19 GB,
+not a recorded peak. **Actual retained data exceeded the800 MB engineering target**
+(~1.12 GB before final figures/receipts). Keep full-precision14-budget/component
+and failure evidence rather than deleting it to fit a mistaken estimate. The
+preflight and phase configurations are immutable; the published config adds dated
+execution accounting. This was not a user-imposed scientific limit, and no physical
+criterion was relaxed. Exact final size belongs to the publication receipt.
+
+Three inspected figure families cover maps, depth/component scales and structure/
+sensitivities. Initial renders remain; family3's publication spatial panel uses
+the completed matched59-sample comparison. Full-precision components/residuals,
+explicit masks/intervals, covariance, all pairs/directions, block/longer/reference/
+mapping sensitivities, source identities and failed phase archives remain ignored
+under the G directory. No raw archive or previous experimental product is regenerated.
+
+Nineteen focused tests and559 full Python tests pass; the existing Starlette/httpx
+warning is retained. Ruff lint/format covers348 files; the initial one-import-order
+lint failure and final correction logs remain. Final preservation separately
+checks the V04-F inherited manifest and seal, all prior phase files, original
+external/source inputs, G products and source archives. Exact original Git
+predecessors at d306445 and857309c are verified for only AGENTS/provenance/state
+maintenance, with explicit current-hash receipts. Unknown document versions and
+scientific mismatches still fail; old verifiers are unchanged, not falsely claimed
+to accept later live documents. Globetest remains read-only; final receipts record
+actual verification counts, storage and publication commit. Both maintained
+research records now reflect G findings and decisions. Publication uses only
+intended tracked paths, not generated data or raw inputs.

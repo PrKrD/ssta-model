@@ -1,15 +1,16 @@
 # Project state and scientific handover
 
 **Updated:** 6 December 2026. **Inspected source commit:**
-`136c6cc55a917ded6ddf43c100f534b9034e6367` (accepted provenance maintenance;
-V04-F executed from this base with separately archived implementation phases).
+`857309cbdfe137950e76641838ee6c194b260eae` (published V04-F;
+V04-G offline diagnosis executed from this base with archived phase sources).
 This is the maintained entry point for current scientific decisions. Detailed
 reports, original acceptance gates, execution archives and integrity manifests
 remain authoritative evidence; this summary does not replace or rewrite them.
-**Position:** V04-F completed; physical/numerical and software gates pass.
-No F72 reference promotion. The pre-existing layout blocker was resolved by an
-explicitly authorized, byte-verified relocation of the original notes PDF;
-final preservation/publication evidence is retained with the experiment.
+**Position:** V04-G offline diagnosis completed; no ocean integration or fitted
+closure. Large approximate intermediate/deep-H budget mismatches remain, with
+material mapping and observational uncertainty. Anomalous geostrophic transport
+is a conditional next investigation, not measured residual heating. Annual24,
+V02-R and the preserved F72 alternative retain their existing statuses.
 
 ## 1. Research objective and scope
 
@@ -211,6 +212,7 @@ Identifiers are grouped only where the linked reports distinguish their stages.
 | V04-D | Raw historical atmospheric targets improve variance/complexity but not observed EOF alignment; deep-H remains deficient. | Diagnostic raw forcing not promoted; [V04-D](docs/v04d_unreconstructed_atmospheric_forcing.md). |
 | V04-E | Prescribed PR/F rank comparison, signed spectra and saved-response analysis. F72 retains much more forcing variability but still excessive coherence. | Offline complete; F72 proposed for one controlled comparison, no dynamics/stochastic generation; [V04-E](docs/v04e_atmospheric_representation.md). |
 | V04-F | F72 historical control/F0: local variance +41.47%, 76.84% of D0−B0 gain; EOF alignment worsens, deep persistence unchanged and regional shallow excess. | Scientific execution complete, numerical/physical accepted; no reference promotion. Full software verification passes after the authorized notes relocation; final preservation/publication receipts retained. [V04-F](docs/v04f_f72_historical_forcing.md). |
+| V04-G | Observed midpoint budgets: raw-budget residual RMS .02893 K/day, deep .02983; mean-advection/mapping dominate, surface/subsurface alternatives modest. | Offline diagnosis complete, not causal closure; exact native budget not identified. Conditional V04-H requires independent velocity and uncertainty constraints. [V04-G](docs/v04g_observed_heat_budget.md). |
 
 Protected Paint Drops are four five-year advection-only synthetic tracer tests,
 not physical anomaly validation; [viewer/baseline context](docs/baseline_sst.md).
@@ -292,6 +294,43 @@ heat flux changes +1.88717e21→−8.16824e21 J. Neither additive source varianc
 nor exclusively local-heating attribution explains the full response. Actual
 J ledgers and finite-interval K² allocations remain distinct.
 
+
+**V04-G is an offline observed-state diagnosis, not new ocean performance.**
+January2004–December2018 provides180 mapped monthly midpoints and179 real-calendar
+intervals (29.5–31 days). The original22,052 O02 footprints remain unchanged;
+extra complete-coverage/operator-stencil restrictions retain18,513 footprints,
+86.49% of common area. Deep coverage is92.99%, but shallow36.60% and boundary-
+adjacent only3.13%: those restricted groups must not be generalized.
+
+| Diagnostic RMS K/day | Common supported | H<50m | H50–150m | H≥150m |
+|---|---:|---:|---:|---:|
+| Observed change | .014218 | .012418 | .014214 | .014302 |
+| A annual24+gamma, zero incoming | .028632 | .015018 | .028392 | .029678 |
+| B raw+gamma, zero incoming | .028933 | .016402 | .028745 | .029827 |
+| C raw without extra gamma | .028708 | .015521 | .028483 | .029708 |
+| B plus qualified incoming | .028280 | .016203 | .028080 | .029191 |
+| B plus raw net radiation | .028979 | .016796 | .028799 | .029848 |
+
+Deep B residual is11.43 times raw atmospheric tendency RMS, and its three-gap
+RMS remains .021762 K/day. Mean-advection RMS .025107 deep dominates the mismatch.
+Two defensible observed-state lifts change the deep residual field by .007079
+K/day RMS; exact native tracer/transport is not observationally identifiable.
+Residual variance can exceed observed tendency variance because signed covariances
+are retained; these are not additive missing-process fractions. Equivalent deep
+flux313 W/m² is a cellwise fixed-H scale, not measured missing surface heating.
+
+The matched59-sample2008–2013 North Atlantic400–800km correlation is .09766 for
+B residual versus .73991/.74870/.69728 for B0/F0/D0 temperatures on the same
+footprints. Residual variance associates with mean speed (r=.62365), partly
+mechanically because diagnosed advection enters the residual. Surface-feedback,
+radiation and subsurface alternatives do not remove the dominant mismatch;
+reference matching reduces signed mean, not RMS. Formal physical attribution
+needs velocity/layer representativeness and observational error covariances.
+See [V04-G](docs/v04g_observed_heat_budget.md) for all budgets, covariance, support,
+spatial/directional bins, five-year blocks and limited sensitivities. No V04-H
+or V05 began; the engineering800MB storage estimate was exceeded (~1.12GB) with
+all original evidence retained and no scientific criterion changed.
+
 **Forcing losses depend on period/operator.** During the 1979–1984 V03-B2 native
 comparison, combined tendency variance retention rises from annual12 28.89% to
 annual24 40.49% (turbulent flux 40.82%, turbulent tendency 32.73%, Ekman tendency
@@ -328,12 +367,12 @@ V03-C endpoint quadratic allocations are retained, not replaced by snapshot tend
 
 | Issue | What is established versus still hypothetical |
 |---|---|
-| Intermediate/deep-H deficit | Demonstrated even with raw atmosphere and prescribed subsurface anomalies; improved forcing alone is insufficient. Relative roles of transport variability, memory and observational representation are not identified. |
+| Intermediate/deep-H deficit | Demonstrated even with raw atmosphere and prescribed subsurface anomalies; improved forcing alone is insufficient. V04-G finds large approximate observed-state budget mismatch, but material mapping/observation uncertainty prevents unique attribution to transport variability, memory or representation. |
 | Persistence/coherence | Demonstrated in both full models and atmosphere-forced controls. Mean circulation/exchange is not their sole origin; monthly prescribed forcing and large thermal inertia are plausible contributors, not uniquely isolated causes. |
 | Atmospheric representation | Pressure PCs omit major amplitude/frequency/spatial variability. F72 improves historical capacity and some dynamical amplitude/coherence statistics, but V04-F finds worse observed EOF correspondence, shallow regional excess and unresolved deep-H variability. No reference promotion; missing source variance is not additive temperature variance. |
 | Forcing–feedback separation | Raw turbulent exchange overlaps SST feedback; γ is SST-derived. V03-G/H do not support replacing the effective fixed-layer closure. Neither raw targets nor regressions uniquely identify atmosphere-only forcing. |
 | Subsurface variability/memory | Omitted base anomalies are appreciable; prescribed source changes response. Inflow mapping is approximate and incomplete; V04-C closures fail joint adequacy. Prescribed Argo fields are not autonomous generated ocean memory or resolved subduction pathways. |
-| Time-varying ocean heat transport | Anomalous geostrophic advection of the mean field and/or layer anomalies is a plausible missing mechanism, **not established by existing budgets**. No V04-H experiment has tested it. |
+| Time-varying ocean heat transport | Anomalous geostrophic advection of the mean field and/or layer anomalies is a plausible missing mechanism, **not established by existing budgets**. V04-G finds short-coherent residuals associated with currents/fronts, but mean advection enters the residual mechanically. Conditional V04-H needs independent aligned velocity and layer-gradient/error constraints; it has not been executed. |
 | Artificial boundaries | Sharp support-interface limitation predominantly local with κ=1000 for evaluated statistics; substantial reservoir heat exchange and indirect global effects remain. Do not infer it explains the global deficit or silently repair support. |
 | Observations | SST versus layer-temperature mismatch, monthly maps versus model endpoints, smoothing, 15-year sampling and Argo convention/flagged-estimate qualifications persist. No pointwise noncoeval SST/Argo validation or parameter tuning is justified. |
 | Numerics | Accepted finite-reference gates and heat budgets do not prove exact convergence/physical realism. CN stiff modes, nonlinear advection dissipation, support gradients, coarse net exchange and polar representation remain limits. |
@@ -350,8 +389,8 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 |---|---|
 | V04-E | Complete and published at the inspected commit. Qualified F72 recommendation and historical basis retained. |
 | V04-F | Scientific execution/analysis complete: fresh F72 control and F0 only, original gates pass. No F72 reference promotion; bounded atmospheric representation investigation closed. The layout blocker is resolved by the authorized byte-preserving notes relocation; full software verification passes. [Report](docs/v04f_f72_historical_forcing.md). |
-| V04-G | **Next scientific proposal:** observed fixed-layer heat-budget residual diagnosis, prioritizing intermediate/deep-H deficits. Scope/data/uncertainty assessment and separate authorization needed; not executed. |
-| V04-H | Conditional anomalous geostrophic heat-transport investigation, informed by F/G and data support; no automatic integration or circulation change. |
+| V04-G | Complete: qualified offline residual diagnosis; material mapping uncertainty, no unique causal missing source, no physical/default change. [Report](docs/v04g_observed_heat_budget.md). |
+| V04-H | **Conditional next proposal:** aligned anomalous geostrophic velocity/layer-gradient assessment in current/front regimes and resolved monthly-to-interannual scales, with independent observation/mapping uncertainty. Separate authorization required; no automatic data acquisition, integration or mechanism change. |
 | V05 | Stochastic atmospheric generation deferred until physical/statistical performance is assessed. No generator fit or synthetic series exists from V04-E. |
 | V06 | Long-timescale reference model deferred; no accepted decadal/interdecadal reference trajectory yet. |
 | S06 onward | Later scientific sensitivities, conditional on an established reference and explicit experiment authorization. Earlier N03 recommendation does not override subsequent CNES/E3 configuration decisions. |
@@ -387,10 +426,11 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
   retrievable at the inspected commit; [the dated hash-accounting note](docs/model_data_and_process_provenance.md#25-evidence-navigation-known-gaps-and-ongoing-maintenance)
   records exact paths/hashes. A legacy full-chain check will flag these versions;
   account for them explicitly, never rewrite old manifests or ignore mismatches.
-- V04-F read-only verification after its final seal (potentially expensive hashing;
-  does not integrate):
-  `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/run_v04f_historical_forcing.py verify`.
-  It uses exact historical/current document-version receipts, not path exemptions.
+- Current V04-G read-only verification (potentially expensive hashing; no integration):
+  `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/diagnose_v04g_observed_budget.py verify`.
+  It checks exact d306445/857309c predecessor documents and explicit current
+  AGENTS/provenance/state versions, never exempting scientific paths. The older
+  V04-F verifier remains unchanged and is not claimed to accept later live documents.
   The legacy V04-E verifier is unchanged and still diagnoses its historical live
   document versions literally.
   See [V04-E's final log](runs/scientific_analysis/v04e_atmospheric_representation/final_readonly_verification.log)
@@ -405,12 +445,18 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 
 **Documentation qualifications:** older README/data overview sections describe
 historical settings/availability. The cumulative provenance record now preserves
-that lineage with dated supersession notes and research history through V04-F;
+that lineage with dated supersession notes and research history through V04-G;
 use its documentation hierarchy rather than treating old defaults as the current
 experimental policy. CNES error units and Argo conventions remain unresolved
 scientific metadata qualifications. V04-F now has a controlled definition/report,
 accepted scientific execution, resolved layout-blocker evidence and final
 software/preservation/publication receipts in its retained product directory.
+
+V04-G verification:19 focused checks and559 full Python tests pass (the existing
+Starlette/httpx warning retained); Ruff lint/format on348 files. The initial
+source-I/O and masked-reassembly failures, recoveries and estimate overrun remain
+in its execution evidence. Final preservation/publication identities are retained
+with the [V04-G products](runs/scientific_analysis/v04g_observed_heat_budget/).
 
 ## 10. Mandatory cumulative research-provenance maintenance
 

@@ -1,0 +1,29 @@
+[analysis]
+first_month = "2004-01"
+last_month = "2018-12"
+observation = "Qualified O01-T potential-temperature anomalies; original native-H volume operator and O02 support"
+time = "Actual mapped monthly midpoint timestamps; adjacent differences; exact duration-weighted adjacent monthly forcing; trapezoidal state-dependent tendencies"
+longer_interval = "Three midpoint gaps, nonoverlapping; sum all constituent tendency integrals with actual durations before division; no new smoothing fit"
+spatial_mapping = "Original overlap-volume transpose normalized by represented column volume; require complete physical model-cell coverage; no missing-value renormalization"
+mapping_sensitivity = "Largest original overlap-volume footprint per model cell, only on identical complete-coverage support; not added observational resolution"
+transport = "Original E3 finite-volume MUSCL snapshot and paired relaxation, unknown artificial inflow; original fixed-H diffusion, exact dependency masking"
+budgets = ["A annual24+gamma+zero incoming", "B raw+gamma+zero incoming", "C raw without additional gamma", "D each plus qualified V04-A incoming on common supported footprint approximation", "raw net radiation bounded sensitivity"]
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+new_integrations = 0
+new_fits = 0
+
+[output]
+directory = "runs/scientific_analysis/v04g_observed_heat_budget"
+estimated_runtime_seconds = [600, 1800]
+estimated_peak_memory_bytes = 2500000000
+maximum_incremental_bytes = 800000000
+figure_families = 3
+
+[execution_accounting]
+preflight_storage_target_exceeded = true
+qualification = "The original800MB engineering estimate was exceeded by retained full-precision14-budget/component evidence (~1.12GB before final receipts). Original preflight and phase configurations remain immutable; no scientific acceptance threshold changed and no evidence was removed to fit the estimate."
