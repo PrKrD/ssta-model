@@ -1,0 +1,39 @@
+[simulation]
+first_month = "2008-02"
+last_month = "2013-01"
+initial_time = "2008-02-01T00:00:00"
+intervals = 60
+states = 61
+initialization = "exact_zero"
+trajectories = ["control", "F0"]
+verification_months = ["2008-02", "2009-02"]
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+incoming_subsurface_anomaly_K = 0.0
+variable_ekman_advection = false
+radiation = false
+forcing = "V04-E saved primary tendency-norm joint F72, 72 modes per hemisphere; historical coordinates K/day times flux coefficients W/m2 per coordinate unit, no restandardization or second H scaling"
+qualification = "Historical observed-heating projection, not independently identified atmospheric forcing or forecasting. Raw turbulent feedback and explicit gamma overlap remains."
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+coupling_days = 0.5
+reference_days = 0.25
+cfl = 0.25
+cg_rtol = 1e-14
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+
+[output]
+directory = "runs/scientific_analysis/v04f_f72_historical_forcing"
+maximum_incremental_bytes = 3000000000
+estimated_integration_seconds = [1700, 2400]
+estimated_peak_memory_bytes = 2500000000
+figure_families = 3
+retention = "Full-precision endpoints and actual increments; original bases, geometry and B0/D0 reused by reference. No duplicate forcing cubes."

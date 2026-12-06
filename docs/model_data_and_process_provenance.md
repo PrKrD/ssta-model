@@ -1621,3 +1621,333 @@ silently revise historical conclusions. Mark demonstrated evidence, hypotheses,
 proposals and authorizations separately. Routine engineering noise can remain in
 Git or a brief note. No new automation/documentation system or retrospective
 scientific processing is required to maintain this research history.
+
+## 26. V04-F: controlled historical F72 response (6 December 2026)
+
+### Motivation, authorization and preserved architecture
+
+The user authorized the single historical F72 comparison specified after V04-E,
+and explicitly continued implementation/production in the existing checkout
+without a worktree. Accepted documentation commit
+`136c6cc55a917ded6ddf43c100f534b9034e6367` is the inspected base. The question was
+whether improved joint forcing representation translates into realistic fixed-
+layer temperature variance, spatial structure and persistence, **especially in
+intermediate/deep H**, before any stochastic generation. Lower forcing MSE was
+not sufficient for adoption. This entry incrementally supersedes Section 24's
+5 December pre-execution position; earlier reports, findings and manifests stay
+unchanged.
+
+The [controlled configuration](../configs/v04f_f72_historical_forcing.toml),
+[full report](v04f_f72_historical_forcing.md),
+[experiment/source implementation](../src/ssta_model/f72_historical_forcing.py),
+[response analysis](../src/ssta_model/analysis/f72_response.py) and
+[retained products](../runs/scientific_analysis/v04f_f72_historical_forcing/)
+identify the definition, exact execution phases and full-precision results.
+Original B0/D0, their controls, V04-E's basis/coordinates, geometry and observations
+are referenced, not regenerated. No additional EOF rank/weight fit, regression,
+new forcing realization, raw-source cube or prescribed-subsurface F72 variant ran.
+
+Retain the updated Czaja fixed-layer architecture and canonical dimensional
+corrections: one prognostic anomaly, geographically varying/time-independent
+late-winter H, original CNES/E3 mean circulation, paired advection/exchange,
+zero incoming subsurface anomaly, original physical area/volume geometry and
+artificial horizontal boundaries, rho=1025 kg/m³, cp=3990 J/(kg K),
+gamma=16.072239642825945 W/(m² K), kappa=1000 m²/s. No extra physical mechanism,
+parameter tuning, prognostic SST/deeper temperature, seasonal H, radiation,
+variable circulation, tropical extension or viewer publication was introduced.
+Annual24 remains the working experimental reference; V02-R retains original
+accepted numerical/physical reference status.
+
+### Source identity, dimensions, calendar and finite-window means
+
+Reuse only the saved V04-E primary tendency-norm direct joint F72 physical basis:
+72 ordered modes per hemisphere, 144 total, separate turbulent/Ekman coefficients
+on original active cells and original full-record historical coordinates.
+Coordinates are **K/day**; coefficient units are **W/m² per coordinate unit**.
+Their direct contraction supplies the existing explicit monthly W/m² interface.
+No dimensionless-PC assumption, coordinate restandardization, restored intercept,
+second H scaling, rank selection or regression fit occurs. Source mode/cell/
+hemisphere alignment, exact-zero response, independent modewise summation,
+finite active/missing inactive support, original physical-volume geometry and
+shared-polar thermal representation are checked. Fixed-H tendency conversion
+occurs only in the original heat-capacity/operator path.
+
+Atmospheric calendar anomalies retain January 1979–October 2026 references;
+fixed background surface-gradient/mean-Ekman conventions retain 1979–2025.
+Argo retains January 2004–December 2018 local calendar references, the original
+native-H physical-volume observation operator and original source/convention
+qualifications. No experiment-period source recentering or amplitude rescaling.
+All V04-E February 2008–January 2013 component/combined common-support means,
+variances, 12-lag ACFs and incoming-diagnostic covariances are reproduced at full
+precision. Combined F72 variance is 3.495974102827787e-5 (K/day)², signed mean
+−0.0005229866519719637 K/day; annual24/raw are 1.88930756e-5/4.28060699e-5
+(K/day)² with their original distinct finite-window offsets.
+
+These coordinates project observed heating onto a full-record basis. This is
+historical representation, not independent forecasting, held-out ocean validation,
+stochastic simulation or independently identified atmosphere-only forcing.
+Raw turbulent exchange contains SST-dependent feedback while explicit gamma
+continues to act on the layer anomaly; that ambiguity remains. D0 is diagnostic,
+not a rigorous upper bound on attainable agreement. Zero incoming anomalies
+isolate this controlled representation comparison, not physical unimportance of
+subsurface variability.
+
+### Integration, numerical acceptance and source accounting
+
+Only a fresh F72 no-advection/no-obduction control and a full F0 ran, from exactly
+zero on 1 February 2008 to 1 February 2013: 60 actual calendar intervals and
+61 float64 endpoints each. The fresh control retains identical heating, damping
+and diffusion and supplies its physical-time interpolated endpoint history at
+artificial horizontal inflow. Neither B0/D0 nor their controls were rerun.
+
+Original half-day CN/ABA, CFL 0.25, CG rtol 1e-14, physical heat/solver/monthly
+budget guards, observer safeguards and independent cellwise/source-energy
+checks remain. All four bounded half/quarter-day comparisons pass: February 2008
+from zero and February 2009 from the actual developed half-day state, both
+hemispheres, with the **actual fresh F72 control history** at both resolutions.
+Largest RMS/p99/local differences are 0.000747168/0.00431876/0.00506129 K, below
+unchanged 0.005/0.01/0.05 K limits. Refinement endpoints are not spliced into F0.
+
+All 240 independent monthly control/F0 audits pass. Actual saved integrated
+increments plus numerical residual close cellwise within 3.10862e-15 K; exact
+real-calendar turbulent/Ekman energy checks have maximum relative discrepancy
+7.09814e-16. Common-mapped quadratic state-update closure is 2.10942e-15 K.
+Every production/reference case's execution fingerprints match the frozen
+production source archive. Original source and execution evidence is immutable.
+
+### Comparable results, including negative evidence
+
+Original O02 support is unchanged: 22,052 common footprints, physical-volume
+observation mapping, physical-overlap-area statistical weights, original basins,
+spatial pairs/directions/distance bins and observed EOF basis. Population local
+variance excludes initialization; model month-end states and Argo monthly mapped
+estimates remain different temporal measurements. Original limited calendar-
+anomaly removal, first-year exclusion, fully supported interior and boundary-
+adjacent sensitivities are retained, not substituted for primary results.
+
+| Mean local temperature variance K² | B0 | F0 | D0 | Argo A |
+|---|---:|---:|---:|---:|
+| Common extratropics | .042920 | .060720 | .066085 | .181189 |
+| H<50 m | .090870 | .161136 | .183764 | .179761 |
+| H50–150 m | .048689 | .069639 | .075781 | .188979 |
+| H≥150 m | .021705 | .024982 | .026282 | .159940 |
+
+F0 gains 41.4709% aggregate variance over B0 and recovers 76.8393% of D0−B0's
+gain, with basin recovery fractions 69.88–78.79%. It reaches 33.5117% of observed
+local variance, versus B0 23.6880% and D0 36.4727%. Local variance improves toward
+Argo over 70.04% of common area; fully supported interior gains persist.
+RMS variability reaches 57.8893% and mean local standard deviation 59.6733% of
+Argo; regional-mean variance reaches 84.3211%. These are distinct estimators.
+
+Global local lag1 decreases .793537→.763488, still above Argo .575925 and worse
+than D0 .739783. Global regional lag1 hardly changes (.925296→.922122).
+Spatial coherence decreases modestly but much less than under raw forcing:
+North Atlantic 400–800 km B0/F0/D0/Argo=.739611/.725512/.668316/.460998;
+North Pacific=.800408/.766898/.647633/.475365. Every original distance/direction
+bin and all 12 ACF lags remain in the report/products, with no favourable-bin
+selection or inferred robust decadal persistence.
+
+**Observed EOF correspondence worsens versus B0**, despite reduced leading
+concentration (28.35%→22.22%, Argo 10.42%). Five-EOF subspace mean cos² decreases
+.228599→.207421 (D0 .184747); observed-five-pattern projected variance decreases
+.01098597→.01087894 K² (D0 .01041154, Argo .03187521). Local variance-pattern
+correlation improves only .242935→.251657. Increased absolute EOF energies and
+lower explained fractions do not establish the correct observed spatial modes.
+
+Shallow local variance reaches 89.6393% of Argo, avoiding D0's aggregate local
+overshoot. **But shallow regional-mean variance overshoots to 151.6263% of Argo**
+(B0 68.3832%, D0 143.2801%); intermediate regional variance reaches 113.1879%.
+Thus a favourable shallow local statistic does not imply adequate spatial coherence.
+
+Intermediate variance gains 43.0279% but reaches only 36.8502% of Argo. Deep
+variance gains 15.0950% yet reaches only **15.6196%** of Argo: +.00327644 K², about
+2.05 percentage points of observed variance. Deep local lag1 is almost unchanged
+(.795325→.794023 versus Argo .510818), and deep regional-mean variance **worsens**
+from 21.6409% to 13.9668% of observed. These are central negative findings under
+the user's explicit deep-H priority, not incidental exceptions to aggregate gain.
+
+F0 native neighbour RMS/centred RMS are .0351165/.0309085 K, between B0
+.0238251/.0217503 and D0 .0476829/.0440653. Original checker/distance/worst-pair
+records remain. Common sampled extrema are −2.93764/+2.70957 K; native extrema
+−4.64420/+2.98100 K occur in shallow H at December 2010 endpoints. No clipping,
+mask changes or rare-event validation follows. Calendar-removal/first-year/
+interior sensitivities retain the main deficit; mapped Argo convention, smoothing,
+flagged-estimate and short-sample limitations remain.
+
+### Signed covariance, physical heat, quadratic allocations and controls
+
+Finite response fields F0−B0, D0−B0 and D0−F0 are retained, with exact identities,
+spatial patterns and local/regional persistence. The global F0 identity is
+
+`.0607195142 = .0429201301 + .0335390887 − .0157397046 K²`.
+
+Its negative twice-covariance offsets almost half the response variance. In deep
+H, `.0249819037=.0217054630+.0082330747−.0049566341 K²`. D0−F0 likewise has
+response variance .0106715244 but twice-covariance −.0053064737 K² globally.
+At the source level, F72−annual24 has residual variance 1.71410408e-5 and twice-
+covariance −1.07437534e-6 (K/day)². Signed source and response covariance cannot
+be equated or treated as independent additive variances. Nonlinear limiting
+prevents assuming exact dynamical superposition or a unique causal allocation.
+
+The F72 transport-free control is already deficient: .0808782 K² aggregate
+(44.64% of Argo) and .0419477 deep (26.23%). Deep control variance is only 3.23%
+above annual24's control, with local lag1 .862505. Full F0 further reduces deep
+variance to .0249819 K². Controls compare the joint influence of transport,
+paired exchange and associated boundary treatment, not each process independently.
+
+Actual deep-H F0 cumulative zero-reference endpoint quadratic allocations are
++.167955 turbulent, +.0986554 Ekman, −.0895918 surface damping, +.00126332
+advection, −.146618 vertical exchange and −.0233589 diffusion K². The original
+V03-C finite-interval method, actual integrated increments, zero/temporal-mean
+references and native/common area/volume normalizations are reused. A separate
+common-volume product retains signed physical process heat in **J** for every
+basin/H group and all three controls/full trajectories. Endpoint K² allocations
+are neither physical heat content nor time-averaged variance production.
+
+Full-native F0 turbulent/Ekman energies are −9.55066e22/+1.86216e22 J. Artificial
+boundary signed net flux changes B0 +1.88717e21→F0 −8.16824e21 J: **−1.00554e22 J**.
+Signed imports/exports and the separate divergence correction are retained.
+Changing atmospheric representation also changes the independent boundary-control
+history; do not attribute the entire finite response to local atmospheric heating.
+Signed cooling/warming and damping of quadratic anomalies are different measures.
+
+V04-E's full-record frequency/slab-response evidence remains context, not an
+F0 prediction: the five-year ocean trajectory resolves no >7-year Fourier bin.
+An empty long-period band is explicitly unresolved, not absence of variability
+or validated interdecadal behaviour.
+
+### Decision, next priority, failures, retention and maintenance
+
+**No general F72 experimental-reference promotion.** It is a useful compact
+historical amplitude improvement, but does not provide a sufficiently broad,
+deep-priority statistical response improvement: observed EOF correspondence
+worsens, regional shallow/intermediate variance overshoots, deep persistence is
+nearly unchanged and deep regional variance worsens. Retain annual24 and the
+original V02-R hierarchy; preserve F72/F0 as diagnostic evidence. This is a
+multi-metric comparative decision, not an arbitrary significance threshold or
+claim that every F72 statistic deteriorates. Close the current bounded
+atmospheric-representation investigation; no new EOF/rank/weight search.
+
+**Proposed next, not executed or authorized:** V04-G observed fixed-layer heat-
+budget residual diagnosis, prioritizing intermediate/deep-H variability.
+Anomalous geostrophic heat transport is a principal candidate for conditional
+V04-H assessment, not a mechanism identified uniquely by these budgets. Zero
+incoming variability, unresolved gross/net exchange, forcing–feedback ambiguity,
+background-gradient/mean-circulation/support/boundary approximations and
+observational representation remain distinct limitations. No V04-G, V04-H or V05
+execution, new physical mechanism or parameter tuning followed.
+
+The first source-verification attempt stopped before production on a saved-metrics
+key lookup (`F72` versus `overlap / F72`). The failed log and original execution
+archive remain; recorded recovery corrected only that lookup and repeated only
+the unfinished verification. No completed trajectory or earlier product was
+rerun. Production sources stayed fixed; all execution hashes were checked before
+installing the separately drafted/archived analysis phase.
+
+Integration/setup/checks/output took 1643.575 s (27.39 minutes), peak RSS
+1,978,630,144 bytes, within the accepted ~30-minute/2.5-GB estimate. Analysis took
+108.998 s. Pre-figure/final-record storage was 1,366,930,131 bytes under the 3-GB
+cap. Retain full-precision monthly states, actual increments, compact physical/
+numerical ledgers, three inspected PNG/PDF figure families and source archives.
+No forcing cube, raw-input copy or earlier scientific product was regenerated.
+Generated products remain ignored; publication uses explicit tracked paths only.
+
+The completed preflight (34,473 inherited/1,016 sealed records, 19 forcing inputs,
+32 external inputs, original archives, 2,268 saved covariance identities and
+unchanged globetest state) was reused at unchanged base. A narrowly scoped
+[document-version verifier](../src/ssta_model/historical_document_versions.py)
+checks original Git bytes/hashes at `d3064450863e37f26c9782d8bd186f9944815a62`,
+exactly the two Section 25 paths, and explicit current-document SHA-256 receipts.
+Unknown document versions and all scientific mismatches fail; no path exemptions
+or historical manifest rewrites. Initial and final maintained versions are separate
+receipts, explicitly including this authorized V04-F provenance/state maintenance.
+The legacy V04-E verifier remains unchanged, not falsely reported as passing on
+new live documents.
+
+Nine focused tests and Ruff lint/format (344 files) pass. The first full run has
+552 passes and one existing layout-test failure: pre-existing `data/notes/`
+contains the original Czaja PDF, while the contract allows raw/processed/README.
+The numerical/scientific criteria are unaffected. Its original failure log is
+retained; no input was removed or test weakened. Specific user approval for a
+byte-preserving relocation was requested while reporting continued. Final
+software/preservation/publication completion remains pending that resolution;
+a subsequent completion note/receipt must make the outcome explicit rather than
+silently replacing this failure evidence.
+
+Both the [living state](../PROJECT_STATE.md) and this chronological entry now
+reflect V04-F findings and decisions. Exact post-verification publication identity
+belongs to its retained publication receipt; no nonexistent commit is claimed.
+
+## 27. Authorized notes relocation and V04-F publication completion (6 December 2026)
+
+This dated completion supersedes **only the pending software/publication status**
+in Section 26. Its scientific findings, numerical acceptance and decision not to
+promote F72 are unchanged; failed attempts and all historical receipts remain.
+
+The user explicitly authorized the narrowly scoped relocation of the existing
+Czaja research PDF into the permitted raw-data tree, with original-path/name/hash
+recording before moving, independent destination verification, no overwrite of a
+different file, only necessary reference updates, and removal of the old directory
+only if empty. This was additional specific authorization, not an inferred
+scientific-input cleanup or a relaxation of V04-F acceptance criteria.
+
+| Identity | Recorded value |
+|---|---|
+| Original absolute path | `/Users/keisha/Desktop/ssta-model/data/notes/MLheat-subduction-updated.pdf` |
+| Original relative path | `data/notes/MLheat-subduction-updated.pdf` |
+| Filename | `MLheat-subduction-updated.pdf` |
+| Current location | [data/raw/notes/MLheat-subduction-updated.pdf](../data/raw/notes/MLheat-subduction-updated.pdf) |
+| Bytes | 284,308, unchanged |
+| Original and destination SHA-256 | `b1d884e5b28f7f457e1a3271dde89dc57e3f7b3b5a05c1aa5f263300880b6255` |
+
+The [pre-move identity record](../runs/scientific_analysis/v04f_f72_historical_forcing/notes_relocation_before.json)
+was written **before** creating the destination. Exclusive creation prevented
+any existing-file overwrite; metadata was preserved. An independent
+`shasum -a 256` computation and full byte comparison confirmed identical content
+while the original still existed. Only then was the original removed, and the
+old directory was removed only after verifying emptiness. The
+[independent verification](../runs/scientific_analysis/v04f_f72_historical_forcing/notes_relocation_independent_verification.json)
+and [completion record](../runs/scientific_analysis/v04f_f72_historical_forcing/notes_relocation_complete.json)
+retain the exact source/destination relationship and matching fingerprints.
+This matches the PDF identity already documented in canonical notation; its
+scientific contents were not altered, newly sourced or reinterpreted.
+
+Reference searches, including ignored execution records, found no active
+code/configuration consumer or retained manifest pinning the original PDF path.
+Old-path mentions occur in the actual failed-test/pending-status history and
+relocation records. Those original records remain unchanged. Current access is
+provided in the maintained state/report and here; the canonical filename and
+fingerprint remain valid, so no unrelated notation or scientific code change was
+necessary. No unrestricted relocation exemption or historical manifest rewrite
+was introduced. The destination PDF is explicitly fingerprinted in final retention
+records but remains Git-ignored, as do all generated scientific products.
+
+The unchanged failed data-layout test now passes (1 test, 0.53 s). The complete
+unchanged Python suite then passes **553 tests** in 20.27 s, with the same one
+existing Starlette/httpx deprecation warning. Ruff lint passes and all **344**
+Python files pass formatting checks. The initial `full_python_tests.log` failure
+(552 passed/1 failed), original `software_blocker.json`, pending-decision records
+and prepublication preservation receipt remain immutable; recovery logs and final
+completion receipts explicitly supersede their status. No scientific/numerical
+threshold, test or completed integration was changed or rerun.
+
+Final preservation uses the exact Section 25 historical document paths/Git hashes,
+plus a separate final maintained-version receipt relating the original,
+pre-execution, prepublication and now-authorized completion versions. It checks
+all inherited records, original forcing/external inputs, every archived execution
+source, sealed production/analysis/report evidence, original numerical/physical
+acceptance and unchanged globetest state. The final read-only log and publication
+receipt in the [V04-F product directory](../runs/scientific_analysis/v04f_f72_historical_forcing/)
+record actual counts/outcome, exact final storage and the exact publication commit;
+publication is gated on this verification rather than assumed from a planned run.
+The report/state and this entry are sealed at their authorized current hashes;
+no historical execution fingerprint is rewritten to match them.
+
+V04-F's scientific conclusion remains: useful compact historical amplitude gains
+are insufficient for reference promotion under the user's broad/deep-H-prioritized
+criteria. Annual24 remains the experimental atmospheric reference; V02-R remains
+the original accepted numerical/physical reference. The next question is proposed
+V04-G observed fixed-layer heat-budget residual diagnosis, with anomalous
+geostrophic heat transport a principal candidate for conditional V04-H assessment.
+**Neither V04-G, V04-H nor V05 was started.** Publication uses explicit intended
+tracked paths only, with no raw PDF, generated data or scientific-output ingestion.

@@ -1,12 +1,15 @@
 # Project state and scientific handover
 
-**Updated:** 5 December 2026. **Inspected source commit:**
-`d3064450863e37f26c9782d8bd186f9944815a62` (accepted initial handover;
-scientific developments through V04-E at `d94f978`).
+**Updated:** 6 December 2026. **Inspected source commit:**
+`136c6cc55a917ded6ddf43c100f534b9034e6367` (accepted provenance maintenance;
+V04-F executed from this base with separately archived implementation phases).
 This is the maintained entry point for current scientific decisions. Detailed
 reports, original acceptance gates, execution archives and integrity manifests
 remain authoritative evidence; this summary does not replace or rewrite them.
-**Position:** V04-E complete; V04-F pending. No V04-F execution belongs to this update.
+**Position:** V04-F completed; physical/numerical and software gates pass.
+No F72 reference promotion. The pre-existing layout blocker was resolved by an
+explicitly authorized, byte-verified relocation of the original notes PDF;
+final preservation/publication evidence is retained with the experiment.
 
 ## 1. Research objective and scope
 
@@ -28,6 +31,10 @@ The [updated Czaja notes](runs/notation_standardisation/notes.txt), dated
 25 November 2026, motivate this fixed-layer framework. [Canonical notation](docs/notation.md)
 records the inspected PDF identity, dimensional corrections and code mappings.
 The source PDF is not tracked; retained text/rendered pages are local evidence.
+The [original PDF](data/raw/notes/MLheat-subduction-updated.pdf) now resides in the
+permitted raw-data tree after the specifically authorized 6 December relocation;
+its original SHA-256 and all bytes are unchanged. [Relocation accounting](docs/model_data_and_process_provenance.md#27-authorized-notes-relocation-and-v04-f-publication-completion-6-december-2026)
+preserves the prior path and verification evidence.
 
 **Explicit user decisions:** one prognostic fixed-layer temperature; geographically
 varying but time-independent late-winter H; no independent prognostic SST or
@@ -130,7 +137,7 @@ Eq.17's effective velocity needs division by H; neither printed omission is adop
 |---|---|
 | V02-R | **Original accepted numerical/physical experimental reference**, original annual12 pressure forcing; [config](configs/v02r_fixed_layer_baseline.toml), [report](docs/v02r_fixed_layer_baseline.md). Acceptance is numerical, not observational validation. |
 | Annual24 | **Current opt-in experimental atmospheric reference**, established by V03-B2; [config](configs/v03b2_expanded_annual_forcing.toml). Does not replace V02-R or application defaults. |
-| F72 | **Proposed only:** direct joint turbulent/Ekman tendency EOFs, 72 modes/hemisphere (144 total). Historical observed-heating projections, not pressure predictions; no dynamical test/runtime adoption. [V04-E definition](configs/v04e_atmospheric_representation.toml). |
+| F72 | **V04-F tested; not promoted:** 72 joint modes/hemisphere (144 total), historical observed-heating projections. Useful amplitude recovery, but worse observed EOF correspondence, shallow regional excess and unresolved deep-H variability. Retain as diagnostic alternative, not a default or independent atmospheric source. [F72 source](configs/v04e_atmospheric_representation.toml), [controlled response](docs/v04f_f72_historical_forcing.md). |
 | Prescribed Argo source | V04-B B1 / V04-D D1 diagnostic sensitivity, not a self-contained production ocean-memory closure. [Definition](configs/v04b_prescribed_subsurface.toml). |
 | Frozen baseline / N03 | Original ERA5-initialized Maximenko baseline and its CN/ABA refinement remain protected separate references. Earlier three-day numerical recommendations concern that configuration, not today's CNES/E3 policy. |
 
@@ -203,6 +210,7 @@ Identifiers are grouped only where the linked reports distinguish their stages.
 | V04-C | History-only memory closure improves source MSE 13.78% but fails covariance/structure adequacy; atmosphere-only/joint alternatives worse. | No memory closure adopted; zero incoming retained as limitation; [V04-C](docs/v04c_statistical_subsurface_memory.md). |
 | V04-D | Raw historical atmospheric targets improve variance/complexity but not observed EOF alignment; deep-H remains deficient. | Diagnostic raw forcing not promoted; [V04-D](docs/v04d_unreconstructed_atmospheric_forcing.md). |
 | V04-E | Prescribed PR/F rank comparison, signed spectra and saved-response analysis. F72 retains much more forcing variability but still excessive coherence. | Offline complete; F72 proposed for one controlled comparison, no dynamics/stochastic generation; [V04-E](docs/v04e_atmospheric_representation.md). |
+| V04-F | F72 historical control/F0: local variance +41.47%, 76.84% of D0−B0 gain; EOF alignment worsens, deep persistence unchanged and regional shallow excess. | Scientific execution complete, numerical/physical accepted; no reference promotion. Full software verification passes after the authorized notes relocation; final preservation/publication receipts retained. [V04-F](docs/v04f_f72_historical_forcing.md). |
 
 Protected Paint Drops are four five-year advection-only synthetic tracer tests,
 not physical anomaly validation; [viewer/baseline context](docs/baseline_sst.md).
@@ -213,7 +221,8 @@ S02–S04 scientific/display evidence remains protected despite retired registra
 **Contemporary comparison only:** B0=annual24/zero incoming; B1=annual24/prescribed
 Argo incoming; D0=unreconstructed turbulent+Ekman/zero incoming; D1=same raw
 atmosphere+unchanged B1 source. Models integrate Feb2008–Jan2013, all from zero,
-with fresh forcing-matched controls. Statistics exclude initialization: 60
+with fresh forcing-matched controls. V04-F adds F0=F72/zero incoming over the
+identical dates and geometry. Statistics exclude initialization: 60
 month-end states versus Argo A monthly mapped estimates for the same nominal
 months. B1/D1 are observation-conditioned, not independent validation.
 
@@ -246,6 +255,42 @@ amplitude and reduces coherence/EOF concentration but **worsens observed-pattern
 projection/subspace agreement**. More spatial complexity is not necessarily the
 right structure. Controls already have excessive persistence/coherence; their
 comparison measures circulation+paired exchange+boundary treatment jointly.
+
+
+**V04-F contemporary addition (6 December 2026):** original B0/D0/Argo statistics
+are reused by reference; F0 and its own matched control are the only new runs.
+See the [full report](docs/v04f_f72_historical_forcing.md) for all bins/directions,
+12-lag ACFs, EOF energies/projections, actual process ledgers and sensitivities.
+
+| Comparable local variance K² | B0 | F0 | D0 | Argo A | F0 / Argo |
+|---|---:|---:|---:|---:|---:|
+| Common extratropics | .042920 | .060720 | .066085 | .181189 | 33.51% |
+| H<50 m | .090870 | .161136 | .183764 | .179761 | 89.64% |
+| H50–150 m | .048689 | .069639 | .075781 | .188979 | 36.85% |
+| H≥150 m | .021705 | .024982 | .026282 | .159940 | 15.62% |
+
+F0 recovers 76.84% of D0−B0's aggregate variance gain, with local lag1
+.76349 versus B0 .79354, D0 .73978 and Argo .57593. But five-EOF subspace mean
+cos² worsens B0 .22860→F0 .20742 (D0 .18475); observed-five-pattern projected
+variance decreases .010986→.010879 K² (Argo .031875). Reduced EOF concentration
+is not recovery of observed patterns. Spatial correlation improves only modestly:
+North Atlantic 400–800 km .73961→.72551, versus D0 .66832 and Argo .46100.
+
+Shallow local variance does not overshoot in aggregate, but its regional-mean
+variance reaches **151.63%** of Argo; intermediate regional variance 113.19%.
+Deep local variance improves only .00327644 K² (+15.10%) and deep lag1 is nearly
+unchanged (.79532→.79402, Argo .51082). Deep regional variance worsens from
+21.64% to 13.97% of observed. F72 is an informative compact historical alternative,
+**not promoted** under the broad, deep-H-prioritized criteria. Annual24 remains
+the working experimental reference; no further atmospheric rank/weight search.
+
+The F72 control already has deficient local variance (.080878 K² aggregate,
+.041948 deep), and the full trajectory reduces deep variance further. The
+F0−B0 variance identity is .06071951=.04292013+.03353909−.01573970 K²; its
+signed covariance materially offsets response variance. Artificial-boundary net
+heat flux changes +1.88717e21→−8.16824e21 J. Neither additive source variances
+nor exclusively local-heating attribution explains the full response. Actual
+J ledgers and finite-interval K² allocations remain distinct.
 
 **Forcing losses depend on period/operator.** During the 1979–1984 V03-B2 native
 comparison, combined tendency variance retention rises from annual12 28.89% to
@@ -285,7 +330,7 @@ V03-C endpoint quadratic allocations are retained, not replaced by snapshot tend
 |---|---|
 | Intermediate/deep-H deficit | Demonstrated even with raw atmosphere and prescribed subsurface anomalies; improved forcing alone is insufficient. Relative roles of transport variability, memory and observational representation are not identified. |
 | Persistence/coherence | Demonstrated in both full models and atmosphere-forced controls. Mean circulation/exchange is not their sole origin; monthly prescribed forcing and large thermal inertia are plausible contributors, not uniquely isolated causes. |
-| Atmospheric representation | Pressure PCs omit major amplitude/frequency/spatial variability. F72 improves historical capacity; its dynamical benefit remains untested. Missing prescribed variance need not translate additively into temperature variance. |
+| Atmospheric representation | Pressure PCs omit major amplitude/frequency/spatial variability. F72 improves historical capacity and some dynamical amplitude/coherence statistics, but V04-F finds worse observed EOF correspondence, shallow regional excess and unresolved deep-H variability. No reference promotion; missing source variance is not additive temperature variance. |
 | Forcing–feedback separation | Raw turbulent exchange overlaps SST feedback; γ is SST-derived. V03-G/H do not support replacing the effective fixed-layer closure. Neither raw targets nor regressions uniquely identify atmosphere-only forcing. |
 | Subsurface variability/memory | Omitted base anomalies are appreciable; prescribed source changes response. Inflow mapping is approximate and incomplete; V04-C closures fail joint adequacy. Prescribed Argo fields are not autonomous generated ocean memory or resolved subduction pathways. |
 | Time-varying ocean heat transport | Anomalous geostrophic advection of the mean field and/or layer anomalies is a plausible missing mechanism, **not established by existing budgets**. No V04-H experiment has tested it. |
@@ -304,8 +349,8 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 | Stage | Current position / condition |
 |---|---|
 | V04-E | Complete and published at the inspected commit. Qualified F72 recommendation and historical basis retained. |
-| V04-F | **Next authorized historical F72 comparison, pending execution.** Existing E recommendation is 2008–2013 against B0/D0 with fresh F72 matched control and zero incoming source. No V04-F config/report exists at this commit; confirm the detailed V04-F definition before execution. This documentation task does not start it. |
-| V04-G | Proposed observed fixed-layer heat-budget residual diagnosis; conditional scope/data/uncertainty assessment needed. Not automatically authorized. |
+| V04-F | Scientific execution/analysis complete: fresh F72 control and F0 only, original gates pass. No F72 reference promotion; bounded atmospheric representation investigation closed. The layout blocker is resolved by the authorized byte-preserving notes relocation; full software verification passes. [Report](docs/v04f_f72_historical_forcing.md). |
+| V04-G | **Next scientific proposal:** observed fixed-layer heat-budget residual diagnosis, prioritizing intermediate/deep-H deficits. Scope/data/uncertainty assessment and separate authorization needed; not executed. |
 | V04-H | Conditional anomalous geostrophic heat-transport investigation, informed by F/G and data support; no automatic integration or circulation change. |
 | V05 | Stochastic atmospheric generation deferred until physical/statistical performance is assessed. No generator fit or synthetic series exists from V04-E. |
 | V06 | Long-timescale reference model deferred; no accepted decadal/interdecadal reference trajectory yet. |
@@ -332,14 +377,22 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 - Numerical changes need focused tests, Python suite and Ruff; frontend changes
   also need its tests/build. The V04-E receipt records 548 passing Python tests,
   Ruff on 339 files and preservation of 34,473 inherited/1,016 sealed records.
-  Those are **past results**, not checks rerun for this documentation-only update.
+  Those are past V04-E results. V04-F has nine passing focused tests and Ruff
+  lint/format passing on 344 files. The first full run (552 passes, one existing
+  layout failure) remains preserved; following the authorized PDF relocation,
+  the unchanged failed test passes and the full suite has **553 passes**. No
+  scientific/numerical tolerance or test was relaxed.
 - Authorized documentation maintenance changes the old live-path fingerprints
   for the cumulative provenance and agent instructions. Original bytes remain
   retrievable at the inspected commit; [the dated hash-accounting note](docs/model_data_and_process_provenance.md#25-evidence-navigation-known-gaps-and-ongoing-maintenance)
   records exact paths/hashes. A legacy full-chain check will flag these versions;
   account for them explicitly, never rewrite old manifests or ignore mismatches.
-- Existing read-only verification (potentially expensive hashing; does not integrate):
-  `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/assess_v04e_atmospheric_representation.py verify`.
+- V04-F read-only verification after its final seal (potentially expensive hashing;
+  does not integrate):
+  `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/run_v04f_historical_forcing.py verify`.
+  It uses exact historical/current document-version receipts, not path exemptions.
+  The legacy V04-E verifier is unchanged and still diagnoses its historical live
+  document versions literally.
   See [V04-E's final log](runs/scientific_analysis/v04e_atmospheric_representation/final_readonly_verification.log)
   and [publication receipt](runs/scientific_analysis/v04e_atmospheric_representation/publication_receipt.json).
   Original per-experiment verify commands remain in their reports. A discrepancy
@@ -352,10 +405,12 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 
 **Documentation qualifications:** older README/data overview sections describe
 historical settings/availability. The cumulative provenance record now preserves
-that lineage with dated supersession notes and research history through V04-E;
+that lineage with dated supersession notes and research history through V04-F;
 use its documentation hierarchy rather than treating old defaults as the current
 experimental policy. CNES error units and Argo conventions remain unresolved
-scientific metadata qualifications; V04-F has no detailed config/report yet.
+scientific metadata qualifications. V04-F now has a controlled definition/report,
+accepted scientific execution, resolved layout-blocker evidence and final
+software/preservation/publication receipts in its retained product directory.
 
 ## 10. Mandatory cumulative research-provenance maintenance
 
