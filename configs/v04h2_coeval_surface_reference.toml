@@ -1,0 +1,34 @@
+# Supersedes blocked monthly acquisition definition; exact predecessor archived.
+[source]
+product_id = "SEALEVEL_GLO_PHY_L4_MY_008_047"
+dataset_id = "cmems_obs-sl_glo_phy-ssh_my_allsat-l4-duacs-0.125deg_P1D"
+version = "202411"
+variables = ["ugos", "vgos", "adt"]
+raw_directory = "data/raw/duacs"
+minimum_longitude = -80.0
+maximum_longitude = -40.0
+minimum_latitude = 30.0
+maximum_latitude = 50.0
+first_day = "2004-01-01"
+last_day = "2018-12-31"
+doi = "10.48670/moi-00148"
+acquisition = "User-supplied daily subsets, superseding monthly acquisition gate on2026-12-11; no additional downloads"
+
+[analysis]
+monthly = "Arithmetic finite-daily-analysis means by Gregorian calendar month; retain counts/bounds; require complete daily support for all3variables in primary comparisons"
+geometry = "Strict bilinear sample to original native contributors, nativeH*velocity weighted before original footprint-area aggregation; allcontributors/all180months common, no extrapolation or renormalization"
+anchor = "CNES and DUACS surface-equivalent means plus identical retained V04H monthly relative-layer corrections;2.5dbar conditional reference"
+primary_anomalies = "Local calendar-month climatologies,2004-2018"
+secondary_variability = "Full180monthly-record mean departures, includes seasonal cycle"
+covariance = "Signed east and north surface/shear covariance; variance of sum includes2covariance"
+reference_policy = "Retain mean circulation and annual24; no promotion, fitting or integration"
+
+[output]
+monthly_file = "data/processed/duacs_surface_reference/duacs_monthly_2004_2018.nc"
+directory = "runs/scientific_analysis/v04h2_coeval_surface_reference/resumed_daily"
+maximum_figure_families = 2
+estimated_processing_seconds = [120,600]
+estimated_peak_memory_bytes = 1500000000
+estimated_output_bytes = 350000000
+new_integrations = 0
+publication = false

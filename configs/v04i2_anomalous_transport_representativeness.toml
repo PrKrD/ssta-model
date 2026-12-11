@@ -1,0 +1,31 @@
+[analysis]
+region = "Original H2 North Atlantic30-50N80-40W"
+velocity_first_month = "2004-01"
+velocity_last_month = "2018-12"
+snapshot_first_month = "2008-02"
+snapshot_last_month = "2013-01"
+cases = ["B0", "D0"]
+velocity = "DUACS surface-only local2004-2018calendar anomalies, identical representation all benchmark operators; relative shear retained separately as Icontext"
+scale_check = "Reconstruct nativeAH-weighted anomalies independently from retained monthly source; signed zonal/meridional spherical products, original and float64 metric audit"
+direct_C = "16B-gradient/current-stratified examples,77cardinal-halo profiles; monthly absolute T/SP ->SA/pt0 before mean; common-pressure gradients before original nativeH integration"
+gradient_qualification = "Common pressure approximates common depth; surface-uniform anomalous velocity is conditional, not exact3D"
+background = "Authoritative absolute O01T mean potential temperature lifted to E3 with original normalized overlap-volume-transpose lift, not an exact inverse; known synthetic native field, not native observational truth"
+base = "V04A physical mean base temperatures lifted identically; zero INCOMING ANOMALY for saved zero-incoming B0/D0 cases, not zero absolute base; unknown values excluded"
+N1 = "Actual0.5degree E3 solver geometry and established MaskedMUSCL MC reconstruction"
+N2 = "Identical E3 geometry/faces and first-order donor reconstruction"
+P1 = "Existing Ione-degree shared-face donor geometry, same known native tracer/base fields projected with original O02physical-volume operator"
+transport = "Original0.25degree nativeH times strictly interpolated DUACS anomalies, exact original outer-face sums to E3; reference mean E3faces unchanged including mean Ekman"
+unknown_support = "Unknown flow outside supplied rectangle staysNaN; original known land faces0; complete native faces/all60months, original independent interior and twofullcardinal rings for every possible donor, all O02contributors"
+controlled_differences = "N1-P1=(N1-N2)+(N2-P1); joint signed covariance includes N1lifted-minus-true tracer sensitivity; not independent observational errors"
+exchange_equation = "V*dTdt=-sum(Fout*Tface)+Bup*Tbase-Bdown*Tcell, Bup=max(totalD,0), Bdown=max(-totalD,0)"
+face_aggregation = "Exact native-to-footprint sum unavailable because E3face locations do not coincide with Argoedges; no new cutcells"
+
+[limits]
+estimated_processing_seconds = [300,1200]
+estimated_peak_memory_bytes = 2000000000
+estimated_incremental_bytes = 200000000
+maximum_figure_families = 2
+new_integrations = 0
+new_acquisition = false
+production_source = false
+publication = false

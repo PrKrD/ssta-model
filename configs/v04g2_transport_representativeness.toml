@@ -1,0 +1,28 @@
+[analysis]
+mode = "bounded offline only"
+models = ["B0", "F0", "D0"]
+first_endpoint = "2008-02-01"
+last_endpoint = "2013-02-01"
+endpoints = 61
+intervals = 60
+observation_diagnostics = "Saved V04-G179-interval common-support component/residual products; algebraic R+A and R+A+exchange only"
+snapshot = "Native versus original R/P/largest-overlap lifts at identical actual month-end timestamps; identical unavailable-inflow masks"
+time_alignment = "Endpoint trapezoids on actual model month intervals versus saved actual integrated process increments; source integrals retained exactly"
+bounded_dense_check = "Use actual saved half-day completed states only in February2008 and February2009; no invented states or rerun"
+mean_flow_audit = "Existing CNES surface geostrophic velocity times fixed H plus depth-integrated mean Ekman; no layer-velocity or absolute reference assumption"
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+new_integrations = 0
+circulation_scaling = false
+
+[output]
+directory = "runs/scientific_analysis/v04g2_transport_representativeness"
+estimated_runtime_seconds = [180, 600]
+estimated_peak_memory_bytes = 2500000000
+estimated_incremental_bytes = 300000000
+figure_families = 2
+retention = "Error maps, moments, covariances, compact monthly region summaries and references; no complete trajectory copies"

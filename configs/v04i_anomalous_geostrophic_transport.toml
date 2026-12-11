@@ -1,0 +1,30 @@
+# Explicit positive upward-inflow clarification restores original model physics.
+[analysis]
+first_month = "2004-01"
+last_month = "2018-12"
+domain = "Original H2 North Atlantic30-50N80-40W,404matched observation footprints"
+primary_velocity_anomalies = "Local2004-2018calendar-month climatology; surface plus retained relative layer-integrated shear"
+sensitivity_velocity = "Full180monthly-record mean departures, seasonal-inclusive vector diagnostic"
+background_temperature = "Time mean of qualified O01T theta_candidate absolute monthly fields; original nonlinear conversion/nativeH integration already applied"
+base_temperature = "V04A base_area physical climatologies and anomalies"
+primary_gradient = "Strict central1degree spherical gradient of mean variable-H layer potential temperature"
+gradient_sensitivity = "Effective-H correction: gradTheta-(Tbase-Theta)*gradH/H; approximate common-depth mean-gradient sensitivity, not exact3D"
+proxy_sensitivity = "Original model native SST-gradient cache, original nativeAH weighting before aggregation"
+paired_equation = "V*tendency=-sum(Fout*Tface)+Bup*Tbase-Bdown*Tcell"
+face_tracer = "Same first-order upwind donor reconstruction in all contrasts, no nonlinear limiter or unknown inflow substitution"
+reference = "Unchanged model-consistent CNES surface-based geostrophic transport plus identical original depth-integrated mean Ekman"
+paired_geometry = "Corrected H full-wet rectangles, original areas/volumes, spherical shared faces and known original native surface-ocean paths"
+time = "Original G actual midpoint intervals; duration-weighted adjacent monthly products; identical footprint reference/augmentation quadrature, not original E3 replacement"
+long_interval = "Original nonoverlapping3midpoint-gap duration-weighted aggregation"
+source_means = "Retain actual product means and12month climatologies; remove local calendar means only after paired contrasts"
+response = "Original slab_gain gamma and optional existing applied obduction; spectral scale diagnostic, not integration"
+new_heat_source_implementation = false
+
+[limits]
+estimated_processing_seconds = [180,900]
+estimated_peak_memory_bytes = 1500000000
+estimated_incremental_bytes = 150000000
+maximum_figure_families = 3
+new_integrations = 0
+new_downloads = 0
+publication = false

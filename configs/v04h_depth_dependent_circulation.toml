@@ -1,0 +1,31 @@
+[analysis]
+first_month = "2004-01"
+last_month = "2018-12"
+relative_reference_pressure_dbar = 2.5
+method = "GSW3.6.19 geo_strf_dyn_height; monthly absolute T/SP to SA/CT before time averaging; compare supplied-static-mean conversion separately"
+gsw_interpolation = "Installed API pchip, max_dp=1dbar defaults, restricted to contiguous valid observed prefixes; no gap bridging/extrapolation"
+horizontal = "Common-pressure meridional/east faces with original spherical R and Omega; strict two-face vector collocation, cyclic longitude; only original O02 outputs plus derivative halo"
+vertical = "Original O01 native-H-before-aggregation quadrature; constant0-reference shear in upper0-to2.5dbar layer; no deep extrapolation"
+reference = "Existing prepared CNES surface u/v at original native contributors; conditional anchor of2.5dbar to surface;1993-2012 versus Argo2004-2018 epoch mismatch"
+heat_subset = "At most24 full-wet, original-interior, fully supported profiles: strongest and area-median reference-speed representative per original basin/H bin, selected independently of shear correction"
+heat_mean_flow = "Hold the full-record conditional mean velocity profile fixed; pt0 anomalies use2004-2018 calendar references; integrate column products before area aggregation"
+divergence = "One-degree shared-face diagnosis only on full-wet, complete-neighbour support, unchanged area-aggregated depth-integrated mean Ekman; not E3 production operator"
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+new_integrations = 0
+circulation_promotion = false
+velocity_scaling = false
+
+[output]
+directory = "runs/scientific_analysis/v04h_depth_dependent_circulation"
+estimated_runtime_seconds = [600, 1800]
+estimated_peak_memory_bytes = 2500000000
+estimated_incremental_bytes = 300000000
+figure_families = 3
+publication = "No Git publication authorized; G2 completion archive/hash is the versioned starting point"
+
+[hydrographic_support]
+policy = "Conservative additional diagnostic restriction: finite contiguous T/SP with SP>=0, both BATHYMETRY_MASK==1 and pressure<=both named mapping limits; do not reinterpret this as certified bathymetry/QC or modify O01-T support"
+face_path = "Cardinal1degree profile pairs require known ocean along original0.25degree native surface path; unknown/out-of-domain links remain missing. Fine subsurface bathymetric connection remains unresolved."
