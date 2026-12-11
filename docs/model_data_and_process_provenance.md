@@ -2190,3 +2190,1104 @@ to accept later live documents. Globetest remains read-only; final receipts reco
 actual verification counts, storage and publication commit. Both maintained
 research records now reflect G findings and decisions. Publication uses only
 intended tracked paths, not generated data or raw inputs.
+
+## 29. V04-G2 transport and observation representativeness (6 December 2026)
+
+### Motivation, authorization and unchanged references
+
+Following G's large, mapping-sensitive observed-state budget discrepancy, the
+user authorized one bounded **offline** investigation using existing products,
+before an additional anomalous-geostrophic mechanism. Inspect base is published
+G commit `5808f42f622daf477425f25125b00c98b3657066`; actual code phases and final
+maintained documents are archived separately by exact bytes. This dated entry
+qualifies G's interpretation, not its original numerical results or execution
+records. It does not reopen rejected S02–S05 prescribed historical transport.
+
+[Configuration](../configs/v04g2_transport_representativeness.toml),
+[report](v04g2_transport_representativeness.md),
+[implementation](../src/ssta_model/transport_representativeness.py),
+[array error algebra](../src/ssta_model/analysis/transport_representativeness.py),
+[tests](../tests/test_transport_representativeness.py) and
+[retained diagnostics](../runs/scientific_analysis/v04g2_transport_representativeness/)
+record the design, assumptions, compact numerical evidence and recovery sources.
+Annual24, original V02-R and preserved F72 retain their statuses. One fixed-layer
+state, geographically varying/time-independent H, original CNES/E3 faces, paired
+exchange, rho/cp/gamma/kappa, artificial boundaries and model tolerances remain.
+No trajectory rerun, mean-circulation scaling/replacement, new closure/EOF search,
+prognostic field, seasonal H, residual fit, stochastic generation, acquisition or
+tropical extension. No V04-H or V05 is executed.
+
+### Saved residual role: exact algebra, not a physical counterfactual
+
+Reuse G's179 aligned midpoint intervals, original22,052 O02 footprint coordinates
+and18,513-footprint common full-stencil support. For primary A/B/C, incoming and
+radiation alternatives, compute R_without_A=R+A and separately R+A+E, where E
+is the evaluated paired exchange. Remaining terms equal observed−R−A−E.
+Full signed covariance matrices of observed tendency, A, E, remaining terms and
+R use the same actual-duration/physical-area weights. These are not independent
+variance fractions or physically consistent altered-circulation models: removing
+flow would also alter exchange, boundaries and evolving tracer.
+
+| B residual RMS K/day | Common | H<50m | H50–150m | H≥150m |
+|---|---:|---:|---:|---:|
+| Original R | .028933 | .016402 | .028745 | .029827 |
+| R + evaluated A | .015960 | .014835 | .015987 | .015938 |
+| R + evaluated A + E | .015229 | .014668 | .015269 | .015151 |
+
+The evaluated mean-advection contribution therefore has a large algebraic role
+in the intermediate/deep discrepancy. Signed covariance matters; maximum individual/
+paired variance-identity error is1.52e-18/1.63e-18 (K/day)². No velocity coefficient
+was tuned to minimize a residual, and no inference that mean circulation should
+be removed follows. Geography, signed means, local/regional variance and all
+budget covariance matrices remain in the products. G's shallow/boundary coverage
+limitations persist; their small supported subsets are not reinterpreted as global.
+
+### Perfect-model observation construction and identical-time spatial errors
+
+Read the original B0/F0/D0 full nominal0.5° simulation-grid states (not0.25° source
+preparation fields),61 actual endpoints1 February2008–1 February2013, verifying
+the original initial files and last completed state at each month end. Treat R T
+as synthetic observations with the original O02 physical-volume R. Use G's exact
+primary represented-volume lift and largest-overlap alternative, with identical
+full-cell coverage and original missing-inflow/stencil policy for native/lifted
+snapshots. Unknown diagnostic inflow is withheld consistently rather than inserting
+an incompatible simulated control. Existing finite-time boundary influence in
+the known states is not claimed absent.
+
+At exactly the same60 completed endpoint timestamps (initialization excluded from
+moments), apply original E3 MUSCL, paired exchange and fixed-H diffusion on native
+and lifted fields and map their outputs through R. The same18,513 footprints are
+retained in every model contrast. Strict centred spherical gradient diagnostics
+have explicit finite-neighbour counts and do not replace the MUSCL operator.
+Endpoint moments are equal-sample; finite-interval errors use actual durations.
+No model state is relabelled a monthly mean and no intermediate state is invented.
+
+Temperature **footprint round-trip** and **native reconstruction** errors differ:
+R(P(RT)−T) can cancel subfootprint error, whereas R((P(RT)−T)²) retains its native
+information loss before time/area moments. Both are reported. Actual Jensen and
+controlled cancellation tests pass; small round-trip error does not establish
+native reconstruction fidelity.
+
+| Deep primary RMS | B0 | F0 | D0 |
+|---|---:|---:|---:|
+| Footprint temperature round-trip K | .002994 | .003591 | .005013 |
+| Native temperature reconstruction K | .007247 | .008572 | .011387 |
+| Snapshot advection error K/day | .000454 | .000539 | .000636 |
+| Snapshot exchange error K/day | .0000420 | .0000513 | .0000570 |
+| Snapshot diffusion error K/day | .0000786 | .0000921 | .0001191 |
+
+Deep primary snapshot-advection errors are about33–35% of native tendency RMS.
+Their signed error–truth covariances are−1.8160e-7/−2.4360e-7/−4.1272e-7 (K/day)²;
+low-pass effects are not independent additive errors. Gradient east/north errors,
+all original basin/H groups, native-loss versus round-trip maps and error dependence
+on true model local variance, true gradients and unchanged current-speed proxy
+are retained. Smaller absolute error does not imply high relative process fidelity.
+
+### Finite-interval, source-integral and dense-state temporal evidence
+
+For each original60 calendar intervals, use actual saved integrated component
+increments in their original interval-mean K/day format, with exact real calendar
+days. Source integrals are **reused exactly**; no atmospheric source is reconstructed
+from synthetic endpoint means. Native changes close from all original increments
+plus numerical residual within1.55e-15/3.11e-15/3.44e-15 K for B0/F0/D0, below the
+unchanged3e-13 K guard. Paired instantaneous discrepancies are at most1.40e-15,
+below the original1e-12 threshold. None of this newly validates physical velocity.
+
+For A/E/diffusion/gamma, decompose lifted endpoint diagnostic minus actual applied
+mean into (lifted−native endpoint trapezoid) plus (native endpoint trapezoid−actual).
+This separates spatial mapping from combined temporal sampling/operator allocation.
+Artificial budget residual equals known synthetic state change minus actual source
+integrals and diagnosed state terms; original numerical closure remains separate.
+
+| Deep artificial budget residual RMS K/day | B0 | F0 | D0 |
+|---|---:|---:|---:|
+| Native endpoint quadrature | .000332 | .000392 | .000570 |
+| Primary lift | .000522 | .000616 | .000793 |
+| Alternative lift | .000801 | .000943 | .001159 |
+
+Global primary values are.000619/.000878/.001129 K/day, much smaller than G's
+approximately.029 observed-state mismatch. This is **not an error correction or
+complete observational bound**. G's matched subset has59 midpoint intervals, not
+these60 true model calendar months. Both definitions/counts remain explicit;
+no invented monthly means or shifted source dates harmonize them.
+
+Only genuinely retained production half-day states in February2008/February2009
+are additionally used:59/57 states,58/56 intervals, in every model/hemisphere.
+Dense native quadrature uses those actual timestamps, never a different quarter-
+day verification trajectory. Deep advection endpoint-minus-dense errors are
+.0002849/.0003534/.0005040 K/day; dense-minus-actual increments are
+1.125e-6/2.173e-6/2.382e-6. Monthly sampling dominates that temporal diagnostic at
+these checkpoints. The small remainder still includes sub-coupling/nonlinear/
+split-stage allocation; it cannot be uniquely labelled pure nonlinearity or
+solver truncation without internal-stage evidence. It is not a bound over all
+months or the real ocean, nor justification to change the accepted integrator.
+
+### Smoother simulated tracers and unresolved observational discrepancy
+
+The same-support1° deep gradient RMS is3.2609e-6 K/m for mapped Argo versus
+3.5513e-7/4.1015e-7/5.1020e-7 for B0/F0/D0: roughly6–9 times stronger. Argo deep
+round-trip RMS .046952 K is also much larger than model .002994–.005013.
+These matched nominal-window samples are different temporal measurements, not
+pointwise skill. The benchmark's smoother tracers can underrepresent mapping
+errors associated with sharper observed gradients, profile/H averaging and
+unavailable observational error covariances. No synthetic error is subtracted
+from G or scaled to its amplitude.
+
+One controlled static sin(longitude) gradient case at45° gives smooth-tracer
+relative L2 derivative errors5.077e-5 at1° and1.269e-5 at0.5°. This tests derivative
+truncation, not a general lifted-front/nonlinear transport bound. S01's historical
+SST/model gradient and transport mismatch is relevant prior reasoning, not an
+authorization to reinstate rejected prescribed historical transport.
+
+### Mean-flow representativeness and hydrographic capability
+
+The checked existing source-native transports are exactly H*u_geo(surface)+mean
+V_Ek on193,170 northern/272,539 southern finite vectors. CNES u/v dimensions are
+(time,latitude,longitude), unitsm/s, no vertical coordinate. The representative2003
+label denotes1993–2012 mean surface geostrophy, not an instantaneous observation
+or certified layer-depth average. err_u/err_v units remainm, not valid m/s error
+bars. Mean Ekman is already depth-integrated1979–2025 wind transport (m²/s), not
+surface geostrophic velocity, and is included only once.
+
+Layer-average velocity H^-1 integral(v(z)dz), depth-integrated volume transport,
+and integral(v(z)·grad(theta'(z))dz) or integral(v(z)theta'(z)dz) are different
+quantities. The model uses H*v_surface and effectively neglects unresolved
+vertical velocity–temperature/gradient covariance. With variable H, geometry/base
+terms cannot be discarded by commuting averaging and gradients; paired numerical
+continuity does not validate the physical approximation. This audit does not
+measure its bias magnitude/direction or implement a replacement.
+
+Existing RG T/SP metadata and contiguous pressure/horizontal support permit
+**conditional relative-shear assessment**. There are58 levels2.5–1975 dbar.
+Static means and reconstructed first/last months show adjacent joint profiles
+through every contributing native H in the original selected basin footprints:
+North Atlantic2479, North Pacific3793, South Atlantic2923, Southern Indian4411.
+Deepest shared levels range950–1975 dbar North Atlantic,650–1975 North Pacific,
+and1975 dbar in the inspected southern pairs. Pressure was converted to depth
+at actual latitude; no missing level was bridged. These three inspected samples
+are not full-time shear-quality certification or a chosen pressure datum.
+
+Under hydrostatic/geostrophic and qualified in-situ ITS-90/PSS78/EOS assumptions,
+horizontal density gradients on common pressure surfaces constrain relative
+vertical shear. T/SP alone leave a spatial reference/barotropic velocity unknown.
+No zero velocity at1975 dbar is assumed; no density-derived circulation field is
+produced. Existing CNES surface flow could be a conditional upper reference, but
+its epoch/resolution differ from Argo2004–2018 and the top hydrographic level is
+2.5 dbar. Density of mean T/SP is not certified mean density. Independent compatible
+reference velocity/uncertainty is needed for validation; vertical heat-flux covariance,
+layer/bottom support and ageostrophic/Ekman separation remain additional constraints.
+
+### Scientific decision, one next proposal, failures and retention
+
+G2 demonstrates mapping/information loss and monthly quadrature errors under a
+perfect-model information set, while G's observed discrepancy remains. It cannot
+certify that the remainder is physical missing heat, rule out mean-layer proxy
+error, or identify anomalous geostrophic transport from residual/current correlations.
+Those correlations are partly mechanically built into the residual definition.
+Current/front regimes remain useful priorities, not mechanism-specific proof.
+
+**One next bounded proposal:** a separately authorized, reference-anchored relative-
+shear and fixed-layer mean-current representativeness assessment in the supported
+North Atlantic/North Pacific/Southern Ocean front regimes, before an anomalous-
+forcing integration or closure. Requirements include matched reference velocity/
+datum/epoch with uncertainty, common-pressure hydrographic QC/error covariance,
+layer/bottom and vertical heat-product representativeness, proper Ekman separation
+and boundary support. Later anomaly comparisons additionally need aligned velocity/
+sea-level anomalies with consistent means/references. No circulation scaling is
+fitted, no large data are acquired, and V04-H/V05 are not started.
+
+Initial benchmark import failure occurred before model loading; imports pruned
+by incremental lint were restored and the unfinished computation recovered under
+a new archived phase. A salinity audit initially used a temperature-specific
+normalizer; recovery exactly follows V04-A separate salinity coordinate handling
+after paired-coordinate validation. Known non-CF raw month labels use the original
+decoder, not a dependency installation. Logs and original source archives remain.
+A monthly RMS field was mislabelled area-weighted although its values were equal-
+footprint RMS; separate metadata-corrected files preserve identical numbers and
+original files/hashes. Formal weighted benchmark summaries and correctly weighted
+signed regional means were unaffected. No threshold or scientific result was
+silently rewritten to rescue a computation.
+
+Pre-execution estimate180–600 s,2.5 GB memory and300 MB output. The saved-state
+benchmark alone took101.402 s, peak RSS2,090,582,016 bytes; other phases/review are
+outside that timer. Compact errors/covariances/maps, checkpoint definitions and
+input references replace trajectory duplication. Two inspected figure families
+cover omissions/covariance and spatial/temporal fidelity; final exact storage is
+in the completion receipt.
+
+Nineteen focused and565 full tests pass, with the one existing Starlette/httpx
+warning. Ruff lint/format passes352 files. Final preservation checks legacy/F/G
+manifests separately, parent phase bytes, original external inputs, profiles and
+new sealed evidence. Only exact d306445/857309c/5808f42 document predecessors and
+explicit authorized current hashes are substituted; scientific mismatches and
+unknown document versions remain blockers. Old manifests/verifiers remain unchanged.
+Final code and maintained-document bytes are archived because this request does
+not include a new Git commit/push. Globetest stays read-only. Both maintained
+research records now reflect G2 findings, qualifications and decision rationale;
+completion receipts bind the exact working-tree bytes without claiming a new
+publication commit or an executed next experiment.
+
+
+## 30. V04-H — conditional depth-dependent geostrophic transport (6 December 2026)
+
+### Authorization, predecessor and unchanged scientific scope
+
+After completed unpublished V04-G2, the user explicitly authorized V04-H's
+quantitative offline circulation assessment. This supersedes the earlier dated
+“not executed/deferred” position, not the G/G2 results or historical execution
+records. No Git/Cesium publication, integration, circulation replacement,
+parameter tuning, fitted forcing, seasonal H, new prognostic state, anomalous
+transport execution, stochastic generation or tropical extension was authorized.
+Annual24 and all production physical/numerical settings remain unchanged.
+
+Verified G2 completion receipt and entire seal before processing, including
+exact current G2 working-tree bytes. Its version is
+`G2@sha256:9fdb26165928b295b91d8743354a3a90840bc5796a809357913404564bc34823`,
+with base published-G commit5808f42f622daf477425f25125b00c98b3657066 and exact
+G2 completion source/document archive. This is a verifiable unpublished starting
+point, not a fabricated new commit. G2 report, code, configuration, outputs,
+receipts and phase sources remain unchanged. Required current state/provenance
+updates are explicitly authorized; old manifests are never rewritten. H's final
+accounting permits only exact prior Git document hashes and fixed-path G2
+completion-archive hashes bound to its original seal, not arbitrary scientific
+path exemptions. Current live-document hashes and final source/report bytes are
+archived in H completion sources. Globetest is read-only.
+
+### Hydrographic calculation and conditional reference
+
+[Full H report](v04h_depth_dependent_circulation.md),
+[configuration](../configs/v04h_depth_dependent_circulation.toml) and
+[retained evidence](../runs/scientific_analysis/v04h_depth_dependent_circulation/)
+define the calculation. Reused original RG2019 T/SP January2004–December2018,
+180 mapped monthly fields, existing TEOS-10/GSW3.6.19, native fixed H and
+O01/O02 overlap ledger, existing CNES-CLS22 and mean Ekman. Absolute mean+anomaly
+T/SP are reconstructed before nonlinear SA/CT/dynamic height, monthly before
+time averaging. Preserve O01-T's conditional in-situ ITS-90/PSS-78 interpretation
+and flagged mapped-observation qualification. No clipping or invented repair.
+236,504/66,492,180 converted samples are outside the GSW funnel (0.3557%);
+retained with explicit EOS-domain limitation, not a claimed uncertainty bound.
+
+GSW dynamic height in m²/s² is relative to the common shallow2.5dbar level;
+pressure remains dbar for thermodynamics, converted to geometric depth at actual
+profile latitude for H integration only. Installed pchip/max_dp1dbar integration
+kwargs and API are recorded. No deep level of no motion or extra gravitational
+factor. Common-pressure station-pair geostrophy uses original spherical R/Ω,
+correct N/S f signs, cyclic longitude and strict adjacent-face collocation before
+variable-H integration. Missing levels/neighbours are not bridged; no below-
+support extrapolation. Conservative additional T/SP mask/mapping restrictions
+and source0.25° surface-ocean paths leave unresolved subsurface connectivity and
+flag-semantics qualifications; they do not retroactively change O01-T support.
+One-degree profiles and derivative halo do not create independent fine-resolution
+hydrography or new tropical outputs.
+
+Integrate to each original contributing H_j, partial last segment included,
+before area aggregation; do not differentiate a variable-H integral. Zero
+relative shear and constant top θ fill only surface-to-shallowest2.5dbar depth.
+CNES1993–2012 supplies a **conditional** surface≈2.5dbar reference for Argo2004–
+2018 relative shear. Epoch/reference mismatch prevents independent absolute
+validation. CNES err_u/err_v unresolved units remain unusable as certified
+velocity errors. Baseline footprint velocity is H-weighted transport-equivalent
+ΣA_jH_ju_surface,j/ΣA_jH_j, not simple area-mean surface speed. Mean Ekman
+already has m²/s units and is kept separate, added once in divergence comparisons.
+
+### Quantitative results, limitations and negative findings
+
+Relative-only support19,301; conditional19,211/22,052 footprints,89.2384% original
+physical area. Conditional shallow/intermediate/deep counts245/12966/6000,
+area48.28/89.27/93.72%. Global signed layer-minus-reference differences−3.8741
+ east/−0.0530 north mm/s, vector RMS5.1646mm/s, RMS speed ratio0.96751,
+centred vector correlation0.99901, mean angle5.80°, reversal0.2486% area.
+Cell speed ratios p10/median/p90=0.77170/0.94121/1.07632: not universal attenuation.
+Weak-current direction/relative-ratio tails are larger; strongest quartile
+absolute correction is6.083mm/s versus weakest4.417, angles0.79° versus15.69°.
+
+Shallow/intermediate/deep velocity RMS differences5.571/5.334/4.666mm/s **do not
+increase monotonically with H**. Absolute transport differences0.2589/0.5220/
+1.2458m²/s do, partly because transport contains H. Global signed ΔM is−0.50053
+ east/−0.01207 north m²/s. Four original principal-basin vector differences are
+5.430/5.822/4.227/5.573mm/s (NA/NP/SA/SI); complete signed/directional/transport
+statistics and coverage are retained. Broad reference-independent current-system
+boxes show Kuroshio/extension8.990mm/s correction, Gulf Stream6.616, Brazil–
+Malvinas4.941, Agulhas6.632, Southern Ocean frontal belt4.361. Maps/profiles show
+spatially heterogeneous shear, with locally enhanced transport changes in jets/
+fronts. Smoothed1° hydrography cannot resolve all narrow-current gradients.
+
+Monthly-before-mean versus supplied-static-mean conversion difference0.10453mm/s
+RMS globally, shallow/mid/deep0.04658/0.09941/0.11901: small here, not zero or an
+uncertainty bound. Relative layer-shear vector std3.404mm/s; raw regional lag12
+ACF east/north0.97475/0.91898 includes seasonality, not stochastic persistence.
+Five-year signed means are stable in the regional aggregate; complete regional
+and depth statistics retained. These are **not full absolute-current anomalies**.
+
+24 supported, full-wet original-interior examples selected by median/maximum
+reference speed per basin×H group, independently of shear/covariance outcome.
+Hold full-record mean conditional velocity profiles fixed through time. Reuse
+2004–2018 calendar-referenced potential-temperature anomalies and actual native-H
+contributors; integrate linear-profile products exactly. Surface-to-layer flux
+RMS differences0.301–21.699% of reference; additional within-column vertical
+covariance0.0485–5.381% of layer-mean flux RMS,0.03745–2.51497MW/m with unchanged
+ρc_p. These are selected examples, **not basin-area estimates**. Signed means
+near zero follow fixed velocity/calendar anomalies, not evidence of zero flux
+variability. Independent centred-covariance identity error1.88e−13K m²/s;
+original O01-T anomaly reproduction1.31e−14K. No heat-flux divergence, local K/day
+or direct observed-residual subtraction is inferred. Native-column-before-area
+formulation avoids confounding vertical covariance with horizontal/H aggregation.
+
+### Conservative exchange diagnosis and explicit support correction
+
+Shared-face1° footprint divergence, original A/V, unchanged Ekman, full-wet
+complete-neighbour support only:17,401 cells,81.1813% original area. Unknown
+edges remain missing, not impermeable artificial walls. Internal/boundary face
+ledger errors1.48e−17/2.51e−18 relative. D is outward volume transport,
+S_u=−D/A downward-positive, paired upward=max(D,0),λ=max(D,0)/V. RMS ΔS_u is
+1.2513e−6m/s; restricted upward total751.947→735.442Sv (about−2.20%);
+deep450.178→439.685Sv. These are **not global ventilation or E3 production
+operator totals**. Shallow coverage25.98% makes complete shallow extrapolation
+unjustified. Any later horizontal transport candidate must alter its paired
+exchange/divergence consistently. No production mask/field/solver was changed.
+
+Initial postprocessing compared actual overlap area to nominal analytical1°
+area, rather than the authoritative source-native full-rectangle area. At the
+unchanged strict2e−12/1e−3 tolerance, ~1e−5 nominal/source differences incorrectly
+made all full-wet flags false. Initial heat processing stopped before θ work;
+zero-support selection/divergence records are retained. Corrected full-wet
+support uses all original native areas and overlap scaling, with complete source
+domain, **not a tolerance relaxation**.21,234 rectangles are full wet. The
+canonical companion `geometry_support_corrected.nc` supersedes only the stale
+flag in immutable `relative_shear_diagnostics.nc`; original monthly velocity,
+transport and circulation-statistics bytes remain checksum-identical. Corrected
+24-site selection and `footprint_divergence_authoritative_geometry.nc`/
+`paired_exchange_implications_geometry_corrected.json` are authoritative for
+postprocessing. Old zero-support outputs are not scientific results. No monthly
+GSW processing or ocean trajectory was rerun to make this correction.
+
+### Scientific decision and bounded next proposal
+
+Conditional surface-through-H velocity is a useful first approximation on
+supported resolution, especially strong-current vector direction, but not a
+certified shallow/deep absolute mean. Absolute transport effects merit attention;
+relative velocity error is not systematically greater in deep H. Vertical
+covariance is secondary but locally nonzero in these examples. Reference/epoch,
+T/SP convention/funnel, smoothing and support limitations prevent concluding
+that this correction explains G/G2 observed discrepancy or that missing
+anomalous ocean heat transport has been identified. Do not fit circulation to
+reduce a temperature residual.
+
+Retain annual24 and current production circulation. No immediate full-ocean
+conditional transport integration or promotion. **One next action proposed, not
+executed:** coeval monthly surface-reference comparison in North Atlantic30–50N,
+80–40W, January2004–December2018, DUACS sea-surface ugos/vgos/adt,
+`cmems_obs-sl_glo_phy-ssh_my_allsat-l4-duacs-0.125deg_P1M-m`.
+[Official monthly service](https://data.marine.copernicus.eu/product/SEALEVEL_GLO_PHY_L4_MY_008_047/services),
+[official manual](https://documentation.marine.copernicus.eu/PUM/CMEMS-SL-PUM-008-046-047-060-068.pdf).
+Estimated180×160×320×3 float32 values≈110.6MB numeric payload; roughly0.1–0.2GB
+with coordinates/QC, provider transfer size must be checked before acquisition.
+No new archive acquired. Preserve MDT/version/reference/time-bound/vector/QC/error
+metadata. Coeval DUACS may share MDT, so is not independent absolute truth.
+True depth validation still needs reference/depth-resolved velocities (e.g. ADCP
+or appropriately referenced Argo trajectory/parking observations), actual depth,
+time/position/QC and bathymetry, surface through≈1221m plus a≈1250m bracket in
+selected deep regimes. This requirement does not authorize another automatic
+investigation. T/SP alone and relative-shear anomalies cannot establish absolute
+velocity or full anomalous geostrophic heat transport.
+
+### Resources and final verification
+
+Pre-execution estimate600–1800s,2.5GB memory,300MB output. Monthly hydrographic
+phase198.760s,peak714,801,152bytes; later rendering/hashing/analysis outside that
+timer. Compact velocity/transport/profiles/error statistics, source identities,
+three inspected figure families and exact phase sources retained; no complete
+raw archives or trajectories duplicated. Exact storage in completion receipt.
+Ten focused and575 full tests pass; one existing Starlette/httpx warning in full
+suite, NumPy/netCDF ABI-size warning in isolated focused import without test
+failure. Ruff lint/format passes356 files in the full established set. Final read-only preservation
+checks F legacy/F seal/G seal/G2 seal separately, all inherited phase inventories,
+external inputs, H archives and own seal. Exact prior document hashes only;
+unknown/scientific mismatches remain blockers. Required maintained state and
+this provenance now record the results, negative findings, qualifications and
+rationale; exact final versions archived. No Git commit/push/publication is
+performed. V04-H completes here; no automatic next experiment or V05.
+
+
+### V04-H2 acquisition gate — 7 December 2026 (not complete)
+
+User authorized one regional monthly DUACS acquisition/offline comparison only.
+G2/H completion receipts/seals and exact predecessor versions verified; existing
+unpublished research preserved. Exact monthly catalogue version202411 advertises
+only sla, not authorized ugos/vgos/adt. Closed-stdin subset dry run stops at
+Copernicus authentication before size estimation or download. Both credential
+access and variable availability must be resolved; no alternate daily/global
+archive or reconstructed currents substituted. No raw download, new numerical
+results, hydrographic rerun, circulation change, integration or publication.
+Annual24/current circulation retained. Local interactive authentication is needed;
+credentials must not enter research logs or tracked files. H2 remains incomplete,
+not a negative scientific result; V04-I is not started/recommended on missing data.
+[Blocked preparation report](v04h2_coeval_surface_reference.md).
+
+
+## 31. V04-H2 — user-supplied daily DUACS, coeval reference and variability (11 December 2026)
+
+### Dated supersession and immutable predecessors
+
+User explicitly supplied daily DUACS and authorized resuming/completing H2.
+This supersedes7December's monthly catalogue/authentication blocker: it does
+not erase the catalogue discrepancy or failed dry run. Existing blocked logs,
+configuration/report sources and research-document versions were inventoried
+and archived before resumption. G2/H remain unpublished; verified completion
+receipts/seals and fixed-path exact predecessor versions. Reused H's completed
+full legacy verification rather than unnecessarily rehashing all legacy inputs.
+No reset/stash/discard/overwrite of completed experiments. Current H2 live config/
+report and maintained documents have explicit authorized superseding versions;
+original manifests/outputs remain unchanged. No publication authorization.
+
+### Actual acquired sources and monthly method
+
+Five user-supplied raw NetCDF files under data/raw/duacs,3.3664GB total, actual
+metadata productSEALEVEL_GLO_PHY_L4_MY_008_047, daily dataset
+cmems_obs-sl_glo_phy-ssh_my_allsat-l4-duacs-0.125deg_P1D_202411,
+DOI10.48670/moi-00148. File-level paths, exact sizes, SHA-256, full available
+metadata and encodings are in [source inventory](../runs/scientific_analysis/v04h2_coeval_surface_reference/resumed_daily/raw_source_inventory.json)
+and [completed report](v04h2_coeval_surface_reference.md). Metadata creation2024-
+10-23 and manual MyOcean/ARCO subset dates11December2026 preserved. No additional
+acquisition/authentication; the previous monthly100–200MB retrieval estimate does
+not require approval for already supplied daily originals. Raw files unchanged.
+
+Identical160×320 ascending grid,30.0625–49.9375N,−79.9375–−40.0625° east,
+nominal0.125°. Exactly5,479 unique chronological midnight daily labels,1January
+2004–31December2018, four leap days, no missing/duplicate/overlap records.
+Variables ugos/vgos absolute east/north surface geostrophic velocity in m/s,
+adt absolute dynamic topography above geoid in m, adt=sla+mdt. These are not
+anomaly velocities. Raw files lack explicit MDT-version/independent geoid
+realization/error/ice/coastal-QC variables. Official DT2024 QUID identifies
+CNES-CLS2022 MDT, related/shared reference information with existing CNES means:
+no independent absolute validation. Nominal grid spacing is finer than effective
+optimal-interpolation resolution (location-dependent100-to-several-hundred-km
+wavelengths); no single exact subset resolution/error bound is invented.
+[PUM](https://documentation.marine.copernicus.eu/PUM/CMEMS-SL-PUM-008-046-047-060-068.pdf),
+[QUID](https://documentation.marine.copernicus.eu/QUID/CMEMS-SL-QUID-008-032-068.pdf).
+
+One source and one month loaded at a time; finite daily sums/counts produce
+180 Gregorian month means with actual half-open bounds and expected/valid daily
+counts, no second daily archive. Daily mapped analyses are not certified daily
+time averages; their arithmetic monthly mean is not an exact continuous-time
+integral claim. No day is zero-filled or invented.41,146 cells complete throughout,
+10,054 always missing, no partial cell-months for all three variables. Missingness
+cannot be uniquely partitioned into land/ice/provider exclusion. Raw decoded
+NaNs retained. Primary analysis requires complete daily support for all3variables.
+Monthly absolute fields, ADT, counts and bounds retained under processed data.
+Coeval mean is equal180-month weight, not day-weighted15-year mean.
+
+### Matched mean-reference and conditional layer diagnosis
+
+Strict non-extrapolating bilinear sampling to original native contributors,
+all positive corners finite; native A_jH_ju before footprint-area aggregation,
+no surviving-contributor reweighting. Original physical areas/volumes/H unchanged.
+524 original regional O02 candidate cells;404 common cells,77.3069% original
+candidate area, all180months and retained H shear. Shallow one cell only: no
+regional shallow population claim. Corrected H geometry evidence is reused;
+no stale zero-support flag/output substituted and no production masks changed.
+
+Four fields retained: CNES C, DUACS coeval D, C+meanδU_H, D+meanδU_H. Same native-
+H transport-equivalent definition and identical shear correction; conditional
+surface≈2.5dbar and Argo2004–2018 qualifications persist. Anchor difference
+(D+δ)−(C+δ)=D−C within5.55e−17m/s. No Ekman rescaling/mixing into geostrophy.
+Global-within-region signed anchor differences−0.367 east/−0.506 north mm/s,
+vector RMS23.530mm/s, mean angle13.37°, RMS-speed ratio0.98166, volume-transport
+RMS3.4398m²/s. Mean-shear correction6.850mm/s,0.9485m²/s; DUACS layer/surface
+RMS-speed ratio0.98156, deep0.96424. Anchor difference≈3.44 times shear correction,
+but not a unique epoch effect or an observational error estimate. Available
+2004–2018 subset does not separately identify complete1993–2012 versus2004–2018
+same-product means; processing, MDT, spatial representation and epoch all matter.
+
+Original effective-H bins, CNES area-speed quartiles and descriptive overlapping
+Gulf Stream30–40N/80–60W, extension35–45N/60–40W retained. Deep/intermediate
+anchor RMS26.319/21.999mm/s. Strongest versus weakest quartile differences36.00/
+13.11mm/s, direction changes3.15°/30.97°: weak-current angles unstable despite
+smaller absolute differences. No fitted velocity correction or residual-driven
+anchor choice. Complete signed/vector/ratio/transport/support statistics saved.
+
+### Geostrophic variability, covariance and interpretation
+
+Retained actual monthly absolute surface fields and both full180-record-mean
+departures (seasonal inclusive) and primary local calendar-month anomalies
+(15 samples per calendar month,2004–2018). H retained monthly **layer-integrated**
+spatial shear corrections, so matching conditional layer variability is available
+without hydrographic recalculation. Full monthly3D shear was not retained and
+is not invented from regional summaries. Surface/shear alignment and identical
+retained H values independently verified; no ocean integration.
+
+Local vector variance averaged with original area is distinct from variance of
+regional area-mean velocity. Surface/shear/layer calendar-anomaly RMS225.055/
+6.576/224.232mm/s; signed dot covariance−2.06485e−4m²/s² (east−1.04898e−4,
+north−1.01587e−4). Var(layer)=Var(surface)+Var(shear)+2Cov holds to9.71e−17m²/s²;
+independence would incorrectly increase variance. This is componentwise/dot
+covariance, not a complete cross-component covariance tensor. Deep/intermediate
+shear RMS8.307/5.493mm/s, shallow1.719 only one site. Surface RMS231.811mm/s
+including seasonality; seasonal vector variance0.0030864m²/s²,5.74% of total.
+Annual-mean departure RMS92.226mm/s records resolved interannual structure,
+not decadal skill. Calendar-anomaly RMS≈1.333 times coeval mean-current RMS
+168.803mm/s,32.85 times mean-shear correction; velocity variance alone is not
+heat transport importance.
+
+Regional area-mean calendar-anomaly RMS4.357mm/s, much below typical local
+225.055 because of spatial cancellation. Local area-mean lag1 east/north ACF
+0.44117/0.26584, lag12−0.05602/−0.05745; regional-mean lag1 0.80207/0.60357,
+lag12 0.27018/0.12251. Full lag1–12 and group-dependent variances, regional series,
+seasonal/interannual metrics and local monthly absolute/anomaly/covariance fields
+retained. ACF uses sample lag covariance/full-record squared-deviation norm,
+not fitted decorrelation time or a stochastic generator.
+
+### Decision, next boundary and verification
+
+Coeval anchor does not overturn H's first-order conditional surface-through-H
+conclusion; shared MDT/support/smoothing/epoch ambiguity precludes independent
+absolute validation or robust mean replacement. Retain existing circulation,
+annual24 and fixed late-winter single-layer architecture. **Close mean-circulation
+representativeness for now**, without forward integration or promotion.
+
+Recommend one bounded next **V04-I regional offline** anomalous depth-integrated
+geostrophic transport acting on mean fixed-layer temperature gradients, on matched
+Gulf Stream/extension support, with G2 observation-mapping controls. Variable-H
+horizontal transport divergence and mass-balanced paired exchange must be handled
+together with conservative shared-face/boundary ledgers; no isolated fitted heat
+source or silent E3 replacement. Available H integrals do not determine full3D
+anomalous heat covariance. Background gradients, vertical structure and signed
+covariance must establish heat importance; velocity variance/residual-current
+correlations alone cannot. V04-I/V05 not executed, no heat source calculated.
+
+Estimate120–600s/1.5GB peak/350MB additional products excluding supplied raw.
+Monthly stage13.106s,peak592,986,112bytes; analysis/rendering/hashing separate.
+Three focused controlled tests and578 full software tests pass, existing Starlette
+warning retained. Independent xarray monthly checks include all four leap
+Februaries; strict missing support and covariance cancellation tested. Initial
+test syntax typo preserved as failed evidence then corrected, no tolerance relaxed.
+Two inspected figure families only. Final source/report/config/live-document
+versions archived; exact final lint/software/preservation/storage receipts retained.
+G2/H seals/receipts, blocked/pre-resume evidence, raw sizes/SHA-256, monthly hash,
+new seal and read-only globetest verified. Only exact fixed-path superseded
+versions are accounted for; unknown/scientific mismatches fail. No commit/push.
+
+
+### V04-I preflight — 2026-12-11T07:46:02.309470+00:00: exchange-sign acceptance conflict
+
+User authorized the regional offline anomalous-geostrophic investigation.
+G2/H/H2 completion evidence and exact predecessors verified; H2 outputs and raw
+files preserved, no hydrographic rerun or additional acquisition. Preliminary
+404gradient/304cardinal-neighbour availability counts are not final support.
+The supplied conservative formula has minus B_up*T_base, conflicting with
+constant-temperature preservation and upward relaxation. Since D=B_up-B_down,
+a uniform temperature yields -2*B_up*T instead of zero; controlled upward-flow
+case fails exactly. Proposed +B_up*T_base restores both constant-state and
+gradient-plus-relaxation identities, consistent with existing notation/V04-A.
+Clarification requested; no answer or scientific sign change presumed. V04-I
+is incomplete at a genuine numerical/specification acceptance gate. No heating,
+residual augmentation or scientific decision reported, no integration/replacement/
+parameter changes/publication. Annual24/CNES/E3 retained. Exact predecessor
+document bytes and new hashes explicitly accounted for; old manifests unchanged.
+[Preflight report](v04i_anomalous_geostrophic_transport.md).
+
+
+## 32. V04-I — anomalous geostrophic transport diagnosis, completed11December2026
+
+This dated completion supersedes the pending-sign gate above. User explicitly confirmed **positive upward inflow**, restoring intended existing model convention, not a governing-physics change. The failed-sign counterexample, pending report/config/document snapshots and exact G2/H/H2 evidence remain immutable. No new acquisition, hydrographic processing, integration, source/circulation replacement, fitted forcing, publication or V05.
+
+## Data, support and background gradients
+
+Domain30–50N,80–40W,January2004–December2018. Start with H2’s404 matched cells and180 monthly velocity fields. Primary surface and relative-shear anomalies use local2004–2018 calendar climatologies; conditional layer anomaly is their sum, not an independence assumption. Corresponding volume-transport anomalies are H_eff times transport-equivalent velocity, preserving original native-H-before-area aggregation from H2. Full-record-mean layer departures retain the seasonal cycle as one sensitivity. Full monthly3D shear was not retained: no exact depth-resolved anomalous heat product is claimed.
+
+Time-independent background is the temporal mean of existing authoritative O01-T **absolute potential-temperature** monthly fields. These were reconstructed absolute T/SP before nonlinear conversion and native-H integration; we do not average raw anomaly profiles or rerun GSW. The original in-situ ITS90/PSS78 interpretation, flagged mapped observations, GSW/source-domain qualifications and shared-input dependence remain. V04-A base_area climatologies averaged over calendar months supply physical absolute mean base temperature, and base_area_anomaly supplies observed base anomalies; zero anomaly is never zero absolute base temperature.
+
+Strict central spherical1° gradients use original R=6371000m and neighbouring finite absolute layer fields; no unknown gradient is zero-filled. All404 horizontal cells have finite layer/proxy/effective-H sensitivity gradients. Additional corrected H full-wet geometry, known original surface-ocean paths and four complete velocity faces retain304 paired cells; full G/subsurface/diffusion reference-budget support retains299. Their area is74.0539% of H2 matched area. Intermediate177cells,66.3670% original H2 intermediate area; deep122cells,89.5483% H2 deep area. The single original shallow cell has no matched paired budget support: no shallow population inference.
+
+Shared-face widths require full original rectangular wet footprints; unknown boundaries do not become impermeable walls. Boundary-ring cells may supply known tracer/transport values to interior faces, but their incomplete divergence is not an accepted output. Canonical physical exchange fields are masked to304 complete-face cells. Subsurface bathymetric connectivity is not independently established by the original surface-ocean path screen. Pair support counts precede the extra299-cell reference-budget intersection.
+
+Primary product and predefined sensitivities:
+
+```text
+f_layer = -u_layer_prime · grad(Theta_mean) * 86400       [K/day]
+f_surface = -u_surface_prime · same grad(Theta_mean) * 86400
+f_SST_proxy = -u_surface_prime · original model SST proxy gradient * 86400
+```
+
+Original SST gradient components are taken from the established native Ekman/background cache and volume-weighted with original A_jH_j before footprint aggregation; this is a common-resolution proxy sensitivity, not exact native covariance of anomaly velocity with gradients. No gradient, velocity or source amplitude is fitted.
+
+A gradient of variable-H layer mean is **not** the vertically averaged gradient on common depth/pressure surfaces. For an ideal single column:
+
+```text
+grad(Theta) = (1/H)*integral_0^H grad(theta) dz + (theta_base-Theta)*grad(H)/H
+```
+
+One predefined gradient sensitivity subtracts the latter term using effective H and available physical layer/base means. This is an approximate footprint/native-H-mixture correction, not proof of the exact common-depth gradient. It does not evaluate−H⁻¹∫u′(z)·grad(theta_bar(z))dz: full monthly3D shear and consistent depth-resolved covariance remain unavailable. Primary/surface/proxy/corrected-gradient contrasts use identical support.
+
+## Conservative paired transport and source separation
+
+Reference mean transport is the original CNES-based H-weighted geostrophic transport plus identical already-depth-integrated mean Ekman transport, aggregated with original geometry. No DUACS mean anchor or H mean-shear correction silently changes that reference. Only primary anomalous **geostrophic** layer transport H*u′ is added. Existing anomalous Ekman heating remains a separate unchanged atmospheric source, not duplicated as anomalous velocity transport.
+
+Neighbouring centred transports are averaged onto one shared east/north face and multiplied by actual spherical face length; each internal flux enters two cells with opposite signs. Original A,V=A*H remain. All contrasts use the same first-order **upwind donor** face tracer. This is a conservative1° footprint diagnostic, not E3’s native/coarse MUSCL operator or a production candidate. It can introduce substantial numerical mixing at sharp fronts. No unknown horizontal inflow tracer history is substituted.
+
+A: evaluate P(M_ref+M′,Theta_bar,Tbase_bar)−P(M_ref,Theta_bar,Tbase_bar), holding physical background layer/base temperatures fixed. B: repeat with Theta_bar+Theta′ and Tbase_bar+Tbase′ using the observed calendar anomalies. These latter states are physically referenced background-plus-anomaly states, not full seasonal absolute temperatures. Interaction is actual B−A, not an assumption that all processes superpose linearly.
+
+Each contrast retains (i) conservative horizontal flux contribution, (ii) D*T_cell divergence correction, (iii) upward relaxation B_up*(T_base−T_cell). Their sum gives gradient-form advection plus upward relaxation and agrees with the conservative equation. Opposing horizontal/divergence terms can be individually much larger than their sum; adding their variances independently would be wrong. Donor direction and B_up/B_down switches are evaluated from the **total reference-plus-anomaly transport**, not max(D′,0). Up/down signs change in41.93896% of paired-core month-cells. Actual state-interaction and switch effects are retained; they are not silently linearized.
+
+Background/state total uncentred monthly signed area means are−0.029731/−0.030437K/day; RMS local temporal means0.046901/0.049943K/day. Thus zero-mean transport anomalies do not give zero-mean nonlinear paired products. Twelve calendar means and signed full means are saved before removal. Removing local product calendar climatologies supplies consistent anomaly tendencies; it is not fitted residual forcing. Maximum remaining calendar means are6.66e−17/1.11e−16K/day. Aligned interval means can remain small nonzero values because durations and endpoints are unequal.
+
+## Magnitudes and signed covariance on matched support
+
+All tables below use299 common cells and179 actual midpoint intervals unless a depth/regime subset is named. Weights are original physical areas and actual interval durations. Heat-flux equivalence is Q=rho*cp*H*f/86400 W/m² (rho1025,c_p3990), an equivalent fixed-layer source, not a measured air–sea flux. These are **interval** RMS values, different from unfiltered180-month source RMS used in spectra/mean-separation products.
+
+| Term | Signed mean K/day | RMS K/day | Equivalent RMS W/m² |
+|---|---:|---:|---:|
+| geo_layer_vector | 4.00913e-06 | 0.139512 | 772.802 |
+| geo_surface_layer_gradient | 3.15708e-06 | 0.140068 | 776.054 |
+| geo_shear_vector | 8.52049e-07 | 0.003217 | 19.251 |
+| geo_surface_SST_proxy | 1.42642e-05 | 0.140342 | 741.961 |
+| geo_variable_H_gradient_sensitivity | 1.39548e-05 | 0.160388 | 908.932 |
+| geo_seasonal_inclusive | 8.34693e-06 | 0.142801 | 790.207 |
+| paired_background_total | -6.00088e-06 | 0.138056 | 776.065 |
+| paired_state_total | -2.13923e-05 | 0.165029 | 951.530 |
+| paired_state_interaction | -1.53915e-05 | 0.094830 | 575.807 |
+| paired_state_horizontal | 9.48791e-05 | 0.962321 | 6174.850 |
+| paired_state_divergence | -0.000111712 | 0.938170 | 6031.202 |
+| paired_state_exchange | -4.55901e-06 | 0.046718 | 294.442 |
+| raw_turbulent | -0.000617406 | 0.006144 | 32.948 |
+| raw_ekman | 2.22972e-05 | 0.003908 | 17.822 |
+| annual_turbulent | -1.18086e-05 | 0.003923 | 22.324 |
+| annual_ekman | 0.000102331 | 0.003063 | 14.186 |
+| G_gamma | -2.53249e-06 | 0.002145 | 11.174 |
+| G_advection | -2.11232e-05 | 0.087018 | 476.614 |
+| G_exchange | -6.71055e-06 | 0.011425 | 65.243 |
+| G_incoming | -1.04402e-06 | 0.013367 | 74.273 |
+| observed_tendency | 2.90837e-05 | 0.033396 | 207.837 |
+
+Original G advection/exchange/incoming above are retained comparison components, not added a second time to the new paired reference. Existing raw/annual atmospheric anomaly-reference qualifications remain: the new source is2004–2018 calendar-centred while raw forcing retains original1979–2026 climates. No atmospheric source is silently refitted/recentred to improve the result.
+
+| Group | Paired-budget cells | Vector RMS K/day | Paired background RMS | Paired observed-state RMS |
+|---|---:|---:|---:|---:|
+| Region | 299 | 0.139512 | 0.138056 | 0.165029 |
+| H_50_150 | 177 | 0.167702 | 0.164946 | 0.193847 |
+| H_ge150 | 122 | 0.083311 | 0.085310 | 0.110817 |
+| Gulf_Stream | 85 | 0.145332 | 0.141006 | 0.179666 |
+| Extension | 142 | 0.153768 | 0.150233 | 0.177267 |
+| gradient_below_median | 170 | 0.036811 | 0.047382 | 0.067592 |
+| gradient_above_median | 129 | 0.211657 | 0.206359 | 0.242788 |
+| current_quartile_1 | 64 | 0.036037 | 0.040533 | 0.052148 |
+| current_quartile_2 | 69 | 0.062480 | 0.067172 | 0.082923 |
+| current_quartile_3 | 80 | 0.110789 | 0.120145 | 0.138272 |
+| current_quartile_4 | 86 | 0.232770 | 0.223275 | 0.268365 |
+
+No comparison implies these large conditional values are validated actual heating. Deep heating is smaller in K/day than intermediate here but remains substantial, with large equivalent W/m² through H. Vector shear contribution is0.003217K/day RMS versus surface-only0.140068; its signed surface/shear covariance is−8.29547e−5(K/day)². Surface variance0.01961874, shear variance1.03496e−5 and combined0.01946318 satisfy exact signed reassembly. Shear modestly reduces primary vector variance, not an independent extra variance fraction.
+
+Maps place strong gradients/heating along the Gulf Stream and extension, not uniformly throughout the region. Original CNES-speed area quartiles and unweighted median gradient-magnitude regimes were defined independently of residual outcomes. Exact retained original O02 North Atlantic distance/direction pairs are intersected with these cells; new sources and all atmospheric/damping/advection/exchange/incoming/temperature comparisons retain directional spatial correlations, local/regional persistence and nominal-monthly spectra. Unsupported bins are not assigned a measured correlation.
+
+Primary vector local lag1/lag12 correlations0.60316/−0.06228; paired state0.56719/−0.05603, regional paired state0.68589/−0.05113. These are sample lag covariances normalized by full-record squared deviations, not fitted decorrelation times. Regional means show strong spatial cancellation: primary vector regional variance1.53498e−5(K/day)² versus local variance0.0194632. Full component local/regional variance, mean, RMS and spectral arrays are authoritative machine products, not inferred from plots.
+
+Signed covariance of paired-state source with raw turbulent is9.4390e−7, raw Ekman−1.32326e−5, annual turbulent−1.36393e−5, annual Ekman−1.49890e−5, original mean advection−0.00190815, exchange+0.00014115 and incoming−0.00016788 (K/day)². It is not independent of existing sources. Covariance with observed temperature is**−0.0137507K²/day**, versus primary vector+0.00109647K²/day: the observed-state paired interaction is not demonstrated reinforcement of warm/cold anomalies. Shared Argo inputs mean neither sign is independent physical validation.
+
+### Concentration in existing model variance deficits
+
+Use immutable original F O02 variance maps (February2008–January2013,60states); deficits are Argo_A minus B0/F0/D0 local variance, without rerunning trajectories. Full15-year source-variance versus B0 deficit area-weighted correlations are0.74424 vector,0.72708 paired background,0.74289 paired state. Restricting source months to the matching60 calendar labels gives0.70001/0.67247/0.68955. Existing month-end model states and monthly Argo estimates remain different observations; this is a geographical association, not a skill/cause test.
+
+Upper-half B0-deficit cells contain97.48% of area-weighted vector-source variance,95.84% paired-background and95.36% paired-state variance. F0/D0 associations are similar and retained separately. The split uses the unweighted median deficit among matched cells, not a tuned region. Large gradients/velocities and observed variance can co-locate mechanically; concentration does not prove that adding the source will correct deficits or independently validate its amplitude. G2’s smoother model fields cannot bound mapping error for much stronger observed gradients.
+
+## Actual G alignment and operator-consistent residual comparison
+
+Use G’s179 actual monthly-midpoint gaps and exact duration weights, with identical intersected cells/dates. New monthly products use the original duration-weighted adjacent-month rule. The footprint reference and augmentation use identical product quadrature. G’s existing state-operator terms used trapezoidal snapshots; these remain unchanged as comparison products. Monthly DUACS averages times mapped monthly temperature products omit unresolved submonthly covariance; no exact instantaneous interpolation or finite-interval native ocean budget is claimed.
+
+First compare against original G B residual: new paired-state covariance+0.00158529(K/day)² is appreciable but far smaller than source variance needed for reduction. Products labelled G_residual_minus_* are explicitly **scale-only algebraic comparisons**, not a consistent replacement of G’s E3/MUSCL operator. Original G residual is never silently relabelled the augmented reference.
+
+Construct the internally matched footprint budget using observed tendency minus unchanged raw turbulent, raw anomalous Ekman, original G gamma/diffusion and the new footprint **reference** paired anomaly operator with observed physical-base anomalies. This replaces original G advection+exchange+incoming together, not one term independently. Then hold all other terms/geometry fixed and subtract the calendar-centred **actual paired transport difference B**. Algebraically R_aug=R_ref−f_new. Both use the same reference CNES transport and available base fields; no fitted source amplitude.
+
+| Group | Original G B RMS | Footprint reference RMS | Augmented RMS | Reference local variance | Augmented local variance | Cov(R_ref,f_new) |
+|---|---:|---:|---:|---:|---:|---:|
+| Region | 0.098082 | 0.117275 | 0.198181 | 0.01375140 | 0.03927282 | 0.00085621 |
+| H_50_150 | 0.114466 | 0.137383 | 0.230907 | 0.01887092 | 0.05331351 | 0.00156637 |
+| H_ge150 | 0.067709 | 0.079680 | 0.137735 | 0.00634864 | 0.01897015 | -0.00017069 |
+| Gulf_Stream | 0.123275 | 0.151514 | 0.230003 | 0.02295143 | 0.05289653 | 0.00116716 |
+| Extension | 0.095645 | 0.112282 | 0.206529 | 0.01260663 | 0.04265182 | 0.00068850 |
+
+For the region, source variance0.02723383(K/day)² and signed covariance0.00085621 give:
+
+```text
+Var(R_aug) = Var(R_ref) + Var(f_new) - 2 Cov(R_ref,f_new)
+          = 0.01375140 + 0.02723383 - 2*0.00085621
+          = 0.03927282 (K/day)^2
+```
+
+Maximum grouped variance-identity error2.78e−17. All five named groups worsen; deep signed covariance is negative,−0.00017069(K/day)². This is actual diagnosed negative evidence, not an acceptance failure requiring tuning. Do not scale source/velocity/gradients to make the covariance favourable.
+
+Three-month sensitivity sums the existing nonoverlapping three constituent midpoint intervals with actual durations, not a newly fitted smoother. Regional vector/source RMS0.11024/0.12872K/day; footprint residual RMS0.08698→0.15077K/day, so worsening persists. Effective-H gradient sensitivity increases primary vector RMS0.13951→0.16039K/day, three-month0.11024→0.12617; it does not remove the excessive scale. Surface-SST proxy and seasonal-inclusive sensitivities are separately retained (0.14034/0.14280K/day on primary matched intervals). These controls do not establish a complete uncertainty bound.
+
+## Frequency overlap and slab-response scale
+
+Unwindowed, demeaned rFFT uses nominal12monthly samples/year, with exact one-sided Parseval weights, separate from actual-day finite-interval budget weights. Source monthly spectra and component-wide179-interval spectra are distinguished; the latter use nominal monthly frequency only as a scale diagnostic. Removing calendar climatologies creates exact annual harmonics/notches in the180-month spectra, not physically measured absence of energy at those frequencies. No spectral peak is tuned or used to generate stochastic forcing.
+
+Primary vector monthly variance bands: longer-than7yr0.00155566,1–7yr0.00640029,subannual0.02196878(K/day)²; paired state0.00196777/0.00882942/0.03434928. The15-year record provides only about two longest-band Fourier bins, not robust interdecadal statistics. Monthly-to-interannual power overlaps the original fixed-layer response; it does not demonstrate a useful dynamical model response.
+
+Use established slab_gain with original H,gamma16.072239642825945 and optionally existing applied V04-A obduction rates, not the new anomalous face exchange. No coupled equation or ocean trajectory is integrated. Standalone spectral response variances are239.68/90.44K² for primary vector (gamma-only/+existing obduction),322.88/127.12K² paired state. Their unrealistically large local temperature scales are **not forecasts**, and show why an unmodified additive-source experiment is not yet defensible. Local slab filtering omits redistribution/advection/state-dependent feedback and is not the coupled ocean.
+
+Signed filtered annual24 covariance is retained: primary vector−0.33102/−0.15928K² and paired state−0.57160/−0.25676K². Combined filtered variances are calculated from complex summed responses, not independent source-variance addition; signed reinforcement with atmospheric forcing is not presumed. Diagnostic variance gains cannot be interpreted as model gains.
+
+## Acceptance, limitations and exactly one next action
+
+Demonstrated: large conditional intermediate/deep heating, front/deficit concentration, modest shear correction, material state interaction/exchange switching, exact conservation/temperature/variance accounting and an **increased**, not reduced, matched residual. Not demonstrated: exact−H⁻¹∫u′grad(theta_bar)dz, observed absolute3D currents, a closed residual, an observational uncertainty bound or an accepted production source.
+
+No additional physical parameter, layer, stochastic generator, current scaling, mean-circulation investigation or global acquisition is introduced. Existing physical/numerical settings and annual24 remain. No automatic integration recommendation: face reconstruction and variable-H/depth-gradient representativeness must be controlled first. Minimum information for a true3D product would include monthly depth-resolved velocity/reference and matching depth-resolved mean-temperature gradients/covariance and vertical-exchange constraints; retained layer integrals alone cannot provide it. This is a limitation, not authorization for new data.
+
+**One next action remains the bounded native-versus-footprint paired snapshot benchmark described in the decision.** Use already saved regional model states/DUACS surface anomalies and strict matched wet geometry to isolate operator/mapping error; no new trajectory or acquisition. It would test diagnostic fidelity, not validate observed transport. Do not execute it here.
+
+
+### Verification and exact version accounting
+
+Eleven focused and589 full tests pass, retaining existing Starlette/httpx warning; Ruff362files. Sign/constant-state/shared-face/variable-H/switching/unknown-support/anomaly/time/covariance identities pass unchanged. Main numerical phase5.828s versus estimated180–900s/1.5GB/150MB, excluding later phases. Three figure families inspected, original renderings retained. Canonical dimension labels correct generic heat-flux key suffixes without changing W/m² values; physical_exchange_support masks partial-face scratch buffers outside complete304core, with original hashes and unchanged accepted values/masks. No production changes.
+
+Final exact source/config/report/live-document bytes archived. Verify parent G2/H/H2 seals/receipts, immutable sign-preflight and parent inventories, scientific input fingerprints, own seal and read-only globetest. Only exact documented predecessor versions can account for maintained-record updates; scientific/unknown mismatches fail. Reuse valid previously sealed legacy proof rather than unnecessary whole-archive repetition. Exact final software/preservation/storage receipts retained with results. Scientific decision: no integration recommendation; exactly one proposed regional native-versus-footprint snapshot diagnostic, not executed. [Completed report](v04i_anomalous_geostrophic_transport.md).
+
+Final dimensional clarification: canonical observed-temperature statistics use K/K², not the generic tendency-estimator suffixes; the intermediate labelled statistics are preserved and values unchanged. Regional-mean residual variance reassembly is independently verified in addition to the grouped local identity.
+
+Predefined effective-H gradient sensitivity also retains original-G scale-only R-minus-source magnitude/covariance identities: primary0.15181 versus corrected-gradient0.16804K/day RMS. These are explicitly not operator-consistent closures and do not rescue the negative result.
+
+
+## 33. V04-I2 — native/footprint anomalous transport representativeness, completed11December2026
+
+User authorized one bounded offline benchmark after completed I. No integration/acquisition/source promotion or publication. This dated completion supersedes I’s unexecuted benchmark proposal, not its results or negative residual evidence. The positive upward-inflow clarification remains authoritative. G2/H/H2/I receipts/seals and exact document predecessors verified; canonical I units and masked exchange reused. All historical products/configs and failed-sign evidence retained unchanged.
+
+## 1. Independent physical scale reproduction
+
+Re-read the retained absolute monthly DUACS source, rather than merely copying I tendencies. Strictly interpolate to original0.25° contributing locations, apply original A_jH_j/ΣA_jH_j weights through a separate sparse aggregation, compute local15-sample calendar climatologies for all180months, and independently compare the surface anomalies with H2. Add the retained relative-layer shear only for reproducing I’s **conditional layer** vector product. Benchmark operators below all use **surface-only** anomalies consistently.
+
+Background is the authoritative O01-T absolute fixed-layer potential-temperature mean. Independent east/north finite differences use spherical distances Rcos(phi)Δlambda and RΔphi in metres, R=6371000m; grad in K/m, velocity east/north m/s, sign−u′gradTheta, conversion86400s/day. No Coriolis inversion is performed: DUACS supplied east/north conventions are retained. Native-H weighting, chronological calendar alignment and original areas are explicitly preserved.
+
+Strict reproduction of I on404cells/all180months has maximum error**1.35e-15K/day**. An initially stricter high-precision comparison exposed the original coordinate-array float32 trigonometric metric arithmetic: retaining float64 distances changes individual products by at most**6.65e-08K/day**. Both versions are saved. Matching the original metric precision restores strict reproduction without loosening tolerance or changing I. This negligible numerical sensitivity cannot explain the large heating.
+
+Untrimmed empirical distributions (unweighted point/month quantiles; physical-area weights used for comparisons/correlations):
+
+| Quantity | min | p10 | median | p90 | p99 | max |
+|---|---:|---:|---:|---:|---:|---:|
+| Velocity magnitude m/s | 0.00042901 | 0.0435786 | 0.144506 | 0.362239 | 0.64007 | 1.28436 |
+| Background B gradient K/100km | 0.0496843 | 0.219843 | 0.527839 | 2.53643 | 4.12144 | 4.37712 |
+| Actual current/gradient cosine | -1 | -0.942555 | 0.0102132 | 0.945476 | 0.999438 | 1 |
+
+No inconvenient extreme, source amplitude or direction is clipped in calculations. Actual signed zonal/meridional products are retained, not speed×gradient magnitude alone. On404cells with actual month-day/area weights, zonal/meridional/total RMS0.090483/0.160891/0.174477K/day. Signed means−1.2355e−6/+2.0695e−7/−1.0286e−6K/day; signed zonal–meridional covariance−0.00181534(K/day)² exactly reassembles the total variance. Regional-mean variance is distinct from local-variance averages.
+
+Across local cells, heating variance has original-area-weighted correlation0.74088 with gradient magnitude,0.40560 with current RMS, and−0.07828 with mean squared alignment. Concentration is more strongly associated with sharp background gradients than with current magnitude in these comparisons. These factors are correlated and heating is their product: this is **not a unique causal or independent variance decomposition**. Broad positive/negative alignments are retained; a near-zero median cosine does not imply small instantaneous heating.
+
+## 2. Four background-gradient representations
+
+- **A:** original model annual background SST-gradient proxy; retain original surface/epoch qualifications, not a newly coeval layer field.
+- **B:** gradient of geographically varying fixed-layer mean potential temperature, as in I.
+- **C:** direct vertical average of horizontal mean potential-temperature gradients on common pressure surfaces, then integrate to each original native H before aggregation.
+- **D:** I’s approximate variable-H correction, gradTheta−(Tbase−Theta)gradH/H. It is not assumed exact for a mixed-H footprint.
+
+Direct C is bounded to16 examples (8intermediate,8deep), selected **before C evaluation** as median and strongest B-gradient representative per H/current-speed stratum. Example selection uses unweighted speed quartiles; benchmark population quartiles below use original area. The77 distinct target/cardinal-halo profiles are a small regional subset, not global hydrographic reprocessing. Retain up to49 source pressure levels2.5–1250dbar where supported; only original positive native-H weights enter the integral.
+
+Reconstruct monthly absolute original RG T/SP, then qualified GSW3.6.19 SA and potential temperature referenced0dbar **before** temporal averaging. Preserve the original conditional ITS90/PSS78 interpretation, both pressure-dependent mapping masks, BATHYMETRY_MASK==1 policy, finite SP≥0 and contiguous supported prefixes. No gap bridging, lower extrapolation, invented intermediate states or temperature clipping. Upper cap is the original constant shallowest profile from0to2.5dbar depth. Pressure dbar is not geometric depth; original pressure-to-depth/native-H quadrature is retained.
+
+Horizontal gradients are taken on common surfaces **before** variable-H integration. A pressure surface is only an approximation to a common geometric-depth surface; latitude/depth-coordinate differences remain a qualification. Multiplying integrated C by a surface-uniform anomaly is conditional, not the exact depth-resolved velocity×temperature-gradient product. Full monthly3D shear was not retained by H/H2 and is not invented here.
+
+| Gradient | Vector RMS K/m, selected16 | Surface-uniform heating RMS K/day | RMS heating difference from C | Mean angle from C ° |
+|---|---:|---:|---:|---:|
+| A | 1.9640741e-05 | 0.200891 | 0.082975 | 18.934 |
+| B | 2.0756658e-05 | 0.223768 | 0.051377 | 10.565 |
+| C | 2.3762196e-05 | 0.261397 | 0.000000 | 0.000 |
+| D | 2.3928856e-05 | 0.262901 | 0.005585 | 1.249 |
+
+These are matched **selected-example** physical-area comparisons, not regional area estimates. C is larger, not smaller, than B here. Intermediate C/B heating RMS0.28864/0.24827; deep0.23191/0.19709K/day. D closely approximates C in these examples (overall difference0.005585K/day; deep D/C0.231946/0.231909). Signed east/north differences, angles and a separate9-example intersection with native-operator support are saved; on that9-example intersection B/C heating0.22105/0.26194K/day. A/B/C/D all use the same surface anomalies and support within each contrast.
+
+A controlled horizontally uniform but vertically stratified field on common geometric-depth levels gives **zero direct horizontal gradient and advection**, even with variable H; its layer means differ. The exact production common-level derivative and original vertical quadrature are exercised. Stored C is independently reproduced bitwise from the retained converted profile means without rerunning hydrography.
+
+This verifies noncommutation of a variable-H layer average and horizontal differentiation. It does **not** make D a replacement for mass-balanced vertical exchange. Gradient comparisons are standalone; no horizontal correction is added twice to the paired benchmark or used to remove exchange. A’s surface/epoch differences and C’s pressure approximation prevent treating all A−C differences as pure vertical bias.
+
+## 3. Native versus footprint snapshot design
+
+**Native terminology:** the actual E3 solver grid is0.5°, including its original polar geometry. Original source currents/H are0.25°, observation footprints1°, DUACS nominal0.125°. No nonexistent0.25° model temperature trajectory is invented. N1 evaluates the original **solver-native** E3 geometry and established MaskedMUSCL MC reconstruction; N2 uses the identical geometry/faces with first-order donor traces; P1 uses existing I footprint shared-face donor geometry.
+
+Prepare H_j*u_surface_prime on original0.25° native contributors, strictly sampled from monthly DUACS. Original native boundary-face transports are conservatively summed with the established outer-face routine to E3 faces. Original supported mean E3 east/south transports, including original mean Ekman, are unchanged in reference/perturbed contrasts. Add **only** anomalous geostrophic transport: no duplicated anomalous Ekman heating, new mean anchor or H/shear correction in this surface-only operator benchmark.
+
+Outside the supplied rectangle, unknown ocean anomalies remain NaN, never zero; authoritative original land faces alone retain known impermeable zero. Complete known faces over all60months are required. The regional kernel has2,233 supported E3 core cells, with known tracer halos; original independent-interior/dependency screening is applied. An independent **two-full-cardinal-ring** check confirms every contribution to all284accepted footprints is safe under any changed donor direction, not just mean flow. Unknown open inflow temperatures are never substituted. Diagnostic restrictions do not alter any production mask or boundary.
+
+Original O02 physical-volume observation weights project native tendencies **before** comparison.326footprints meet the preliminary native mean-reference interior screen; the full common N1/N2/P1, tracer and all-date intersection is284cells,70.6351% original H2 area. Intermediate167cells,62.9244% original group area; deep117cells,86.1530%. No shallow population inference. Complete contributor support is required, not partial-weight renormalization. All284also pass the all-donor halo check; no support was selected by heating magnitude.
+
+A physically referenced known synthetic native background is built by the original normalized overlap-volume-transpose lift P (not an exact inverse) of the qualified O01-T mean layer field. P1 receives its original O02 projection, not a different field chosen for a favourable result. This **is not native observational truth or the model’s original SST field**; it makes the tracer information in the controlled comparison explicit. Physical V04-A base means are lifted/projected in the same way. Unknown base values exclude comparisons. B0/D0 both used known zero incoming anomaly, so benchmark base anomaly is0while absolute base temperature remains its nonzero physical background.
+
+Evaluate background alone, background+B0 endpoint anomalies, and background+D0 endpoint anomalies, separately. Model state files are read by reference; no trajectory is rerun or copied to output. Exactly60monthly labelsFebruary2008–January2013; each stored endpoint is at the following month boundary (March2008–February2013), not an Argo monthly mean. Pairing these endpoint snapshots with contemporaneous DUACS monthly means is explicitly approximate, not an actual integrated transport budget. Actual endpoint times and velocity month labels are retained. Calendar-day statistical weights are used identically within contrasts; they do not turn snapshot tendencies into process integrals.
+
+N1/N2 are compared with the same physical background/base/model states. P1 receives their physical-volume projection, intentionally losing subfootprint tracer information. The additional control re-lifts projected model anomalies to the **same native MUSCL** geometry, keeping background/base fixed, to quantify anomaly-information loss separately. It is not another circulation choice.
+
+**Exact conservative native-to-footprint face summation is unavailable:** E3 centres0.125+0.5n imply faces0.375+0.5n, whereas Argo rectangles have integer-degree edges. They do not coincide; neither original source faces provide exact cut-face fluxes. No cut-cell geometry, unknown tracer or within-cell flow was invented to force compatibility. Only0.25→0.5° outer-face summation is exact. Consequently N2−P1 includes geometry/face aggregation, centre interpolation, projected tracer and exchange effects and is not uniquely attributable to one of them.
+
+## 4. Controlled quantitative results
+
+All values below are paired **reference-versus-perturbed differences**, including positive upward inflow and local downward departure, in K/day. They retain raw signed means; unlike I’s final forcing-anomaly products, snapshot differences are not separately calendar-centred. This distinction, populations and time operators prohibit casually comparing an overall I interval RMS with a benchmark snapshot RMS.
+
+| Condition | N1 MUSCL RMS | N2 native donor RMS | P1 footprint donor RMS | RMS N1−N2 | RMS N2−P1 | RMS N1−P1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Background (identical B0/D0) | 0.164276 | 0.170350 | 0.169358 | 0.032296 | 0.075481 | 0.082749 |
+| Background+B0 | 0.163116 | 0.168454 | 0.167057 | 0.031451 | 0.074185 | 0.081410 |
+| Background+D0 | 0.168522 | 0.173074 | 0.170346 | 0.033347 | 0.074779 | 0.083305 |
+
+Background signed means N1/N2/P1=−0.015833/−0.018120/−0.030155K/day. First-order reconstruction changes local fields materially (0.03230K/day background difference), but reduces/increases overall source RMS only modestly: native MUSCL0.16428 versus donor0.17035. It does not explain away the excessive scale. N2−P1 geometry/mapping/paired difference0.07548 and N1−P1 total0.08275 are large local disagreements even though aggregate RMS magnitudes are similar. No operator was chosen because of an Argo residual.
+
+| Case/regime | Cells | N1 RMS | N2 RMS | P1 RMS | RMS reconstruction difference | RMS mixed geometry/mapping difference |
+|---|---:|---:|---:|---:|---:|---:|
+| B0/H_50_150 | 167 | 0.197141 | 0.203273 | 0.200563 | 0.038317 | 0.087082 |
+| B0/H_ge150 | 117 | 0.095600 | 0.099661 | 0.101763 | 0.017506 | 0.050397 |
+| B0/Gulf_Stream | 85 | 0.181072 | 0.188077 | 0.185525 | 0.034858 | 0.083391 |
+| B0/Extension | 135 | 0.177462 | 0.181664 | 0.176901 | 0.033525 | 0.073850 |
+| D0/H_50_150 | 167 | 0.203893 | 0.208958 | 0.204513 | 0.040774 | 0.087710 |
+| D0/H_ge150 | 117 | 0.098123 | 0.102078 | 0.103760 | 0.018096 | 0.050968 |
+| D0/Gulf_Stream | 85 | 0.190414 | 0.196413 | 0.191506 | 0.037732 | 0.084132 |
+| D0/Extension | 135 | 0.181226 | 0.184748 | 0.179465 | 0.034891 | 0.074836 |
+
+Original CNES-speed physical-area quartiles, median B-gradient regimes and geographical front boxes retain full signed/component/RMS/local/regional statistics. Gulf Stream30–40N/80–60W and extension35–45N/60–40W overlap; do not sum them. Difference maps concentrate in fronts/extension and some deep-H margins, not only weak-current or shallow cells. Depth/regime differences do not justify source attenuation or clipping.
+
+### State interaction and tracer information
+
+Actual background-to-background+saved-state interaction RMS N1/N2/P1: B0 **0.01672/0.01579/0.02017**, D0 **0.02523/0.02342/0.02628K/day**. MC limiter and exchange/donor changes are evaluated on each total field; these are actual differences, not asserted linear superposition of independently traced temperatures. Background values are identical across B0/D0, verified exactly.
+
+Model-anomaly projection/re-lift causes footprint round-trip RMS0.009587K B0 and0.016309K D0. Corresponding native MUSCL tendency-difference RMS is0.007918/0.012717K/day. Background layer/base round-trip differences relative to original I fields are0.084615/0.093128K, so the benchmark background is explicitly distinguished from raw observational footprints. Round-trip temperature loss is not a complete native information-error bound. G2’s smoother model states cannot bound errors in much sharper observed anomalies or gradients.
+
+### Paired exchange and direction switches
+
+Conservative horizontal flux, D*T_cell correction, positive upward relaxation and their interactions are retained separately. Large horizontal/divergence terms cancel; they are not independent source variances. On the background, projected native vertical-difference RMS0.033240 versus P1 0.063203K/day; N2−P1 vertical difference0.054599K/day. It materially contributes to operator disagreement, without uniquely separating all geometric causes.
+
+On identical284cell/month-day support, RMS upward-rate anomalies are **2.529209e-07s⁻¹ native**, **4.703146e-07s⁻¹ P1**. Native mean rate anomaly1.024837e-07 versus P11.90837e-07s⁻¹. Taking positive parts, projecting and changing face geometry do not commute.
+
+The physical-volume-weighted fraction of contributing native cells switching divergence sign is36.960%; the footprint event fraction is42.927%. These are **different event definitions**, not a direct classification accuracy. Both use total reference-plus-anomaly divergence; no max(D_prime,0). Transport-only re-evaluation independently reproduces the stored native/P1 background vertical tendencies without loading or advancing trajectories.
+
+### Exact contrast algebra and signed covariance
+
+N1−P1=(N1−N2)+(N2−P1) holds exactly on matched support. For B0 background+state, reconstruction variance0.00073833, mixed geometry/mapping variance0.00514287, signed covariance+0.000064782 yield combined0.00601076(K/day)². Maximum grouped two-way variance reassembly error5.20e−18. No independence is assumed.
+
+The three-way matrix additionally includes N1_lifted−N1true. Its sum targets **N1_lifted−P1**, not the previous N1true−P1. B0 covariances of tracer-loss difference with reconstruction/mixed difference are−1.08479e−5/−3.72465e−5; D0−7.56294e−5/−0.000117364(K/day)². These signed terms prevent assigning independent error fractions. Three-way reassembly errors1.73e−18. This exact contrast algebra does not establish uniquely independent physical observational errors.
+
+## 5. Relation to original I and observed residual
+
+On explicitly intersected284cells and60source calendar labels, original I conditional-layer/surface-only/observed-state monthly RMS are0.173264/0.173790/0.205157K/day; original G B midpoint residual scale0.092453K/day. Those are contextual scales: the G intervals are actual midpoint gaps while benchmark temperatures are endpoints, and original I uses observed rather than simulated state interaction and its own calendar centring. No native array is compared directly to footprints without the original volume operator.
+
+N1−P1 disagreement0.08141/0.08330K/day for B0/D0 is comparable to that residual scale. But it is a controlled synthetic known-state operator discrepancy, **not measured observational error**. It is not subtracted from the observed residual, and no new augmented observational residual is optimized. Original I’s internally matched residual worsening remains unchanged. Similar overall native/footprint RMS does not validate local phase or exchange, nor does the largest disagreement justify choosing a favourable operator.
+
+## 6. Readiness decision and limitations
+
+Demonstrated: large tendencies reproduce independently; directly integrated supported gradients do not remove them; MUSCL versus donor is a material local effect but not an overall scale collapse; geometry/mapping/paired exchange contributes larger differences; information loss and signed covariance are nonzero. The physical sign/conservation convention is correct. The excessive magnitude therefore is not just a seconds/day, east/north sign, native-H weighting or coordinate-roundoff mistake.
+
+Not demonstrated: exact3D anomalous geostrophic heat transport, observed absolute layer-velocity truth, validated vertical exchange, observational error bounds or readiness for coupled historical integration. Native background/base are qualified lifted fields, DUACS/Argo resolutions and references differ, pressure gradients approximate common-depth gradients, source/state snapshots omit unresolved submonthly covariance, and modeled states are smoother. Surface-uniform transport is not justified through H merely because a mean-shear correction was modest. The I observed-state interaction must not be prescribed as independent external forcing.
+
+**No candidate is approved for subsequent integration.** A future revisit would need matched depth-resolved velocity/reference, supported background gradients/covariance and vertical-exchange information, with a fully face-consistent coupled operator. T/SP alone cannot provide independent absolute velocity. Existing profiles could support further conditional regional reconstruction, but that is not independent validation or authorization for another open-ended diagnostic sequence. Do not infer uncertainty is solved by choosing the smallest RMS, a velocity scale factor, a fitted gradient or clipped extreme.
+
+**Exactly one next action is deferral of this integration/source branch pending those physical constraints.** Preserve the present reference and the diagnosed negative evidence for the dissertation. No additional acquisition, new simulation, source implementation, seasonal H, circulation replacement, fitted forcing, stochastic generation or V05 is started.
+
+
+### Verification, provenance and completion
+
+Six focused and595 full software tests pass, original Starlette/httpx warning; Ruff365files. Native donor/MUSCL net constant-temperature and reference invariance, variable-H common-depth control, positive upward and direction switching, internal/restricted-boundary ledgers and exact signed covariance reassembly pass. Initial test wrongly required each cancelling flux component vanish; corrected to the specified net criterion/component cancellation/unchanged vertical relaxation without tolerance change. Numerical precision, encoding and source-mask normalization attempts retained, no parent or scientific values silently rewritten. All284accepted cells have two complete native rings under changed donors; the source guard enforces this, not just mean-flow support.
+
+Bounded16example/77profile monthly conversion is not full global hydrography. Saved B0/D0endpoints read only, no trajectory or daily archive duplicated. Estimate300–1200s/2GB/200MB recorded before execution; actual storage in completion receipt, no unmeasured runtime or memory invented. Two inspected figure families, compact controlled parts/masks/timestamps, converted means/counts, exact source and snapshot fingerprints retained. Native-to-footprint sum unavailable because offset faces require new cut-cell assumptions; no artificial zero outside supplied rectangle.
+
+Final exact source/config/report/live-document versions archived. Strict parent G2/H/H2/I, scientific/snapshot input, own seal and read-only globetest preservation pass with only exact authorized predecessor-document accounting; no scientific-path exemption. No commit/push/publication. One next action: defer anomalous-source/integration branch pending physical depth/gradient/exchange constraints, not another open-ended tuning sequence. V05 not started. [Completed report](v04i2_anomalous_transport_representativeness.md).
+
+
+### V04-J authorized replay — 12 December 2026, execution in progress
+
+The user closes the anomalous-geostrophic branch at I2's deferral decision and
+authorizes exactly J1 plus a fresh matched transport-free control, Feb2008–Jan2013,
+zero at1Feb2008. Reuse D1raw turbulent/Ekman forcing and the exact B1/D1incoming
+source, coverage and original missing-anomaly fallback unchanged. Include existing
+raw net SW/LW anomalies and disable ADDITIONAL explicit gamma only for this
+realized historical complete-flux replay. These deliberately linked changes are
+not a factorial causal separation. Physical feedback is not absent: realized
+ERA5flux embeds historical SST dependence but does not respond to J1temperature.
+No reference promotion or stochastic/predictive validation follows.
+
+Radiation source/calendars/units and native-area aggregation pass; original
+1979–Oct2026calendar climates/finite-window means retained, no drift suppression.
+On original common support D1/J atmospheric RMS0.006650/0.007430K/day; added
+radiation0.001918, omitted explicit damping evaluated on existing D1endpoints
+0.001450K/day. Both hemispheres' early control/J half-versus-quarter checks pass.
+Full execution, developed checks, independent budgets and final response remain
+in progress; no completion claim. CNES/E3mean,H,rho,cp,kappa,CFL/CG/CN-ABA and
+physical tolerances unchanged. Runtime gamma0 constructed experiment-locally,
+original implementation files untouched. No new acquisition, geostrophic forcing,
+extra full/factorial trajectory, fitted coefficient or V05.
+
+After Jcompletion and ALL checks, user explicitly authorizes scoped chronological
+commits and normal push of accumulated G2/H/H2/I/I2 plus J to PrKrD/ssta-model.
+Datasets/runs/receipts/caches/credentials/unrelated changes excluded. No forcepush,
+rewrite/reset/stash or publication before acceptance; exact publication outcome
+will be recorded in the local completion receipt. Source and I2predecessor
+fingerprints and exact pre-J maintained-document bytes are retained.
+
+
+## 35. V04-J — complete historical surface-flux replay, scientific completion12December2026
+
+This dated completion supersedes the in-progress entry above. User explicitly closes anomalous-geostrophic work at I2deferral and authorizes exactly J1plus a freshmatched control and, after ALL checks, publication of completed G2/H/H2/I/I2/J. No old physics/reference/source is silently changed.
+
+## Decision and one next action
+
+Complete prescribed surface flux plus no **additional explicit** gamma greatly increases temperature variance, but **does not substantially improve the multi-metric response**. Global local variance overshoots, shallow/intermediate variance is excessive, deep variance remains deficient, signed drift and regional coherence grow, persistence/EOF concentration worsen, and geographical variance agreement collapses. Interior amplitude can be close to Argo while structure/persistence remain wrong. More variance is not an unqualified improvement.
+
+Retain annual24 as the experimental atmospheric reference, V02-R as accepted numerical/physical reference, and original CNES/E3 mean circulation/fixed-H architecture. Do not promote J1 to a stochastic or independently predictive reference; do not infer that gamma should be removed from a prognostic formulation. Accept I2’s anomalous-geostrophic deferral and close that branch without another benchmark, attenuation or acquisition.
+
+**Exactly one next action:** prepare a consolidated, dissertation-ready multi-metric adequacy/uncertainty synthesis of the completed reference and sensitivities before deciding on V05 or further physical integrations. Do not start it automatically; no further parameter-tuning experiment is proposed here.
+
+## Context and controlled definition
+
+Read repository guidance/current state/cumulative provenance, updated Czaja notation, V03-F/G/H, V04-B/D/F/G and I/I2. Completed unpublished G2/H/H2/I/I2 evidence and exact predecessors verified. Original scientific products/configurations and source implementations remain unchanged. V03-F’s rejected pressure-based radiation extension is not retroactively accepted: J uses **realized raw** radiation, not that failed predictive reconstruction.
+
+Exactly one new full trajectory **J1** and one fresh matching transport-free **control**,1February2008 zero initialization through1February2013.60 real-calendar intervals (February2008–January2013),61 retained endpoints each, both hemispheres. Eight bounded early/developed quarter-day windows are numerical checks, not factorial/full alternate trajectories. No B0/B1/F0/D0/D1 or prior control is rerun.
+
+Closest comparison D1 supplies exact raw unreconstructed turbulent flux and fixed-background-gradient anomalous Ekman heating, prescribed B1/D1 incoming anomalies, original mean CNES/E3 advection, mass-balanced paired exchange, H/A/V/support/rho1025/cp3990/kappa1000 and artificial boundaries. Exactly two linked thermal changes:
+
+1. Add raw net downward shortwave and longwave anomalies from the existing verified V03-F ERA5 source.
+2. Disable the **additional explicit gamma term** for J1 and its fresh control only.
+
+```text
+Qnet_prime = Qlatent_prime + Qsensible_prime + Qshortwave_prime + Qlongwave_prime
+surface tendency = Qnet_prime/(rho*cp*H)
+V*dTdt = -sum(Fout*Tface) + Bup*Tbase - Bdown*Tcell
+D=sum(Fout); Bup=max(D,0); Bdown=max(-D,0)
+```
+
+Physical surface feedback is not absent. Prescribed realized ERA5 exchange already contains dependence on historical SST, but **does not respond to J1’s evolving temperature**. A mismatch between modeled fixed-layer temperature and historical SST can therefore produce large drift. This is diagnostic replay of observed thermal boundary conditions, not independent predictive/stochastic atmospheric forcing or a mathematical upper bound on attainable variability. J1−D1 cannot uniquely identify omitted-damping versus added-radiation effects: both change together, and state/boundary history also respond.
+
+The experiment-local ReplayRunner constructs a new gamma0 implicit operator through the accepted factory; original kernel/default files and global gamma16.072239642825945 remain unchanged. Original CN/ABA half-day method, CFL0.25, CG rtol1e−14 and all physical/numerical tolerances are preserved. No clipping, imposed heat-content correction or temperature projection is added; original shared-polar thermal DOF/accounting remains.
+
+## Sources, physical scaling and pre-integration evidence
+
+Exact D1 north/south monthly turbulent/Ekman cubes and exact V04-B model_grid_subsurface_source.nc match their original seals byte-for-byte. The latter retains original observed-profile coverage, local-base allocation approximation and missing-anomaly **zero incoming-anomaly fallback**. It is not observed zero outside coverage; no incoming-transport renormalization occurs. Absolute base water is not assigned0°C. No new acquisition.
+
+Radiation source is the original verified `globetest/backend/data/2378ba0bac1d7c7c0b8ba0d0eb0a1b0b.nc`, read-only and fingerprint-matched to V03-F. Variables avg_snswrf/avg_snlwrf, W m⁻², original downward-positive net signs (longwave anomaly may have either sign). All574 source months January1979–October2026 and the60 replay months are verified. Preserve original calendar climates and signed finite-window means; no five-year recentering or drift suppression.
+
+Monthly raw radiation minus the original full-calendar climate is aggregated with native physical active area and the original native-to-model mapping, then divided by model area to supply W/m². Original fixed-layer volume/cap scaling converts flux once through rho*cp*H. Active source values are complete; inactive zero-area divisions yield missing inactive values, not physical active zeros. Native/coarse radiation integrals are checked at original tolerances; actual integrated source audits verify physical scaling and shared polar accounting. Zero source fields yield exactly zero tendency.
+
+The control is generated afresh with **J thermal forcing and diffusion, no horizontal transport or paired exchange**. It is not D1’s reservoir. Its float64 monthly endpoints supply the original physical-time boundary interpolation for J1. Source identities and original masks/calendar conventions are retained.
+
+Pre-integration comparison on original O02 common physical area (actual month-day statistical weights):
+
+| Group | D1 atmospheric RMS K/day | J1 atmospheric RMS | Added radiation RMS | Omitted damping on D1 endpoints RMS |
+|---|---:|---:|---:|---:|
+| Global | 0.006650 | 0.007430 | 0.001918 | 0.001450 |
+| H_lt50 | 0.014054 | 0.015477 | 0.003764 | 0.004407 |
+| H_50_150 | 0.007034 | 0.007895 | 0.002086 | 0.001451 |
+| H_ge150 | 0.003559 | 0.003876 | 0.000811 | 0.000392 |
+| North Atlantic | 0.008711 | 0.009400 | 0.001726 | 0.001817 |
+| North Pacific | 0.008071 | 0.009071 | 0.002305 | 0.001826 |
+| South Atlantic | 0.005320 | 0.005906 | 0.001516 | 0.000917 |
+| Southern Indian Ocean | 0.006365 | 0.007159 | 0.001706 | 0.001322 |
+
+Here atmosphere includes the unchanged anomalous Ekman heating. Complete **net surface** flux itself is turbulent+SW+LW, with Ekman separately identifiable. Signed local/regional variances, full signed source covariance matrices and equivalent fixed-layer W/m² are retained. The exact variance identity for D1 atmospheric+added radiation includes signed covariance; sources are not independent. Omitted explicit damping is evaluated offline on **existing D1 endpoints**, not an isolated coupled causal effect or J1’s actual missing feedback. Actual D1 damping energy is separately retained in the heat-budget comparison.
+
+## Numerical and physical acceptance
+
+All eight original early/developed half-versus-quarter-day checks passed. Reference quarter-day states never replace production half-day states. Limits unchanged: RMS0.005K,p990.01K,maximum0.05K.
+
+| Case | Max RMS K | Max p99 K | Max absolute K |
+|---|---:|---:|---:|
+| control_north_1 | 0.00001428 | 0.00006654 | 0.00011504 |
+| J1_north_1 | 0.00051595 | 0.00220503 | 0.00408519 |
+| control_south_1 | 0.00000105 | 0.00000487 | 0.00002013 |
+| J1_south_1 | 0.00020526 | 0.00072351 | 0.00730380 |
+| control_north_13 | 0.00000476 | 0.00002544 | 0.00014144 |
+| J1_north_13 | 0.00121379 | 0.00640640 | 0.00722097 |
+| control_south_13 | 0.00000114 | 0.00000448 | 0.00003267 |
+| J1_south_13 | 0.00038509 | 0.00157001 | 0.01446160 |
+
+All240 hemisphere-month/trajectory cases have independent actual source-energy and cellwise increment audits. Maximum monthly update closure1.24345e−14K, below unchanged3e−13K. Maximum source-energy relative error5.50967e−16, below1e−12. Actual explicit surface-damping increments/budgets are exactly zero in J1/control. Actual integrated process fields, physical heat-content change, polar redistribution, shared-face and artificial-boundary import/export remain recorded without imposing conservation after the fact.
+
+Execution is numerically/accounting accepted, **not physically/statistically accepted as a reference**. Excessive drift and anomalies below are genuine negative results and are not clipped, re-centred or rescued. No new post-hoc amplitude or support threshold hides them.
+
+## Original O02 temperature response
+
+Reuse original physical-volume observation operator, Argo A and common22,052footprint support/statistical definitions. “Global” means the original modeled extratropical domain, not planetary ocean heat uptake. Exclude initialization only; compare60 actual model month-end states to mapped monthly Argo estimates (different temporal measurements), using original calendar-removal, first-year-exclusion and interior sensitivities. Principal-basin original pair definitions and observed EOF templates remain unchanged. Model endpoints are not relabelled monthly means.
+
+| Record | Global local variance K² | Shallow H<50 | Intermediate50–150 | Deep≥150 | Local lag1 | Regional-mean variance K² | EOF1 fraction | Variance-pattern corr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Argo_A | 0.181189 | 0.179761 | 0.188979 | 0.159940 | 0.5759 | 0.001026 | 0.1042 | 1.0000 |
+| B0 | 0.042920 | 0.090870 | 0.048689 | 0.021705 | 0.7935 | 0.000598 | 0.2835 | 0.2429 |
+| B1 | 0.053469 | 0.094763 | 0.057234 | 0.038506 | 0.8104 | 0.000620 | 0.2551 | 0.5153 |
+| F0 | 0.060720 | 0.161136 | 0.069639 | 0.024982 | 0.7635 | 0.000865 | 0.2222 | 0.2517 |
+| D0 | 0.066085 | 0.183764 | 0.075781 | 0.026282 | 0.7398 | 0.000831 | 0.2038 | 0.2651 |
+| D1 | 0.073237 | 0.186340 | 0.081150 | 0.038846 | 0.7473 | 0.000945 | 0.1935 | 0.4438 |
+| J1 | 0.258461 | 1.425873 | 0.283583 | 0.058936 | 0.8419 | 0.023409 | 0.4727 | 0.0362 |
+| J_control | 0.465624 | 2.089011 | 0.530527 | 0.105804 | 0.9133 | 0.100057 | 0.6744 | 0.1417 |
+
+J1 global local variance increases**252.91%** over D1, but overshoots Argo by about42.65%. Shallow variance is about7.93times observed; intermediate about1.50times. Deep variance rises51.72% over D1 but is only36.85% of observed. Greater aggregate variability is not the correct depth distribution.
+
+Principal basins/fronts show the same need for multiple metrics:
+
+| Group | Argo variance | D1 variance | J1 variance | Argo/D1/J1 local lag1 |
+|---|---:|---:|---:|---|
+| North Atlantic | 0.249427 | 0.106676 | 0.396262 | 0.5900 / 0.7698 / 0.8831 |
+| North Pacific | 0.244066 | 0.118976 | 0.370716 | 0.6212 / 0.7531 / 0.8547 |
+| South Atlantic | 0.206617 | 0.049717 | 0.128599 | 0.5562 / 0.7201 / 0.8044 |
+| Southern Indian Ocean | 0.201085 | 0.060861 | 0.197989 | 0.5050 / 0.7396 / 0.8228 |
+| Gulf_Stream | 0.508228 | 0.255840 | 0.564534 | 0.3494 / 0.7368 / 0.8324 |
+| Extension | 0.912264 | 0.234560 | 0.377634 | 0.4809 / 0.7223 / 0.7792 |
+| Kuroshio | 0.617673 | 0.100090 | 0.227170 | 0.4358 / 0.6428 / 0.7445 |
+| Agulhas | 0.424188 | 0.076125 | 0.175769 | 0.4114 / 0.6405 / 0.7535 |
+
+Gulf Stream/Indian amplitudes can become close to observed while persistence remains far too high. Frontal boxes are predefined geographical diagnostics, not tuned boundaries; their masks/metrics are retained. Across other fronts/deep regimes deficits remain. No prior comparison model or control was reintegrated.
+
+### Drift, distributions, extremes and native texture
+
+| Record | Signed common-support mean K | p01 K | p99 K | Common minimum K | Common maximum K |
+|---|---:|---:|---:|---:|---:|
+| Argo_A | -0.035325 | -1.232550 | 1.210458 | -7.318174 | 7.758365 |
+| D1 | -0.096411 | -0.932919 | 0.682873 | -3.172794 | 3.058494 |
+| J1 | -0.350057 | -3.162223 | 1.081877 | -8.160278 | 23.184087 |
+| J_control | -0.566777 | -4.193292 | 1.595387 | -10.773928 | 26.815727 |
+
+Native J1 extremes reach **−39.08287/+35.22271K anomalies**, both January2013, at68.625N77.625E(H18.215m) and47.625N70.375W(H13.802m). Both are in the **original unsupported active transport fringe**, where diffusion/thermal forcing remain but E3 advection/exchange is absent. The fresh control has essentially identical native extremes. These are scientifically excessive anomalies, not observations or absolute water temperatures; no field is clipped and no new primary mask discards them. Full native/footprint distributions, histogram out-of-range mass and locations are retained.
+
+The undamped realized-flux replay exposes severe drift in those original shallow/fringe thermal DOFs. It is not a robust physical climate. Interior sensitivity below is predeclared, not an after-the-fact replacement of original support. Relative native texture remains overly smooth even as absolute roughness grows: normalized centred-neighbour contrast J1/D1=0.09672/0.12272; mean2×2checker RMS0.014810/0.005663K. Do not mistake increased fine-scale amplitude for correct geographical texture.
+
+### Persistence, coherence and EOF correspondence
+
+Global local lag1 grows0.74731→0.84193 versus Argo0.57593; regional-mean variance0.00094485→0.0234091K² versus observed0.00102579. Thus regional coherence/low-frequency drift are excessive. Original distance/direction correlations (all/zonal/meridional, primary/interior/boundary) are retained; the North Atlantic distance curves remain far too coherent, not a new selected pair sample.
+
+EOF1 absolute energy/fraction: Argo0.018887K²/0.10424,D1 0.014170/0.19348,J1 0.122172/0.47269. More energy is concentrated in an overly dominant mode. Original saved **2008–2018** observed-basis projection (132months, distinct from five-year Argo self-EOFs) captures five-mode absolute variance0.012017K² D1→0.045072J1, but captured fractions0.16409→0.17438 and five-mode subspace mean-squared cosine**0.21664→0.19694** do not establish better pattern correspondence. Absolute projected energy alone is misleading when total variance and drift inflate.
+
+### Predefined robustness
+
+| Treatment | Argo local variance K² | D1 | J1 |
+|---|---:|---:|---:|
+| calendar_removed | 0.163598 | 0.066484 | 0.245193 |
+| first_year_excluded | 0.181744 | 0.074873 | 0.212552 |
+| first_year_excluded_calendar_removed | 0.157698 | 0.065768 | 0.196707 |
+| interior | 0.189648 | 0.067963 | 0.188362 |
+
+Calendar-removal/first-year exclusion do not make persistence/coherence adequate. On the original fully-supported≥100km interior, amplitude is nearly exact (J1/Argo variance ratio0.99322), but pattern correlation is only**0.15681** versus D1**0.51050**, and interior regional lag1≈0.9922 versus observed≈0.8222. Thus the negative multi-metric result is not solely a few shallow/fringe outliers. All primary native fields and original common support remain unmodified.
+
+## Actual signed heat budgets and finite response
+
+Radiation/turbulent direct source increments are linearly identifiable within the actually applied constant monthly source. Their sum matches actual net-surface increments; separate native-area source energies are independently checked against actual solver ledgers. Surface-component endpoint-midpoint half-square allocations sum to the original framework’s combined source allocation to8.88e−16K² (zero reference),3.89e−16(temporal-mean reference). They are not independent variance gains or unresolved within-month production.
+
+Global signed direct surface energies, identical for J1 and fresh control: turbulent−9.90020e22J,shortwave−2.01317e21,longwave−2.98365e21,net−1.03999e23. Anomalous Ekman+2.02516e22J is unchanged from D1; prescribed incoming−8.19868e21J also unchanged. Actual additional explicit damping J=0; D1’s realized damping budget was+5.35728e22J (it warmed negative anomalies). This budget difference is not an isolated temperature-response attribution.
+
+J1 signed heat-content change−3.95306e22J versus D1−8.95872e21 and fresh control−8.37472e22. J1 paired sink contribution+9.58212e22,horizontal advective flux−7.13222e22,divergence correction+2.79163e22J; global diffusion is roundoff-scale, not a projected global conservation constraint. Full actual source/sink/quadrature/heat ledgers and the existing finite-interval quadratic allocation framework are retained, including explicit numerical residuals and split A/B quadrature differences. No artificial heat-content adjustment is imposed.
+
+Artificial-boundary import/export are signed anomaly-heat quantities: J1−2.36625e23/−1.65302e23J versus D1−4.18016e22/−3.35353e22. Negative values are not absolute unsigned water-energy transports. Fresh-control linear physical-time interpolation independently predicts actual incoming energy with maximum relative error3.61435e−16. Therefore changed imposed thermal exchange changes the reservoir itself; J1−D1 is not a fixed-boundary contrast. Outgoing model heat and state also respond. Control comparisons and incoming-energy differences distinguish this pathway diagnostically, without an unauthorized boundary-only factorial integration.
+
+Exact finite response on original common support:
+
+```text
+Var(J1)=Var(D1)+Var(J1-D1)+2Cov(D1,J1-D1)
+       =0.073236615+0.143034687+0.042189532
+       =0.258460834 K^2
+```
+
+Signed J1−D1 mean−0.253646K,RMS difference0.667094K,regional difference variance0.0204518K². Signed covariance is retained for depth/basins/fronts and control differences; no linear superposition of separate radiation/feedback temperature responses is asserted. Background source, evolving state, incoming-boundary control and process allocation all change together.
+
+## Interpretation, limitations and next boundary
+
+Historical thermal boundary forcing and additional explicit feedback treatment materially affect response amplitude and drift, but complete prescribed realized exchange is **not a cure** for the deficient spatial/temporal structure. Deep-H variance remains far below observed; shallow/intermediate and regional variability can overshoot badly. Remaining deficiencies are consistent with some combination of fixed-layer thermal-memory/closure inadequacy, unresolved ocean processes, artificial-boundary/support limitations and forcing/observation uncertainty; this single linked contrast cannot identify unique causes.
+
+The result neither validates the existing gamma magnitude nor supports removing it from a prognostic atmospheric model. Realized ERA5 net exchange belongs to a historical ocean state; it does not supply feedback to the simulated state. Incoming Argo anomalies are also observation-conditioned with coverage/fallback qualifications, and Argo validation shares H/mapping/temperature assumptions. J1 is neither independent predictive validation nor a mathematical upper bound on achievable variability. Five years does not establish interdecadal statistics.
+
+**No J1 reference promotion, gamma estimation, amplitude/temperature clipping, source recentering, parameter rescue or anomalous geostrophic forcing.** Keep annual24/V02-R/CNES-E3, close the I2 branch and this bounded complete-flux replay question. The one next action is the adequacy/uncertainty synthesis stated above; it is not started. No V05.
+
+
+### Verification, historical versions and scoped publication
+
+597full tests including all595predecessor tests and2source tests pass, original Starlette/httpx warning; Ruff369files.240case audits,8bounded checks and all source/boundary/heat/quadratic identities pass unchanged. No model interval rerun; response-only missing-constant-import recovered after main statistics completed, exact phase source versions retained. Main production1769.535s, estimate1800–3600s/2.5GB/4GBincremental; actualfinalstorage in receipt. Three inspected figure families; log-colour variance display retains full numeric range and nativeextremes, original renderings preserved.
+
+All inherited package/physical parameter files, references and G2–I2scientificproducts remain immutable; experiment-local gamma0construction uses accepted kernels. Exact pre-J maintained documents and in-progress versions archived; only exact Git/sealed/current maintained-version accounting allowed, never scientific input exceptions. Globetest read-only, no new data or V05. User explicitly authorizes descriptive chronological normal commits and push to existing PrKrD/ssta-model upstream after acceptance; no forcepush, historyrewrite, reset/stash or unrelatedchanges. Explicit paths only; all data,DUACS,generatedruns,localreceipts,caches,credentials excluded. Historical reports/receipts claiming no publication remain accurate for original execution dates and unchanged; this later publication accounts for the accumulated work. Exact publication commit(s),branch,sanitizedremote,remoteverification and finalstatus/successor genuineblocker recorded in ignored completionreceipt, not fabricated here. [Complete report](v04j_complete_flux_replay.md).

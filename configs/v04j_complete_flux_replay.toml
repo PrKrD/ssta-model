@@ -1,0 +1,38 @@
+[simulation]
+first_month = "2008-02"
+last_month = "2013-01"
+initial_time = "2008-02-01T00:00:00"
+intervals = 60
+states = 61
+trajectories = ["control", "J1"]
+verification_months = ["2008-02", "2009-02"]
+
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 0.0
+kappa = 1000.0
+radiation = "Original raw net SW+LW anomalies,1979-2026calendar references"
+forcing = "Exact D1raw turbulent+Ekman plus net radiation; no recentering"
+subsurface_source = "Exact V04B/D1prescribed source, original coverage/fallback"
+feedback = "No ADDITIONAL explicit damping in realized historical flux replay, not feedback absence or prognostic closure"
+
+[numerics]
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+coupling_days = 0.5
+reference_days = 0.25
+cfl = 0.25
+cg_rtol = 1e-14
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+
+[output]
+directory = "runs/scientific_analysis/v04j_complete_flux_replay"
+maximum_incremental_bytes = 4000000000
+estimated_source_seconds = [90,300]
+estimated_integration_seconds = [1800,3600]
+estimated_peak_memory_bytes = 2500000000
+figure_families = 3
+publication_authorized_after_acceptance = true
