@@ -1,19 +1,22 @@
 # Project state and scientific handover
 
-**Updated:** 12 December 2026. **Scientific execution base:**
-`5808f42f622daf477425f25125b00c98b3657066` (published V04-G;
-G2/H/H2/I/I2completed offline; Jreplay complete. Scoped publication is authorized and required; final commits/outcome are recorded in the Jcompletion receipt).
+**Updated:**12December2026. **V04-K synthesis base:**
+`5fccd41ef4fe818d3d5474c56682f2ad428cd145` (published through V04-J2).
+No new ocean trajectory was run for K. Exact K publication and verification
+outcome is in its local completion receipt; older execution bases remain in
+original reports and immutable archives.
 This is the maintained entry point for current scientific decisions. Detailed
 reports, original acceptance gates, execution archives and integrity manifests
 remain authoritative evidence; this summary does not replace or rewrite them.
-**Position (12 December 2026 superseding J handover):** V04-J2 controlled positive
-damping sensitivity complete. Gamma8 raises variance but worsens persistence and
-patterns; gamma24 modestly improves structure while lowering amplitude. Deep-H
-deficit remains. No new reference/map/fit. All608tests,16refinement checks and
-480physical audits pass. Exactly one next action: postponed V04-K assessment,
-not started. Annual24,V02-R,CNES/E3,fixed H retained; no J3/K/V05 execution.
-[Complete J2 report](docs/v04j2_damping_sensitivity.md). Exact final publication
-and preservation status is recorded in J2's ignored completion receipt.
+**Position (12 December2026,V04-K superseding J2 handover):** Consolidated
+adequacy/uncertainty assessment complete; no new reference. Controlled damping
+does not resolve deficiencies. Five-year deep-H deficit is a finite-history
+result, not yet identified stationary inadequacy. One next action: separately
+authorized unchanged-physics long-history reference/control initialization
+comparison, NOT executed. Originalgamma,annual24,V02-R,CNES/E3,fixedH retained;
+J3 deferred, no stochastic generation or V05.
+[Complete K report](docs/v04k_model_adequacy.md); exact verification/publication
+outcome is in K's local completion receipt.
 
 ## 1. Research objective and scope
 
@@ -935,3 +938,56 @@ Final read-only preservation/publication evidence and exact commit/upstream stat
 are recorded in the ignored J2completion receipt. User authorizes normal explicit-
 path publication only; generated data/runs/receipts/caches/credentials excluded.
 [Complete J2 report](docs/v04j2_damping_sensitivity.md).
+
+## V04-K — consolidated adequacy and uncertainty assessment,12 December2026
+
+Completed offline synthesis through verified/published J2, including44major
+lineage rows,26governing-assumption entries and19uncertainty entries. No new
+ocean integration, acquisition, parameter fit, physical/default change or V05.
+Retain originalgamma16.072239642825945,annual24,V02-R,CNES/E3 and fixedH; J3
+deferred, complete-flux/anomalous-geostrophic integration branches closed.
+
+J2's controlled sensitivity is distinct from J1's linked radiation/gamma change.
+Gamma8 raises variance0.042920→0.060058K² but worsens temporal persistence and
+variance-patternr; gamma24 lowers variance0.033841K² and improves those metrics
+while increasing400–800km distance coherence. No tested uniform coefficient
+resolves principal inadequacies. Spatial correlation, geographical variance
+pattern correlation, temporal persistence and local surface/obduction relaxation
+are different quantities. SST feedback is not established fixed-layer feedback.
+The late systematic damping investigation motivates an explicit fundamental
+assumption audit, not another automatic complexity or tuning sequence.
+
+Bounded local analytical diagnostics show deep computational-H unit initial
+fractions after1yr about0.581north/0.560south(surface) and0.370/0.388 including
+existingobduction; after5yr14.81%/13.91%deep area still exceeds10%initial amplitude
+with obduction. These are local illustrative decay fractions, not actual K errors,
+coupled equilibration times or full-model bounds. OU finite-window calculations
+separate stationary window-demeaning suppression from zero-start covariance, not
+a correction to observed/model variance. Existing first-year exclusion does not
+prove stationarity. Deep finite-history deficiency remains demonstrated; its
+stationary interpretation is unresolved.
+
+Historical573-month diffusion-only containing-cell/bilinearH dynamics WERE tested;
+no consistent current CNES/E3 transport/exchange/Argo-targetH sensitivity has been
+performed. H changes thermal inertia, heating/damping, geostrophic transport,
+Ekman velocity, paired exchange, diffusion and observed target simultaneously.
+It is not an amplitude knob. Fixed-layer temperature is not generally SST, and
+common extratropics is not global-ocean validation. Five-year monthly failure
+does not establish decadal failure; excessive persistence does not establish
+correct low-frequency variability. O02 dependent six-window range0.18119–0.22747K²
+is descriptive context, not a confidence interval.
+
+Exactly one next action: separately authorize one unchanged-physics1979–2018
+long-history B0/reference-control pair,479intervals/480endpoints, compare its
+2008–2013 segment with retained zero-startB0/control and declared Argo windows.
+This tests joint internal/reservoir history dependence before attributing the
+deep deficit to stationary missing physics. Prospective4–8h/3GBRAM/20–30GBoutput
+uses existing inputs; it is NOT executed or prepared physically here. Progression
+requires numerical acceptance and common-date/length stability across variance,
+patterns,persistence,drift and depth; otherwise narrow claims rather than launch
+an indefinite mechanism sequence or automatic stochastic generation.
+
+Exact predecessor maintained-document versions and original scientific evidence
+are preserved with explicit Ksuccessor accounting; no historical seal rewritten.
+Final software/preservation/publication and exact commit outcome are recorded
+in K's ignored completion receipt. [Complete K report](docs/v04k_model_adequacy.md).

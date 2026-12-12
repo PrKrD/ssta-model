@@ -1,0 +1,19 @@
+[scope]
+mode = "bounded offline synthesis"
+reference_commit = "5fccd41ef4fe818d3d5474c56682f2ad428cd145"
+comparison = "Original O02 common extratropical support; 2008-02 through 2013-01"
+new_integrations = 0
+new_acquisitions = 0
+new_reference = false
+[diagnostics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+initial_decay_years = [1.0, 5.0]
+year_days = 365.2425
+memory_fraction_reporting_threshold = 0.1
+[output]
+directory = "runs/scientific_analysis/v04k_model_adequacy"
+maximum_bytes = 100000000
+figure_families = 3
+publication_authorized = true
