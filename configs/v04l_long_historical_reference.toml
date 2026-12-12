@@ -1,0 +1,67 @@
+[status]
+phase = "frozen_production_definition"
+production_authorized = true
+production_status_source = "runs/scientific_analysis/v04l_long_historical_reference/production_started.json"
+storage_gate_required = true
+[simulation]
+initial_time = "1979-02-01T00:00:00"
+end_time = "2019-01-01T00:00:00"
+first_forcing_month = "1979-02"
+last_forcing_month = "2018-12"
+intervals = 479
+endpoints = 480
+trajectories = ["L_control", "L0"]
+initialization = "exact_zero"
+[physics]
+rho = 1025.0
+cp = 3990.0
+gamma = 16.072239642825945
+kappa = 1000.0
+forcing = "Exact original annual24 coefficient maps and standardized full-record PCs; no refit or recentering"
+incoming_subsurface_anomaly = "zero"
+geometry = "Original B0 fixed H/A/V, masks, CNES/E3 mean and mass-balanced paired exchange"
+[numerics]
+method = "half-day CN/ABA and MUSCL-MC/SSPRK2"
+coupling_days = 0.5
+reference_days = 0.25
+cfl = 0.25
+cg_rtol = 1e-14
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+verification_months = ["1979-02", "1980-02", "1990-02", "2000-02", "2008-02", "2018-02"]
+[analysis]
+primary_first_month = "2008-02"
+primary_last_month = "2013-01"
+observation_first_month = "2004-01"
+observation_last_month = "2018-12"
+modern_first_month = "2008-01"
+five_year_february_start_years = [2008, 2009, 2010, 2011, 2012, 2013]
+model_record_sensitivity_years = [10, 20, 30]
+model_trailing_record_end = "2018-12"
+model_cumulative_record_sensitivity_years = [10, 20, 30]
+model_cumulative_record_start = "1979-02"
+spectral_primary = "One-sided monthly-index boxcar periodogram; local temporal mean removed;12samples/year"
+spectral_sensitivity = "Separate linear detrending; never overwrite primary"
+spectral_band_edges_cycles_per_year = [0.0, 0.14285714285714285, 1.0, 6.0]
+unresolved_bands = "missing/not resolved, never zero physical variance"
+[execution_requirements]
+restart_safe_before_production = true
+exclusive_writer_lock = true
+accepted_month_markers = "Atomic committed case receipts after source, physical, chronological and applicable refinement checks"
+resume = "Validate accepted contiguous histories and exact state/dependency fingerprints; never overwrite accepted intervals"
+partial_work = "Preserve incomplete evidence; finalize fully auditable completed candidates without rerun; recover only incomplete work"
+retention = "Losslessly compressed float64 endpoints and actual process increments/necessary ledgers; no forcing cube or unnecessary dense internal states"
+[resources]
+reserved_system_headroom_bytes = 10000000000
+output_contingency_multiplier = 1.25
+compact_analysis_bytes = 750000000
+temporary_working_bytes = 500000000
+metadata_bytes = 100000000
+recommended_free_bytes_before_resume = 30000000000
+runtime_estimate_seconds = [14400, 28800]
+peak_memory_estimate_bytes = 3000000000
+[output]
+directory = "runs/scientific_analysis/v04l_long_historical_reference"
+figure_families = 3
+publication_after_successful_completion_only = true

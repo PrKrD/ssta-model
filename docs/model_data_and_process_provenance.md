@@ -1,4 +1,4 @@
-> **M02 maintenance update (12December2026):** eligible cleanup completed; V04-L storage gate now passes, but its scientific work is incomplete and remains unstarted/unpublished. See the M02 retirement report and retained local receipt.
+> **Historical M02 maintenance update (superseded by completed V04-L below;12December2026):** eligible cleanup completed; V04-L storage gate now passes, but its scientific work is incomplete and remains unstarted/unpublished. See the M02 retirement report and retained local receipt.
 
 # SST anomaly model: data provenance, processing chains and physical-process methodology
 
@@ -4291,6 +4291,36 @@ that reconstruction loss is not frequency-neutral; it does not identify a
 validated ocean decadal response. J2's full-record gain/phase and local slab
 response are likewise not coupled-model equilibration or spectral validation.
 
+## V04-L authorized; production blocked at storage preflight —12December2026
+
+K accepted/published at466cd2862ef92ca8693ab46ddd6bf40827271c76 verified. User
+authorizes exactly one479interval/480endpoint B0-equivalent full/control pair,
+zero1Feb1979 through1Jan2019, unchanged original physics and annual24 maps/PCs.
+All60originalB0overlap forcing fields were checked byte-for-byte numerically
+identical in both hemispheres; full574month PC continuity/map identity verified.
+No refit/recentering, new acquisition or integration. Positive upward sign and
+original tolerances unchanged.24bounded checks predeclared at6months; restart-safe
+production implementation/tests remain required before execution.
+
+Storage gate failed: measured 22.430GBfree versus
+23.570GBrequired planning capacity,
+shortfall1.140GB. Existing float64NetCDFs already losslessly
+compressed; measured normal/detailed/reference sizes underpin the forecast.
+The requirement explicitly includes25%output contingency,0.75GBanalysis,0.5GB
+working space,0.1GBmetadata and separate10GBshared-system headroom. These are
+engineering allowances, not scientific thresholds. Prospective4–8h/3GBRAM remains
+an estimate, not V04-L execution evidence. Safe plan: at least30GBfree, or a
+separately authorized spacious output destination; no research deletion/relocation,
+precision loss or reduced retention. K's rough20–30GBoutput estimate is refined
+by measured per-case accounting, without changing scientific acceptance.
+
+No L0/L_control interval started; no scientific result, restart acceptance or
+publication claimed. Exact pre-L maintained documents archived. Partial preflight
+configuration/report and both maintained-document updates remain uncommitted;
+publication is deferred until successful scientific completion. Original K/J2 and
+all older evidence retained. No next investigation, physical changes or V05.
+[Preflight report](v04l_long_historical_reference.md).
+
 ## M02 authorized artifact retirement —12December2026
 
 Completed exact-path cleanup of2,494reproducible generated files: V03D,F0,J1/J2
@@ -4317,3 +4347,164 @@ sibling Git publication. Exact M02 publication and remaining L status are in
 the local maintenance completion receipt.
 [Retirement report](m02_artifact_retirement.md);
 [retention policy](scientific_data_retention_policy.md).
+
+## V04-L resumed after M02 — production preparation accepted,12December2026
+
+Original479interval/480endpoint B0-equivalent full/control pair remains authorized
+with unchanged physics,forcing,geometry and thresholds. M02 publication/source
+proofs and actual B0 source/geometry loader verified; current capacity≈41.5GB
+passes the original23.570GBrequirement including10GBheadroom,using frozen
+pre-retirement measurements. No retired artifacts restored or additional cleanup.
+
+The strict broad M02 inventory command FAILED on six exact present.DS_Store files
+in retired V03D/F0/J1/J2folders. All45,360other required inventory records match;
+no missing retained files or changed scientific inputs. Current files are identified
+as Apple Desktop Services Store with Bud1headers,archived with exact old/new SHA
+pairs. Writer was not observed. These are not Lscientific inputs. Old manifests
+and strict verifier remain unchanged/failed for this discrepancy; no blanket
+exemption or false fully-retained inventory claim. Exact incidental accounting is
+separate from M02's authorized retirement records and scientific input verification.
+
+Restart implementation passes625software tests(including8focused journal/calendar
+cases),lint/384file format checks. Exclusive writer,fsynced no-clobber atomic
+accepted-case receipts,exact endpoint/dependency/source/config hashes,contiguous
+global control/full ordering,adoption of complete auditable unaccepted candidates
+without rerun,and preservation/recovery only of incomplete output are implemented.
+Truncated unaccepted JSON/NetCDF can be archived; genuine physical/numerical failures
+stop without automatic rescue. Current status/progress and per-invocation process/
+interruption receipts support separate closeout. No accepted interval may overwrite.
+
+Production source/configuration archived and frozen. All24predeclared half/quarter
+checks remain1979-02,1980-02,1990-02,2000-02,2008-02,2018-02,both trajectories/
+hemispheres. Trailing and cumulative10/20/30year spectral comparisons are declared
+before response inspection. Production is about to start; no scientific findings,
+refinement acceptance or final completion is asserted yet. Globetest read-only
+again; no new data,parameters,physical mechanism or V05.
+
+### V04-L production startup and first accepted-reference parity
+
+The frozen single writer started12December2026,PID2363; accepted cases are
+committed only after independent source/physical/boundary audits and applicable
+half/quarter-day gates. Kernel NetCDF accepted attributes alone do not constitute
+durable experiment acceptance. All four first-month endpoint vectors exactly
+match the retained accepted1979annual24 reference(RMS/max difference0K), as a
+read-only numerical/source cross-check; no old reference state was spliced or
+rerun. Eight early/developed checks passed. Latest observed caseL_control/north/1984-10,
+273/1916; this is progress,not completed scientific assessment.
+Temporary idle-sleep hold is tied only to the producerPID; no permanent setting
+change. Sampled resident memory≈0.82GB is a sample,not a lifetime peak. Actual
+resource/runtime observations remain separate from4–8h/3GBplanning estimates.
+
+### V04-L production completed; offline closeout resumed
+
+The original detached producer completed naturally at1January2019 while Codex
+was unavailable. PID2363 is no longer active; no second writer or --resume was
+launched. All1916accepted hemisphere-month cases,24original refinement checks
+and frozen source/configuration/endpoint/dependency/proof fingerprints verified
+under an exclusive verification lock. One original invocation; core-loop wall
+11969.818s(3.325h),below the conservative4–8h estimate. This is measured production
+completion,not observational adequacy or final scientific completion. Existing
+offline drafts were reused after this verification; deterministic spectral/date
+tests passed. Scientific results,final source/input preservation and normal Git
+publication remain pending. No new ocean integration,physics,data acquisition,
+retired-output restoration,cleanup or V05.
+
+
+## V04-L completed — historical memory and finite-window assessment, 12 December 2026
+
+The original detached writer completed naturally; no second writer, ocean rerun,
+new physics/data, cleanup or retired-output restoration. Exactly 479 real-calendar
+intervals/480 endpoints per trajectory, fresh L_control and L0, zero 1 February
+1979 through 1 January 2019. Annual24/full standardized PCs, gamma16.072239642825945,
+kappa1000, fixed H/CNES-E3, positive upward pairing and all guards unchanged.
+All 60 B0-overlap source fields reproduce exactly in both hemispheres; original
+1979 first-month accepted-reference endpoint parity is exactly zero in all four cases.
+The forcing maps use information beyond2018: conditional reconstruction,not forecast.
+
+All1916receipt-chain/source/config/state/dependency proofs verify and24bounded
+half/quarter checks pass. Worst RMS/p99/max0.000846959/0.004767132/0.005959201K.
+Maximum physical residual2.9521e-9Wm-2,cell closure2.4148e-15K,CFL0.2411666;
+actual source/damping/paired/global/polar/boundary audits pass unchanged limits.
+Final629tests,lint and388file format checks pass. Production command11984.812s;
+sampled maximumRSS901169152bytes is not lifetime peak. Original storage estimates
+and M02 gate resolution are retained separately; final measured storage is in the
+local resource/receipt files. No Loutputs retired.
+
+Actual developed1February2008 native area RMS relative zero is0.248127K(full)
+and0.302660K(control),falling after12/24/36/60intervals to
+0.040007/0.009123/0.002892/0.000742K(full); control remains0.008518K at60.
+Deep native full difference0.15325→0.001329K. All61common dates,selected native
+maps,area/volume/heat/distributions,H/basin/front/interior/boundary/fringe results
+retained. Combined internal+boundary history,not unique pathway attribution or
+pointwise monotonic decay. Local surface/obduction analytical curves are descriptive,
+not full coupled equilibration bounds. No1979independence claim from one history.
+
+Primary same-date globalvariance B0→L0=0.042920→0.044352K² versusArgo0.181189;
+deep0.021705→0.022883 versus0.159940. Deep originalgap0.138234K² decreases by
+0.001178K²(0.852%); remaining0.137057K². Globalgap closure1.04%,local lag1
+0.793537→0.796457 versusArgo0.575925; variance-patternr0.242935→0.232551.
+Regional variance/ACF,distance/directional coherence and EOF energies/fractions/
+projection/principal-angle metrics remain separate. No multi-metric repair:
+first-year/calendar/interior sensitivities and all six five-year/full180/modern132
+Argo windows retain deep underenergy. Window ranges are dependent descriptive
+context,not confidence intervals. Fixed-layer target is not SST; actual model
+month-endpoints are not relabelled monthly observation means.
+
+Exact signed covariance identity:0.0429201301+0.00235279408−0.000920857894
+=0.0443520663K². Actual initial heat plus integrated ledger differences closes
+δT/δC histories to1.002e-14/3.777e-14scaled error. No independent process-variance
+attribution. Boundary imported anomaly-heat difference−2.03290e21J is retained.
+
+Full479localvariance0.052893/0.086300K²(L0/control),>7yr power0.012483/0.032506,
+1–7yr0.031082/0.044104,subannual0.009328/0.009690. Full >7yr only5positivebins;
+Argo180 only2;60monthband unresolved(null/NaN). L0 >7yr primary/detrended
+0.012483/0.010917K²; trailing10yr0.013077/0.005313. Period/length/trend sensitivity
+matters. Matched180monthArgo/L0 >7yr0.040709/0.013244K²,1–7yr0.069670/0.029020,
+subannual0.095583/0.008973. No40model/15Argo power validation or robustinterdecadal
+claim; excessive persistence does not establish realistic low-frequency variability.
+Signed source/response cross-spectra use actual appliedK/day increments and retain
+negative regional terms/covariance. Annual Argo notches reflect full-record calendar
+anomaly construction,not missing observations or physical spectral gaps.
+
+Prepared offline drafts reused after production. A long-control EOF Gram-rank
+reconstruction failure was preserved and recovered with analysis-only direct SVD,
+**same**original reconstruction/trace/orthogonality guards; no integrator changes,
+extra forcing modes or tolerance weakening. Completed prior products unchanged;
+exact executing-source archives/sidecar account for legacy envelope metadata.
+Three figure families retained and visually inspected.
+
+Preservation qualification:all45360nonincidental retained fingerprints match,
+no required scientific-input absence/change. Six exact present Apple.DS_Store
+metadata mismatches remain separately fingerprinted/archived; original broadM02
+inventory is **not** falsely called passing. Original strict verifier/manifests,
+M02exact retirement registry/classes/ledger and prior findings remain unchanged.
+Globetest read-only,originalHEAD/dirty.gitignore unchanged. Exact live-document
+versions include blockedL,K,M02working/published forks,preimplementation,in-progress
+and final successors; no scientific hash exemptions.
+
+**Exactly one next action,recommended only:** bounded offline current-framework
+fixed-H representation uncertainty feasibility audit using retained late-winter
+containing-cell/bilinear depth information and Argo support. Quantify coupled
+inertia,forcing/damping,transport/Ekman,exchange,diffusion and observation-target
+consequences before deciding whether a coherent sensitivity is justified. NoH
+amplitude fitting,seasonalH,target rebuild,implementation or newtrajectory in that
+audit. Legacydiffusion-only H sensitivity exists; currentcoupled/Argo-target
+sensitivity remains unresolved. This fundamental assumption takes priority over
+reopening closed mechanisms. **Not executed/authorized here.** Retain annual24,
+originalgamma/H/CNES-E3,V02-R and one fixed-layer architecture; noV05.
+
+[Completed V04-L report](v04l_long_historical_reference.md). Explicit-path
+publication includes only intended source/config/tests/report/maintained records;
+ignored completion receipt records exact remote/branch/SHA/synchronization and
+working-tree outcome after publication verification. No automatic L0promotion.
+
+
+Final measured resource observation (2026-12-12 15:47:29 UTC): retained V04-L
+logical **10,063,642,937 bytes (10.064 GB)**, allocated **10,168,614,912 bytes
+(10.169 GB)** over 31,655 distinct regular-file inodes; actual filesystem free
+**30,121,177,088 bytes (30.121 GB)**. This observation includes analysis/figures
+and archives then present; tiny later closeout receipts add metadata. Allocated
+bytes are not unique reclaimable APFS extents. No output was retired or deleted.
+
+Final exact successor-version ledger: `authorized_document_versions_completed.json`
+under the retained V04-L output; preceding closeout ledgers remain immutable.
