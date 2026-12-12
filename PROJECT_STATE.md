@@ -6,19 +6,14 @@ G2/H/H2/I/I2completed offline; Jreplay complete. Scoped publication is authorize
 This is the maintained entry point for current scientific decisions. Detailed
 reports, original acceptance gates, execution archives and integrity manifests
 remain authoritative evidence; this summary does not replace or rewrite them.
-**Position:** V04-J scientific replay and accounting complete. Exactly J1 and a
-fresh matched transport-free control,61endpoints/60intervals,8bounded checks pass.
-Linked raw SW/LW addition and no ADDITIONAL explicit gamma raises global local
-variance0.07324→0.25846K²(D1→J1;Argo0.18119), but deep variance remains0.05894
-versus0.15994, persistence/coherence/EOF concentration worsen, and variance-pattern
-correlation falls0.44376→0.03622. Scientifically reject J1 as a reference; do not
-remove prognostic feedback or promote realized historical flux to stochastic use.
-Retain annual24,V02-R,CNES/E3 and fixed-H architecture. Anomalous-geostrophic
-branch closed at I2deferral. One next action: consolidated adequacy/uncertainty
-synthesis, not started. User requires scoped G2/H/H2/I/I2/J normal Git publication;
-exact final commit/push/status is authoritative in Jcompletion receipt. No new
-acquisition, factorial run, parameter rescue or V05.
-[Complete J report](docs/v04j_complete_flux_replay.md).
+**Position (12 December 2026 superseding J handover):** V04-J2 controlled positive
+damping sensitivity complete. Gamma8 raises variance but worsens persistence and
+patterns; gamma24 modestly improves structure while lowering amplitude. Deep-H
+deficit remains. No new reference/map/fit. All608tests,16refinement checks and
+480physical audits pass. Exactly one next action: postponed V04-K assessment,
+not started. Annual24,V02-R,CNES/E3,fixed H retained; no J3/K/V05 execution.
+[Complete J2 report](docs/v04j2_damping_sensitivity.md). Exact final publication
+and preservation status is recorded in J2's ignored completion receipt.
 
 ## 1. Research objective and scope
 
@@ -894,3 +889,49 @@ no force/rewrite/reset/stash. Historical unpublished receipts remain immutable;
 dated publication accounting supersedes status, not findings. FinalcommitSHAs,
 branch/remote/remoteconfirmation/worktreestatus in ignored Jcompletionreceipt.
 [Full report](docs/v04j_complete_flux_replay.md).
+
+## V04-J2 — authorized controlled damping sensitivity (12 December 2026; in progress)
+
+The user postpones V04-K to isolate the uniform damping sensitivity confounded by
+V04-J's linked radiation/gamma change. Exactly two B0-matched trajectories at
+8 and 24 W/m²/K, each with a fresh matched transport-free control, are authorized.
+B0/control and all prior products are reused unchanged. No gamma fitting, spatial
+map, radiation, subsurface source or reference promotion. Preflight verifies the
+published J head and its completion proofs; exact predecessor maintained documents
+are archived under the J2 output tree. Analytical transfer/timescale diagnostics
+and empirical source fingerprint verification completed before integration.
+Production and bounded numerical checks are in progress; no findings or acceptance
+are asserted yet. See the J2 report when finalized. V04-K/J3/V05 not started.
+
+## V04-J2 completion — 12 December 2026
+
+The controlled gamma8/24 bracket, each with a fresh matched control, completed
+60actual intervals/61endpoints; B0/control untouched. Lower gamma raises local
+variance0.042920→0.060058K² but worsens local lag1(.79354→.82742) and variance
+pattern correlation(.24293→.18636). Stronger gamma reduces variance0.033841K²
+while modestly improving lag1(.76227)/pattern(.27734). Deep low-gamma variance
+0.025271 remains only15.80% of Argo0.159940. No full-model aggregate shallow
+overshoot; the low-gamma shallow control does overshoot. Absolute EOF/projected
+energy, structure, means/drift, native extremes, covariance and robustness retained.
+Surface damping's actual signed heat can be positive: J2-L+8.33591e20J; J2-H
+−7.32102e20J. Independent480case/source/damping/boundary audits and16refinement
+checks pass;608tests/lint/373file format checks pass. Production3463.873s.
+
+This materially qualifies prior amplitudes as gamma-conditional, without resolving
+model inadequacy or validating SST-derived fixed-layer feedback. Original uniform
+value16.072239642825945 and source fingerprint verified, not re-estimated.
+Spatial reliable positive coverage76.47%/77.96% north/south with incomplete
+computational coverage; spatial spread is not mean uncertainty. No map/fallback
+or coefficient fit. Exactly one next action: postponed V04-K assessment, not
+started. No bracket extension, new reference, J3 or V05. Annual24/V02-R/CNES/E3
+and fixed H retained; geostrophic/complete-flux branches remain closed.
+
+Exact pre-J2/in-progress document versions are archived with explicit successor
+hash accounting; all historical evidence unchanged. Initial folder-creation
+failure preceded any state/integration and remains preserved. Scientific source
+frozen during production; independent analysis source retained before plotting-only
+unused-variable cleanup. Three inspected figure families; no trajectory repeated.
+Final read-only preservation/publication evidence and exact commit/upstream state
+are recorded in the ignored J2completion receipt. User authorizes normal explicit-
+path publication only; generated data/runs/receipts/caches/credentials excluded.
+[Complete J2 report](docs/v04j2_damping_sensitivity.md).

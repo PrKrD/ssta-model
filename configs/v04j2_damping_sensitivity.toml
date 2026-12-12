@@ -1,0 +1,31 @@
+[simulation]
+first_month = "2008-02"
+last_month = "2013-01"
+initial_time = "2008-02-01T00:00:00"
+intervals = 60
+states = 61
+cases = ["J2-L", "J2-H"]
+[physics]
+gamma_low = 8.0
+gamma_reference = 16.072239642825945
+gamma_high = 24.0
+rho = 1025.0
+cp = 3990.0
+kappa = 1000.0
+forcing = "Exact B0 annual24 turbulent and anomalous Ekman; zero incoming anomaly"
+[numerics]
+coupling_days = 0.5
+reference_days = 0.25
+implicit_method = "crank_nicolson"
+splitting = "ABA"
+cfl = 0.25
+cg_rtol = 1e-14
+rms_K = 0.005
+p99_K = 0.01
+maximum_K = 0.05
+[output]
+directory = "runs/scientific_analysis/v04j2_damping_sensitivity"
+estimated_integration_seconds = [3000, 6000]
+estimated_peak_memory_bytes = 3000000000
+maximum_incremental_bytes = 7000000000
+figure_families = 3
