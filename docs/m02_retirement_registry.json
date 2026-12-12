@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "ledger": {
+    "path": "docs/archive/m02_retired_artifacts.json.gz",
+    "sha256": "c263d6b33b42bc0a7c10b09859d65b561ee5f94415c3dd43dcf5472273bd4a60"
+  },
+  "required_inputs": {
+    "path": "docs/archive/m02_required_retained_inputs.json.gz",
+    "sha256": "ea60650d7d567a0a7fc08b086644dcbea48677fc2c1439a2ad77a6138ac0b287"
+  },
+  "classes": {
+    "path": "docs/m02_retirement_classes.json",
+    "sha256": "f0e239263c0b8b945a4ca30c457d971a6ccdc0439f7bb6e6bb328df5f71f5416"
+  }
+}

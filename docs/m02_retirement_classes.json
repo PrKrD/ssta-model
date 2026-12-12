@@ -1,0 +1,146 @@
+{
+  "V03D": {
+    "repository": "ssta-model",
+    "experiment": "v03d_zero_diffusion",
+    "report": "docs/v03d_zero_diffusion.md",
+    "historical_manifest": "runs/scientific_analysis/v03d_zero_diffusion/integrity.json",
+    "historical_manifest_sha256": "f8866b0a7aec4119e32c7179beb3676d2bf5a1a4ca4353f9252391deaa7c65ac",
+    "producer_archive_manifest": "runs/scientific_analysis/v03d_zero_diffusion/sources/production/manifest.json",
+    "producer_archive_manifest_sha256": "04d7b7778a90d0f905d8da769de76bfe4cd9ac6c22d4aa99a610f9a160d5fe56",
+    "regeneration_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/run_v03d_zero_diffusion.py production",
+    "regeneration_procedure": "Use an isolated reproduction checkout/root, restore the complete original production source archive and original config; expose retained original required inputs/prior compact preparations read-only. Seed retained source_verification/source fields as required by the original production function. Start with empty production/control/numerical output and no production-start marker in that NEW root only; do not touch the retained original evidence tree. Execute original production command and original bounded numerical checks, then original analysis entry point in fresh output. No full trajectory regeneration was performed during M02. For postprocessing restore the matching final analysis/publication source archive after production; do not assume production-phase analysis code includes later documented fixes. All such original phase archives remain retained.",
+    "verification_criterion": "Original month/source/heat/solver guards and published bounded timestep criteria; compare regenerated compact published metrics at original reported precision. Original file SHA is identity of retired container, not a promised regenerated hash. Byte-exact trajectory reproduction is NOT established.",
+    "reproducibility": "Documented original inputs/code/config and numerical acceptance, not claimed bitwise reproduction",
+    "retained_evidence": "All reports/configs, source archives, original manifests/receipts, JSON/CSV numerical and physical budgets, original failure/acceptance summaries, response common grids/statistics and figures remain; only exact states.nc/tendencies.nc bulk files listed are retired",
+    "dependency_outcome": "Not required by retained B0/control, V02-R, original O01/O02, annual24 or prospective L execution; legacy per-experiment reanalysis/verifiers reference them and are explicitly marked retired, not made fully-retained passing"
+  },
+  "F0": {
+    "repository": "ssta-model",
+    "experiment": "v04f_f72_historical_forcing",
+    "report": "docs/v04f_f72_historical_forcing.md",
+    "historical_manifest": "runs/scientific_analysis/v04f_f72_historical_forcing/integrity.json",
+    "historical_manifest_sha256": "e3da7618a650df64c28dc79c1fc2d2f61a5b4b6c76c276cb77e6cf72369d4bde",
+    "producer_archive_manifest": "runs/scientific_analysis/v04f_f72_historical_forcing/execution_sources/production/manifest.json",
+    "producer_archive_manifest_sha256": "81457b3f49eca2c890f6a73686016e4a87f18f05da8f036bdcc61d7a69065503",
+    "regeneration_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/run_v04f_historical_forcing.py production",
+    "regeneration_procedure": "Use an isolated reproduction checkout/root, restore the complete original production source archive and original config; expose retained original required inputs/prior compact preparations read-only. Seed retained source_verification/source fields as required by the original production function. Start with empty production/control/numerical output and no production-start marker in that NEW root only; do not touch the retained original evidence tree. Execute original production command and original bounded numerical checks, then original analysis entry point in fresh output. No full trajectory regeneration was performed during M02. For postprocessing restore the matching final analysis/publication source archive after production; do not assume production-phase analysis code includes later documented fixes. All such original phase archives remain retained.",
+    "verification_criterion": "Original month/source/heat/solver guards and published bounded timestep criteria; compare regenerated compact published metrics at original reported precision. Original file SHA is identity of retired container, not a promised regenerated hash. Byte-exact trajectory reproduction is NOT established.",
+    "reproducibility": "Documented original inputs/code/config and numerical acceptance, not claimed bitwise reproduction",
+    "retained_evidence": "All reports/configs, source archives, original manifests/receipts, JSON/CSV numerical and physical budgets, original failure/acceptance summaries, response common grids/statistics and figures remain; only exact states.nc/tendencies.nc bulk files listed are retired",
+    "dependency_outcome": "Not required by retained B0/control, V02-R, original O01/O02, annual24 or prospective L execution; legacy per-experiment reanalysis/verifiers reference them and are explicitly marked retired, not made fully-retained passing"
+  },
+  "J1": {
+    "repository": "ssta-model",
+    "experiment": "v04j_complete_flux_replay",
+    "report": "docs/v04j_complete_flux_replay.md",
+    "historical_manifest": "runs/scientific_analysis/v04j_complete_flux_replay/integrity.json",
+    "historical_manifest_sha256": "d0a41253a5e0d037232843abb8dd3e628057bfc119da1b66342c413544fc39ca",
+    "producer_archive_manifest": "runs/scientific_analysis/v04j_complete_flux_replay/execution_sources/production/manifest.json",
+    "producer_archive_manifest_sha256": "61b9930467a1fdde6ee97b57dbc444ed90947a7959ce743b222a7636eef3d4fc",
+    "regeneration_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/run_v04j_complete_flux.py production",
+    "regeneration_procedure": "Use an isolated reproduction checkout/root, restore the complete original production source archive and original config; expose retained original required inputs/prior compact preparations read-only. Seed retained source_verification/source fields as required by the original production function. Start with empty production/control/numerical output and no production-start marker in that NEW root only; do not touch the retained original evidence tree. Execute original production command and original bounded numerical checks, then original analysis entry point in fresh output. No full trajectory regeneration was performed during M02. For postprocessing restore the matching final analysis/publication source archive after production; do not assume production-phase analysis code includes later documented fixes. All such original phase archives remain retained.",
+    "verification_criterion": "Original month/source/heat/solver guards and published bounded timestep criteria; compare regenerated compact published metrics at original reported precision. Original file SHA is identity of retired container, not a promised regenerated hash. Byte-exact trajectory reproduction is NOT established.",
+    "reproducibility": "Documented original inputs/code/config and numerical acceptance, not claimed bitwise reproduction",
+    "retained_evidence": "All reports/configs, source archives, original manifests/receipts, JSON/CSV numerical and physical budgets, original failure/acceptance summaries, response common grids/statistics and figures remain; only exact states.nc/tendencies.nc bulk files listed are retired",
+    "dependency_outcome": "Not required by retained B0/control, V02-R, original O01/O02, annual24 or prospective L execution; legacy per-experiment reanalysis/verifiers reference them and are explicitly marked retired, not made fully-retained passing"
+  },
+  "J2": {
+    "repository": "ssta-model",
+    "experiment": "v04j2_damping_sensitivity",
+    "report": "docs/v04j2_damping_sensitivity.md",
+    "historical_manifest": "runs/scientific_analysis/v04j2_damping_sensitivity/integrity.json",
+    "historical_manifest_sha256": "9af0e61f4d49942139475b823799237c896921a05f1caf9e436917e2f9062f18",
+    "producer_archive_manifest": "runs/scientific_analysis/v04j2_damping_sensitivity/execution_sources/production/manifest.json",
+    "producer_archive_manifest_sha256": "8f95fedbb543e7e4ac78b7c2df9f100b43b426979dd1fb397c60b0f4f0215383",
+    "regeneration_command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python experiments/run_v04j2_damping.py production",
+    "regeneration_procedure": "Use an isolated reproduction checkout/root, restore the complete original production source archive and original config; expose retained original required inputs/prior compact preparations read-only. Seed retained source_verification/source fields as required by the original production function. Start with empty production/control/numerical output and no production-start marker in that NEW root only; do not touch the retained original evidence tree. Execute original production command and original bounded numerical checks, then original analysis entry point in fresh output. No full trajectory regeneration was performed during M02. For postprocessing restore the matching final analysis/publication source archive after production; do not assume production-phase analysis code includes later documented fixes. All such original phase archives remain retained.",
+    "verification_criterion": "Original month/source/heat/solver guards and published bounded timestep criteria; compare regenerated compact published metrics at original reported precision. Original file SHA is identity of retired container, not a promised regenerated hash. Byte-exact trajectory reproduction is NOT established.",
+    "reproducibility": "Documented original inputs/code/config and numerical acceptance, not claimed bitwise reproduction",
+    "retained_evidence": "All reports/configs, source archives, original manifests/receipts, JSON/CSV numerical and physical budgets, original failure/acceptance summaries, response common grids/statistics and figures remain; only exact states.nc/tendencies.nc bulk files listed are retired",
+    "dependency_outcome": "Not required by retained B0/control, V02-R, original O01/O02, annual24 or prospective L execution; legacy per-experiment reanalysis/verifiers reference them and are explicitly marked retired, not made fully-retained passing"
+  },
+  "G-SEASONAL": {
+    "repository": "globetest",
+    "experiment": "mslp_surface_regression_sensitivity",
+    "historical_manifest": "No original output SHA integrity manifest supplied; original metadata and original source input identities retained. M02 records each output SHA before retirement.",
+    "producer_archive_manifest": "runs/maintenance/m02_artifact_retirement/producer_source_manifest.json",
+    "source_git_HEAD": "f3fb7ef74073ab21adeb0b186fdd4b01cc774795",
+    "original_metadata": "backend/diagnostics/mslp_surface_regression_sensitivity/reports/metadata.json",
+    "original_metadata_sha256": "ff2e0bf611b8020b4d51836b9d656be1c1b4646064169ff9dcc449607153bf63",
+    "original_acquisition_or_generation_request": [
+      "scripts/analyse_mslp_surface_regression.py",
+      "--sensitivity",
+      "--input",
+      "data/3fa99ca792816ec2a9b65bf822235b4a.nc",
+      "--mask",
+      "data/bea33c89038e10d15ddb0fa02b351c62.nc",
+      "--no-maps"
+    ],
+    "regeneration_command": "cd /Users/keisha/Desktop/globetest/backend && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../.venv/bin/python scripts/analyse_mslp_surface_regression.py --sensitivity --input data/3fa99ca792816ec2a9b65bf822235b4a.nc --mask data/bea33c89038e10d15ddb0fa02b351c62.nc --no-maps --output-dir NEW_EMPTY_REPRODUCTION_OUTPUT",
+    "regeneration_procedure": "Use coherent original globetest Git tree77d5394494d85d1bbf63104dd8a4052b57c68927, matching all four recorded completion source hashes; exact app/script sources archived under M02 original_sibling_coherent_sources. Retained raw surface/mask, original12PC bases and complete baseline regression directory are required. Run recorded command in a fresh isolated output root, never overwrite retained reports. Original source code is numerically tested on actual saved ocean-cell monthly/annual diagnostics before retirement.",
+    "required_input_paths": [
+      "backend/data/3fa99ca792816ec2a9b65bf822235b4a.nc",
+      "backend/data/bea33c89038e10d15ddb0fa02b351c62.nc",
+      "backend/diagnostics/mslp_eof_12/northern_hemisphere/1979_2026/eof.nc",
+      "backend/diagnostics/mslp_eof_12/southern_hemisphere/1979_2026/eof.nc"
+    ],
+    "verification_criterion": "Original metadata baseline rtol1e-10/atol1e-10 times field scale, complete-cell mask/calendar and seasonal regression checks; bounded actual-cell diagnostics tested before deletion. NetCDF bytes/mtime need not reproduce exactly.",
+    "reproducibility": "Numerical original documented tolerances; byte-exact derived NetCDF reproduction NOT claimed",
+    "retained_evidence": "Original metadata, quantitative CSVs/reports/final figures, all seasonal coefficient arrays, baseline regression fields and all raw/PC/mask inputs retained",
+    "dependency_outcome": "Scientific rendering/reanalysis uses these regenerable diagnostics; current web/application runtime, annual24 and L inputs do not. Ssta V03A historical inventory references are preservation-only for the retired exact paths; retained reports/coefficients still support scientific findings",
+    "exact_original_source_revision": "77d5394494d85d1bbf63104dd8a4052b57c68927",
+    "exact_original_source_hash_recovery": {
+      "app/mslp_surface_regression.py": {
+        "expected_sha256": "06da1315807faa06fd134116b9e71d0bf67525460d2c25d4f2d7b3f1e81f2358",
+        "current_sha256": "a4c15e4446d0715b13e2c1171fbef5210a736413050438ca160adbb604775c3b",
+        "history_versions_examined": 10,
+        "recovered_exact_original": {
+          "revision": "7117d2098859b96201a088cb4e54f0ed941d71a9",
+          "path": "backend/app/mslp_surface_regression.py",
+          "sha256": "06da1315807faa06fd134116b9e71d0bf67525460d2c25d4f2d7b3f1e81f2358",
+          "archive": "runs/maintenance/m02_artifact_retirement/original_sibling_sources/backend/app/mslp_surface_regression.py"
+        }
+      },
+      "app/mslp_surface_sensitivity.py": {
+        "expected_sha256": "b57ef412a00bba9a273f0836f2a72d4fb5076122aaed0e35a0aa43e937eed43e",
+        "current_sha256": "ab87b26b80fa11abf858a6c87f868c402ee42370c6eb44592e092e787a20c78c",
+        "history_versions_examined": 6,
+        "recovered_exact_original": {
+          "revision": "77d5394494d85d1bbf63104dd8a4052b57c68927",
+          "path": "backend/app/mslp_surface_sensitivity.py",
+          "sha256": "b57ef412a00bba9a273f0836f2a72d4fb5076122aaed0e35a0aa43e937eed43e",
+          "archive": "runs/maintenance/m02_artifact_retirement/original_sibling_sources/backend/app/mslp_surface_sensitivity.py"
+        }
+      },
+      "app/mslp_surface_sensitivity_diagnostics.py": {
+        "expected_sha256": "ae7d2735715cc68f9a5bd423c5929319f5c188c553daefc45830403694d235fe",
+        "current_sha256": "f1604d46f289d15a5610ca18874e338a6abb8db50e7e93190e904de48b3d700c",
+        "history_versions_examined": 6,
+        "recovered_exact_original": {
+          "revision": "77d5394494d85d1bbf63104dd8a4052b57c68927",
+          "path": "backend/app/mslp_surface_sensitivity_diagnostics.py",
+          "sha256": "ae7d2735715cc68f9a5bd423c5929319f5c188c553daefc45830403694d235fe",
+          "archive": "runs/maintenance/m02_artifact_retirement/original_sibling_sources/backend/app/mslp_surface_sensitivity_diagnostics.py"
+        }
+      },
+      "scripts/analyse_mslp_surface_regression.py": {
+        "expected_sha256": "013033031a5acad60a24746bb80cbd14024669e7f72b994494235ecdbcdef55f",
+        "current_sha256": "013033031a5acad60a24746bb80cbd14024669e7f72b994494235ecdbcdef55f",
+        "history_versions_examined": 7,
+        "recovered_exact_original": {
+          "revision": "6bc3d445f8417e93dd8c0cdeb5cdf870d42a4fac",
+          "path": "backend/scripts/analyse_mslp_surface_regression.py",
+          "sha256": "013033031a5acad60a24746bb80cbd14024669e7f72b994494235ecdbcdef55f",
+          "archive": "runs/maintenance/m02_artifact_retirement/original_sibling_sources/backend/scripts/analyse_mslp_surface_regression.py"
+        }
+      }
+    }
+  },
+  "shared_required_input_fingerprints": {
+    "primary_manifest": "required_scientific_inputs.json",
+    "primary_sha256": "bae86e16b06a8831a8de84585928b72873e94322ebf2d7bdbb64b7b55591e54d",
+    "supplemental_manifest": "additional_required_inputs.json",
+    "supplemental_sha256": "e5968e01bab6138e60f1ab8a9034bdbd95cfef8c26e26ad40fa0a1eba8b82819",
+    "scope": "All retained raw/processed data, required accepted references, B0/B1/D0/D1 controls, O01/O01-T/O02, annual24 maps/PCs, K/L, pinned applications, coefficient/source fields and original producer archives. Every class resolves its needed input paths against these exact manifests."
+  }
+}

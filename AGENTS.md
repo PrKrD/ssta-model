@@ -41,3 +41,16 @@ live-document hash changes; never rewrite historical manifests or ignore mismatc
 Distinguish results, hypotheses, proposals and authorization. Minor engineering
 without scientific relevance may use a brief note or Git history instead of
 adding routine provenance noise.
+
+## Deliberate scientific artifact retirement
+
+Follow [the retention policy](docs/scientific_data_retention_policy.md). Permanently
+retain compact scientific evidence,exact source/config/input identities,original
+seals/receipts and required current/reference/observation/application dependencies.
+Explicitly authorized reproducible bulk artifacts may be retired only after exact-
+path dependency/recovery audit,pre-deletion SHA/size records and an immutable
+executed retirement ledger. Rejection or a cache directory name alone is not
+eligibility. No automatic cleanup or blanket ignore-missing/prefix exception.
+Retirement-aware checks must still reject unexpected absence/modification and
+protect required inputs. Preserve historical findings and exact document versions;
+report retired-output status separately from fully retained scientific evidence.

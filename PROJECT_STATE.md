@@ -1,3 +1,5 @@
+> **M02 maintenance update (12December2026):** eligible cleanup completed; V04-L storage gate now passes, but its scientific work is incomplete and remains unstarted/unpublished. See the M02 retirement report and retained local receipt.
+
 # Project state and scientific handover
 
 **Updated:**12December2026. **V04-K synthesis base:**
@@ -991,3 +993,30 @@ Exact predecessor maintained-document versions and original scientific evidence
 are preserved with explicit Ksuccessor accounting; no historical seal rewritten.
 Final software/preservation/publication and exact commit outcome are recorded
 in K's ignored completion receipt. [Complete K report](docs/v04k_model_adequacy.md).
+
+## M02 authorized artifact retirement —12December2026
+
+Completed exact-path cleanup of2,494reproducible generated files: V03D,F0,J1/J2
+bulk states/increments and30sibling seasonal/annual diagnostics. Logical18.210GB,
+allocated18.219GB; immediate shared-filesystem free-counter increase
+17.919GB, later observed41.011GBavailable. Counter changes
+are measured,not assumed unique APFS extents; no extra deletions inferred.
+All45,366mandatory retained fingerprints and45raw inputs verify; B0/control,
+B1/D0/D1,V02-R,annual24,O01/O01-T/O02,K/L,geometry and source versions retained.
+DUACS daily data retained because exact remote subset recovery is unverified.
+No raw input,scientific source,compact finding,manifest/receipt,Git object or
+current application asset removed. Original sibling producer77d5394 recovered
+from exact completion hashes; bounded original-source/numerical checks pass.
+Seven strict retirement tests,23API/retirement checks,11sibling tests and both
+Git integrity checks pass. Original findings/completion records remain immutable;
+current retired-output status is not falsely labelled fully retained.
+
+The original V04-L23.570GBcapacity requirement now passes, but L remains
+incomplete/unstarted; restart-safe implementation and scientific acceptance are
+pending. No model integration,new acquisition,parameter fit or V05. L's existing
+uncommitted draft content is preserved exactly and is excluded from M02 staged
+document variants. Globetest source/HEAD/dirty.gitignore state unchanged; no
+sibling Git publication. Exact M02 publication and remaining L status are in
+the local maintenance completion receipt.
+[Retirement report](docs/m02_artifact_retirement.md);
+[retention policy](docs/scientific_data_retention_policy.md).
