@@ -4508,3 +4508,75 @@ bytes are not unique reclaimable APFS extents. No output was retired or deleted.
 
 Final exact successor-version ledger: `authorized_document_versions_completed.json`
 under the retained V04-L output; preceding closeout ledgers remain immutable.
+
+
+## V04-M completed — fixed-layer interpolation feasibility, 13 December 2026
+
+Accepted completed/published V04-L at6216ba01143d74547af30441db5eb58af6d90dd8;
+L0/L_control remain long-history diagnostic evidence. No model state advanced,
+new acquisition, retired-output restoration, cleanup, production geometry/target
+replacement or parameter fit. Annual24,V02-R,original gamma/kappa/CNES-E3 and
+single fixed-layer architecture retained.
+
+Read-only reconstruction verifies exact native coordinates and both original H
+preparation routes: source positive monthly maximum first, then containing-cell
+or ERA5 mask-aware bilinear mapping, then physical-area coarse aggregation.
+Polar containing-value retention and original masks unchanged; these operations
+are not interchangeable with interpolating monthly fields before maximization.
+Original H source/criterion, units, months, masking and SHA are retained in the
+new audit. The contrast is interpolation/representation only, not a complete H
+uncertainty interval or validation of a fixed late-winter layer.
+
+Native relative H RMS6.0393% north/5.0719% south; no active depth or E3 core
+support lost/gained. Local tails/fronts remain. Computational exchange-sign
+changes7.2501%/10.6714% of core area carry only2.7736%/5.7846% of original gross
+exchange; medians are slow but a fast local tail exists. Gross upward exchange
+338.991→372.916Sv north and587.446→713.529Sv south. Harmonic-conductance relative
+RMS4.4956%/3.7381%; symmetric Laplacian Frobenius change4.1579%/2.6063%; mass-
+normalized diagonal relative RMS2.2824%/1.2861%. Original shared-face construction,
+positive upward pairing and constant-tracer identities pass. No independent
+exchange scaling or alternative production geometry was installed.
+
+Retained-forcing-conditioned effective-H local slab energy has area-mean relative
+change+0.2414% globally/−0.07875% deep (relative-change RMS2.3517%/2.9509%).
+These omit coupled transport/diffusion and are not predicted model variances or
+gap corrections. Absolute effective-H change versus L0 variance-gap spatial
+correlation0.112784 is descriptive, not causal. Deep underenergy alone does not
+implicate H. J2/B1/B0/D0/D1,Argo window variability and L matched spectral evidence
+remain contextual; near-agreement of deep control >7yr power with Argo is NOT
+validated skill: matched180months has only two such Fourier bins.
+
+Alternative native-overlap target feasibility loses4original footprints
+(1.34241e10m²),gains5candidates on existing overlaps; paired observed-volume sum
+2.5623969211e16→2.5611156933e16m³. Original no-deep-extrapolation,complete-profile,
+pressure/depth and qualified historical ITS-90/PSS78 conventions retained.
+Six predeclared original-depth×front/nonfront sample profiles remain complete;
+full180month potential-temperature anomaly target RMS differences0.000361–
+0.012888K. Deterministic minimum-ID sampling is all southern,not a hemispheric
+or extreme-value bound. All-footprint feasibility tests finite T/SP/brackets;
+full alternative-product GSW acceptance remains a future linked reconstruction
+gate. No complete alternative target or EOF was built. Alternative-H dynamics
+cannot consistently be judged against original-H Argo as the same quantity.
+
+**Exactly one recommended next action, not authorized/executed:** a separately
+approved B0-matched60month containing-H full/control sensitivity with fully linked
+transport,exchange,diffusion,own matched reservoir and reconstructed qualified
+Argo target,compared with retained bilinear B0/control on declared common support
+and explicit support changes. Justified by localized circulation/exchange
+robustness,not expected repair of variance deficits. No longer-history extension
+or arbitrary H scaling. MLD climatology/criterion,late-winter definition,depth-
+representative currents and structural fixed-layer limitations remain unresolved.
+
+Original preliminary products remain immutable. Separately versioned products
+correct area_m2 metadata on original-volume sums to m³ without changing numbers.
+Failed initial target-mask argument/log retained; corrected audit reproduces H
+exactly. Compact products/two inspected figure families stay below500MB. Final
+631tests pass; lint/format/preservation/publication are bound in the local
+completion receipt. All45360nonincidental M02-required hashes and same exact six
+accounted non-scientific .DS_Store versions verify; old broad inventory is not
+claimed passing. All2149sealed L evidence files verify. Exact predecessor and
+successor maintained documents are preserved; no old manifest rewritten.
+
+[Final V04-M audit](v04m_fixed_layer_depth_audit.md). Normal explicit-path
+commit/push outcome and exact remote SHA reside in the local V04-M completion
+receipt. No recommended investigation has started.

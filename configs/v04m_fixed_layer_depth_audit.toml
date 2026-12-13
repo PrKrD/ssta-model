@@ -1,0 +1,24 @@
+[scope]
+experiment = "V04-M"
+mode = "offline_no_state_advancement"
+reference = "bilinear"
+alternative = "original_containing_cell"
+output = "runs/scientific_analysis/v04m_fixed_layer_depth_audit"
+maximum_planned_bytes = 500000000
+[comparisons]
+paired_support = "original active intersection finite positive both depths; support differences separately"
+weights = ["original physical area", "original volume"]
+h_groups_m = [50.0, 150.0]
+relative_difference = "(containing-bilinear)/bilinear"
+current_groups = "original speed and obduction weighted upper deciles, fixed before alternative calculation"
+frequency_period_years = [0.5, 1.0, 5.0, 10.0, 20.0]
+[sample]
+selection = "minimum Argo flattened cell ID within each original effective-H group crossed with frontal/nonfrontal; original O02 common support; no outcome selection"
+frontal_boxes = ["Gulf Stream:30,45,-80,-40", "Kuroshio:25,45,125,170", "ACC:-65,-45,-180,180"]
+months = "all 180 retained months for selected at most six footprints only"
+[constraints]
+ocean_integration = false
+production_geometry_replacement = false
+new_data = false
+complete_alternative_target = false
+arbitrary_depth_scaling = false
