@@ -31,7 +31,9 @@ from ssta_model.analysis.modern_circulation import domains
 from ssta_model.argo_observations import write_dataset
 from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.atmospheric_forcing_characterization import verify as verify_v03a
+from ssta_model.data.original_sources import scientific_source
 from ssta_model.data.prepare import checksum
+from ssta_model.forcing import era5_source_kernels
 from ssta_model.historical_transport import verify_records
 from ssta_model.physics.ekman_mean_gradient import transport_heating
 
@@ -184,8 +186,9 @@ def pressure_basis(root, cfg, out, eof_module, h):
         )
         print(h, "reusing completed EOF basis", flush=True)
         return months, full, folds, tests
-    other = Path(cfg["inputs"]["globetest"])
-    with xr.open_dataset(other / cfg["inputs"]["pressure"], cache=False) as raw:
+    with xr.open_dataset(
+        scientific_source(root, cfg["inputs"]["pressure"]), cache=False
+    ) as raw:
         field = raw.msl.rename(valid_time="time").sel(
             time=slice("1979-01-01", "2026-10-31")
         )
@@ -249,8 +252,8 @@ def pressure_basis(root, cfg, out, eof_module, h):
             reconstruction_ss / target_ss, 1 - eigen.sum() / total, atol=1e-11
         )
         hemisphere = "northern_hemisphere" if h == "north" else "southern_hemisphere"
-        original_path = (
-            other / cfg["inputs"]["original_eofs"] / hemisphere / "1979_2026/eof.nc"
+        original_path = scientific_source(
+            root, f"{cfg['inputs']['original_eofs']}/{hemisphere}/1979_2026/eof.nc"
         )
         with xr.open_dataset(original_path) as old:
             oldpc = old.standardized_pc.values
@@ -380,7 +383,7 @@ def process(root):
     started = perf_counter()
     cfg = prepare(root)
     out = root / DESTINATION
-    eof_module, regression_module = upstream(Path(cfg["inputs"]["globetest"]))
+    eof_module = regression_module = era5_source_kernels
     acc, conditions, checks = {}, {}, {}
     with xr.open_dataset(
         root
@@ -414,9 +417,7 @@ def process(root):
         inputs = cfg["inputs"]
         with ExitStack() as stack:
             raw = stack.enter_context(
-                xr.open_dataset(
-                    Path(inputs["globetest"]) / inputs["surface"], cache=False
-                )
+                xr.open_dataset(scientific_source(root, inputs["surface"]), cache=False)
             )
             np.testing.assert_array_equal(
                 raw.valid_time.values.astype("datetime64[M]"), months

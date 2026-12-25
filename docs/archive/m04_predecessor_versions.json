@@ -1,0 +1,44 @@
+{
+  "PROJECT_STATE.md": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "77fc5d6c421be8d35c9b5a8fdca9d9f0e57cbc5cc9b58501b97f699521fb3a70",
+    "successor_sha256": "aac6dcb578931f351aef89e8fc54e9ece8d4da26752b575b4f1318b94722f032",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  },
+  "docs/model_data_and_process_provenance.md": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "fa8e1969d763ab6952d2ef0520b990792b2ddd7b4e2b868e5df39f01acfa8574",
+    "successor_sha256": "c533275e558d2c58568d5a0d81ba39f8ddf1df6b5c62557d97b46a0263eff634",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  },
+  "experiments/prepare_pc_ekman.py": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "3392276b952fbfec6a741bb2b917592a3bbe1c1abfd6e6671282e99efeb8a41c",
+    "successor_sha256": "52363193923ed7c9bbf01e61cfbb3e7d8f0ba042e93c708de92d3e19da72ce73",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  },
+  "experiments/validate_pc_ekman_stress.py": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "197e9b3f47bbf199f09498a8f61fb9768372245afddefe9c6ad9461a841b299f",
+    "successor_sha256": "5aea8a6a9f71767f03bf6edaae971e048dfd87edf83fa35fb6fdacd50107c600",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  },
+  "experiments/verify_retained_research.py": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "c4a05eae3f456dde8457074fef171c520935847c8799dfa7c522f3f3b2ba0bb1",
+    "successor_sha256": "5151a9d2a4a3236a20898969e4fceb7be37c82c8cd94923b1ed511d7acac6abf",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  },
+  "src/ssta_model/expanded_annual_forcing.py": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "a092211b545a73c56ee6b7a40a757da7b6c466ec8f49cffee03ef526f65c1e52",
+    "successor_sha256": "30ad14a2eb79c0c5d7146d0533c3007dcdef4d7963e00b5f28583ceff4c87987",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  },
+  "src/ssta_model/expanded_seasonal_forcing.py": {
+    "predecessor_commit": "ccb354b64c19c3f248b7f61b3eada74bc1b15fee",
+    "predecessor_sha256": "dd38bf0b4a5990772f2474f78d55e56f749dcd03ec976050c883cc823f2c613e",
+    "successor_sha256": "5aeeeb31d3f71c63d634a87e370f26a0e04a5e069238eb1bfaeeb32f9a33db1b",
+    "reason": "M04 repository consolidation; historical seals and original bytes unchanged"
+  }
+}

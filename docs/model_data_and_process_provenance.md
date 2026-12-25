@@ -4580,3 +4580,35 @@ successor maintained documents are preserved; no old manifest rewritten.
 [Final V04-M audit](v04m_fixed_layer_depth_audit.md). Normal explicit-path
 commit/push outcome and exact remote SHA reside in the local V04-M completion
 receipt. No recommended investigation has started.
+
+## M04 — Globetest consolidation, 25 December 2026
+
+M04 is a storage and source-path change, not scientific redevelopment. The
+user confirmed M03 external verification and staging deletion. M04 directly
+archived the remaining Globetest filesystem and Git history to a separate
+split PAX archive on FAT32 USB. The USB read-back matched all 23,544 original
+entries; the sibling remote and original historical evidence were unchanged.
+Prior M01/M02 retirements and M03 archived paths were accounted for
+separately. Two exact local Finder metadata changes are recorded, not
+classified as science or silently accepted as original hashes.
+
+Retained original monthly ERA5 pressure, heat-flux and stress, SST/ice and
+land-sea mask uploads, plus the old MDT, the original 12-PC EOF products and
+joint coefficients. Retained existing exact MLD, PC diagnostics and original
+stress duplicates without another copy. The authoritative exact path map and
+SHA-256 identities are in the [M04 source registry](../configs/m04_scientific_sources.json).
+Ported only the reused pressure and rate-conversion helpers, checked for
+AST parity with the exact source revision; no refit/recentering, new masks,
+altered physical signs, parameter changes, or trajectory integration. Full
+old research reenactments remain distinct from current verification and can
+require exact inputs from M03/M04 and original source versions.
+
+With both the sibling and USB unavailable, the original B0/Annual24 source
+and geometry identities, both H representations, Argo T/SP coordinates,
+pressure-depth preparation, O01 overlap, original E3 constant-tracer
+checks and retained L0/L_control aggregates were verified locally. Full
+software, formatting, lint and Git checks passed. This establishes
+dependency-only readiness for the single proposed V04-N comparison, not
+alternative geometry/target acceptance or new scientific results.
+Post-acceptance removal recovered **17,366,728,704 bytes** immediately.
+See the [M04 report and linked execution evidence](m04_globetest_retirement.md).

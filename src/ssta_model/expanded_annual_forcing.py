@@ -22,6 +22,7 @@ from ssta_model.analysis.recovered_baseline import case_summary as diagnostics
 from ssta_model.argo_observations import write_dataset
 from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.boundary_consistency import code_records
+from ssta_model.data.original_sources import scientific_source
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.expanded_cnes_transport import runtime, settings
@@ -29,9 +30,9 @@ from ssta_model.expanded_seasonal_forcing import (
     accumulate,
     local_statistics,
     summarize,
-    upstream,
 )
 from ssta_model.fixed_layer_baseline import MonthlyRunner, geometry_identity
+from ssta_model.forcing.era5_source_kernels import rate_factor
 from ssta_model.forcing.historical import reconstruct_month
 from ssta_model.historical_transport import load_context, verify_records
 from ssta_model.physics.ekman_mean_gradient import transport_heating
@@ -149,7 +150,6 @@ def materialize(root):
     )
     folder.mkdir()
     archive(root, "materialization")
-    _, reg = upstream(Path(cfg["inputs"]["globetest"]))
     acc, checks, inputs = {}, {}, {}
     for h in ["north", "south"]:
         with ExitStack() as stack:
@@ -159,7 +159,7 @@ def materialize(root):
                 inputs[str(path)] = checksum(path)
                 return stack.enter_context(xr.open_dataset(path, cache=False))
 
-            raw = opened(Path(cfg["inputs"]["globetest"]) / cfg["inputs"]["surface"])
+            raw = opened(scientific_source(root, cfg["inputs"]["surface"]))
             basis = opened(root / cfg["inputs"][f"{h}_basis"])
             months = basis.time.values.astype("datetime64[M]")
             pcs = basis.standardized_pc.values
@@ -263,7 +263,7 @@ def materialize(root):
                         }
                         values = {
                             name: raw[var].sel(**select).values.astype(float)
-                            * reg.rate_factor(raw[var], name, raw.attrs)
+                            * rate_factor(raw[var], name, raw.attrs)
                             for name, var in [
                                 ("latent", "avg_slhtf"),
                                 ("sensible", "avg_ishf"),

@@ -11,12 +11,14 @@ from ssta_model.artifact_retirement import (
     verify_required,
     verify_v04l_inputs,
 )
+from ssta_model.data.original_sources import verify_original_sources
 from ssta_model.paths import project_root
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "action", choices=["required", "v04l-inputs", "v04l-capacity", "manifest"]
+        "action",
+        choices=["required", "v04l-inputs", "v04l-capacity", "manifest", "m04-sources"],
     )
     p.add_argument(
         "--repository", choices=["ssta-model", "globetest"], default="ssta-model"
@@ -27,6 +29,8 @@ if __name__ == "__main__":
     sibling = root.parent / "globetest"
     if a.action == "required":
         result = verify_required(root, sibling)
+    elif a.action == "m04-sources":
+        result = {"verified_local_original_sources": verify_original_sources(root)}
     elif a.action == "v04l-inputs":
         result = verify_v04l_inputs(root)
     elif a.action == "v04l-capacity":

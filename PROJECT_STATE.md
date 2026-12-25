@@ -1255,3 +1255,23 @@ successor maintained documents are preserved; no old manifest rewritten.
 [Final V04-M audit](docs/v04m_fixed_layer_depth_audit.md). Normal explicit-path
 commit/push outcome and exact remote SHA reside in the local V04-M completion
 receipt. No recommended investigation has started.
+
+## M04 completed — standalone scientific workspace, 25 December 2026
+
+The user confirmed verified M03 USB transfer and local staging deletion.
+The complete remaining Globetest checkout, including its original Git history
+and local .gitignore modification, was streamed directly to a separate USB
+archive, read back and checked against the original. Thirteen original
+ERA5, EOF, joint-regression and legacy circulation files moved by
+same-filesystem rename; seven sources already had byte-identical local
+copies. Current B0/control, Annual24, CNES/E3, both fixed H representations,
+Argo T/SP, observation operators and V04-L aggregate context remain local.
+
+With the sibling hidden and USB reads denied, the scientific loaders and
+original constant-tracer checks passed, along with 632 Python tests, 77
+frontend tests, Ruff and Git integrity checks. Only then was remaining local
+Globetest removed, with **17,366,728,704 bytes** of measured immediate storage
+recovery. No scientific parameters, numerics or outcomes changed. V04-N
+dependencies are available locally; V04-N itself remains unstarted and the
+linked geometry and alternative observation target still require their own
+scientific gates. See the [M04 report](docs/m04_globetest_retirement.md).
