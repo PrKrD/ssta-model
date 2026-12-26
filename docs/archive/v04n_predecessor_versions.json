@@ -1,0 +1,22 @@
+{
+  "PROJECT_STATE.md": {
+    "prior_commit": "96861f19f009a6b4642558e093a5ee2ab844d2c2",
+    "prior_sha256": "aac6dcb578931f351aef89e8fc54e9ece8d4da26752b575b4f1318b94722f032",
+    "current_sha256": "255ef952aba34c9038fcba2d530a732d0fd54f706782db24bbb9a633fe264fb3"
+  },
+  "docs/model_data_and_process_provenance.md": {
+    "prior_commit": "96861f19f009a6b4642558e093a5ee2ab844d2c2",
+    "prior_sha256": "c533275e558d2c58568d5a0d81ba39f8ddf1df6b5c62557d97b46a0263eff634",
+    "current_sha256": "9ffe991d29ecba80ab4015d7bd542a6edfcb0f79e295d620869fcea7cfad9d98"
+  },
+  "src/ssta_model/long_historical_reference.py": {
+    "prior_commit": "96861f19f009a6b4642558e093a5ee2ab844d2c2",
+    "prior_sha256": "02472467e0fb6f965d8af9028b76578bb86dc59199ea2fd6dd6277ecce87f01a",
+    "current_sha256": "bb61c790ecd3f6cec74be84ef7bd7cba63fcb8e08e8d642f8136d4b4f726527f"
+  },
+  "src/ssta_model/analysis/fixed_depth_response.py": {
+    "prior_frozen_sha256": "579c331ed0cdf56dbbb25455fc2746e905adac5e943622ee89f92040aab5e941",
+    "current_sha256": "00cc3effd804961e6a3774e6db501b9681792c8f8705795b9ec2189ce4062c18",
+    "authorized_difference": "Figure-only layout, line styles, common scale; numeric outputs unchanged"
+  }
+}

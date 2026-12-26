@@ -1,3 +1,5 @@
+> **Latest: V04-N completed (26 December 2026).** The controlled containing-cell H pair passed all numerical gates but widened the original deep variance deficit. The bilinear production representation remains unchanged. See the [V04-N report](docs/v04n_fixed_layer_depth_sensitivity.md).
+
 > **V04-L completed (12 December 2026):** the original historical pair, all 1,916 accepted cases/24 refinements, offline assessment and 629-test final software suite are complete. Initialization history closes only 0.852% of the original deep-H variance gap; principal adequacy deficiencies persist. No reference promotion or V05. Publication outcome is bound to the local completion receipt and verified upstream commit.
 
 > **Historical M02 maintenance update (superseded by completed V04-L below;12December2026):** eligible cleanup completed; V04-L storage gate now passes, but its scientific work is incomplete and remains unstarted/unpublished. See the M02 retirement report and retained local receipt.
@@ -1275,3 +1277,26 @@ recovery. No scientific parameters, numerics or outcomes changed. V04-N
 dependencies are available locally; V04-N itself remains unstarted and the
 linked geometry and alternative observation target still require their own
 scientific gates. See the [M04 report](docs/m04_globetest_retirement.md).
+
+## V04-N completed — controlled fixed winter depth sensitivity, 26 December 2026
+
+The local V04-N dependency gate passed with Globetest retired and the USB
+offline. One containing-cell-H full/control pair was run from zero on
+1 February 2008 through the January 2013 forcing interval. The original
+bilinear B0/control, Annual24 flux maps/PCs, physical constants and
+observational source products remain unchanged. The linked alternative
+geometry and 180-month target were qualified before integration. Original
+O01-T anomalies reproduce within 1.78 × 10⁻¹⁴ K; the primary comparison
+intersects to 22,048 original O02 footprints after four alternative losses
+and five gains outside the paired original population.
+
+All 240 monthly branch/hemisphere cases and eight bounded refinements passed.
+On the fixed original target/operator the containing-cell full model widens
+the original-deep variance gap by 1.17% of that gap; the matched deep variance
+ratio drops from 13.57% to 12.55%. Excessive persistence improves slightly,
+but spatial variance-pattern agreement declines. The finite-window allocation
+is consistent with linked exchange/advection changes as the main deep
+response; it is not an isolated causal inference. No production replacement
+or new sensitivity is authorized. The single recommended next action is an
+offline observational evaluation of the existing paired exchange closure in
+deep and rapid-obduction regimes. [V04-N report](docs/v04n_fixed_layer_depth_sensitivity.md).

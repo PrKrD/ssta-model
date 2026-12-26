@@ -176,6 +176,10 @@ def audit_case(
     control_before=None,
     control_after=None,
     days=0.5,
+    *,
+    months=MONTHS,
+    configuration_path=CONFIG,
+    frozen=None,
 ):
     """Independent actual-calendar source/heat/paired/damping/boundary audit."""
     summary = case_summary(folder)
@@ -184,16 +188,17 @@ def audit_case(
     A = data["area"]
     H = data["H"]
     V = A * H
-    month = MONTHS[index]
+    month = months[index]
     seconds = float(
         ((month + 1).astype("datetime64[s]") - month.astype("datetime64[s]"))
         / np.timedelta64(1, "s")
     )
     duration = seconds / 86400
     execution = read(folder / "execution.json")
-    frozen = read(root / OUT / "execution_sources/production/manifest.json")
+    if frozen is None:
+        frozen = read(root / OUT / "execution_sources/production/manifest.json")
     assert (
-        execution["configuration_sha256"] == frozen[CONFIG]
+        execution["configuration_sha256"] == frozen[configuration_path]
         and execution["days"] == days
     )
     assert execution["month"] == str(month) and execution["index"] == index

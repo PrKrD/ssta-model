@@ -1,0 +1,39 @@
+[design]
+reference = "V04-B B0 and matched control; retain original bilinear H"
+alternative = "original containing-cell native H"
+initial_time = "2008-02-01"
+last_forcing_month = "2013-01"
+intervals = 60
+initial_anomaly_K = 0.0
+rho_kg_m3 = 1025.0
+cp_J_kg_K = 3990.0
+gamma_W_m2_K = 16.072239642825945
+kappa_m2_s = 1000.0
+forcing = "original Annual24 maps in W m-2 and PCs; H conversion during integration"
+reservoir = "own matched control with continuous RK-stage interpolation"
+incoming_subsurface_anomaly_K = 0.0
+
+[numerics]
+method = "Crank–Nicolson ABA; MUSCL-MC SSPRK2"
+coupling_days = 0.5
+reference_days = 0.25
+rtol = 1e-14
+cfl = 0.25
+verification_months = ["2008-02", "2009-02"]
+weighted_rms_K = 0.005
+weighted_p99_K = 0.01
+maximum_K = 0.05
+
+[evaluation]
+reference_climatology = "2004–2018, independent full-period calendar climatology per target"
+primary_population = "intersection of original O02 evaluated cell identities and qualified alternative O01-T; same order and original overlap-area weights"
+weights = "original overlap area for paired metrics; volume only inside branch-specific footprint operator"
+groups = "original and alternative H classes <50/50–150/>=150 m, class transitions, regions and hemispheres, V04-M fronts, original E3 speed and obduction upper deciles, common core and fringe"
+metrics = "population variance, SD and ratios, paired temporal and pattern correlations, lag-one, leading EOF coherence and spectrum on the 60 monthly endpoints"
+material_gap_fraction = 0.10
+materiality = "Descriptive research threshold: >=10% of positive original deep area-weighted variance deficit closed by model response alone, with matched-target, structure and persistence reported separately; not a statistical significance claim"
+
+[resources]
+main_reserve_bytes = 5000000000
+planned_incremental_bytes = 6500000000
+estimated_peak_RSS_bytes = 3500000000

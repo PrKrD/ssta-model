@@ -4612,3 +4612,54 @@ dependency-only readiness for the single proposed V04-N comparison, not
 alternative geometry/target acceptance or new scientific results.
 Post-acceptance removal recovered **17,366,728,704 bytes** immediately.
 See the [M04 report and linked execution evidence](m04_globetest_retirement.md).
+
+## V04-N — Controlled fixed winter depth sensitivity, 26 December 2026
+
+The bounded dependency audit passed with Globetest absent and the USB
+offline: all 20 M04 local source identities, B0 and Annual24 identities,
+Argo T/SP, O01 overlap and V04-L aggregate context verified. M01/M02
+retirements and offline M03/M04 archive statuses remain separate, with no
+historical hash exceptions or restore. One containing-cell-H full/control
+pair was run on the original B0 window (60 forcing months, February 2008
+through January 2013, zero start). B0 and its matched bilinear control were
+retained, not rerun. No forcing refit, parameter change or production H
+replacement was made.
+
+Native containing-cell H changes layer volume, geostrophic transport and
+Ekman velocity at fixed depth-integrated mean Ekman transport. Shared faces,
+paired exchange, harmonic projected diffusion, thermal capacity and absolute
+CFL rates were reconstructed before advancing states and verified against
+V04-M. The Annual24 maps are fluxes, not old-H tendencies. Each alternative
+trajectory uses its physically consistent H-dependent tendencies and the full
+model's own no-transport control as the continuous horizontal reservoir.
+Independent conservation and boundary checks plus all 240 chronological
+case receipts and eight bounded numerical checks pass.
+
+Rebuilt both 180-month O01-T targets using original native spherical overlap
+volumes, positive-down pressure/depth, absolute T/SP and GSW pt0 before depth
+integration, and separate full-record calendar climatologies. Baseline
+anomalies reproduce within 1.78 × 10⁻¹⁴ K. O01 complete layer support and
+O01-T thermodynamic support are not interchangeable with the O02 comparison
+mask. Original 22,052 footprints qualify; containing H loses four and gains
+five, so the primary paired O02 intersection has 22,048. The V04-M six-site
+feasibility checks were not assumed to be spatial bounds.
+
+The fixed-original-operator deep model variance falls from 0.021711 to
+0.020094 K², widening the original deficit by 1.17% of itself (predeclared
+material closure: 10%). Matched observed variance recovery drops from
+13.57% to 12.55%. Changes in control and target are much smaller. An exact
+finite-window covariance allocation of actual increments identifies paired
+exchange and horizontal advection as the largest negative contributions;
+this is not causal isolation or observed validation of individual terms.
+Persistence falls slightly but remains excessive, variance-pattern
+agreement worsens and spatial overcoherence persists. Neither V04-L
+initialization history nor this interpolation choice repairs the deep
+deficit. No interdecadal inference is possible from 60 monthly states.
+
+Retain the original bilinear representation. The one recommended next
+scientific action is an offline observational check of the existing paired
+exchange closure in deep and rapid-obduction regions, with independent
+support and uncertainty qualification. No further experiment began.
+Exact successor/predecessor source and document hashes, the frozen mechanics,
+negative outcome, figure versions, independent verification and remote
+publication are linked from the [V04-N report](v04n_fixed_layer_depth_sensitivity.md).
