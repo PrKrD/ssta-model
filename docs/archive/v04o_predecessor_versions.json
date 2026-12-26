@@ -1,0 +1,12 @@
+{
+  "PROJECT_STATE.md": {
+    "prior_commit": "de500b3173efb50922aaa99cafa22425f0c0d325",
+    "prior_sha256": "255ef952aba34c9038fcba2d530a732d0fd54f706782db24bbb9a633fe264fb3",
+    "successor_sha256": "f8e32e514e267a05b0a25ab48c9b428e6cb7aa519cfbdfc897eca5fd91c8c9b3"
+  },
+  "docs/model_data_and_process_provenance.md": {
+    "prior_commit": "de500b3173efb50922aaa99cafa22425f0c0d325",
+    "prior_sha256": "9ffe991d29ecba80ab4015d7bd542a6edfcb0f79e295d620869fcea7cfad9d98",
+    "successor_sha256": "3fb8a3c4bf7436c60f49b21a1931d90856b4d4e42e0614501f55c3945c85dc0c"
+  }
+}

@@ -1,0 +1,17 @@
+[scope]
+mode = "offline"
+geometry = "original bilinear fixed winter H; accepted E3"
+start = "2004-01"
+months = 180
+reserve_bytes = 5000000000
+working_budget_bytes = 500000000
+rapid_days = [3, 7, 30, 90]
+high_current_quantile = 0.9
+depth_edges_m = [50, 150]
+regional_support = "Original H2 all-180 footprints; H authoritative full-wet flags and shared paths; four qualified faces; identical support in all variants"
+regional_population = "H2 North Atlantic subset only; original CNES reference speed upper area quartile and original E3-mapped rapid >0 exposure (report only if supported)"
+averaging = "Equal-month calendar climatologies and H2 equal-month means; actual month-day weights for pooled thermal moments and separate temporal positive-part check"
+criteria = "V01-F 1e-7 m3/s signed reconstruction, paired open relative volume 1e-12, constant tracer 1e-7 K m3/s"
+material_fraction = 0.10
+decision = "A 10% relative change in upward transport or pooled thermal covariance is descriptive; not independent validation. No observational conclusion about global rate or bias without independent referenced transport at fixed H."
+stratification = "Native-H adjacent valid Argo pressure brackets; GSW SA, CT and Nsquared; no extrapolation; positive down temperature gradient and N2 in s^-2"

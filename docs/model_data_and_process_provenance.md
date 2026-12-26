@@ -4663,3 +4663,41 @@ support and uncertainty qualification. No further experiment began.
 Exact successor/predecessor source and document hashes, the frozen mechanics,
 negative outcome, figure versions, independent verification and remote
 publication are linked from the [V04-N report](v04n_fixed_layer_depth_sensitivity.md).
+
+## V04-O — Offline observational adequacy of vertical exchange, 26 December 2026
+
+Reproduced original bilinear E3 (D,B_{up},B_{down},S_u,\lambda), the
+open-volume and constant-tracer identities, and the original signed V01-F
+shared-face decomposition. The sloping fixed interface crosses at
+(w_b+\boldsymbol v_b\cdot\nabla H), not (w_b) alone or seasonal
+entrainment. Sixty-five cells with relaxation under seven days carry 18.15
+Sv (about 1.96% of original core upward transport) on about 0.036% of the
+area. Rapid exchange is associated with large H-face gradients, stronger
+consistency residuals and shorter coastal distances; these associations do
+not determine physical bias. A substantial positive native component
+cancels before coarse net exchange.
+
+V04-H/H2 original support, H2 sealed absolute monthly velocities, relative
+Argo shear and unchanged mean Ekman transport yield four shared-face
+comparisons on 304 North Atlantic cells (122 deep). Identical H and area
+throughout. The deep coeval conditional mean upward branch falls 13.65→11.89
+Sv, with roughly 14.9% of deep area switching sign; the regional all-cell
+mean change is below the predeclared 10% magnitude rule. Coeval monthly
+positive divergence yields 113.21 Sv versus 29.20 Sv from the positive part
+of the mean. This nonlinear averaging effect is not a measured missing
+term. V04-I2's unmatched face locations and mapping scales, shared MDT and
+relative shear prevent absolute exchange validation or global extrapolation.
+
+Native-H adjacent Argo brackets, absolute T/SP, and GSW SA/CT/N² give a
+deep upward-weighted mean stratification of 8.17 × 10⁻⁶ s⁻². On unchanged
+E3 rates and V04-A's original positive-incoming footprint approximation,
+the qualified base anomaly makes deep pooled upward-weighted covariance
+with the layer about 99% less negative. This is diagnostic, not variance
+production or a rate estimate. The regional mean-rate versus time-variable
+product comparison retains the background contrast in the full-product
+anomaly; prime-only interaction is not a closed anomalous heat budget.
+V04-B's 60-month actually applied source and uncovered fallback remain
+separate. No integration, acquisition, archive restore or production
+change. Retain the existing production reference; one next action is to
+qualify an independent absolute velocity/stratification matchup in focused
+deep rapid/control tiles. [V04-O report](v04o_vertical_exchange_adequacy.md).

@@ -1,4 +1,6 @@
-> **Latest: V04-N completed (26 December 2026).** The controlled containing-cell H pair passed all numerical gates but widened the original deep variance deficit. The bilinear production representation remains unchanged. See the [V04-N report](docs/v04n_fixed_layer_depth_sensitivity.md).
+> **Latest: V04-O offline analysis (26 December 2026).** Fixed-volume pairing passes; absolute rates remain observationally unidentified and the zero incoming anomaly matters thermally. See the [V04-O report](docs/v04o_vertical_exchange_adequacy.md).
+
+> **V04-N completed (26 December 2026).** The controlled containing-cell H pair passed all numerical gates but widened the original deep variance deficit. The bilinear production representation remains unchanged. See the [V04-N report](docs/v04n_fixed_layer_depth_sensitivity.md).
 
 > **V04-L completed (12 December 2026):** the original historical pair, all 1,916 accepted cases/24 refinements, offline assessment and 629-test final software suite are complete. Initialization history closes only 0.852% of the original deep-H variance gap; principal adequacy deficiencies persist. No reference promotion or V05. Publication outcome is bound to the local completion receipt and verified upstream commit.
 
@@ -1300,3 +1302,23 @@ response; it is not an isolated causal inference. No production replacement
 or new sensitivity is authorized. The single recommended next action is an
 offline observational evaluation of the existing paired exchange closure in
 deep and rapid-obduction regimes. [V04-N report](docs/v04n_fixed_layer_depth_sensitivity.md).
+
+## V04-O — Offline vertical-exchange adequacy, 26 December 2026
+
+The original bilinear-H E3 closure reproduced its exact paired mass and
+constant-tracer identities. The 304-cell matched North Atlantic comparison
+found 32.00→29.20 Sv mean upward transport (CNES surface to DUACS with
+relative shear), and 13.65→11.89 Sv in 122 deep cells. The mean monthly
+positive transport for DUACS plus shear is 113.21 Sv, showing a strong
+positive-part averaging effect, not an independently measured missing term.
+Neither product independently validates absolute transport at fixed H.
+
+At unchanged rates on the qualified V04-A E3 footprint proxy, including the
+observed incoming anomaly reduces upward-weighted deep tendency RMS from
+0.01527 to 0.00555 K/day and shifts covariance with the layer from −0.005077
+to −0.000053 K²/day. This challenges the zero-anomaly thermal approximation,
+not the magnitude of the underlying rate. Only three deep rapid footprints
+qualify in that thermal subset. No new integrations, production changes,
+downloads or archive restores. Retain the reference and qualify one
+independent absolute velocity/stratification matchup before developing the
+closure further. [V04-O report](docs/v04o_vertical_exchange_adequacy.md).
