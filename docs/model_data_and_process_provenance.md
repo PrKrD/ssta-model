@@ -4748,3 +4748,16 @@ absolute transport anomalies nor covariance isolate a missing mechanism;
 exact velocity/thermal decomposition deferred. H1–H3 unresolved. Conditional
 on Earthdata access and separate authorization only. No payload acquisition,
 restoration, new trajectory, response analysis or production change.
+
+## V04-Q2a — Authenticated acquisition, 27 December 2026
+
+The user authorized full native retention for Q1 window A only. After two
+redirect guards stopped without science bytes, the specific distribution
+host was allowed without forwarding credentials. The March 2008 temperature
+flux pilot passed before bulk transfer. All 354 new objects passed published
+SHA-512 and structural checks; nine P inputs retained and reverified, with
+geometry pinned by SHA-256. A second pass matched all 363 object records
+and CMR revisions. No added endpoints, subsetting, retirement, restoration,
+integration or anomaly calculation. Access is resolved; coverage limits,
+missing oceFWflx and H1–H3 uncertainty remain. No Q2b authorization.
+[Acquisition, resource accounting and receipt identities](v04q2a_ecco_acquisition.md).

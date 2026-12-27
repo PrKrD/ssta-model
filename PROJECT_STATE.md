@@ -1354,3 +1354,11 @@ native monthly arrays. Conditional on Earthdata access and separate Q2
 authorization: 354 new objects, 8,438,430,408 payload bytes. No download,
 integration, attribution result or change to the reference.
 [Design and gates](docs/v04q1_ecco_experimental_design.md).
+
+## V04-Q2a — Native ECCO package verified, 27 December 2026
+
+All 363 frozen Q1 objects retained locally: nine reused, 354 downloaded
+(8,438,430,408 science bytes). March 2008 authentication pilot passed;
+second pass confirmed every file and catalogue revision. Acquisition only:
+no attribution, model change or authority to start Q2b.
+[Verification and receipts](docs/v04q2a_ecco_acquisition.md).
