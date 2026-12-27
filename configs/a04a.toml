@@ -1,0 +1,16 @@
+base = "d6b21ec084064e405d13c53dc12b524768e87030"
+operator = "masked-muscl-mc/wet-pairs-v2; C and numpy vs legacy wet rings; SSPRK2 absolute CFL .25; CN CG 1e-14 rho 1025 cp 3990; ABA 12h. Unit fixed depth; no source, damping or exchange except bounded identity."
+audit = "8 x 256 point cosines j*pi/8, 0.1 m/s, 30 days, unit section; all 4 wavelengths 160..1280 doubling, 40/20/10 km 6 and 3 h, both v2 backends plus legacy numpy."
+reference = "Analytic Fourier cell means including sinc per axis, translate exp(-i k.u t), exp(-kappa |k|^2 t); check against independent quadrature. Periodic Cartesian shared conductance kappa V/dx^2; discrete and CN symbols. Separate stress <= 3 cells, omit <2."
+dx_km = [80,40,20,10]
+wave_km = [80,160,320,640,1280,2560]
+speed_m_s = [0,0.01,0.05,0.10,0.25,0.50]
+days = [1,7,30,90]
+kappa = [0,1000]
+matrix = "2560 km eight phases j*pi/8. All resolved including Nyquist at .1 30d A, B, ABA. A at 40 km all speeds and durations; west .1 all waves. BAB diagnostic 40 km. Retain every phase. Stress CN 5 km Nyquist one step."
+refine = "A, B and ABA .1 speed 30d all spacings 12/6/3 hour outer. Extra 1.5h outer for A at 10km. H3 on adjacent grids last common genuinely refined levels, same outer, both temporal changes <1% vs finer; >10% spatial vs finer screen. No time convergence claim if unresolved. Other speeds exploratory only."
+patch = "960 km square at 40/20/10 km, 30d east .08 south .06 m/s, kappa 0 and 1000, outer 12/6/3h. Smooth oblique cos(2pi(2x+y)/L+.3), narrow periodic erf-like front (Gaussian-smoothed square sigma 20 km) primary; additional broad sigma 80, Gaussian sigma 80, mixed x modes 2,6 weights 1,.5, constant at 40 km. Common aligned 80 km area bins. Pure A oblique wave also cardinal +/- .1 at 40km and 20x40 km oblique. 2D sum periodic directional packed rates within same stages."
+metrics = "Total and fundamental variance retention, nonfundamental share, signed phase radians numerical minus exact, peak, gradient RMS, heat and E change, RK stage and CN midpoint work, initial MC slope deviations from centered, RMS/max FV errors, Gaussian centroid, inverse maximum front slope, equivalent diffusivity, counts CFL, common power. Average across phases; withhold individual degenerate scores."
+signal = "1e-12 absolute denominator floor, withhold phase/relative signal or log diagnostics below 1e-8 amplitude ratio or 1e-12 power, no Nyquist phase. Temporal test absolute and relative for power, RMS error, gradients. Flag >10% variance loss descriptively."
+checks = "Audit 5.1e-7 absolute, backend and repeats max 1e-11 K, heat drift <=1e-10 K normalized by total volume per stage and total, audit relative budget <=1e-10; constant <=1e-12 K; Parseval, FV, eigenmode, scaled half-square identities <=1e-10 with scale max(1, absolute terms or initial E); production solver gates unchanged."
+cost = "Under 400 integrations, <1 million RK steps, minutes to tens of minutes single thread; <1GB RSS, <100MB retained snapshots and tables. Require >=21GB free. No historical integration."

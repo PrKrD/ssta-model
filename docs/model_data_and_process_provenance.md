@@ -4981,3 +4981,34 @@ open. [Register](a01_findings.json) updates F02/F09/F12 and adds context
 only to F03/F08/F14. [Receipt](../runs/a03/completion.json) binds those
 changes and both history appends to exact old/new identities. A04 targets
 identified only; no follow-on investigation or generator fitting. V05 deferred.
+
+## 2026-12-28 — A04a: spatial attenuation survives time refinement
+
+Authorised synthetic audit only at A03 d6b21ec, [report](a04a_numerical_attenuation.md)
+and [frozen design](../configs/a04a.toml). Current wet-pairs-v2 reproduced
+Appendix 1 Test 1 on all-wet rings; no backend or legacy disagreement.
+This distinguishes ordinary limiter losses from A02's dry connectivity
+defect. N/V time acceptance did not guarantee spatial accuracy. No
+historical integration, physical change or replacement of earlier findings.
+
+For a 320 km cell-mean wave east at 0.1 m/s over 30 days on 40 km cells,
+pure A retains .429776, then .430258 at quarter outer time. At 20 km it
+retains .896404 at production timing. In contrast, continuum κ=1000
+retains .135526, discrete CN .149870, ABA .068596 on 40 km cells.
+The solver matches the discrete symbol, not necessarily the continuum.
+Losses are not additive. Common 80 km power rises .18844 K² without B
+and .02349 K² with B under 40→20 km refinement. Both pass the >10%
+screen with genuine time changes <1%. The 960 km oblique smooth patch
+flags only without diffusion (11.59% versus 9.16%); the narrow front
+does not flag despite marked gradient distortion. A CFL plateau required
+further time refinement, not a threshold change.
+
+The two RK stage works plus positive finite-step remainder and CN midpoint
+work close the half-square change. Signed heat closure cannot exclude
+loss of spatial structure. The bounded example separately accounts for
+paired divergence and open inflow. [Register](a01_findings.json) F08/F20
+remain open historically; F10/F11 unchanged. [Closeout](../runs/a04a/completion.json)
+records exact authorised history and register transitions. A03's fast
+1–4° losses motivate measuring actual exposure, not assigning a mechanism:
+box averages are not wavelengths. A04b recommended, not initiated; no
+A04c, A05, V05 or numerical policy change.

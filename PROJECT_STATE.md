@@ -1452,3 +1452,15 @@ pooled r .069 and skill −.022 with ambiguous sign. The regional result is
 not general. L180 retains 9.39% of mapped subannual power (deep 5.07%).
 Prioritise 1–2 and 2–4° fast losses, with 4–8° and slow controls, for A04.
 No attribution, operator or production change. V05 remains postponed.
+
+## 2026-12-28 — A04a completed; no historical follow-on started
+
+[Analytical and synthetic audit](docs/a04a_numerical_attenuation.md):
+wet-pairs-v2 reproduces the external rings with exact C/NumPy and wet
+legacy agreement. At 320 km, 0.1 m/s, 30 days, 40→20 km grid refinement
+raises common 80 km contrast power by 52.06% of fine without diffusion
+and 45.81% with κ=1000; time changes below 1%. Smooth oblique patch
+flags without diffusion, not with it. Signed heat closes despite substantial
+half-square loss. F08/F20 supported synthetically, historical importance
+unknown. A04b exposure work recommended only. No production changes;
+V05 postponed.
