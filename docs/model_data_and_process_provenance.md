@@ -4761,3 +4761,22 @@ and CMR revisions. No added endpoints, subsetting, retirement, restoration,
 integration or anomaly calculation. Access is resolved; coverage limits,
 missing oceFWflx and H1–H3 uncertainty remain. No Q2b authorization.
 [Acquisition, resource accounting and receipt identities](v04q2a_ecco_acquisition.md).
+
+## V04-Q2b — Conservative native ECCO anomalies, 27 December 2026
+
+The user authorized reconstruction only. Verified 363 local objects and
+P dependencies; 60 Gregorian intervals, 61 boundaries, 195 complete cells,
+13 rotated pairs. February P reproduced before continuation. Worst monthly
+area RMS over three cuts: heat 7.7394e−5 W/m², volume 3.3721e−12 m/s;
+all gates pass. Explicit external and step faces, moving-volume and
+calendar increments retained. Clarification: P fixes datum −H; Q1's
+surface-relative wording is a distinct sensitivity. Regional storage
+adjustment RMS 1.5465 vs 0.09624 W/m² respectively, not numerical errors.
+
+Fractional endpoint variance regional/local 0.102968/0.171836 K².
+Advection–diffusion covariance changes regional sign across cuts;
+regional surface and ocean work ranges include zero under year resampling.
+Do not infer causal feedback, independent truth or low-frequency robustness.
+GO for Q3 comparison only; H1–H3 unresolved. No Q3, integration, raw
+retirement, restoration or production change. [Report, uncertainty,
+execution evidence and seal](v04q2b_ecco_reconstruction.md).

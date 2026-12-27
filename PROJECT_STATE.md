@@ -1362,3 +1362,13 @@ All 363 frozen Q1 objects retained locally: nine reused, 354 downloaded
 second pass confirmed every file and catalogue revision. Acquisition only:
 no attribution, model change or authority to start Q2b.
 [Verification and receipts](docs/v04q2a_ecco_acquisition.md).
+
+## V04-Q2b — Regional native reconstruction, 27 December 2026
+
+All 363 objects reverified offline; February pilot reproduced. All 180
+month/cut gates pass on 195 cells. Fractional endpoint regional variance
+0.102968 K² versus area mean of local variances 0.171836 K². Spatial
+averaging and vertical representation affect compensation; five years
+cannot identify feedback. GO for the preregistered comparison, not
+authorization. No Q3, model change or download.
+[Report and sealed products](docs/v04q2b_ecco_reconstruction.md).
