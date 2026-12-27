@@ -4702,6 +4702,20 @@ change. Retain the existing production reference; one next action is to
 qualify an independent absolute velocity/stratification matchup in focused
 deep rapid/control tiles. [V04-O report](v04o_vertical_exchange_adequacy.md).
 
+## V04-O1 — Bounded Oleander eligibility, 27 December 2026
+
+Verified the supplied 75 kHz subset unchanged. Froze the original bilinear
+E3 deep/rapid populations and nearby slower controls independently of
+ship observations. Neither rapid population nor the controls intersect
+the actual profiles. All 12 other deep cell intersections are one June
+2018 trajectory outside the B0 comparison window. The 309 deep-position
+profiles with paired good bins bracket native H; unobserved surface and
+internal intervals are not extrapolated. Total measured current is not
+assumed geostrophic. The primary pilot, slower reference and independent
+two-dimensional divergence comparison are no-go. Close the Oleander
+investigation for this pilot; no model or observation extensions executed.
+[V04-O1 report](v04o1_oleander_eligibility.md).
+
 ## V04-P — ECCO fixed-layer feasibility, 27 December 2026
 
 Official native LLC90 V4r4 catalogue confirmed endpoint THETA and ETAN,

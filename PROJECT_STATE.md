@@ -1323,6 +1323,16 @@ downloads or archive restores. Retain the reference and qualify one
 independent absolute velocity/stratification matchup before developing the
 closure further. [V04-O report](docs/v04o_vertical_exchange_adequacy.md).
 
+## V04-O1 — Bounded Oleander eligibility, 27 December 2026
+
+The supplied Oleander subset samples 12 original Atlantic deep E3 cells
+on one 2018 trajectory, but no deep <7-day or <30-day cells and no frozen
+nearby slower controls. None falls in February 2008–January 2013. Other
+deep profiles bracket native H but cannot substitute for the target
+populations, and a line cannot validate two-dimensional divergence.
+No-go; close the Oleander investigation for this pilot.
+[V04-O1 report](docs/v04o1_oleander_eligibility.md).
+
 ## V04-P — ECCO fixed-layer feasibility, 27 December 2026
 
 Metadata-only conditional go: native ECCO V4r4 diagnostics and exact

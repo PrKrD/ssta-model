@@ -1,0 +1,17 @@
+[source]
+file = "data/raw/oleanderAdcp75kHz_20d6_2a66_66c9.nc"
+[design]
+deep_m = 150
+rapid_days = 7
+secondary_days = 30
+reference_distance_km = 150
+min_profiles_per_cell_visit = 3
+min_layer_fraction = 0.75
+max_bin_gap_ratio = 1.5
+min_transects = 6
+min_seasons = 3
+min_years = 2
+minimum_below_base_m = 50
+window_start = "2008-02-01"
+window_end_exclusive = "2013-02-01"
+qc_good = 0
