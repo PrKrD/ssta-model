@@ -1,0 +1,166 @@
+{
+  "region": {
+    "lat": [
+      48,
+      56
+    ],
+    "lon": [
+      -45,
+      -30
+    ]
+  },
+  "interval": [
+    "2008-02-01",
+    "2008-03-01"
+  ],
+  "granules": [
+    {
+      "collection": "ECCO_L4_TEMP_SALINITY_LLC0090GRID_MONTHLY_V4R4",
+      "name": "OCEAN_TEMPERATURE_SALINITY_mon_mean_2008-02_ECCO_V4r4_native_llc0090",
+      "bytes": 17407713,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_TEMP_SALINITY_LLC0090GRID_MONTHLY_V4R4/OCEAN_TEMPERATURE_SALINITY_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_TEMP_SALINITY_LLC0090GRID_MONTHLY_V4R4",
+      "variables": [
+        "THETA"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
+      "name": "OCEAN_TEMPERATURE_SALINITY_snap_2008-02-01T000000_ECCO_V4r4_native_llc0090",
+      "bytes": 17362659,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4/OCEAN_TEMPERATURE_SALINITY_snap_2008-02-01T000000_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
+      "variables": [
+        "THETA"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
+      "name": "OCEAN_TEMPERATURE_SALINITY_snap_2008-03-01T000000_ECCO_V4r4_native_llc0090",
+      "bytes": 17384052,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4/OCEAN_TEMPERATURE_SALINITY_snap_2008-03-01T000000_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
+      "variables": [
+        "THETA"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
+      "name": "SEA_SURFACE_HEIGHT_snap_2008-02-01T000000_ECCO_V4r4_native_llc0090",
+      "bytes": 5929298,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4/SEA_SURFACE_HEIGHT_snap_2008-02-01T000000_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
+      "variables": [
+        "ETAN"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
+      "name": "SEA_SURFACE_HEIGHT_snap_2008-03-01T000000_ECCO_V4r4_native_llc0090",
+      "bytes": 5930296,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4/SEA_SURFACE_HEIGHT_snap_2008-03-01T000000_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
+      "variables": [
+        "ETAN"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_HEAT_FLUX_LLC0090GRID_MONTHLY_V4R4",
+      "name": "OCEAN_AND_ICE_SURFACE_HEAT_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090",
+      "bytes": 7428988,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_HEAT_FLUX_LLC0090GRID_MONTHLY_V4R4/OCEAN_AND_ICE_SURFACE_HEAT_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_HEAT_FLUX_LLC0090GRID_MONTHLY_V4R4",
+      "variables": [
+        "TFLUX",
+        "oceQsw"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_OCEAN_3D_TEMPERATURE_FLUX_LLC0090GRID_MONTHLY_V4R4",
+      "name": "OCEAN_3D_TEMPERATURE_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090",
+      "bytes": 64300943,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_OCEAN_3D_TEMPERATURE_FLUX_LLC0090GRID_MONTHLY_V4R4/OCEAN_3D_TEMPERATURE_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_OCEAN_3D_TEMPERATURE_FLUX_LLC0090GRID_MONTHLY_V4R4",
+      "variables": [
+        "ADVx_TH",
+        "ADVy_TH",
+        "ADVr_TH",
+        "DFxE_TH",
+        "DFyE_TH",
+        "DFrE_TH",
+        "DFrI_TH"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_OCEAN_3D_VOLUME_FLUX_LLC0090GRID_MONTHLY_V4R4",
+      "name": "OCEAN_3D_VOLUME_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090",
+      "bytes": 30614531,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_OCEAN_3D_VOLUME_FLUX_LLC0090GRID_MONTHLY_V4R4/OCEAN_3D_VOLUME_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_OCEAN_3D_VOLUME_FLUX_LLC0090GRID_MONTHLY_V4R4",
+      "variables": [
+        "UVELMASS",
+        "VVELMASS",
+        "WVELMASS",
+        "oceFWflx"
+      ]
+    },
+    {
+      "collection": "ECCO_L4_GEOMETRY_LLC0090GRID_V4R4",
+      "name": "GRID_GEOMETRY_ECCO_V4r4_native_llc0090",
+      "bytes": 8572887,
+      "urls": [
+        "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/ECCO_L4_GEOMETRY_LLC0090GRID_V4R4/GRID_GEOMETRY_ECCO_V4r4_native_llc0090.nc"
+      ],
+      "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_GEOMETRY_LLC0090GRID_V4R4",
+      "variables": [
+        "XC",
+        "YC",
+        "XC_bnds",
+        "YC_bnds",
+        "XG",
+        "YG",
+        "rA",
+        "dxG",
+        "dyG",
+        "drF",
+        "hFacC",
+        "hFacW",
+        "hFacS",
+        "Depth",
+        "Zp1"
+      ]
+    }
+  ],
+  "total_catalog_bytes": 174931367,
+  "downloaded_data_bytes": 0,
+  "status": "metadata-only",
+  "stop_reason": "PO.DAAC data GET returned HTTP 401; no configured Earthdata login",
+  "headers_probe": {
+    "http_status": 401,
+    "max_body_bytes": 1,
+    "transferred_bytes": 0
+  },
+  "budget": {
+    "download_ceiling_bytes": 250000000,
+    "incremental_disk_ceiling_bytes": 500000000,
+    "free_reserve_bytes": 2000000000,
+    "planned_scratch_limit_bytes": 100000000
+  },
+  "published_scope": "V04-P only"
+}

@@ -1322,3 +1322,13 @@ qualify in that thermal subset. No new integrations, production changes,
 downloads or archive restores. Retain the reference and qualify one
 independent absolute velocity/stratification matchup before developing the
 closure further. [V04-O report](docs/v04o_vertical_exchange_adequacy.md).
+
+## V04-P — ECCO fixed-layer feasibility, 27 December 2026
+
+Metadata-only conditional go: native ECCO V4r4 diagnostics and exact
+February 2008 boundary snapshots are catalogued (nine objects, 174,931,367
+bytes), but the capped PO.DAAC probe returned HTTP 401. No science bytes
+were transferred and no numerical pilot ran. Authenticate the frozen
+package before evaluating native closure and fixed-H discretisation.
+ECCO is a conditional model-assisted benchmark, not independent validation.
+[V04-P report](docs/v04p_ecco_feasibility.md).

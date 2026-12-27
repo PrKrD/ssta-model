@@ -4701,3 +4701,17 @@ separate. No integration, acquisition, archive restore or production
 change. Retain the existing production reference; one next action is to
 qualify an independent absolute velocity/stratification matchup in focused
 deep rapid/control tiles. [V04-O report](v04o_vertical_exchange_adequacy.md).
+
+## V04-P — ECCO fixed-layer feasibility, 27 December 2026
+
+Official native LLC90 V4r4 catalogue confirmed endpoint THETA and ETAN,
+monthly advective/diffusive temperature transports, volume diagnostics and
+surface forcing for a preselected February 2008 subpolar box. Exact nine
+objects total 174,931,367 bytes. The authenticated data access gate was not
+met (HTTP 401; zero science bytes fetched). Metadata-only conditional go;
+no measured ECCO closure, layer-temperature value, or attribution. Future
+closure requires native face pairing, snapshot free-surface storage,
+penetrating shortwave and explicit staircase versus fractional-cut
+accounting on the unchanged bilinear production H. Monthly mean velocity
+times monthly mean temperature is not used. No data restoration, model
+change or integration. [V04-P report](v04p_ecco_feasibility.md).
