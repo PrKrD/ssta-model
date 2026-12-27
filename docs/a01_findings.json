@@ -1,0 +1,186 @@
+{
+  "source": "SSTA_independent_audit.md §C",
+  "sha256": "4d107860b125379d95809caaa34f25387af9c2859f026ed4f88c15900ad3ccde",
+  "rows": [
+    {
+      "finding": "F01",
+      "severity": "HIGH",
+      "confidence": "high",
+      "external": "**Target mismatch risk.** R/S. November (1), B and [state §1](https://github.com/PrKrD/ssta-model/blob/ca3933aed43c1a60f28a7f3fdf42af228dffc0e5/PROJECT_STATE.md#L27-L58). Global SST and fixed-layer extratropical potential temperature are different estimands.",
+      "investigation": "All results, especially legacy ERA5. Rename the primary target and label every region, time operator and mask. Check monthly and winter SST transfer separately. Half a day for text, 1–2 days for testing.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F02",
+      "severity": "HIGH",
+      "confidence": "high",
+      "external": "**Observed structural failure.** R/P. Q3 lines 139–169, E1 below. Only 5.4% of within-region contrast variance remains. Spatially uniform amplification would amplify the wrong pattern.",
+      "investigation": "B0, Q3, V05 design. Recompute the contrast and its sampling sensitivity from matched arrays, including zero-contrast scores and smooth-scale curves. H1, 1–2 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F03",
+      "severity": "HIGH",
+      "confidence": "high for dependence, uncertain magnitude",
+      "external": "**Benchmark uncertainty.** P/S. O01-T, G2, Q3 and Appendix 3. Mapping can smooth true fronts or alias unresolved eddies. B1/D1 use Argo, ECCO fits overlapping observations.",
+      "investigation": "O02 through Q3. Estimate error needed to change conclusions, use alternate maps or split-profile checks where available. H1 and H5, 1–3 days initially. No certified fraction attributable to noise.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F04",
+      "severity": "HIGH",
+      "confidence": "high",
+      "external": "**Identification problem.** S/R. Raw turbulent regressions retain SST dependence. An SST lag coefficient on $T$ cannot establish a second independent response. Appendix 2, V03-G/H.",
+      "investigation": "B0, D, F, J, L and V05. Declare the emulation target, test phase averaging and lag recovery, compare raw and adjusted source budgets under folds. H2, 1–3 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F05",
+      "severity": "HIGH",
+      "confidence": "high",
+      "external": "**Forcing representation.** P/S. V03-B, V04-E/F and E3 below. Pressure truncation and the choice of spatial norm select different missing structures. Held-out target projection is compression.",
+      "investigation": "Annual24, F72 and V05. Report separate source and response metrics by depth, scale and band. Freeze training and evaluation. H2, 1–2 days using retained scores.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F06",
+      "severity": "HIGH",
+      "confidence": "high for limitation",
+      "external": "**Unresolved transport.** R/S/P. B, G2, I2, O. The exact anomaly equation has first-order anomalous currents, shear and donor terms. Evaluated transport has little instantaneous alignment with the required tendency.",
+      "investigation": "V01–Q3. Test scale and phase before inferring bad currents. Compare required tendency with paired transport and bounds for derivative aliasing. H4, 1–2 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F07",
+      "severity": "HIGH",
+      "confidence": "high for sensitivity",
+      "external": "**Incoming water.** P/R. B1 raises deep variance by 77.4% yet remains strongly deficient. O shows covariance changes at fixed rate. Anomalous donor water and divergence both matter.",
+      "investigation": "B0, B1, C, D, O. Retain zero as a named limiting case. Condition paired work on exchange time, coverage and independent profile availability. H4, 1–2 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F08",
+      "severity": "HIGH",
+      "confidence": "high in synthetic system",
+      "external": "**Spatial attenuation.** R/S. Appendix 1, Test 1. Converged time stepping still erases short waves. V03-D leaves limiter losses.",
+      "investigation": "All MUSCL experiments. Compare measured spatial signal with the attenuation curve and test common-footprint spatial convergence. H3, 1–3 days. Historical share unknown.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F09",
+      "severity": "HIGH",
+      "confidence": "high",
+      "external": "**Low-frequency identifiability.** R/P. V04-L lines 251–339. The deep deficit differs sharply by band. The 479-month integration samples few independent slow events.",
+      "investigation": "L, Q3, dissertation. Limit claims to finite records, use the same calendar projection and trend treatments and simulate the sampling distribution of proposed summaries. H1/H2, 1–2 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F10",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Demonstrable software defect.** S/R. Dry-face connectivity is absent from MC slope eligibility. Heat closure cannot detect it. Appendix 1, Test 2.",
+      "investigation": "Coarse MUSCL cases. Inventory affected faces first. Propose a directional connected-water stencil and a regression requiring zero change across a wall. H3, half a day to inventory, 1–2 days to fix and verify if approved.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F11",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Conditional software defect.** S. [`analysis/long_reference.py:521–555`](https://github.com/PrKrD/ssta-model/blob/ca3933aed43c1a60f28a7f3fdf42af228dffc0e5/src/ssta_model/analysis/long_reference.py#L521-L555) can silently read control for missing B0. Cache identities omit relevant B inputs.",
+      "investigation": "Reproductions of L comparisons. Fail closed on missing B0, check phase, coordinates and input identities, test both missing cases and cache changes. H0, half a day. No evidence the published run took this path.",
+      "status": "A01: conditional defect reproduced; no historical substitution detected",
+      "outstanding": "Prospective correction pending authorization; see A01"
+    },
+    {
+      "finding": "F12",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Sampling mismatch.** P/R. Completed endpoints, trapezoids and mapped estimates differ. Calendar fits distort lag 12. Appendix 3.",
+      "investigation": "O02, B–L, Q3. Use paired time operators, synthetic nulls after the same transformation, and fixed-reference sensitivity. H1, one day.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F13",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Reference-dependent partition.** R/S. Q2b/Q3 conserve total temperature increments. Individual heat-per-thickness terms can depend on the temperature zero if mass corrections are kept separate.",
+      "investigation": "Q ocean–surface comparisons. Test paired heat and volume increments with a uniform 10 K reference shift, refit and remap. H4, one day. No challenge to the primary state deficit.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F14",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Inference limit.** R/S. Five seasonal replicates, resampling shrinkage, noisy EOFs and repeated model selection. Sections E and H, Appendix 3.",
+      "investigation": "V03–Q3. Keep ranges descriptive. Preserve years jointly, re-estimate all fitted steps inside folds, compare EOF subspaces with split-sample self-similarity. 1–2 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F15",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Coverage and geometry.** S/P. Open-control reservoirs, missing gradient heating, ice, coarse wet fractions and seasonally incomplete H can affect both sides. Appendices 1–2.",
+      "investigation": "Global summaries and regional extremes. Publish mask denominators, contour full wet support, recompute on open-water interiors with all twelve depth maps. H5, 1–2 days.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F16",
+      "severity": "MEDIUM",
+      "confidence": "high",
+      "external": "**Forcing stationarity.** S/P. Different clocks, full-record fits, source transitions and trends permit spurious long memory. V03-G, L and Appendix 2.",
+      "investigation": "Historical attribution and V05. Split epochs and test detrended and raw spectra without concatenating held-out segments. H2, one day.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F17",
+      "severity": "LOW",
+      "confidence": "high",
+      "external": "**Notes ambiguities.** R/S. B identifies missing factors in (8) and (17) and closures in (14). The executable already uses the dimensionally consistent forms.",
+      "investigation": "Methods chapter. Keep a short errata and assumptions table. Test uniform tracer and known source units. Under half a day.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F18",
+      "severity": "LOW",
+      "confidence": "high in example",
+      "external": "**Polar and metric sensitivity.** R/S. Local polar diffusion tendency differs from the cap-volume analytical mean. The two spherical radii also differ slightly. Appendix 1, Test 3.",
+      "investigation": "Polar summaries and future refinement. Test integrated cap flux versus refinement and quantify area impact before changing any metric. One day.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F19",
+      "severity": "LOW",
+      "confidence": "high",
+      "external": "**Reproduction and wording.** S. Different EOF sign conventions, ERA5 native-grid wording, dated state headers and historical paths can mislead readers. Appendices 2–3 and D.",
+      "investigation": "Reuse of maps, covariances and old experiments. Pin signs, actual source mappings, environment and latest authority. Test basis–coefficient parity and path manifest. One day.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    },
+    {
+      "finding": "F20",
+      "severity": "OBSERVATION",
+      "confidence": "high",
+      "external": "**Stronger physical control.** R. The volume-weighted square budget in B separates expected donor losses from transport dissipation.",
+      "investigation": "Numerical verification and viva. Compute the face contribution of midpoint versus upwind traces, including boundaries and splitting, in two stored or synthetic intervals. H3, one day.",
+      "status": "External assessment only; not independently investigated",
+      "outstanding": "Unallocated; external proposal only, not authorized"
+    }
+  ]
+}

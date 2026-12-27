@@ -1391,3 +1391,14 @@ covariance. ECCO local reinforcement and B0 relative removal contrasts
 do not clear correction sensitivity. No identifiable extension. Recommend
 C, V05 with unchanged physics; not initiated.
 [Diagnosis and receipt](docs/v04q3_ecco_comparative_diagnosis.md).
+
+## A01 — Historical identity reconciliation, 28 December 2026
+
+**V05 postponed** by user decision, superseding the Q3 scheduling recommendation.
+[A01](docs/a01_historical_result_identity.md) confirms F11's missing-B0 substitution
+and stale-cache risk in V04-L, with the same selection defect in J2. No historical
+substitution detected: native B0 matches its compact product exactly; independent
+control, both L differences and Q3 complete endpoints agree within 1e-12 K.
+Deep variance gap closure remains 0.852%. Recommendation A: prospective correction
+only, not implemented or authorized. No follow-on investigation initiated.
+[External findings register](docs/a01_findings.json); other findings not adjudicated.

@@ -4814,3 +4814,29 @@ unequal net surface definitions do not identify a statistical innovation
 or justify tuning. No causal gap fraction. Recommendation C: proceed to
 V05 with existing physics, not started. No new integrations, restoration,
 downloads or production changes. [Results, sensitivity and sealed evidence](v04q3_ecco_comparative_diagnosis.md).
+
+## A01 — Historical result identity, 28 December 2026
+
+The independent audit of ca3933a prompted a bounded F11/H0 investigation.
+The user postponed V05; the earlier Q3 recommendation is historical, not
+authorization. [A01 evidence, source versions and impact matrix](a01_historical_result_identity.md)
+and [F01–F20 register](a01_findings.json) distinguish external assessments
+from reproduced defects. Correction to the V04-L account: derived signatures
+bind only selected inputs. Missing B0 can select control in L and J2; changed
+B inputs can reuse stale L records. Current L additionally anchors the key to
+the original definition rather than actual running bytes. The separate sealed
+source ledger identifies 33 original and nine EOF-recovery observation products;
+the two B rows are original. No unexplained cache inconsistency was found.
+
+Reconstructed both native cases with the original physical-volume mapping,
+60 February 2008–January 2013 labels and next-month endpoints. Exact B0 compact
+and both L-minus-B fields; short-window B0 statistics exact and control within
+2.23e-16 on replay. J2 variance maps agree to roundoff. Q3 complete-cell
+maximum discrepancy 1.333e-15 K or less; means and endpoints distinguished.
+Global/deep gap closure remains 1.036%/0.852%, not evidence for dominant
+initialization. M03 local inventory agrees with receipts, not a revalidation
+of external L bytes. Recommendation A for F11: retain the historical results,
+specify a prospective correction only. No scientific cache or production change,
+reanalysis, A02 or V05. Authorized document additions are recorded in the
+[local closeout](../runs/a01/closeout.json); predecessor bytes at ca3933a,
+no historical hash exceptions or manifest edits.
