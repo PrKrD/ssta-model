@@ -1,0 +1,18 @@
+base = "1e45ac579c4cf26bc387349c912f53180186e062"
+target = "O01-T qualifying mapped fixed-H potential temperature anomaly; legacy only. No SST, corrected trajectory substitution, calibration or new integration."
+windows = ["Q3 Feb08-Jan13 120 and complete 90", "O02 Feb08-Jan13 B0 and control endpoints", "L Jan04-Dec18 primary", "L Jan08-Dec18 secondary"]
+time = "Monthly forcing index, completed model label +1 month. Historical L/B mean-only first; identical mean-only primary for L/B. Q3 primary separate calendar fits on 5 Feb-Jan years and saved trapezoids. Uniform endpoint trapezoid, endpoints, native ECCO three cuts, matched complete L endpoints. First and 13th forcing months as map and dense examples."
+regions = "O02 fixed area, Global/North/South, original basin masks, Gulf Stream/Extension/Kuroshio/Agulhas, supported >=100km interior, boundary adjacent and H <50, 50-<150, >=150; each region own departures. Q3 120/90 own means."
+scales = [1,2,4,8]
+origins = [[-180,-90],[-179,-89]]
+connectivity = "O01 positive active overlaps, preserve partial weight and Q3 clipped area; only join cardinal neighbours sharing an active native tile across edge, require a single connected native support component inside each footprint else singleton. Restrict paths to region and bin. No new wet fraction cut. Terminal mean a statistic not a connected cell."
+bands = ["0<f<1/7","1/7<=f<=1","1<f<=6"]
+spectra = "Original L real FFT 12/year boxcar, DC excluded, Nyquist once. No slow estimate on 60 months. Report raw independent positive frequency counts before projection; do not infer independent events."
+metrics = "population VL VR VD, signed gaps/shares, contrast error covariance pooled r, skill vs zero, diagnostic multipliers, cRMSE, area cell r, spatial pattern r, lag1/12, frequency powers/ratios/fractions and within-scale loss. Primary B0 vs Argo, ECCO vs Argo, B0 vs ECCO, L and controls vs Argo."
+sensitivity = "Common calendar removal; annual sine/cosine plus mean; linear detrend plus mean. Q3 mean only vs refit; 1-degree all regions, all scales for primary; alternate origin for joint power. L all contiguous 120m blocks starting January within primary and 96m within modern, all single year omissions for nonspectral quantities only. White noise seed 3103, 5000 series."
+uncertainty = "Exact Q3 paired 3125 one-year and 125 circular two-year draws, multiplicities, calendar refitted and fixed, 5 omissions, both supports. Descriptive 2.5/50/97.5 percentiles and ranges; no spectra on spliced blocks. Contiguous 48-month first/last Q/B and L blocks for scale-band sensitivity."
+decision = "H1 if departure gap share >0.5 for every Q3 B_mean omission on both supports. Flag negative/positive skill ambiguous when aligned range spans zero. Review retention threshold crossings of 0.5, sign/rank and shifts >=0.10 absolute; no significance, attribution or observational error bounds."
+closure_K2 = 1e-10
+denominator_floor = 1e-12
+tolerance = "L Parseval 2e-12 absolute+relative; other identities absolute 1e-10 K2, gate saved variance within 1e-12. Zero or tiny denominators withheld. No replacement of unavailable bands."
+resources = "Read local retained inputs only. Expected <3 GB RSS, <400 MB output, hard disk increment 2 GB and free floor 20 GB."

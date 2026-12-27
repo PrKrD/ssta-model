@@ -1442,3 +1442,13 @@ donor; northern core area RMS 6.964e−6 K. Four O02 footprints exceeded
 1e−8 K; Q3 changed at roundoff. No change in tested variance conclusions.
 Keep legacy results identified; use v2 prospectively. L0, B1 and other
 trajectories were not repeated. Recommendation A; no A03/A04/V05 started.
+
+## 2026-12-28 — A03 completed; A04 not started
+
+[Offline decomposition](docs/a03_spatial_temporal_variability.md) on original
+legacy states confirms Q3 B0 proxy departure variance retention 5.42%,
+94.56% of the local gap in departures (minimum 90.69% across ten omissions),
+pooled r .069 and skill −.022 with ambiguous sign. The regional result is
+not general. L180 retains 9.39% of mapped subannual power (deep 5.07%).
+Prioritise 1–2 and 2–4° fast losses, with 4–8° and slow controls, for A04.
+No attribution, operator or production change. V05 remains postponed.

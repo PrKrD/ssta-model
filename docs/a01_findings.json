@@ -17,8 +17,12 @@
       "confidence": "high",
       "external": "**Observed structural failure.** R/P. Q3 lines 139–169, E1 below. Only 5.4% of within-region contrast variance remains. Spatially uniform amplification would amplify the wrong pattern.",
       "investigation": "B0, Q3, V05 design. Recompute the contrast and its sampling sensitivity from matched arrays, including zero-contrast scores and smooth-scale curves. H1, 1–2 days.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A03: Confirmed for the historical Q3 target. D retention 5.42%, gap share 94.56%; H1 passes all ten omissions. No convincing positive contrast skill; wider-domain scores differ.",
+      "outstanding": "Use contrast and scale diagnostics; mechanism, mapping error and future performance unresolved.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F03",
@@ -27,7 +31,8 @@
       "external": "**Benchmark uncertainty.** P/S. O01-T, G2, Q3 and Appendix 3. Mapping can smooth true fronts or alias unresolved eddies. B1/D1 use Argo, ECCO fits overlapping observations.",
       "investigation": "O02 through Q3. Estimate error needed to change conclusions, use alternate maps or split-profile checks where available. H1 and H5, 1–3 days initially. No certified fraction attributable to noise.",
       "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "outstanding": "Unallocated; external proposal only, not authorized",
+      "A03_context": "2026-12-28: Complete support and ECCO cuts preserve weak contrasts; overlapping mapped data cannot identify benchmark error. A06 open."
     },
     {
       "finding": "F04",
@@ -73,7 +78,8 @@
       "external": "**Spatial attenuation.** R/S. Appendix 1, Test 1. Converged time stepping still erases short waves. V03-D leaves limiter losses.",
       "investigation": "All MUSCL experiments. Compare measured spatial signal with the attenuation curve and test common-footprint spatial convergence. H3, 1–3 days. Historical share unknown.",
       "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "outstanding": "Unallocated; external proposal only, not authorized",
+      "A03_context": "2026-12-28: All-cell L subannual gap drops 0.02758 K² from 2° to 4°. Scale target only; attenuation attribution awaits A04."
     },
     {
       "finding": "F09",
@@ -81,8 +87,12 @@
       "confidence": "high",
       "external": "**Low-frequency identifiability.** R/P. V04-L lines 251–339. The deep deficit differs sharply by band. The 479-month integration samples few independent slow events.",
       "investigation": "L, Q3, dissertation. Limit claims to finite records, use the same calendar projection and trend treatments and simulate the sampling distribution of proposed summaries. H1/H2, 1–2 days.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A03: Confirmed finite-record constraint and band dependence. Only 2/1/0 slow bins in 180/132/60 months. Deep subannual retention 5.07%; detrending shifts slow ratios.",
+      "outstanding": "No robust decadal inference or fitted sampling distribution.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F10",
@@ -123,8 +133,12 @@
       "confidence": "high",
       "external": "**Sampling mismatch.** P/R. Completed endpoints, trapezoids and mapped estimates differ. Calendar fits distort lag 12. Appendix 3.",
       "investigation": "O02, B–L, Q3. Use paired time operators, synthetic nulls after the same transformation, and fixed-reference sensitivity. H1, one day.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A03: Quantified for available operators. Q3 proxy/endpoint D retention 5.42/6.00%; fitted five-year white-noise lag-12 mean −0.248.",
+      "outstanding": "58 months lack dense B states. True interval sampling and mapping effects remain uncertain.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F13",
@@ -142,7 +156,8 @@
       "external": "**Inference limit.** R/S. Five seasonal replicates, resampling shrinkage, noisy EOFs and repeated model selection. Sections E and H, Appendix 3.",
       "investigation": "V03–Q3. Keep ranges descriptive. Preserve years jointly, re-estimate all fitted steps inside folds, compare EOF subspaces with split-sample self-similarity. 1–2 days.",
       "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "outstanding": "Unallocated; external proposal only, not authorized",
+      "A03_context": "2026-12-28: Paired refits and omissions support H1, not a definite skill sign; five seasonal replicates, no selection or EOF stability correction."
     },
     {
       "finding": "F15",

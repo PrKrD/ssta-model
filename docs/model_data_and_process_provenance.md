@@ -4951,3 +4951,33 @@ are not directly verified. Preserve historical versions and use corrected
 production prospectively. [Closeout](../runs/a02c/completion.json) records
 the append-only document and F10 register changes; no old seals replaced.
 Recommendation A only; A03, A04 and postponed V05 were not started.
+
+## 2026-12-28 — A03: separate amplitude, timing and spatial support
+
+User authorised offline diagnosis only. [A03](a03_spatial_temporal_variability.md)
+froze [choices](../configs/a03.toml) at accepted A02c 1e45ac5, but evaluated
+original legacy trajectories, not the prospective corrected scheme. The
+first gate exposed absolute Q3 versus anomaly O02 inputs; exact raw match
+and a common calendar projection resolved the check before new results.
+Both Q3 supports, all depth cuts and original L band gates passed. No
+historical product, manifest, cache or accepted scientific result rewritten.
+
+The Q3 B0 proxy retains 21.75% of local, 80.46% of box-mean and 5.42%
+of departure variance. Of the 0.338386 K² local gap, 0.319990 lies in
+departures. H1 passes both supports under every year omission. Promote D
+as a future statistical target, but do not assume negative skill is robust:
+refitted paired ranges cross zero, and uniform amplitude matching worsens
+historical agreement. Calendar fits alone induce negative annual lag.
+Removing transport increases Q3 endpoint variance almost entirely via the
+box mean (98.17%); that interpretation fails for the full domain.
+
+Over January 2004–December 2018 subannual power supplies 56% of the local
+gap. Aggregation from 1 to 4° reduces this gap from .08661 to .03758 K²,
+whereas appreciable slow deficits survive 8°; two slow bins cannot resolve
+a climate law. This refines, not reverses, V04: compare scale-specific
+covariance, power, persistence and regional means, not just local SD.
+Mapped dependence, physical attribution and numerical attenuation remain
+open. [Register](a01_findings.json) updates F02/F09/F12 and adds context
+only to F03/F08/F14. [Receipt](../runs/a03/completion.json) binds those
+changes and both history appends to exact old/new identities. A04 targets
+identified only; no follow-on investigation or generator fitting. V05 deferred.
