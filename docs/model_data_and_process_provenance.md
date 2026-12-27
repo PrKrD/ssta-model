@@ -4780,3 +4780,23 @@ Do not infer causal feedback, independent truth or low-frequency robustness.
 GO for Q3 comparison only; H1–H3 unresolved. No Q3, integration, raw
 retirement, restoration or production change. [Report, uncertainty,
 execution evidence and seal](v04q2b_ecco_reconstruction.md).
+
+## V04-Q3 — Regional matched process comparison, 28 December 2026
+
+Authorized offline comparison only. Reverified Q2b and reproduced native
+statistics before matching. Frozen rules and sampling clarification:
+58 B0 means are two-endpoint trapezoids; two use dense states. Matched
+120 footprints, 90 complete. Local Argo/ECCO/B0 variance .43247/.16122/
+.09408 K²; regional .09413/.11059/.07573 K². Local deficit robust, not
+regional; ECCO underestimates local variability and is not independent.
+L initialization barely changes the full/control separation.
+
+Positive local ocean work .01807 ECCO vs .00760 B0 K²; B0 relative
+negative work stronger, not absolute loss. Both contrasts vulnerable to
+calendar/correction bounds. Mixed structural and surface differences
+describe the evidence better than a unique source or sink. Positive
+surface–ocean covariance in both, compensating vertical diffusion and
+unequal net surface definitions do not identify a statistical innovation
+or justify tuning. No causal gap fraction. Recommendation C: proceed to
+V05 with existing physics, not started. No new integrations, restoration,
+downloads or production changes. [Results, sensitivity and sealed evidence](v04q3_ecco_comparative_diagnosis.md).

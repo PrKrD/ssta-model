@@ -1372,3 +1372,12 @@ averaging and vertical representation affect compensation; five years
 cannot identify feedback. GO for the preregistered comparison, not
 authorization. No Q3, model change or download.
 [Report and sealed products](docs/v04q2b_ecco_reconstruction.md).
+
+## V04-Q3 — Matched ECCO diagnosis, 28 December 2026
+
+On 120 footprints B0 retains 21.8% of Argo local variance, ECCO 37.3%;
+the regional-mean B0 gap is uncertain. Both have positive surface–ocean
+covariance. ECCO local reinforcement and B0 relative removal contrasts
+do not clear correction sensitivity. No identifiable extension. Recommend
+C, V05 with unchanged physics; not initiated.
+[Diagnosis and receipt](docs/v04q3_ecco_comparative_diagnosis.md).
