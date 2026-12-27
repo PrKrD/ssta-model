@@ -1344,3 +1344,13 @@ validate a physical midcell cut. GO for a regional model-assisted
 comparison, with common anomaly conventions and cut sensitivity. No
 additional acquisition or subsequent experiment.
 [V04-P report](docs/v04p_ecco_feasibility.md).
+
+## V04-Q1 — Regional ECCO design, 27 December 2026
+
+Freeze February 2008–January 2013 for actual B0/control increments and
+common seasonal anomalies. CMR corrects P: no 1 January 2018 endpoint
+in either native snapshot family. L common states remain available, not
+native monthly arrays. Conditional on Earthdata access and separate Q2
+authorization: 354 new objects, 8,438,430,408 payload bytes. No download,
+integration, attribution result or change to the reference.
+[Design and gates](docs/v04q1_ecco_experimental_design.md).

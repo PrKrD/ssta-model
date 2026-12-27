@@ -4729,3 +4729,22 @@ B0 sources/states were verified unchanged; their anomaly budget shares the
 region but is not equivalent to ECCO absolute storage. GO for subsequent
 regional benchmark only, not validation or authority to proceed.
 [V04-P report](v04p_ecco_feasibility.md).
+
+## V04-Q1 — Regional anomalous budget preregistration, 27 December 2026
+
+Correction to P's coverage assumption, not its February ledger: PO.DAAC
+CMR monthly means span 1992–2017 but both native first-of-month snapshot
+series run February 1992–December 2017. Stop full-edge closure. Choose
+February 2008–January 2013 by actual B0/control increment availability,
+not response. M03 removed native L pairs to archive; use retained common
+endpoints for memory checks. Nine pilot inputs and P reference hashes
+verified; 354 further objects identified. Retain originals, not automatic
+subset disposal. Protected access remains untested for new objects.
+
+[Design](v04q1_ecco_experimental_design.md) and [inventory](v04q1_inventory.json)
+freeze the volume and seasonal corrections, midpoint work, paired ocean
+and surface comparisons, cut and short-record uncertainty gates. Neither
+absolute transport anomalies nor covariance isolate a missing mechanism;
+exact velocity/thermal decomposition deferred. H1–H3 unresolved. Conditional
+on Earthdata access and separate authorization only. No payload acquisition,
+restoration, new trajectory, response analysis or production change.
