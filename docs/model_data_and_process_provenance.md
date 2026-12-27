@@ -4866,3 +4866,35 @@ A02 recommended, not started; V05 postponed. The [receipt](../runs/a01b/completi
 accounts for authorized live source, register and append-only document changes
 against 00f50d8; retain that revision for exact A01 versions, not a blanket
 hash exception. A01 replay uses authenticated execution snapshots.
+
+### 2026-12-28 — A02: dry-interface reconstruction, not transport through land
+
+The user authorized a bounded F10 audit from adacda0 after A01b. The
+[report](a02_dry_face_connectivity.md) qualifies V01-G's directional fallback:
+missing core IDs disable MC, but two core IDs can straddle a dry interface.
+The external six-hour wall test reproduced −0.0262518 versus 0 K in both
+backends. A native ocean-pair oracle with verified B mappings and exact E3
+geometry found three dry core pairs, distinct from V03-E's 52 closed
+core–fringe adjacencies. Five oriented dry neighbours were slope-eligible;
+three northern opposite outflows used them (14,618.29 m³/s, 0.00002920%
+of absolute internal net transport). One donor is in rapid obduction.
+
+Predeclared 2012 forcing-month endpoints after 47 intervals; matching control
+reservoir, no chaining. Requiring wet connectivity on both sides only in
+the diagnostic suppressed 35 nonzero slopes and changed 27/36 exposed traces,
+peak 0.065705 K and 1.637 GW absolute face difference. Area RMS tendency
+difference was 0.1083% of original globally but 66.85% across the six cells;
+peak isolated RK2 difference 0.00015248 K. Neither comparison directly
+changed O02 or Q3 support. Signed heat cancellation did not prevent a more
+negative instantaneous half-square tendency with donor fallback. This
+does not close F08/F20 or explain the spatial variance deficit. Archived B
+Python matches the checked runtime components; C source agrees across Git
+revisions, not proof of historical binary identity. Initial RHS bitwise
+failure resolved by reproducing C accumulation order, not changing physics.
+
+Recommendation C given repeated local sensitivity and unknown downstream
+effects. No production correction, paired trajectory, A04 or V05 initiated.
+F11 remains resolved. [Register](a01_findings.json) updates only F10 and
+F08/F20 context. [A02 closeout](../runs/a02/closeout.json) accounts for
+authorized append-only research records and register changes against adacda0;
+original evidence is not rewritten or exempted from integrity checks.

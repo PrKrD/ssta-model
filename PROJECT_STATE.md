@@ -1413,3 +1413,13 @@ arms match all 16 groups in both studies for the checked statistics. A01
 stands. Retired L/J2 inputs still prevent full native rebuilds. No historical
 migration, restoration, model run or scientific change. A02 recommended only;
 V05 postponed. [Change receipt](runs/a01b/completion.json).
+
+### 2026-12-28 — A02: F10 confirmed; production unchanged
+
+[Dry-face audit](docs/a02_dry_face_connectivity.md): three northern E3
+fluxes use a disconnected neighbour. On 12 developed B0 endpoints the
+audit-only mask changed 27/36 traces. Area RMS Δadvection was 0.1083% of
+original across the core but 66.85% on the six exposed cells. No immediate
+or isolated-step O02/Q3 changes. Accumulated effects unknown. Recommendation
+C: bounded paired sensitivity after correction; neither action initiated.
+F08/F20 context only. F11 remains resolved; V05 postponed.

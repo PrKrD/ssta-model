@@ -67,6 +67,7 @@
     },
     {
       "finding": "F08",
+      "A02_context": "2026-12-28: directional donor fallback reduced the instantaneous volume half-square tendency on 27 samples. No general attenuation, resolution or historical variance attribution test; reserved for A04.",
       "severity": "HIGH",
       "confidence": "high in synthetic system",
       "external": "**Spatial attenuation.** R/S. Appendix 1, Test 1. Converged time stepping still erases short waves. V03-D leaves limiter losses.",
@@ -85,12 +86,13 @@
     },
     {
       "finding": "F10",
+      "A02_evidence": "2026-12-28: docs/a02_dry_face_connectivity.md; three E3 paths, 27/36 fixed-state traces changed, no direct O02/Q3 intersection.",
       "severity": "MEDIUM",
       "confidence": "high",
       "external": "**Demonstrable software defect.** S/R. Dry-face connectivity is absent from MC slope eligibility. Heat closure cannot detect it. Appendix 1, Test 2.",
       "investigation": "Coarse MUSCL cases. Inventory affected faces first. Propose a directional connected-water stencil and a regression requiring zero change across a wall. H3, half a day to inventory, 1–2 days to fix and verify if approved.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "Confirmed in NumPy and C; historical E3 exposure and instantaneous effects verified. Production unchanged.",
+      "outstanding": "Directional connectivity correction and bounded paired sensitivity recommended, not authorized. Accumulated impact unknown."
     },
     {
       "finding": "F11",
@@ -179,6 +181,7 @@
     },
     {
       "finding": "F20",
+      "A02_context": "2026-12-28: cancelling internal signed heat differences coexist with nonzero instantaneous half-square differences. This is not the proposed full split-stage budget test.",
       "severity": "OBSERVATION",
       "confidence": "high",
       "external": "**Stronger physical control.** R. The volume-weighted square budget in B separates expected donor losses from transport dissipation.",
