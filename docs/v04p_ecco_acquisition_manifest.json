@@ -24,7 +24,31 @@
       "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_TEMP_SALINITY_LLC0090GRID_MONTHLY_V4R4",
       "variables": [
         "THETA"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/OCEAN_TEMPERATURE_SALINITY_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "4a585aa431b371bc9cb9c061f7b952f7ef8c5f692818d0466fec257e9b59011b",
+        "bytes": 17407713,
+        "variables": {
+          "THETA": "degree_C",
+          "SALT": "1e-3"
+        },
+        "sizes": {
+          "time": 1,
+          "k": 50,
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "k_u": 50,
+          "k_l": 50,
+          "k_p1": 51,
+          "nv": 2,
+          "nb": 4
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
@@ -36,7 +60,31 @@
       "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
       "variables": [
         "THETA"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/OCEAN_TEMPERATURE_SALINITY_snap_2008-02-01T000000_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "0da0e2ec0224af45509c227e9d549ee2f36f0fd095f60582f1effa1591aae598",
+        "bytes": 17362659,
+        "variables": {
+          "THETA": "degree_C",
+          "SALT": "1e-3"
+        },
+        "sizes": {
+          "time": 1,
+          "k": 50,
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "k_u": 50,
+          "k_l": 50,
+          "k_p1": 51,
+          "nb": 4,
+          "nv": 2
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
@@ -48,7 +96,31 @@
       "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_TEMP_SALINITY_LLC0090GRID_SNAPSHOT_V4R4",
       "variables": [
         "THETA"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/OCEAN_TEMPERATURE_SALINITY_snap_2008-03-01T000000_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "01fce3c97d95c12af51ebb5543c219b5a4e3cbc488df675a8f353b63179d472f",
+        "bytes": 17384052,
+        "variables": {
+          "THETA": "degree_C",
+          "SALT": "1e-3"
+        },
+        "sizes": {
+          "time": 1,
+          "k": 50,
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "k_u": 50,
+          "k_l": 50,
+          "k_p1": 51,
+          "nb": 4,
+          "nv": 2
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
@@ -60,7 +132,28 @@
       "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
       "variables": [
         "ETAN"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/SEA_SURFACE_HEIGHT_snap_2008-02-01T000000_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "cfd07e12e66964d6f8dd76557b1e748c9b18cea1d73f95d9f8b13a1a7a50f2c9",
+        "bytes": 5929298,
+        "variables": {
+          "SSH": "m",
+          "SSHIBC": "m",
+          "SSHNOIBC": "m",
+          "ETAN": "m"
+        },
+        "sizes": {
+          "time": 1,
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "nb": 4
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
@@ -72,7 +165,28 @@
       "collection_url": "https://podaac.jpl.nasa.gov/dataset/ECCO_L4_SSH_LLC0090GRID_SNAPSHOT_V4R4",
       "variables": [
         "ETAN"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/SEA_SURFACE_HEIGHT_snap_2008-03-01T000000_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "35f0b499ad287dd902992f8cccb5dea2834717d34494098be2a0ef73d5e7c436",
+        "bytes": 5930296,
+        "variables": {
+          "SSH": "m",
+          "SSHIBC": "m",
+          "SSHNOIBC": "m",
+          "ETAN": "m"
+        },
+        "sizes": {
+          "time": 1,
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "nb": 4
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_HEAT_FLUX_LLC0090GRID_MONTHLY_V4R4",
@@ -85,7 +199,37 @@
       "variables": [
         "TFLUX",
         "oceQsw"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/OCEAN_AND_ICE_SURFACE_HEAT_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "895a21d8a4dd2f9a80bb42b681796948977253c6f8a01c442752ae57e28089ae",
+        "bytes": 7428988,
+        "variables": {
+          "EXFhl": "W m-2",
+          "EXFhs": "W m-2",
+          "EXFlwdn": "W m-2",
+          "EXFswdn": "W m-2",
+          "EXFqnet": "W m-2",
+          "oceQnet": "W m-2",
+          "SIatmQnt": "W m-2",
+          "TFLUX": "W m-2",
+          "EXFswnet": "W m-2",
+          "EXFlwnet": "W m-2",
+          "oceQsw": "W m-2",
+          "SIaaflux": "W m-2"
+        },
+        "sizes": {
+          "time": 1,
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "nv": 2,
+          "nb": 4
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_OCEAN_3D_TEMPERATURE_FLUX_LLC0090GRID_MONTHLY_V4R4",
@@ -103,7 +247,36 @@
         "DFyE_TH",
         "DFrE_TH",
         "DFrI_TH"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/OCEAN_3D_TEMPERATURE_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "c4cac36413b94e7bd33653da10c0424df52552f38546cd67f342c77d4eb5f7fb",
+        "bytes": 64300943,
+        "variables": {
+          "ADVx_TH": "degree_C m3 s-1",
+          "DFxE_TH": "degree_C m3 s-1",
+          "ADVy_TH": "degree_C m3 s-1",
+          "DFyE_TH": "degree_C m3 s-1",
+          "ADVr_TH": "degree_C m3 s-1",
+          "DFrE_TH": "degree_C m3 s-1",
+          "DFrI_TH": "degree_C m3 s-1"
+        },
+        "sizes": {
+          "time": 1,
+          "k": 50,
+          "tile": 13,
+          "j": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "i": 90,
+          "k_l": 50,
+          "k_u": 50,
+          "k_p1": 51,
+          "nv": 2,
+          "nb": 4
+        },
+        "missing_manifest_variables": []
+      }
     },
     {
       "collection": "ECCO_L4_OCEAN_3D_VOLUME_FLUX_LLC0090GRID_MONTHLY_V4R4",
@@ -118,7 +291,34 @@
         "VVELMASS",
         "WVELMASS",
         "oceFWflx"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/OCEAN_3D_VOLUME_FLUX_mon_mean_2008-02_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "a8b123553e50f3c96bfa6cd3902e6d213287b1c18bdb1b5b1cbefab09d99015f",
+        "bytes": 30614531,
+        "variables": {
+          "UVELMASS": "m s-1",
+          "VVELMASS": "m s-1 m3 m-3",
+          "WVELMASS": "m s-1"
+        },
+        "sizes": {
+          "time": 1,
+          "k": 50,
+          "tile": 13,
+          "j": 90,
+          "i_g": 90,
+          "j_g": 90,
+          "i": 90,
+          "k_l": 50,
+          "k_u": 50,
+          "k_p1": 51,
+          "nv": 2,
+          "nb": 4
+        },
+        "missing_manifest_variables": [
+          "oceFWflx"
+        ]
+      }
     },
     {
       "collection": "ECCO_L4_GEOMETRY_LLC0090GRID_V4R4",
@@ -144,13 +344,53 @@
         "hFacS",
         "Depth",
         "Zp1"
-      ]
+      ],
+      "local_verification": {
+        "path": "/Users/keisha/Desktop/ssta-model/data/raw/ecco/GRID_GEOMETRY_ECCO_V4r4_native_llc0090.nc",
+        "sha256": "b9b9a0949fa06b82b43759e1fa3400bfa735c941c6ff2e0e14f9a116f29722f9",
+        "bytes": 8572887,
+        "variables": {
+          "CS": "1",
+          "SN": "1",
+          "rA": "m2",
+          "dxG": "m",
+          "dyG": "m",
+          "Depth": "m",
+          "rAz": "m2",
+          "dxC": "m",
+          "dyC": "m",
+          "rAw": "m2",
+          "rAs": "m2",
+          "drC": "m",
+          "drF": "m",
+          "PHrefC": "m2 s-2",
+          "PHrefF": "m2 s-2",
+          "hFacC": "1",
+          "hFacW": "1",
+          "hFacS": "1",
+          "maskC": "",
+          "maskW": "",
+          "maskS": ""
+        },
+        "sizes": {
+          "tile": 13,
+          "j": 90,
+          "i": 90,
+          "j_g": 90,
+          "i_g": 90,
+          "k_p1": 51,
+          "k": 50,
+          "k_u": 50,
+          "k_l": 50,
+          "nb": 4,
+          "nv": 2
+        },
+        "missing_manifest_variables": []
+      }
     }
   ],
   "total_catalog_bytes": 174931367,
   "downloaded_data_bytes": 0,
-  "status": "metadata-only",
-  "stop_reason": "PO.DAAC data GET returned HTTP 401; no configured Earthdata login",
   "headers_probe": {
     "http_status": 401,
     "max_body_bytes": 1,
@@ -162,5 +402,10 @@
     "free_reserve_bytes": 2000000000,
     "planned_scratch_limit_bytes": 100000000
   },
-  "published_scope": "V04-P only"
+  "published_scope": "V04-P only",
+  "previous_status": "metadata-only",
+  "previous_stop_reason": "PO.DAAC data GET returned HTTP 401; no configured Earthdata login",
+  "status": "verified-user-supplied-pilot-complete",
+  "user_supplied_bytes": 174931367,
+  "recommendation": "GO"
 }

@@ -1,6 +1,9 @@
 # V04-P — ECCO fixed-layer heat-budget feasibility
 
-**CONDITIONAL GO — establish authenticated Earthdata access to the frozen
+**GO — the supplied files support a regional model-assisted heat-budget benchmark.**
+The February 2008 pilot is complete; see the dated numerical closeout below.
+
+**Historical metadata-only decision (superseded): CONDITIONAL GO — establish authenticated Earthdata access to the frozen
 nine-granule V4r4 package.** Published native diagnostics and both storage
 endpoints are available in the catalogue, and the package fits the resource
 limits. The payload probe returned HTTP 401. No ECCO science data were
@@ -121,3 +124,96 @@ single outstanding practical requirement. The closure and geometry checks
 above are unexecuted acceptance checks, not assurances that ECCO will meet
 them. No model states advanced, production inputs changed, archive bytes
 were restored, or follow-on investigation initiated.
+
+## 27 December 2026 — numerical closeout
+
+The nine user-supplied inputs were found under the repository's raw ECCO
+directory, not the operating-system root. All nine lengths matched the CMR
+manifest (174,931,367 bytes); all passed the NetCDF4 header/open/schema
+checks. Their actual paths, SHA-256, dimensions and units are in the updated
+manifest. Monthly bounds and both snapshot times align exactly over 29 days.
+The monthly volume file supplies WVELMASS at the upper face but **does not**
+contain the catalogued oceFWflx. The calculation uses the supplied top
+vertical volume flux directly (upward is out of the ocean); it does not
+infer a surface term by closing the residual. Over this box, downward top
+volume flux averages 1.386 × 10⁻⁸ m/s. An independent freshwater comparison
+was not performed. No additional science bytes were downloaded.
+
+The frozen box contains **195** native wet cells (area **8.898 × 10¹¹ m²**);
+all qualify under this support screen, including **13** tile-10 upper-edge
+cells requiring the rotated tile-2 neighbor. The algorithm sums original
+staggered volume and heat face convergences; the same signed seam flux
+enters one cell and leaves the other. Horizontal convergence includes the
+exposed lateral step faces where neighboring H differs, not merely the
+outer rectangle. All tested cuts end above the bottom wet cell, so no
+geothermal forcing correction was inserted. Native H was remapped by
+area-weighting bilinear quadrature points inside each ECCO quadrilateral;
+each point uses the original containing wet model cell. Doubling quadrature
+from 8 × 8 to 16 × 16 changed H by **0.667 m area-RMS**. This measures
+quadrature sensitivity, not unresolved depth variability or exact spherical
+polygon overlap. B0 terms were sampled and averaged using the same box
+quadrature and common support.
+
+### Native closure and cut sensitivity
+
+Positive W/m² heats the represented layer. The fluxes below are integrated
+over the selected levels and divided by physical horizontal area.
+
+| Area-mean term (W/m²) | Shallower interfaces | Fractional reference-depth cut | Deeper interfaces |
+|---|---:|---:|---:|
+| Heat storage | −133.938 | −138.731 | −141.766 |
+| Horizontal advection | +66.039 | +55.119 | +44.723 |
+| Lower-interface advective convergence | −56.064 | −44.372 | −33.605 |
+| Lateral diffusion | −0.798 | −1.238 | −1.681 |
+| Explicit vertical diffusion | +93.339 | +73.468 | +58.968 |
+| Implicit vertical diffusion | −74.378 | −59.636 | −48.101 |
+| Surface term excluding shortwave | −218.279 | −218.279 | −218.279 |
+| Shortwave absorbed inside layer | +56.203 | +56.207 | +56.209 |
+
+Fractional-layer mean potential temperature is **7.443 °C**, versus
+**7.484/7.400 °C** at the shallow/deep interfaces; the represented reference
+volumes are **1.676/1.785/1.909 × 10¹⁴ m³** (shallow/fractional/deep).
+Shortwave is removed from TFLUX and redistributed using the ECCO optical
+scheme, not counted again at the surface. The fractional cut's signed mean
+heat residual is **+1.11 × 10⁻⁶ W/m²**, with per-column area-weighted RMS
+**4.72 × 10⁻⁵ W/m²**. The corresponding volume residual is **+7.95 × 10⁻¹⁴
+m/s**, RMS **2.45 × 10⁻¹² m/s**. Both staircase variants give similarly
+small residuals. The fractional inventory is a fixed weighted sum of
+native conservative cells, **not** an independently closed budget at the
+actual sloping geometric interface. Allowing the cut weights to follow
+an exact fixed geometric depth at the two moving z* snapshots changes
+storage by **+2.49 W/m²** on average (**2.58 W/m² RMS**); there is no
+corresponding resolved time-mean cut-face flux in this package. Changing
+the staircase changes separate advection terms by over 20 W/m² while
+compensating in their sum. Report native total budget and interface
+sensitivity together, not a component-by-component physical attribution
+from one chosen discretisation.
+
+B0 on this common box has final **−0.0520 K anomaly**, and area-aggregated
+heat-equivalent terms of **−16.33 W/m² atmospheric**, **−2.64 Ekman
+heating**, **+0.44 surface damping**, **+0.82 horizontal advection**,
+**+0.87 paired exchange** and **+0.08 horizontal diffusion**, net
+**−16.75 W/m²**. This establishes workable common regional aggregation,
+not agreement: B0 is a zero-start anomaly driven by narrower forcing,
+whereas ECCO's numbers are absolute February storage/transport, with
+residual-mean advection and different mixing and boundary terms. No
+common ECCO climatology is inferred from this month. The remap and the
+native-face budget can support a subsequent regional comparison with
+consistent anomalies; rapid-obduction cell-scale validation cannot be
+inferred.
+
+[Numerical ledger](../runs/scientific_analysis/v04p_ecco_feasibility/numerical_result.json)
+and [budget figure](../runs/scientific_analysis/v04p_ecco_feasibility/budget_sensitivity.pdf).
+The pilot took about **3.59 s** internally and the run evidence occupied
+under **1 MB allocated** at figure closeout, excluding original inputs.
+Free capacity remained above 220 GB. The initial source-domain guard was
+corrected for the nonuniform polar row spacing; a failed serialization
+caught dry NaNs outside sampled levels and was preserved. The final masks
+ignore them only at zero weight, with finite budget checks on qualified
+support. No production config or input was changed.
+
+**Definitive recommendation: GO for a subsequent regional ECCO
+heat-budget investigation**, with conservative native ledgers, a common
+anomaly reference and explicit cut-depth sensitivity. The demonstrated
+regional closure is sufficient; it does not establish a correct missing
+process or independent validation. No subsequent investigation is started.

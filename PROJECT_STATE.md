@@ -1332,3 +1332,15 @@ were transferred and no numerical pilot ran. Authenticate the frozen
 package before evaluating native closure and fixed-H discretisation.
 ECCO is a conditional model-assisted benchmark, not independent validation.
 [V04-P report](docs/v04p_ecco_feasibility.md).
+
+## V04-P — Numerical ECCO pilot completed
+
+The nine user-supplied native V4r4 granules resolved the metadata-phase
+authentication stop. February 2008 fixed-H bookkeeping on 195 subpolar
+cells gives fractional-reference RMS heat and volume residuals of
+4.72e−5 W/m² and 2.45e−12 m/s. Adjacent staircase choices change
+individual transport terms appreciably; small discrete residuals do not
+validate a physical midcell cut. GO for a regional model-assisted
+comparison, with common anomaly conventions and cut sensitivity. No
+additional acquisition or subsequent experiment.
+[V04-P report](docs/v04p_ecco_feasibility.md).

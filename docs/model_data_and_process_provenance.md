@@ -4715,3 +4715,17 @@ penetrating shortwave and explicit staircase versus fractional-cut
 accounting on the unchanged bilinear production H. Monthly mean velocity
 times monthly mean temperature is not used. No data restoration, model
 change or integration. [V04-P report](v04p_ecco_feasibility.md).
+
+## V04-P — Numerical feasibility supersedes metadata-only status
+
+Verified the nine manual ECCO granules by size, schema, time support and
+SHA-256 without redownloading. Conservative native February 2008 ledgers on
+195 common cells, including the rotated tile seam, close on the original
+bilinear-H staircase brackets and fractional reference weights. The latter
+has heat RMS residual 4.72e−5 W/m²; shifting the endpoint cut to a physical
+z* depth changes storage by +2.49 W/m² regionally, without an independently
+resolved cut-face flux. Staircase sensitivity is large in individual terms.
+B0 sources/states were verified unchanged; their anomaly budget shares the
+region but is not equivalent to ECCO absolute storage. GO for subsequent
+regional benchmark only, not validation or authority to proceed.
+[V04-P report](v04p_ecco_feasibility.md).
