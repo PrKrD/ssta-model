@@ -98,8 +98,12 @@
       "confidence": "high",
       "external": "**Conditional software defect.** S. [`analysis/long_reference.py:521–555`](https://github.com/PrKrD/ssta-model/blob/ca3933aed43c1a60f28a7f3fdf42af228dffc0e5/src/ssta_model/analysis/long_reference.py#L521-L555) can silently read control for missing B0. Cache identities omit relevant B inputs.",
       "investigation": "Reproductions of L comparisons. Fail closed on missing B0, check phase, coordinates and input identities, test both missing cases and cache changes. H0, half a day. No evidence the published run took this path.",
-      "status": "A01: conditional defect reproduced; no historical substitution detected",
-      "outstanding": "Prospective correction pending authorization; see A01"
+      "A01": {
+        "status": "A01: conditional defect reproduced; no historical substitution detected",
+        "outstanding": "Prospective correction pending authorization; see A01"
+      },
+      "status": "2026-12-28 A01b: resolved prospectively; historical results preserved",
+      "outstanding": "None for F11. Retired native L/J2 inputs still preclude full rebuilds; see a01b_case_selection_cache_correction.md."
     },
     {
       "finding": "F12",

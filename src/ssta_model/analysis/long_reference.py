@@ -1,6 +1,5 @@
 """Offline analysis of the one accepted long pair; no model advancement."""
 
-import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +7,8 @@ import xarray as xr
 from scipy.linalg import svd
 from scipy.signal import detrend as linear_detrend
 
-from ssta_model.accepted_history import atomic_json
+from ssta_model.analysis import reference_cache as cache
+from ssta_model.analysis import reference_cases as cases
 from ssta_model.analysis import variability as stat
 from ssta_model.analysis.expanded_annual_response import saved_basis
 from ssta_model.analysis.f72_response import response_identity
@@ -16,8 +16,6 @@ from ssta_model.analysis.historical_transport import REGION_NAMES
 from ssta_model.analysis.prescribed_subsurface_response import quadratic
 from ssta_model.analysis.unreconstructed_response import (
     coherence,
-    common_geometry,
-    load_states,
     physical_ledgers,
 )
 from ssta_model.analysis.zero_diffusion_response import grid_diagnostics
@@ -26,6 +24,7 @@ from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.data.prepare import checksum
 from ssta_model.effective_surface_exchange import masks_for
 from ssta_model.long_historical_reference import (
+    CONFIG,
     HEMISPHERES,
     MONTHS,
     OUT,
@@ -35,15 +34,8 @@ from ssta_model.long_historical_reference import (
 )
 from ssta_model.statistical_evaluation import small_metrics
 
-BROOT = "runs/scientific_analysis/v04b_prescribed_subsurface"
 O02 = "runs/scientific_analysis/o02_statistical_evaluation"
 OBS = "data/processed/argo_fixed_layer/potential_temperature/argo_fixed_layer_potential_temperature.nc"
-
-
-def require_complete(root):
-    p = read(root / OUT / "production_complete.json")
-    assert p["complete"] and p["accepted_cases"] == 1916 and p["intervals"] == 479
-    return p
 
 
 def groups_with_fronts(root, groups):
@@ -190,38 +182,10 @@ def cross_spectral_summary(temperature, source, area, detrended=False):
     }
 
 
-def aggregate(root):
-    require_complete(root)
-    out = root / OUT / "analysis"
-    out.mkdir(exist_ok=True)
-    marker = out / "aggregate_complete.json"
-    if marker.exists():
-        for p, d in read(marker)["products"].items():
-            assert checksum(root / p) == d
-        return read(marker)
-    geom, cells, area, groups, W, R = common_geometry(root)
-    product_paths = []
+def _aggregate(root, out, geometry):
+    geom, cells, area, groups, W, R = geometry
     for phase in PHASES:
         path = out / (phase + "_common.nc")
-        phase_marker = out / (phase + "_aggregate_complete.json")
-        if phase_marker.exists():
-            record = read(phase_marker)
-            for name, digest in record["products"].items():
-                assert checksum(root / name) == digest
-            product_paths.extend(root / name for name in record["products"])
-            continue
-        if path.exists():
-            import uuid
-
-            archive = out / "incomplete_aggregate" / uuid.uuid4().hex
-            archive.mkdir(parents=True)
-            for candidate in [
-                path,
-                out / (phase + "_native_history.json"),
-                out / (phase + "_actual_monthly_ledgers.json"),
-            ]:
-                if candidate.exists():
-                    candidate.rename(archive / candidate.name)
         common = np.empty((480, len(cells)))
         qa = np.empty((479, len(cells))) if phase == "L0" else None
         qe = np.empty_like(qa) if phase == "L0" else None
@@ -296,38 +260,8 @@ def aggregate(root):
             ds.applied_atmospheric_tendency.attrs["units"] = "K/day"
             ds.applied_ekman_tendency.attrs["units"] = "K/day"
         write_dataset(ds, path)
-        product_paths.append(path)
         save(out / (phase + "_native_history.json"), records)
         save(out / (phase + "_actual_monthly_ledgers.json"), monthly)
-        atomic_json(
-            out / (phase + "_aggregate_complete.json"),
-            {
-                "complete": True,
-                "products": {
-                    str(p.relative_to(root)): checksum(p)
-                    for p in [
-                        path,
-                        out / (phase + "_native_history.json"),
-                        out / (phase + "_actual_monthly_ledgers.json"),
-                    ]
-                },
-            },
-        )
-    for path in out.glob("*_native_history.json"):
-        product_paths.append(path)
-    for path in out.glob("*_actual_monthly_ledgers.json"):
-        product_paths.append(path)
-    result = {
-        "complete": True,
-        "products": {
-            str(p.relative_to(root)): checksum(p) for p in sorted(set(product_paths))
-        },
-        "actual_intervals": 479,
-        "actual_endpoints": 480,
-        "operator": "Original O01/O02 native-H physical-volume weights, unchanged primary support/statistical area",
-    }
-    save(marker, result)
-    return result
 
 
 def json_finite(value):
@@ -344,60 +278,12 @@ def json_finite(value):
     return value
 
 
-def derived_json(path, signature, compute):
-    """Only a complete input-bound derived record can be reused after interruption."""
-    import json
-    import uuid
-
-    if path.exists():
-        try:
-            record = read(path)
-        except json.JSONDecodeError:
-            archive = (
-                path.parent
-                / "incomplete_derived"
-                / (path.name + "." + uuid.uuid4().hex)
-            )
-            archive.parent.mkdir(parents=True, exist_ok=True)
-            path.rename(archive)
-        else:
-            if record.get("input_signature") != signature:
-                raise ValueError(
-                    "Derived input/source version changed; preserve before reanalysis: "
-                    + str(path)
-                )
-            return record["result"]
-    result = json_finite(compute())
-    atomic_json(
+def derived_json(out, path, signature, compute):
+    cache.derived_json(
         path,
-        {
-            "input_signature": signature,
-            "actual_implementation_sha256": checksum(Path(__file__)),
-            "result": result,
-            "complete": True,
-        },
+        signature + "/" + str(path.relative_to(out)),
+        lambda: json_finite(compute()),
     )
-    return result
-
-
-def signature(root, *paths):
-    import json
-
-    records = {str(Path(p).relative_to(root)): checksum(p) for p in paths}
-    records["analysis_implementation_sha256"] = checksum(
-        root
-        / OUT
-        / "execution_sources/offline_analysis/src/ssta_model/analysis/long_reference.py"
-    )
-    return hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
-
-
-def save_or_validate_dataset(ds, path):
-    if path.exists():
-        with xr.open_dataset(path) as old:
-            xr.testing.assert_equal(old, ds)
-    else:
-        write_dataset(ds, path)
 
 
 def stable_eof(values, area):
@@ -518,47 +404,30 @@ def observed_windows():
     return result
 
 
-def compare_observations(root):
-    require_complete(root)
-    out = root / OUT / "analysis"
-    geom, cells, area, groups, W, R = common_geometry(root)
+def _observations(root, out, geometry, parent, baseline, signature):
+    geom, cells, area, groups, W, R = geometry
     groups = groups_with_fronts(root, groups)
-    result_paths = []
-    aggregate(root)  # Reuse completed compact aggregation only after its hashes verify.
-    base_signature = signature(
-        root,
-        out / "aggregate_complete.json",
-        root / OBS,
-        root / O02 / "common_grid_model.nc",
-    )
     for label, months in observed_windows().items():
         indices = chosen_indices(months)
         observed = observation_context(root, months, cells)
         models = {"Argo_A" if label == "O02_Feb2008_60" else "Argo": observed}
         for phase in PHASES:
-            with xr.open_dataset(out / (phase + "_common.nc")) as d:
+            with xr.open_dataset(parent / (phase + "_common.nc")) as d:
                 models[phase] = d.temperature_anomaly.values[indices]
         if label == "O02_Feb2008_60":
-            for name in ["B0", "B_control"]:
-                path = root / BROOT / "response" / (name + "_common_grid.nc")
-                if path.exists():
-                    with xr.open_dataset(path) as d:
-                        models[name] = d.temperature_anomaly.values
-                else:
-                    full, _ = load_states(root, BROOT, "control", geom)
-                    models[name] = stat.aggregate_model(W, full, geom["active"])[1:]
+            models.update({k: v[0] for k, v in baseline.items()})
         for name, values in models.items():
             path = out / "windows" / label / (name + ".json")
             path.parent.mkdir(parents=True, exist_ok=True)
-            sig = base_signature + "/" + label + "/" + name
             derived_json(
+                out,
                 path,
-                sig,
+                signature,
                 lambda values=values: statistical_record(
                     root, values, observed, area, cells, groups, months
                 ),
             )
-            result_paths.append(path)
+
         # Same exact source/target periods, no post-hoc score or fitted weights.
         for phase in PHASES:
             path = out / "windows" / label / (phase + "_gaps.json")
@@ -594,26 +463,8 @@ def compare_observations(root):
                     }
                 return record
 
-            derived_json(
-                path,
-                base_signature + "/gap/" + label + "/" + phase,
-                gaps,
-            )
-            result_paths.append(path)
+            derived_json(out, path, signature, gaps)
         print("L observation window complete", label, flush=True)
-    marker = out / "observation_comparison_complete.json"
-    if not marker.exists():
-        atomic_json(
-            marker,
-            {
-                "complete": True,
-                "products": {
-                    str(p.relative_to(root)): checksum(p) for p in result_paths
-                },
-                "matched_observation_windows": list(observed_windows()),
-            },
-        )
-    return read(marker)
 
 
 def native_window(root, phase, indices):
@@ -630,15 +481,8 @@ def native_window(root, phase, indices):
     return np.concatenate(parts, axis=1), paths
 
 
-def primary_history(root):
-    require_complete(root)
-    out = root / OUT / "analysis"
-    marker = out / "primary_history_complete.json"
-    if marker.exists():
-        for name, digest in read(marker)["products"].items():
-            assert checksum(root / name) == digest
-        return read(marker)
-    geom, cells, area, groups, W, R = common_geometry(root)
+def _primary(root, out, geometry, baseline):
+    geom, cells, area, groups, W, R = geometry
     groups = groups_with_fronts(root, groups)
     indices = chosen_indices(np.datetime64("2008-02", "M") + np.arange(60))
     all_indices = np.r_[indices[0] - 1, indices]
@@ -678,12 +522,7 @@ def primary_history(root):
         ("L_control", "control", "delta_C"),
     ]:
         long, paths = native_window(root, phase, all_indices)
-        old, oldpaths = load_states(root, BROOT, oldphase, geom)
-        # Original B0/control saved initial field is verified, not invented anew.
-        for h, offset in [("north", 0), ("south", 101520)]:
-            with xr.open_dataset(root / BROOT / f"initial_{h}.nc") as d:
-                mask = geom["active"][offset : offset + 101520].reshape(141, 720)
-                assert np.all(d.temperature_anomaly.values[mask] == 0)
+        old, oldpaths = baseline["B0" if oldphase == "B0" else "B_control"][2]
         common = stat.aggregate_model(W, long, geom["active"])
         oldcommon = stat.aggregate_model(W, old, geom["active"])
         delta = long - old
@@ -843,11 +682,8 @@ def primary_history(root):
             "actual_initial_developed_max_K": float(np.nanmax(long[0])),
         }
         summary_path = out / (phase + "_primary_native_summaries.json")
-        if summary_path.exists():
-            assert read(summary_path) == primary_native_summary
-        else:
-            save(summary_path, primary_native_summary)
-    save_or_validate_dataset(
+        save(summary_path, primary_native_summary)
+    write_dataset(
         xr.Dataset(
             difference_outputs,
             coords={
@@ -862,7 +698,7 @@ def primary_history(root):
         ),
         out / "common_date_difference_fields.nc",
     )
-    save_or_validate_dataset(
+    write_dataset(
         xr.Dataset(
             maps,
             coords={
@@ -878,7 +714,7 @@ def primary_history(root):
         ),
         out / "selected_native_difference_maps.nc",
     )
-    save_or_validate_dataset(
+    write_dataset(
         xr.Dataset(variance_maps, coords={"cell": cells}),
         out / "primary_variance_maps.nc",
     )
@@ -891,36 +727,22 @@ def primary_history(root):
         ("history_effect_relative_to_original_gaps", effect_scales),
     ]:
         path = out / (label + ".json")
-        if not path.exists():
-            save(path, value)
-        else:
-            assert json_finite(read(path)) == json_finite(value)
-    result = {
-        "complete": True,
-        "initial_developed_endpoint_index": int(all_indices[0]),
-        "initial_time": "2008-02-01",
-        "completed_sample_indices": indices,
-        "source_and_boundary_history_not_separately_identified": True,
-    }
-    filenames = [
-        "heat_difference_identity.json",
-        "finite_response_identities.json",
-        "difference_evolution.json",
-        "primary_actual_ledgers.json",
-        "primary_quadratic_budgets.json",
-        "history_effect_relative_to_original_gaps.json",
-        "primary_variance_maps.nc",
-        "selected_native_difference_maps.nc",
-        "common_date_difference_fields.nc",
-        "L0_primary_native_summaries.json",
-        "L_control_primary_native_summaries.json",
-    ]
-    result["completed_sample_indices"] = indices.tolist()
-    result["products"] = {
-        str((out / n).relative_to(root)): checksum(out / n) for n in filenames
-    }
-    atomic_json(marker, result)
-    return result
+        save(path, value)
+
+
+PRIMARY = {
+    "heat_difference_identity.json",
+    "finite_response_identities.json",
+    "difference_evolution.json",
+    "primary_actual_ledgers.json",
+    "primary_quadratic_budgets.json",
+    "history_effect_relative_to_original_gaps.json",
+    "primary_variance_maps.nc",
+    "selected_native_difference_maps.nc",
+    "common_date_difference_fields.nc",
+    "L0_primary_native_summaries.json",
+    "L_control_primary_native_summaries.json",
+}
 
 
 def model_windows():
@@ -933,20 +755,15 @@ def model_windows():
     return result
 
 
-def spectra(root):
-    require_complete(root)
-    out = root / OUT / "analysis"
-    geom, cells, area, groups, W, R = common_geometry(root)
+def _spectra(root, out, geometry, parent, signature):
+    geom, cells, area, groups, W, R = geometry
     groups = groups_with_fronts(root, groups)
-    with xr.open_dataset(out / "L0_common.nc") as d:
+    with xr.open_dataset(parent / "L0_common.nc") as d:
         full = d.temperature_anomaly.values
         atm = d.applied_atmospheric_tendency.values
         ek = d.applied_ekman_tendency.values
-    with xr.open_dataset(out / "L_control_common.nc") as d:
+    with xr.open_dataset(parent / "L_control_common.nc") as d:
         control = d.temperature_anomaly.values
-    aggregate(root)
-    base_signature = signature(root, out / "aggregate_complete.json", root / OBS)
-    result_files = []
     maps = {}
     long_summary = {}
     for label, months in model_windows().items():
@@ -960,7 +777,6 @@ def spectra(root):
             for name, values in records.items():
                 path = out / "spectra" / label / (name + "_" + mode + ".json")
                 path.parent.mkdir(parents=True, exist_ok=True)
-                sig = base_signature + "/" + label + "/" + name + "/" + mode
 
                 def record(values=values, name=name):
                     row = {}
@@ -981,8 +797,8 @@ def spectra(root):
                         "no_robust_independent_interdecadal_realizations_claimed": True,
                     }
 
-                derived_json(path, sig, record)
-                result_files.append(path)
+                derived_json(out, path, signature, record)
+
                 if label == "full479" and not detrended:
                     summary, bandmaps = spectral_summary(values, area, False)
                     for band, value in bandmaps.items():
@@ -1037,21 +853,7 @@ def spectra(root):
                                 if use.any()
                             }
 
-                        derived_json(
-                            path,
-                            base_signature
-                            + "/cross/"
-                            + label
-                            + "/"
-                            + name
-                            + "/"
-                            + source_name
-                            + "/"
-                            + mode,
-                            crossrecord,
-                        )
-                        result_files.append(path)
-        print("L spectral window complete", label, flush=True)
+                        derived_json(out, path, signature, crossrecord)
     # Full-record/control differences are descriptive, not isolated process effects.
     for band in ["longer_than7yr", "1to7yr", "subannual"]:
         maps["L0_minus_control_" + band + "_variance_K2"] = (
@@ -1059,7 +861,7 @@ def spectra(root):
             maps["L0_" + band + "_variance_K2"][1]
             - maps["L_control_" + band + "_variance_K2"][1],
         )
-    save_or_validate_dataset(
+    write_dataset(
         xr.Dataset(
             maps,
             coords={"cell": cells},
@@ -1072,40 +874,16 @@ def spectra(root):
         out / "full_record_band_variance_maps.nc",
     )
     path = out / "long_regional_series.json"
-    if not path.exists():
-        save(path, long_summary)
-    marker = out / "spectral_analysis_complete.json"
-    if not marker.exists():
-        atomic_json(
-            marker,
-            {
-                "complete": True,
-                "products": {
-                    str(p.relative_to(root)): checksum(p) for p in result_files
-                },
-                "full_samples": 479,
-                "full_frequency_step_cycles_year": 12 / 479,
-                "full_longer_than7yr_positive_bins": int(
-                    bands(np.fft.rfftfreq(479, d=1 / 12))["longer_than7yr"].sum()
-                ),
-                "no_incompatible40_vs15year_Argo_power_comparison": True,
-            },
-        )
-    return read(marker)
+    save(path, long_summary)
 
 
-def long_statistics(root):
-    require_complete(root)
-    aggregate(root)
-    out = root / OUT / "analysis"
-    geom, cells, area, groups, W, R = common_geometry(root)
+def _long(root, out, geometry, parent, signature):
+    geom, cells, area, groups, W, R = geometry
     groups = groups_with_fronts(root, groups)
-    base_signature = signature(root, out / "aggregate_complete.json")
-    products = []
     for phase in PHASES:
-        with xr.open_dataset(out / (phase + "_common.nc")) as d:
+        with xr.open_dataset(parent / (phase + "_common.nc")) as d:
             all_values = d.temperature_anomaly.values
-        native = read(out / (phase + "_native_history.json"))
+        native = read(parent / (phase + "_native_history.json"))
         for label, months in model_windows().items():
             if label in observed_windows():
                 continue
@@ -1148,17 +926,218 @@ def long_statistics(root):
                 )
                 return result
 
-            derived_json(path, base_signature + "/" + phase + "/" + label, compute)
-            products.append(path)
+            derived_json(out, path, signature, compute)
+
         print("Long descriptive windows complete", phase, flush=True)
-    marker = out / "long_statistics_complete.json"
-    if not marker.exists():
-        atomic_json(
-            marker,
-            {
-                "complete": True,
-                "products": {str(p.relative_to(root)): checksum(p) for p in products},
-                "no_new_trajectory_or_reference_period_fit": True,
-            },
+
+
+V2 = cache.BASE / "v04l"
+L_SEAL = "ae75ce735df4539afc8c032dd8660882bb5d5c6fa4e410e5f81782416cddbc7a"
+AGGREGATE = {
+    p + "_" + suffix
+    for p in PHASES
+    for suffix in ("common.nc", "native_history.json", "actual_monthly_ledgers.json")
+}
+
+
+def inventory(stage):
+    if stage == "aggregate":
+        return AGGREGATE
+    if stage == "primary":
+        return PRIMARY
+    if stage == "long":
+        return {
+            f"long_windows/{p}_{label}.json"
+            for p in PHASES
+            for label in model_windows()
+            if label not in observed_windows()
+        }
+    if stage == "observations":
+        names = set()
+        for label in observed_windows():
+            extra = (
+                ["Argo_A", "B0", "B_control"] if label == "O02_Feb2008_60" else ["Argo"]
+            )
+            names.update(
+                f"windows/{label}/{name}.json"
+                for name in PHASES + extra + ["L0_gaps", "L_control_gaps"]
+            )
+        return names
+    cases.require(stage == "spectra", "Unknown analysis stage")
+    names = {"long_regional_series.json", "full_record_band_variance_maps.nc"}
+    for label in model_windows():
+        series = PHASES + (["Argo"] if label in observed_windows() else [])
+        if label in ("full479", "Argo_full2004_2018", "O02_Feb2008_60"):
+            series += [
+                f"{p}_{source}_cross"
+                for p in PHASES
+                for source in ("atmospheric", "Ekman", "combined")
+            ]
+        names.update(
+            f"spectra/{label}/{name}_{mode}.json"
+            for name in series
+            for mode in ("linear_detrended", "primary_mean_removed")
         )
-    return read(marker)
+    return names
+
+
+def _production(root, files):
+    base = Path(OUT)
+    seal = read(cases.verified(root, base / "integrity.json", L_SEAL, files))
+    records = seal["files"]
+    path = base / "production_complete.json"
+    prod = read(cases.verified(root, path, records.get(str(path)), files))
+    cases.require(
+        prod.get("complete") is True
+        and prod.get("accepted_cases") == 1916
+        and prod.get("intervals") == 479,
+        "Incomplete V04-L production",
+    )
+    cases.verified(root, CONFIG, seal["exact_publication_files"][CONFIG], files)
+    return records
+
+
+def _native_inputs(root, stage, records, files):
+    indices = range(1, len(MONTHS)) if stage == "aggregate" else range(348, 409)
+    for phase in PHASES:
+        for h in HEMISPHERES:
+            for i in indices:
+                rec = Path(OUT) / "accepted" / phase / h / (str(MONTHS[i]) + ".json")
+                receipt = read(cases.verified(root, rec, records.get(str(rec)), files))
+                if i == 1:
+                    initial = Path(OUT) / f"initial_{h}.nc"
+                    cases.verified(
+                        root, initial, receipt["dependencies"].get(str(initial)), files
+                    )
+                directory = Path(OUT) / phase / h / str(MONTHS[i])
+                names = ["states.nc", "budget.json", "physical_exchange.json"]
+                if phase == "L0":
+                    names.append("tendencies.nc")
+                for name in names:
+                    path = directory / name
+                    cases.verified(root, path, receipt["files"].get(str(path)), files)
+
+
+def sealed_parent(root, records, files):
+    """Explicit read-only scientific input, never a v2 hit or a migration."""
+    parent = Path(OUT) / "analysis"
+    for phase in [*PHASES, None]:
+        path = parent / ((phase + "_" if phase else "") + "aggregate_complete.json")
+        marker = read(cases.verified(root, path, records.get(str(path)), files))
+        expected = {
+            str(parent / n) for n in AGGREGATE if not phase or n.startswith(phase + "_")
+        }
+        cases.require(
+            marker.get("complete") is True and set(marker["products"]) == expected,
+            f"Incomplete aggregate {path}",
+        )
+        for key in expected:
+            cases.require(
+                records.get(key) == marker["products"][key],
+                f"Wrong sealed aggregate identity {key}",
+            )
+            if not phase:
+                cases.verified(root, key, records[key], files)
+    return root / parent
+
+
+def _run(root, stage, *, use_sealed=False, verify_only=False):
+    geometry, files = cases.context(root, stage)
+    records = _production(root, files)
+    baseline = {}
+    if stage in ("primary", "observations"):
+        baseline = {
+            name: cases.resolve(root, name, geometry, native=stage == "primary")
+            for name in cases.PHASE
+        }
+    options = {
+        "phases": PHASES,
+        "hemispheres": HEMISPHERES,
+        "integration_months": MONTHS[1:].astype(str).tolist(),
+    }
+    if stage in ("aggregate", "primary"):
+        _native_inputs(root, stage, records, files)
+        if stage == "primary":
+            manifest = read(root / cases.BROOT / "integrity.json")
+            for _, _, (_, paths) in baseline.values():
+                for directories in paths.values():
+                    for directory in directories:
+                        for name in ("budget.json", "physical_exchange.json"):
+                            path = Path(directory) / name
+                            cases.verified(root, path, manifest.get(str(path)), files)
+    else:
+        windows = observed_windows() if stage == "observations" else model_windows()
+        options["windows"] = {k: v.astype(str).tolist() for k, v in windows.items()}
+        if use_sealed:
+            parent = sealed_parent(root, records, files)
+            options["parent"] = "sealed V04-L original"
+        else:
+            options["parent"] = _run(root, "aggregate", verify_only=verify_only)[
+                "integrity"
+            ]
+            parent = root / V2 / "aggregate"
+        for phase in PHASES:
+            with xr.open_dataset(parent / (phase + "_common.nc")) as ds:
+                cases.require(
+                    np.array_equal(ds.cell.values, geometry[1])
+                    and np.array_equal(
+                        ds.endpoint_time.values, (MONTHS + 1).astype("datetime64[ns]")
+                    ),
+                    f"{phase}: wrong aggregate coordinates",
+                )
+                v = ds.temperature_anomaly
+                cases.require(
+                    v.dims == ("endpoint_time", "cell")
+                    and v.units == "K"
+                    and np.isfinite(v.values).all(),
+                    f"{phase}: invalid aggregate temperature",
+                )
+                if phase == "L0":
+                    cases.require(
+                        np.array_equal(
+                            ds.forcing_month.values, MONTHS[1:].astype("datetime64[ns]")
+                        ),
+                        "Invalid L0 forcing months",
+                    )
+    dependencies = cache.identity(
+        "V04-L", stage, files, options, {k: v[1] for k, v in baseline.items()}
+    )
+
+    def build(out, key):
+        if stage == "aggregate":
+            _aggregate(root, out, geometry)
+        elif stage == "primary":
+            _primary(root, out, geometry, baseline)
+        elif stage == "observations":
+            _observations(root, out, geometry, parent, baseline, key)
+        elif stage == "long":
+            _long(root, out, geometry, parent, key)
+        else:
+            _spectra(root, out, geometry, parent, key)
+
+    return cache.stage_cache(
+        root / V2 / stage,
+        dependencies,
+        inventory(stage),
+        None if verify_only else build,
+    )
+
+
+def aggregate(root):
+    return _run(root, "aggregate")
+
+
+def primary_history(root):
+    return _run(root, "primary")
+
+
+def compare_observations(root, *, use_sealed=False):
+    return _run(root, "observations", use_sealed=use_sealed)
+
+
+def spectra(root, *, use_sealed=False):
+    return _run(root, "spectra", use_sealed=use_sealed)
+
+
+def long_statistics(root, *, use_sealed=False):
+    return _run(root, "long", use_sealed=use_sealed)

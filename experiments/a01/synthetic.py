@@ -20,6 +20,18 @@ ARCHIVE = (
 
 
 def exercise(source, root):
+    if source == SOURCE:
+        source = (
+            Path(
+                "runs/scientific_analysis/v04l_long_historical_reference/execution_sources/completion"
+            )
+            / SOURCE
+        )
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == (
+        "435a0e413005b9e56fd347e68444428171e9b9612ec2fb0f4a6703877ceb6750"
+        if source == ARCHIVE
+        else "15f61b9251a79f4c639b894307a60372c244b72cc4b808d973053c0b009032f5"
+    )
     tree = ast.parse(source.read_text())
     functions = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
     comparison = functions["compare_observations"]
@@ -117,7 +129,17 @@ def exercise(source, root):
         env["models"] = {}
         execute([branch])
         selected = [int(x.item()) for x in env["models"].values()]
-        j2 = SOURCE.with_name("damping_response.py")
+        j2 = Path(
+            "runs/scientific_analysis/v04j2_damping_sensitivity/execution_sources/completion"
+        ) / SOURCE.with_name("damping_response.py")
+        assert (
+            hashlib.sha256(j2.read_bytes()).hexdigest()
+            == json.loads(
+                Path(
+                    "runs/scientific_analysis/v04j2_damping_sensitivity/integrity.json"
+                ).read_text()
+            )[str(j2)]
+        )
         (loop,) = [
             n
             for n in ast.walk(ast.parse(j2.read_text()))

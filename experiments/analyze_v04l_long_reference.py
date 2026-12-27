@@ -20,7 +20,19 @@ if __name__ == "__main__":
             "all",
         ],
     )
+    p.add_argument(
+        "--sealed-parent",
+        action="store_true",
+        help="Use authenticated published L aggregates as read-only data for observations, long or spectra",
+    )
     a = p.parse_args()
+    if a.sealed_parent and a.action not in (
+        "observations",
+        "long",
+        "spectra",
+        "figures",
+    ):
+        p.error("--sealed-parent requires a derived action or figures")
     root = project_root()
     actions = {
         "aggregate": analysis.aggregate,
@@ -32,7 +44,11 @@ if __name__ == "__main__":
     }
     for key in list(actions) if a.action == "all" else [a.action]:
         print("Starting offline phase", key, flush=True)
-        result = actions[key](root)
+        result = (
+            actions[key](root, use_sealed=True)
+            if a.sealed_parent
+            else actions[key](root)
+        )
         print(
             "Completed offline phase",
             key,

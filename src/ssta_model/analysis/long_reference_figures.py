@@ -13,12 +13,17 @@ from ssta_model.analysis.unreconstructed_response import common_geometry
 from ssta_model.atmospheric_forcing_characterization import read
 
 
-def figures(root):
+def figures(root, *, use_sealed=False):
+    from ssta_model.analysis import long_reference as analysis
+
     r = Path(root)
-    out = r / "runs/scientific_analysis/v04l_long_historical_reference"
-    a = out / "analysis"
+    for stage in ("observations", "primary", "spectra"):
+        analysis._run(r, stage, use_sealed=use_sealed, verify_only=True)
+    out = r / analysis.V2
+    a = out / "primary"
+    parent = r / analysis.OUT / "analysis" if use_sealed else out / "aggregate"
     f = out / "figures"
-    f.mkdir(exist_ok=True)
+    f.mkdir()
 
     def finish(fig, name):
         fig.tight_layout()
@@ -32,7 +37,9 @@ def figures(root):
         plt.close(fig)
 
     def window(name):
-        return read(a / "windows/O02_Feb2008_60" / (name + ".json"))["result"]
+        return read(out / "observations" / "windows/O02_Feb2008_60" / (name + ".json"))[
+            "result"
+        ]
 
     geom, cells, area, groups, W, R = common_geometry(r)
     with xr.open_dataset(a / "selected_native_difference_maps.nc") as d:
@@ -151,23 +158,26 @@ def figures(root):
 
     fig, axs = plt.subplots(2, 2, figsize=(12, 7))
     for name, color in [("L0", "tab:blue"), ("L_control", "tab:orange")]:
-        with xr.open_dataset(a / (name + "_common.nc")) as d:
+        with xr.open_dataset(parent / (name + "_common.nc")) as d:
             axs[0, 0].plot(
                 d.endpoint_time.values,
                 d.temperature_anomaly.values @ (area / area.sum()),
                 color=color,
                 label=name,
             )
-        full = read(a / "spectra/full479" / (name + "_primary_mean_removed.json"))[
-            "result"
-        ]["results"]["Global"]
+        full = read(
+            out / "spectra" / "spectra/full479" / (name + "_primary_mean_removed.json")
+        )["result"]["results"]["Global"]
         fr = np.array(full["frequency_cycles_per_year"])
         density = np.array(full["local_area_mean_density_K2_per_cycle_year"])
         axs[0, 1].loglog(fr[1:], density[1:], color=color, label=name + "479months")
         for gidx, g in enumerate(["H_lt50", "H_50_150", "H_ge150"]):
-            row = read(a / "spectra/full479" / (name + "_primary_mean_removed.json"))[
-                "result"
-            ]["results"][g]
+            row = read(
+                out
+                / "spectra"
+                / "spectra/full479"
+                / (name + "_primary_mean_removed.json")
+            )["result"]["results"][g]
             bands = [
                 row["bands"][n]["local_band_variance_K2"]
                 for n in ["longer_than7yr", "1to7yr", "subannual"]
@@ -185,7 +195,10 @@ def figures(root):
         ("L_control", "tab:orange"),
     ]:
         row = read(
-            a / "spectra/Argo_full2004_2018" / (name + "_primary_mean_removed.json")
+            out
+            / "spectra"
+            / "spectra/Argo_full2004_2018"
+            / (name + "_primary_mean_removed.json")
         )["result"]["results"]["Global"]
         fr = np.array(row["frequency_cycles_per_year"])
         density = np.array(row["local_area_mean_density_K2_per_cycle_year"])

@@ -1402,3 +1402,14 @@ control, both L differences and Q3 complete endpoints agree within 1e-12 K.
 Deep variance gap closure remains 0.852%. Recommendation A: prospective correction
 only, not implemented or authorized. No follow-on investigation initiated.
 [External findings register](docs/a01_findings.json); other findings not adjudicated.
+
+### 2026-12-28 — A01b: F11 resolved prospectively
+
+The user subsequently authorized [A01b](docs/a01b_case_selection_cache_correction.md).
+Both L and J2 now authenticate the requested B phase before reuse; isolated v2
+stages require complete, dependency-bound products. Native B0 and both L
+difference fields match exactly; zero Q3 violations at 1e-12 K; both baseline
+arms match all 16 groups in both studies for the checked statistics. A01
+stands. Retired L/J2 inputs still prevent full native rebuilds. No historical
+migration, restoration, model run or scientific change. A02 recommended only;
+V05 postponed. [Change receipt](runs/a01b/completion.json).

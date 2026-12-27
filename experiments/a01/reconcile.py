@@ -109,7 +109,9 @@ def diff(key, x, y, ids, t=dates[1:]):
 def run():
     seals["J2"] = read(j2 / "integrity.json", False)
     path = Path("src/ssta_model/analysis/damping_response.py")
-    check(path)
+    # A01b: inspect the exact sealed publication bytes, not prospective code.
+    published_j2 = check(j2 / "execution_sources/completion" / path)
+    assert sha(published_j2) == seals["J2"][str(path)]
     check(j2 / "execution_sources/analysis" / path)
     check(
         Path("runs/maintenance/m04_globetest_retirement/completion_receipt.json"), False
@@ -165,8 +167,9 @@ def run():
         check(k)
     for k in qr["files"]:
         check(q / k)
+    published_l = check(long_root / "execution_sources/completion" / src)
+    assert sha(published_l) == seals["L integrity"][str(src)]
     for p in (
-        src,
         Path("configs/v04l_long_historical_reference.toml"),
         b / "definition.json",
         long_root / "completion_receipt.json",
@@ -239,7 +242,7 @@ def run():
                 assert key == base + suffix
                 assert name in versions
             else:
-                assert rec["actual_implementation_sha256"] == sha(src)
+                assert rec["actual_implementation_sha256"] == sha(published_l)
                 parts = key.split("/")[1:]
                 if family == "long_windows":
                     assert "_".join(parts) == path.stem

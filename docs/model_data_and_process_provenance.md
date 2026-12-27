@@ -4840,3 +4840,29 @@ specify a prospective correction only. No scientific cache or production change,
 reanalysis, A02 or V05. Authorized document additions are recorded in the
 [local closeout](../runs/a01/closeout.json); predecessor bytes at ca3933a,
 no historical hash exceptions or manifest edits.
+
+### 2026-12-28 — A01b, prospective case-selection and cache correction
+
+Following A01 the user authorized correction of F11, not a new experiment.
+Previously a missing B0 compact trajectory could select control, and a valid
+old window could conceal a changed input. Both V04-L and V04-J2 now establish
+phase from authenticated evidence before statistics or cache lookup. Absent
+compact data permit only the requested native phase; contradictions stop the
+analysis. Preserve north then south, the original volume operator and mask,
+and 60 completed endpoints, not monthly means. V2 separates scientific inputs
+from executing code and runtime; a whole stage must verify. V1 and original
+source archives remain evidence, never automatic restart points.
+
+[Methods, checks and limitations](a01b_case_selection_cache_correction.md):
+on 22,052 cells B0 compact/native and both published L-minus-B fields were
+identical. On 90 complete Q3 footprints maximum absolute errors were
+4.441e-16 K (B0) and 1.3323e-15 K (control), none beyond 1e-12 K. Neither
+variance metric nor either lag-one correlation changed across 16 groups per
+arm per study. This preserves A01's interpretation, not a new validation of
+the physical target. M02/M03 bound rebuild feasibility; no retired data
+restored, historical writer or solver executed, or prior result replaced.
+[F11](a01_findings.json) closed prospectively; other findings unchanged.
+A02 recommended, not started; V05 postponed. The [receipt](../runs/a01b/completion.json)
+accounts for authorized live source, register and append-only document changes
+against 00f50d8; retain that revision for exact A01 versions, not a blanket
+hash exception. A01 replay uses authenticated execution snapshots.

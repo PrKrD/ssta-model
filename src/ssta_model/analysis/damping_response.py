@@ -1,8 +1,12 @@
 """O02 and actual process accounting for a fixed positive-gamma bracket."""
 
+from pathlib import Path
+
 import numpy as np
 import xarray as xr
 
+from ssta_model.analysis import reference_cache as cache
+from ssta_model.analysis import reference_cases as cases
 from ssta_model.analysis import variability as stat
 from ssta_model.analysis.expanded_annual_response import saved_basis
 from ssta_model.analysis.f72_response import response_identity
@@ -10,22 +14,88 @@ from ssta_model.analysis.historical_transport import REGION_NAMES
 from ssta_model.analysis.prescribed_subsurface_response import quadratic
 from ssta_model.analysis.unreconstructed_response import (
     coherence,
-    common_geometry,
     load_states,
     physical_ledgers,
 )
 from ssta_model.analysis.zero_diffusion_response import grid_diagnostics
 from ssta_model.argo_observations import write_dataset
-from ssta_model.atmospheric_forcing_characterization import save
-from ssta_model.damping_sensitivity import CASES, OUT
+from ssta_model.atmospheric_forcing_characterization import read, save
+from ssta_model.damping_sensitivity import CASES, CONFIG, OUT
+from ssta_model.data.prepare import checksum
 from ssta_model.prescribed_subsurface_experiment import MONTHS
 from ssta_model.statistical_evaluation import small_metrics
 
+V2 = cache.BASE / "v04j2"
 
-def analyze(root):
-    out = root / OUT / "response"
-    out.mkdir()
-    geom, cells, area, groups, W, R = common_geometry(root)
+
+def analyze(root, *, verify_only=False):
+    geometry, files = cases.context(root, "damping")
+    baseline = {k: cases.resolve(root, k, geometry) for k in cases.PHASE}
+    manifest = read(
+        cases.verified(root, Path(OUT) / "integrity.json", cases.J_SEAL, files)
+    )
+    cases.verified(
+        root,
+        CONFIG,
+        manifest[str(Path(OUT) / "execution_sources/analysis" / CONFIG)],
+        files,
+    )
+    for name, flag in (
+        ("production_runtime.json", "complete"),
+        ("numerical_acceptance.json", "all_passed"),
+    ):
+        path = Path(OUT) / name
+        status = read(cases.verified(root, path, manifest.get(str(path)), files))
+        cases.require(status.get(flag) is True, f"Incomplete J2 input {path}")
+    for case in CASES:
+        for phase in ("model", "control"):
+            for h in ("north", "south"):
+                for month in MONTHS[1:]:
+                    folder = Path(OUT) / case / phase / h / str(month)
+                    for name in [
+                        "states.nc",
+                        "budget.json",
+                        "physical_exchange.json",
+                    ] + (["tendencies.nc"] if phase == "model" else []):
+                        path = folder / name
+                        cases.verified(root, path, manifest.get(str(path)), files)
+    options = {"cases": CASES, "months": MONTHS[1:].astype(str).tolist()}
+    dependencies = cache.identity(
+        "V04-J2", "damping", files, options, {k: v[1] for k, v in baseline.items()}
+    )
+    expected = {
+        name + ".json"
+        for name in (
+            "statistics",
+            "EOFs",
+            "observed_basis_projections",
+            "EOF_subspace_similarity",
+            "sensitivities",
+            "spatial_coherence",
+            "variance_pattern_comparisons",
+            "grid_diagnostics",
+            "quadratic_budgets",
+            "integrated_physical_ledgers",
+            "finite_response_identities",
+        )
+    }
+    expected.add("comparison_maps.nc")
+    expected.update(
+        case + suffix + "_common_grid.nc"
+        for case in CASES
+        for suffix in ("", "_control")
+    )
+
+    def build(out, key):
+        _response(root, out, geometry, baseline)
+
+    return cache.stage_cache(
+        root / V2 / "response", dependencies, expected, None if verify_only else build
+    )
+
+
+def _response(root, out, geometry, baseline):
+    geom, cells, area, groups, W, R = geometry
     with xr.open_dataset(
         root
         / "data/processed/argo_fixed_layer/potential_temperature/argo_fixed_layer_potential_temperature.nc"
@@ -33,23 +103,7 @@ def analyze(root):
         idx = np.searchsorted(d.time.values.astype("datetime64[M]"), MONTHS[1:])
         observed = d.theta_prime_candidate.values.reshape(180, -1)[idx][:, cells]
     records = {"Argo_A": observed}
-    for name in ["B0", "B_control"]:
-        path = (
-            root
-            / "runs/scientific_analysis/v04b_prescribed_subsurface/response"
-            / f"{name}_common_grid.nc"
-        )
-        if path.exists():
-            with xr.open_dataset(path) as d:
-                records[name] = d.temperature_anomaly.values
-        else:
-            full, _ = load_states(
-                root,
-                "runs/scientific_analysis/v04b_prescribed_subsurface",
-                "control",
-                geom,
-            )
-            records[name] = stat.aggregate_model(W, full, geom["active"])[1:]
+    records.update({k: v[0] for k, v in baseline.items()})
     with xr.open_dataset(
         root
         / "runs/scientific_analysis/o02_statistical_evaluation/common_grid_model.nc"
@@ -615,13 +669,15 @@ def figures(root):
 
     from ssta_model.atmospheric_forcing_characterization import read
 
-    r = root
-    out = r / "runs/scientific_analysis/v04j2_damping_sensitivity"
-    f = out / "figures"
+    analyze(root, verify_only=True)
+    seal = cases.JROOT / "integrity.json"
+    manifest = read(cases.verified(root, seal, cases.J_SEAL, {}))
+    path = cases.JROOT / "analytical_diagnostics.json"
+    anal = read(cases.verified(root, path, manifest.get(str(path)), {}))["results"]
+    f = root / V2 / "figures"
     f.mkdir()
-    anal = read(out / "analytical_diagnostics.json")["results"]
-    stats = read(out / "response/statistics.json")
-    phys = read(out / "response/integrated_physical_ledgers.json")
+    stats = read(root / V2 / "response/statistics.json")
+    phys = read(root / V2 / "response/integrated_physical_ledgers.json")
     names = ["Argo_A", "J2-L", "B0", "J2-H"]
     colors = ["black", "tab:blue", "tab:gray", "tab:red"]
     groups = ["Global", "H_lt50", "H_50_150", "H_ge150"]
@@ -674,10 +730,10 @@ def figures(root):
             label=name,
             color=col,
         )
-        with xr.open_dataset(out / "response/comparison_maps.nc") as d:
+        with xr.open_dataset(root / V2 / "response/comparison_maps.nc") as d:
             v = d[name + "_local_variance_K2"].values
         if name != "Argo_A":
-            with xr.open_dataset(out / "response/comparison_maps.nc") as d:
+            with xr.open_dataset(root / V2 / "response/comparison_maps.nc") as d:
                 obs = d.Argo_A_local_variance_K2.values
             axs[1].scatter(obs, v, s=1, alpha=0.12, label=name, color=col)
     axs[0].set_xticks(range(len(groups)), groups, rotation=20)
@@ -723,7 +779,6 @@ def verify(root):
     import subprocess
 
     from ssta_model.atmospheric_forcing_characterization import read
-    from ssta_model.data.prepare import checksum
     from ssta_model.historical_transport import verify_records
 
     r = root
