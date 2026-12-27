@@ -1,0 +1,14 @@
+# Frozen before either integration. Screens, not uncertainty or significance.
+base = "70ad1c7b7280743aa4c05ffabbc45c313ec3be0e"
+phases = ["masked-muscl-mc/core-only-v1","masked-muscl-mc/wet-pairs-v2"]
+experiment = "V04-B B0 north only; original Feb 2008-Jan 2013 60 months, continuous zero start; Annual24, no incoming anomaly; retained control endpoints linearly interpolated in physical time; production H, E3 and polar cap"
+numerics = "CN ABA 43200 s, CG 1e-14, MUSCL SSP-RK2 CFL <=0.25, original case_summary limits"
+reproduction = "exact states, retained half-days, coordinates, tendencies and physical budgets; resolve discrepancies before attribution"
+support = "sealed A02 core, active, donor/receiver/union, wet graph rings 1,2,3-5,6-10,>10, depth, rapid, basin boxes, O02/Q contributing cells; fixed O02 active overlap and Q3 matched 120/90 including unchanged south where applicable"
+metrics = "monthly signed/absolute/RMS, volume RMS, max, percentiles, extent, distance; common legacy operator delta and evolved response; variance decomposition, SD, correlation, centered RMSE, lags 1/3/6/12, seasons, deep deficit and coherence"
+sampling = "B completed endpoints; Q3 historical elapsed trapezoids including prior, calendar centered by forcing label; equal months, population moments"
+thresholds_K = [1e-8,1e-6,1e-4,1e-3,1e-2,1e-1]
+noise_screen_K = 1e-8
+local_review = "B verification comparators: 0.005 K area RMS, 0.01 K weighted p99, 0.05 K peak on core or exposed union; also flag >=10% of own temporal SD for cell RMS"
+scientific_review = "Flag >=1% of historical local or deep variance gap, >=1% of B0 SD in support RMS, or >=0.01 absolute correlation/coherence change; review sign/rank and printed rounding separately. Require interpretation change for wider invalidation."
+resources = "2x288 MiB ordinary output; one temporary monthly workspace at a time; retain compressed active endpoints, sampled differences, applied diagnostics and receipts <500 MB; projected peak disk <1 GB, RSS <3 GB; 3 GB hard disk ceiling and 20 GB free floor"

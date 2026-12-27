@@ -96,8 +96,13 @@
         "outstanding": "Directional connectivity correction and bounded paired sensitivity recommended, not authorized. Accumulated impact unknown."
       },
       "A02b_evidence": "2026-12-28: docs/a02b_muscl_connectivity_correction.md; wet-pairs-v2 matches A02 oracle and all 36 fixed-state samples; no physical transport change.",
-      "status": "Implementation prospectively corrected and verified in NumPy and C. Historical executions remain legacy.",
-      "outstanding": "Historical scientific impact pending A02c paired trajectory sensitivity; not started."
+      "A02b": {
+        "status": "Implementation prospectively corrected and verified in NumPy and C. Historical executions remain legacy.",
+        "outstanding": "Historical scientific impact pending A02c paired trajectory sensitivity; not started."
+      },
+      "A02c_evidence": "2026-12-28: docs/a02c_connectivity_trajectory_sensitivity.md. Exact five-year northern B0 replay; 0.00849249 K local peak, 6.964e-6 K core area RMS, 4 O02 footprints over 1e-8 K, Q3 at roundoff.",
+      "status": "Prospectively corrected. Historical five-year B0 impact measured; local effects without a change to the tested scientific interpretations. Retain original results as legacy.",
+      "outstanding": "No repeat indicated for assessed B0 claims. No direct verification of L0, B1 or other trajectories. F08 and general F20 assessment remain separate."
     },
     {
       "finding": "F11",

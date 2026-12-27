@@ -1432,3 +1432,13 @@ three y slopes without changing physical transport. All 36 candidate samples
 and isolated steps match the A02 reference exactly. Retained executions
 remain legacy; accumulated impact pending A02c. F11 remains resolved, F08
 and F20 open. No follow-on started; V05 postponed.
+
+### 2026-12-28 — A02c: F10 historical impact bounded for B0
+
+[Paired sensitivity](docs/a02c_connectivity_trajectory_sensitivity.md):
+all 60 northern legacy endpoints, retained dense states, tendencies and
+budgets matched exactly. Corrected peak 0.00849249 K at the Netherlands
+donor; northern core area RMS 6.964e−6 K. Four O02 footprints exceeded
+1e−8 K; Q3 changed at roundoff. No change in tested variance conclusions.
+Keep legacy results identified; use v2 prospectively. L0, B1 and other
+trajectories were not repeated. Recommendation A; no A03/A04/V05 started.

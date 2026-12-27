@@ -4923,3 +4923,31 @@ pending A02c. No paired integration, A03, A04 or V05. F08/F20 remain open,
 F11 unchanged. The [completion record](../runs/a02b/completion.json) binds
 the pre/post inventory and Git versions of both appended documents, the
 F10-only register change and live code updates; no old seal was revised.
+
+### 2026-12-28 — A02c: accumulated response to the F10 correction
+
+The user authorized two northern five-year B0 trajectories, no new control
+or southern run. [A02c](a02c_connectivity_trajectory_sensitivity.md) used
+the A02b successor operator and explicit historical compatibility rule on
+70ad1c7, with the [predeclared screens](../configs/a02c.toml), original
+Annual24 inputs, constant-in-time geographical winter H, E3, zero start
+and retained control boundary pairs. The identical southern stencil and
+independent hemispheric solvers justify reusing archived southern states.
+The full northern legacy replay matched exact endpoints, dense February
+samples, applied tendencies and physical ledgers. All 4,485 declared
+path identities were rechecked before documentation updates.
+
+Differences were not confined to the six initial cells. Eight active cells
+exceeded 0.001 K at least once at month end, none exceeded 0.01 K. The
+largest saved response was −0.00849249 K at the Netherlands donor on
+1 November 2009. The six-cell area RMS was 0.001175 K versus 6.964e−6 K
+across the northern core. Direct endpoint half-square work was negative
+on 115/180 samples; the accumulated half-square difference changed sign.
+This does not settle F08 or F20. On O02 the local variance change was
+−3.46e−15 K²; Q3 matched-area trapezoids changed at roundoff. The deep
+deficit and regional-versus-local contrast persist. No repetition of
+tested B0 claims is indicated. L0, B1 and longer or different integrations
+are not directly verified. Preserve historical versions and use corrected
+production prospectively. [Closeout](../runs/a02c/completion.json) records
+the append-only document and F10 register changes; no old seals replaced.
+Recommendation A only; A03, A04 and postponed V05 were not started.
