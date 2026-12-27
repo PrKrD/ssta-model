@@ -17,6 +17,7 @@ from ssta_model.analysis.unreconstructed_response import common_geometry
 from ssta_model.argo_observations import write_dataset
 from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.boundary_consistency import code_records
+from ssta_model.data.circulation_selection import supplied_faces
 from ssta_model.data.prepare import checksum
 from ssta_model.expanded_seasonal_forcing import snapshot
 from ssta_model.physics.horizontal_diffusion import build_diffusion
@@ -121,7 +122,11 @@ def mapped_operators(root, geom, values):
             area = d.area.values
             H = d.H.values
             grid = MaskedMUSCL(
-                area * H, d.core.values.astype(bool), d.east.values, d.south.values
+                area * H,
+                d.core.values.astype(bool),
+                d.east.values,
+                d.south.values,
+                connectivity=supplied_faces(root, h),
             )
             exchange = paired_exchange(grid, area, H)
             np.testing.assert_allclose(

@@ -4898,3 +4898,28 @@ F11 remains resolved. [Register](a01_findings.json) updates only F10 and
 F08/F20 context. [A02 closeout](../runs/a02/closeout.json) accounts for
 authorized append-only research records and register changes against adacda0;
 original evidence is not rewritten or exempted from integrity checks.
+
+### 2026-12-28 — A02b: native wet-pair gate for directional MC slopes
+
+Following [A02](a02_dry_face_connectivity.md), the user authorized a prospective
+production correction and fixed-state verification, not trajectory replacement.
+[Implementation and evidence](a02b_muscl_connectivity_correction.md) distinguish
+accepted predecessor 5593ca9 from archived B execution sources. The corrected
+operator requires at least one actual wet pair on each side of the donor
+along the reconstructed axis. Neither core membership nor net flow establishes
+that connection. One-sided loss disables that slope only; winter H, represented
+mass, transport, exchange, diffusion and open reservoirs are unchanged.
+
+Six directed northern dry adjacencies removed five eligible directions;
+three carried reconstructed flux. On the same twelve developed B0 endpoints
+with matched controls, production reproduced the independent correction:
+27 changed traces, nine already limited, none elsewhere. The largest local
+isolated response was 1.525e−4 K. Additional instantaneous half-square loss
+on changed faces is compatible with conservative donor fallback, not an
+estimate of accumulated attenuation. No southern exposure. Legacy reproduction
+remains explicit; new identities distinguish local builds, physical support
+and slope masks. F10 implementation resolved prospectively; historical impact
+pending A02c. No paired integration, A03, A04 or V05. F08/F20 remain open,
+F11 unchanged. The [completion record](../runs/a02b/completion.json) binds
+the pre/post inventory and Git versions of both appended documents, the
+F10-only register change and live code updates; no old seal was revised.

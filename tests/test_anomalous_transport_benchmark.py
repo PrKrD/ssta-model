@@ -15,7 +15,7 @@ def grid():
     core[1:6, 1:7] = True
     east = np.full(shape, 1000.0)
     south = np.arange(56).reshape(shape) * 100.0
-    return MaskedMUSCL(np.full(shape, 1e8), core, east, south)
+    return MaskedMUSCL.idealized(np.full(shape, 1e8), core, east, south)
 
 
 @pytest.mark.parametrize("order", [1, 2])
@@ -36,8 +36,8 @@ def test_constant_temperature_arbitrary_divergence_and_reference_invariance(orde
     np.testing.assert_allclose(a[2], b[2], atol=1e-12, rtol=2e-12)
     # Cross-check the explicit conservative evaluator against the established RHS.
     if order == 1:
-        g.slope_x[:] = False
-        g.slope_y[:] = False
+        g.slope_x = np.zeros_like(g.slope_x)
+        g.slope_y = np.zeros_like(g.slope_y)
     outside = np.where(g.has_left, g.native_right, g.native_left)[g.open]
     legacy, _ = g.rhs(t.ravel()[g.active], (t.ravel()[outside],))
     expected = legacy + np.maximum(g.divergence, 0) / g.volume * (
@@ -86,7 +86,7 @@ def test_native_exchange_direction_switch_uses_total_divergence():
     g = grid()
     core = np.zeros(g.shape, bool)
     core.ravel()[g.active] = True
-    reverse = MaskedMUSCL(
+    reverse = MaskedMUSCL.idealized(
         np.full(g.shape, 1e8),
         core,
         np.full(g.shape, -1000.0),

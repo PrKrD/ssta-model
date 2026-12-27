@@ -29,7 +29,9 @@ def test_historical_substitution_changes_only_inflow_and_preserves_geometry():
     shape = (5, 8)
     core = np.zeros(shape, bool)
     core[1:4, 2:6] = True
-    grid = MaskedMUSCL(np.full(shape, 100.0), core, np.ones(shape), np.zeros(shape))
+    grid = MaskedMUSCL.idealized(
+        np.full(shape, 100.0), core, np.ones(shape), np.zeros(shape)
+    )
     field = np.broadcast_to(np.arange(8.0), shape).copy()
     before = {
         name: getattr(grid, name).copy()

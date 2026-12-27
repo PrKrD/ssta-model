@@ -269,7 +269,7 @@ def controlled(root, out):
         "latitude": np.array([40.0]),
         "longitude": np.array([0.0, 180.0]),
     }
-    grid = ProbeGrid(
+    grid = ProbeGrid.idealized(
         depth, np.ones_like(depth, bool), np.array([[1.0, 0.0]]), np.zeros_like(depth)
     )
     rate = np.maximum(grid.divergence, 0).reshape(depth.shape) / depth
@@ -316,7 +316,7 @@ def controlled(root, out):
     cases = {}
     # Known-zero and unknown face support are deliberately different.
     try:
-        MaskedMUSCL(
+        MaskedMUSCL.idealized(
             depth,
             np.ones_like(depth, bool),
             np.array([[np.nan, 0.0]]),
@@ -360,7 +360,7 @@ def controlled(root, out):
     core = np.ones((3, 8), bool)
     core[:, 0] = False
     core[:, -1] = False
-    pg = MaskedMUSCL(
+    pg = MaskedMUSCL.idealized(
         np.ones(core.shape), core, np.ones(core.shape), np.zeros(core.shape)
     )
     cases["open_inflow_faces"] = int(np.sum(pg.outward < 0))
@@ -477,7 +477,7 @@ def supplement(root, out):
         "area": np.ones_like(depth),
         "active": np.ones_like(depth, bool),
     }
-    grid = ProbeGrid(
+    grid = ProbeGrid.idealized(
         depth, np.ones_like(depth, bool), np.array([[1.0, 0.0]]), np.zeros_like(depth)
     )
     s = DiffusionStepper(

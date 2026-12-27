@@ -10,14 +10,14 @@ from ssta_model.paint_drop import (
     intervals,
     snapshot_times,
 )
-from ssta_model.physics.masked_advection import MaskedMUSCL
+from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
 
 
 def grid(east, *, core=None):
     shape = east.shape
     if core is None:
         core = np.ones(shape, bool)
-    return MaskedMUSCL(np.ones(shape) * 10, core, east, np.zeros(shape))
+    return MaskedMUSCL.idealized(np.ones(shape) * 10, core, east, np.zeros(shape))
 
 
 def test_calendar_splits_and_exact_snapshots():
@@ -96,6 +96,7 @@ def test_zero_pc_anomaly_same_initial_and_calendar_switch(monkeypatch):
         east=np.ones(shape) * 1e-5,
         south=np.zeros(shape),
         pcs=np.zeros((24, 12)),
+        connectivity=WetFaces(core),
     )
     patch = np.zeros(shape, bool)
     patch[:, 3:5] = True

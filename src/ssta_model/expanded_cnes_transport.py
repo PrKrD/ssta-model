@@ -206,7 +206,14 @@ def trajectory(
     label = label or f"{case}_{'control_' if control else ''}{h}_{days}"
     folder = out / label
     if folder.exists():
+        item["grid"].require_compatible(
+            json.loads((folder / "execution.json").read_text())
+        )
         return recover_completed(folder, item)
+    if resume is not None:
+        item["grid"].require_compatible(
+            json.loads((Path(resume).parent / "execution.json").read_text())
+        )
     folder.mkdir(exist_ok=False)
     data = item["data"]
     p = configuration(root)[1]
@@ -233,6 +240,7 @@ def trajectory(
         data["east"],
         data["south"],
         kernel=item["grid"].kernel,
+        connectivity=item["grid"].connectivity,
     )
     with xr.open_dataset(evidence / f"{h}_initial.nc") as d:
         initial = d.temperature_anomaly.values.copy()
@@ -399,6 +407,7 @@ def trajectory(
             if boundary is None
             else {"path": str(boundary), "sha256": checksum(boundary)},
             "source_selection": item["circulation_selection"],
+            "masked_advection": grid.operator_identity(),
             "boundary": "none (control)"
             if control
             else "Explicit fingerprinted control monthly endpoints"

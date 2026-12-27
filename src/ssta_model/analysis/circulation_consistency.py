@@ -351,7 +351,13 @@ def boundary_transitions(old, new, native):
 
 def graph_audit(data):
     core = data["core"] == 1
-    grid = MaskedMUSCL(data["area"] * data["H"], core, data["east"], data["south"])
+    grid = MaskedMUSCL(
+        data["area"] * data["H"],
+        core,
+        data["east"],
+        data["south"],
+        connectivity=data["connectivity"],
+    )
     n = len(grid.active)
     zero = np.zeros(n)
     g = np.zeros(grid.open.sum())

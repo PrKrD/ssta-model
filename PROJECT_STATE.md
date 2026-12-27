@@ -1423,3 +1423,12 @@ original across the core but 66.85% on the six exposed cells. No immediate
 or isolated-step O02/Q3 changes. Accumulated effects unknown. Recommendation
 C: bounded paired sensitivity after correction; neither action initiated.
 F08/F20 context only. F11 remains resolved; V05 postponed.
+
+### 2026-12-28 — A02b: F10 corrected prospectively
+
+[Production verification](docs/a02b_muscl_connectivity_correction.md) supersedes
+A02's implementation status only. Wet-pairs v2 removes two northern x and
+three y slopes without changing physical transport. All 36 candidate samples
+and isolated steps match the A02 reference exactly. Retained executions
+remain legacy; accumulated impact pending A02c. F11 remains resolved, F08
+and F20 open. No follow-on started; V05 postponed.

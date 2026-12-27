@@ -11,6 +11,7 @@ from ssta_model.argo_observations import write_dataset
 from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.coeval_surface_reference import MONTHLY, sample_bilinear
 from ssta_model.coeval_surface_reference import OUT as H2
+from ssta_model.data.circulation_selection import supplied_faces
 from ssta_model.data.prepare import checksum
 from ssta_model.depth_dependent_circulation import geometry
 
@@ -489,7 +490,9 @@ def benchmark(root):
         np.zeros((1, finite.shape[1]), bool), np.isfinite(anomalyS).all(0)[:-1]
     ]
     core = originalcore & finite & np.roll(np.isfinite(anomalyE).all(0), 1, 1) & north
-    ref = MaskedMUSCL(carea * ch, core, meanE, meanS)
+    ref = MaskedMUSCL(
+        carea * ch, core, meanE, meanS, connectivity=supplied_faces(root, "north")
+    )
     interior = independent_interior(ref)
     nativeValid = np.zeros(101520, bool)
     nativeValid[ref.active] = interior
@@ -546,7 +549,11 @@ def benchmark(root):
                 strict_apply(projection, lifted[None])[0] - projected
             )
             total = MaskedMUSCL(
-                carea * ch, core, meanE + anomalyE[t], meanS + anomalyS[t]
+                carea * ch,
+                core,
+                meanE + anomalyE[t],
+                meanS + anomalyS[t],
+                connectivity=ref.connectivity,
             )
             assert np.array_equal(total.active, ref.active)
             maxswitch += int(
@@ -1226,7 +1233,9 @@ def exchange_comparison(root):
     finite = np.isfinite(ae).all(0) & np.isfinite(asouth).all(0)
     north = np.r_[np.zeros((1, finite.shape[1]), bool), np.isfinite(asouth).all(0)[:-1]]
     core = originalcore & finite & np.roll(np.isfinite(ae).all(0), 1, 1) & north
-    ref = MaskedMUSCL(carea * ch, core, east, south)
+    ref = MaskedMUSCL(
+        carea * ch, core, east, south, connectivity=supplied_faces(root, "north")
+    )
     geom, allcells, _, _, W, Robs = common_geometry(root)
     P, complete, _ = lift_operator(W, geom["area"] * geom["depth"])
     with xr.open_dataset(out / "snapshot_benchmark.nc") as b:
@@ -1295,7 +1304,13 @@ def exchange_comparison(root):
         ]
     }
     for i in range(60):
-        pert = MaskedMUSCL(carea * ch, core, east + ae[i], south + asouth[i])
+        pert = MaskedMUSCL(
+            carea * ch,
+            core,
+            east + ae[i],
+            south + asouth[i],
+            connectivity=ref.connectivity,
+        )
         assert np.array_equal(ref.active, pert.active)
         nr = (
             np.maximum(pert.divergence, 0) - np.maximum(ref.divergence, 0)

@@ -8,7 +8,11 @@ import numpy as np
 import xarray as xr
 
 from ssta_model.data.prepare import checksum
-from ssta_model.physics.masked_advection import MaskedMUSCL, supported_geometry
+from ssta_model.physics.masked_advection import (
+    MaskedMUSCL,
+    WetFaces,
+    supported_geometry,
+)
 
 
 class AdvectionStepper:
@@ -71,8 +75,10 @@ class AdvectionStepper:
             geometry["east"],
             geometry["south"],
             kernel=kernel,
+            connectivity=WetFaces(d.ocean.values),
         )
         self.core = geometry["core"]
+        self.acceleration["masked_advection"] = self.grid.operator_identity()
         self.valid = valid
         baseline_path = Path(options["baseline_directory"]) / f"{hemisphere}_sst.nc"
         require_saved_baseline(baseline_path)

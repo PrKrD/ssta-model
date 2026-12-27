@@ -27,7 +27,7 @@ from ssta_model.data.preview import projected_diffusion
 from ssta_model.expanded_annual_forcing import setup
 from ssta_model.fixed_layer_baseline import MonthlyRunner
 from ssta_model.long_historical_reference import REQUIRED, audit_case, endpoint
-from ssta_model.physics.masked_advection import MaskedMUSCL
+from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
 from ssta_model.physics.paired_exchange import paired_exchange, temperature_forms
 from ssta_model.prescribed_subsurface_experiment import (
     MONTHS,
@@ -76,6 +76,7 @@ def alternative_geometry(root, h, reference):
         data["east"],
         data["south"],
         kernel=reference["grid"].kernel,
+        connectivity=WetFaces(native["ocean"], coarse["native_mapping"]),
     )
     exchange = paired_exchange(grid, data["area"], data["H"])
     diffusion = projected_diffusion(native, coarse, 1.0)
@@ -241,6 +242,9 @@ def run(root, stage):
             keys,
         )
         prefix = history.verified_prefix()
+        for key in keys[:prefix]:
+            _, h, _ = key.split("/")
+            items[h]["grid"].require_compatible(read(out / key / "execution.json"))
         if (out / "production_complete.json").exists():
             assert prefix == len(keys)
             return
@@ -269,6 +273,7 @@ def run(root, stage):
             )
 
             def audit(folder, days):
+                items[h]["grid"].require_compatible(read(folder / "execution.json"))
                 return audit_case(
                     root,
                     folder,

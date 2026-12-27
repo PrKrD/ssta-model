@@ -12,9 +12,24 @@ import xarray as xr
 
 from ssta_model.analysis.modern_circulation import complete_children
 from ssta_model.data.prepare import checksum
-from ssta_model.data.preview import aggregate
+from ssta_model.data.preview import aggregate, block_faces
 from ssta_model.physics.masked_advection import MaskedMUSCL
 from ssta_model.physics.paired_exchange import paired_exchange
+
+
+def supplied_faces(root, hemisphere):
+    """Read verified static wet support for stand-alone E3 diagnostics."""
+    folder = Path(root) / "data/processed/cnes_cls22_candidate"
+    manifest = json.loads((folder / "provenance.json").read_text())
+    paths = [
+        folder / f"supplied_{hemisphere}_native.nc",
+        folder / f"E3_{hemisphere}_coarse.nc",
+    ]
+    for path in paths:
+        if checksum(path) != manifest["products"][path.name]:
+            raise ValueError(f"Unverified E3 geometry: {path}")
+    with xr.open_dataset(paths[0]) as native, xr.open_dataset(paths[1]) as coarse:
+        return block_faces(native, coarse)
 
 
 def validate_selection(options=None):
@@ -77,6 +92,7 @@ def select_circulation(root, item, hemisphere, options=None):
             ) as original,
         ):
             base = original.sel(latitude=native.latitude)
+            selected["connectivity"] = block_faces(native, data)
             for key, other in [
                 ("H", "H"),
                 ("area", "model_cell_area"),
@@ -119,6 +135,7 @@ def select_circulation(root, item, hemisphere, options=None):
             core,
             selected["east"],
             selected["south"],
+            connectivity=selected["connectivity"],
             kernel=item["grid"].kernel,
         )
         exchange = paired_exchange(grid, data["area"], data["H"])

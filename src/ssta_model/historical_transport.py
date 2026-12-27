@@ -14,7 +14,7 @@ from ssta_model.baseline_sst import configuration, verify_baseline
 from ssta_model.core.advection_acceleration import load_kernel
 from ssta_model.core.preview import advance_month, diffusion_stepper
 from ssta_model.data.prepare import checksum
-from ssta_model.data.preview import cache_identity
+from ssta_model.data.preview import block_faces, cache_identity
 from ssta_model.data.preview_cache import load_cached
 from ssta_model.data.preview_history import BASELINE_MONTHS, load_history
 from ssta_model.paths import cache_root
@@ -89,7 +89,12 @@ def load_context(root):
         raise ValueError("S01 baseline seal differs")
     verify_records(s01, report["products"])
     verify_records(root, report["sources"])
-    verify_records(root, report["code_sha256"])
+    # S01 is immutable prescribed input, not a prospective operator cache.
+    archive = (
+        root
+        / "runs/scientific_analysis/v04b_prescribed_subsurface/execution_sources/production"
+    )
+    verify_records(archive, report["code_sha256"])
     history = load_history(baseline / "preparation")
     cache = cache_root(root) / "preview" / report["cache_identity"]
     manifest = json.loads((cache / "manifest.json").read_text())
@@ -106,6 +111,15 @@ def load_context(root):
     }
     for h in ["north", "south"]:
         data, geometry, weights = load_cached(cache, h)
+        with xr.open_dataset(
+            root / "data/processed/mean_circulation_era5_1979_2025.nc"
+        ) as src:
+            ids = np.flatnonzero(
+                src.latitude.values >= 20
+                if h == "north"
+                else src.latitude.values <= -20
+            )
+            data["connectivity"] = block_faces(src.isel(latitude=ids), data)
         with xr.open_dataset(baseline / f"model/{h}.nc") as source:
             baseline_data = source[
                 [
@@ -139,8 +153,16 @@ def load_context(root):
             data["east"],
             data["south"],
             kernel=kernel,
+            connectivity=data["connectivity"],
         )
         exchange = paired_exchange(grid, data["area"], data["H"])
+        historical = MaskedMUSCL.legacy(
+            data["area"] * data["H"],
+            data["core"],
+            data["east"],
+            data["south"],
+            kernel=kernel,
+        )
         np.testing.assert_array_equal(grid.active, original.native_index)
         np.testing.assert_array_equal(
             original.paired_lambda, exchange["lambda"].ravel()[grid.active]
@@ -160,7 +182,9 @@ def load_context(root):
                 control[grid.native_left[grid.open]]
                 + control[grid.native_right[grid.open]]
             )
-            actual, _ = snapshot(grid, field, boundary, original.paired_lambda.values)
+            actual, _ = snapshot(
+                historical, field, boundary, original.paired_lambda.values
+            )
             np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-18)
         context["hemispheres"][h] = dict(
             data=data,
@@ -305,7 +329,10 @@ def integrate(
 
 def preflight(context):
     report = {
-        "schema": "s02-preflight-v1",
+        "schema": "s02-preflight-v2",
+        "masked_advection": {
+            h: i["grid"].operator_identity() for h, i in context["hemispheres"].items()
+        },
         "hemispheres": {},
         "configuration_sha256": checksum(context["root"] / CONFIG),
         "s01_provenance_sha256": context["s01_provenance_sha256"],
@@ -357,6 +384,10 @@ def run(root, *, preflight_only=False):
         before = json.loads((output / "preservation_before.json").read_text())
         verify_records(root, before)
         verify_records(root, report["integration_code_sha256"])
+        for h, item in context["hemispheres"].items():
+            item["grid"].require_compatible(
+                {"masked_advection": report.get("masked_advection", {}).get(h)}
+            )
         if (
             report["configuration_sha256"] != checksum(root / CONFIG)
             or report["s01_provenance_sha256"] != context["s01_provenance_sha256"]
@@ -381,6 +412,7 @@ def run(root, *, preflight_only=False):
                 "parameters": p,
                 "s01": context["s01_provenance_sha256"],
                 "code": checksum(Path(__file__)),
+                "masked_advection": report["masked_advection"],
             }
         )
         records = {}

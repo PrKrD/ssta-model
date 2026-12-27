@@ -68,7 +68,12 @@ def preflight(root):
             load_faces(wind_folder, h), data["pcs"][1], data["east"], data["south"]
         )
         grid = MaskedMUSCL(
-            data["area"] * data["H"], data["core"], east, south, kernel=kernel
+            data["area"] * data["H"],
+            data["core"],
+            east,
+            south,
+            kernel=kernel,
+            connectivity=data["connectivity"],
         )
         new, budget = advance_month(
             data,

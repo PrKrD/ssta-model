@@ -17,7 +17,7 @@ from ssta_model.analysis.circulation_consistency import (
 )
 from ssta_model.analysis.circulation_consistency_supplement import footprint_average
 from ssta_model.data.preview import block_layout
-from ssta_model.physics.masked_advection import supported_geometry
+from ssta_model.physics.masked_advection import WetFaces, supported_geometry
 
 
 def synthetic():
@@ -100,6 +100,7 @@ def test_actual_graph_fallback_zero_state_and_equal_opposite_flux_accounting():
         "east": east,
         "south": np.zeros(shape),
     }
+    data["connectivity"] = WetFaces(np.ones(shape, bool))
     grid, report = graph_audit(data)
     assert report["zero_and_matching_constant_exact"]
     assert report["no_x_slope_cells"] > 0 and report["no_y_slope_cells"] > 0

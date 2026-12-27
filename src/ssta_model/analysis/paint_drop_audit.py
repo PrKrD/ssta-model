@@ -102,7 +102,13 @@ def nearest_km(points, targets):
 
 def boundary_distances(root, data):
     """Separate real source-classified land from open support/domain fringes."""
-    g = MaskedMUSCL(data["area"] * data["H"], data["core"], data["east"], data["south"])
+    g = MaskedMUSCL(
+        data["area"] * data["H"],
+        data["core"],
+        data["east"],
+        data["south"],
+        connectivity=data["connectivity"],
+    )
     shape = data["core"].shape
     boundary = np.zeros(shape, bool)
     boundary.ravel()[g.active[g.open_cell]] = True

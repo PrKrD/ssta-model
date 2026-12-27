@@ -22,7 +22,7 @@ def example(flow=1):
     area, depth = np.full(shape, 100.0), np.full(shape, 2.0)
     east = np.full(shape, float(flow))
     east[3, 5] *= 2
-    grid = MaskedMUSCL(area * depth, core, east, np.zeros(shape))
+    grid = MaskedMUSCL.idealized(area * depth, core, east, np.zeros(shape))
     rate = paired_exchange(grid, area, depth)["lambda"].ravel()[grid.active]
     return grid, rate
 

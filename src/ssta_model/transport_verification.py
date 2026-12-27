@@ -125,6 +125,7 @@ def real(root):
         {
             "code_sha256": code_records(root),
             "initial_patch": old["initial_square"],
+            "masked_advection": item["grid"].operator_identity(),
             "geometry": "N03 original 0.5-degree computational volumes, exact sums of active native 0.25-degree A*H; never display tiles",
             "physical_target": "Fixed-H layer temperature anomaly",
             "fixed_sources": "All non-transport sources off; kappa=1000 m2/s only for diffusion case",
@@ -153,6 +154,7 @@ def real(root):
             data["east"],
             data["south"],
             kernel=item["grid"].kernel,
+            connectivity=item["grid"].connectivity,
         )
         state = initial.copy()
         states = [state.copy()]

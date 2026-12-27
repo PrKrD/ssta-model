@@ -23,7 +23,7 @@ def example():
         1.0,
     )
     stepper = diffusion_stepper(g, data, 0.0, 0.0)
-    grid = MaskedMUSCL(
+    grid = MaskedMUSCL.idealized(
         data["area"] * data["H"], data["active"], np.zeros(shape), np.zeros(shape)
     )
     return data, g, stepper, grid

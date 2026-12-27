@@ -23,7 +23,7 @@ from ssta_model.data.preview import (
     projected_diffusion,
 )
 from ssta_model.physics.horizontal_diffusion import build_diffusion
-from ssta_model.physics.masked_advection import MaskedMUSCL
+from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
 
 
 def statistics(values, reference, area, valid):
@@ -105,6 +105,7 @@ def benchmark(root, factor=1, engine="numpy", days=0):
             data["east"],
             data["south"],
             kernel=kernel,
+            connectivity=WetFaces(native["ocean"], data.get("mapping")),
         )
         timing["input_preparation_geometry"] = perf_counter() - started
         started = perf_counter()

@@ -204,6 +204,7 @@ def production_path(root, phase, h, month):
 
 def accepted_or_run(runner, index, initial, previous, following, folder, *, detailed):
     if (folder / "performance.json").exists():
+        runner.grid.require_compatible(read(folder / "execution.json"))
         assert not (folder / "failure.json").exists()
         with xr.open_dataset(folder / "states.nc") as ds:
             assert ds.attrs["accepted"] == 1 and ds.attrs["days"] == runner.days

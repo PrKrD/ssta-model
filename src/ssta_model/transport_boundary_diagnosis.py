@@ -33,7 +33,7 @@ from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.expanded_annual_forcing import config as b2_config
 from ssta_model.historical_transport import verify_records
-from ssta_model.physics.masked_advection import MaskedMUSCL
+from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
 from ssta_model.temperature_variability_budget import COMPONENTS
 from ssta_model.zero_diffusion_experiment import DESTINATION as D
 
@@ -198,7 +198,13 @@ def geometry(root):
             mapping = cache["native_mapping"]
         wet = wet_face_lengths(native, {**data, "native_mapping": mapping})
         wetlen = np.where(axis == 0, wet[0].ravel()[a], wet[1].ravel()[a])
-        grid = MaskedMUSCL(data["area"] * data["H"], core, data["east"], data["south"])
+        grid = MaskedMUSCL(
+            data["area"] * data["H"],
+            core,
+            data["east"],
+            data["south"],
+            connectivity=WetFaces(native["ocean"], mapping),
+        )
         op = code == 4
         assert op.sum() == grid.open.sum()
         assert np.array_equal(

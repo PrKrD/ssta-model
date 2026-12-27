@@ -456,6 +456,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         load_setup=0.0, matched_control=0.0, advection_model=0.0, monthly_output=0.0
     )
     (folder / "model").mkdir()
+    operators = {}
     for hemisphere in ["north", "south"]:
         clock = perf_counter()
         data, geometry, weights[hemisphere] = load_cached(cache, hemisphere)
@@ -488,10 +489,13 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
                 data["east"],
                 data["south"],
                 kernel=kernel,
+                connectivity=data["connectivity"],
             )
             if settings["advection"] or paired
             else None
         )
+        if grid is not None:
+            operators[hemisphere] = [grid.operator_identity()]
         timings["load_setup"] += perf_counter() - clock
         clock = perf_counter()
         reused = reusable_control(
@@ -577,7 +581,9 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
                         east,
                         south,
                         kernel=kernel,
+                        connectivity=data["connectivity"],
                     )
+                    operators[hemisphere].append(grid.operator_identity())
                 exchange = None
                 if paired:
                     from ssta_model.physics.paired_exchange import paired_exchange
@@ -792,6 +798,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         "timings": timings,
         "acceleration": acceleration,
         "advection_kernel_invoked": settings["advection"],
+        "masked_advection": operators,
         "diagnostics": diagnostics,
         "matched_control_sources": control_sources,
         "static_identity": manifest["identity"],

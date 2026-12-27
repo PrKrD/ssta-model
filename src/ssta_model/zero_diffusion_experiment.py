@@ -183,6 +183,7 @@ def runner(root, context, item, h, *, control=False, days=0.5):
         item["data"]["east"],
         item["data"]["south"],
         kernel=item["grid"].kernel,
+        connectivity=item["grid"].connectivity,
     )
     return r
 
@@ -242,6 +243,9 @@ def production(root):
     definition = {
         "configuration": cfg,
         "geometry_identity": {h: geometry_identity(i) for h, i in items.items()},
+        "masked_advection": {
+            h: i["grid"].operator_identity() for h, i in items.items()
+        },
         "forcing_identity": {h: provider(root, h).identity for h in items},
         "physical_diffusion": "Exactly zero conductance, matrix and face exchange; original polar mapping/mass/area retained",
         "initialization": "Exactly zero, fresh matched kappa=0 control, physical-time boundary interpolation",
@@ -265,6 +269,8 @@ def production(root):
         for h, item in items.items():
             previous = states["control", h]
             cp = case_path(root, "control", h, BASELINE_MONTHS[index])
+            if cp.exists():
+                item["grid"].require_compatible(read(cp / "execution.json"))
             following = (
                 get_state(cp / "states.nc")
                 if cp.exists()
@@ -274,6 +280,8 @@ def production(root):
             states["control", h] = following
             initial = states["model", h]
             mp = case_path(root, "model", h, BASELINE_MONTHS[index])
+            if mp.exists():
+                item["grid"].require_compatible(read(mp / "execution.json"))
             states["model", h] = (
                 get_state(mp / "states.nc")
                 if mp.exists()
@@ -290,6 +298,8 @@ def production(root):
             case_summary(mp)
             if index in [1, 13]:
                 ref = out / "numerical_verification" / h / str(BASELINE_MONTHS[index])
+                if ref.exists():
+                    item["grid"].require_compatible(read(ref / "execution.json"))
                 if not ref.exists():
                     run_month(
                         runner(root, context, item, h, days=0.25),

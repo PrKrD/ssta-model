@@ -36,8 +36,8 @@ def test_c_native_equivalence_and_constant(kernel, closed):
     south = rng.uniform(-0.1, 0.1, shape)
     if closed:
         south[:] = 0
-    original = MaskedMUSCL(volume, core, east, south)
-    accelerated = MaskedMUSCL(volume, core, east, south, kernel=kernel)
+    original = MaskedMUSCL.idealized(volume, core, east, south)
+    accelerated = MaskedMUSCL.idealized(volume, core, east, south, kernel=kernel)
     field = rng.normal(size=shape)
 
     def boundary(seconds):

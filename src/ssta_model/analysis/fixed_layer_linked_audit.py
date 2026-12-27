@@ -1,5 +1,7 @@
 """Bounded offline V04-M diagnostic; no state advancement."""
 
+from ssta_model.physics.masked_advection import WetFaces
+
 
 def main():
     import json
@@ -59,7 +61,11 @@ def main():
                         gg[k], expected[k].values, rtol=3e-13, atol=1e-7, equal_nan=True
                     )
             grid = MaskedMUSCL(
-                gg["area"] * gg["H"], gg["core"], gg["east"], gg["south"]
+                gg["area"] * gg["H"],
+                gg["core"],
+                gg["east"],
+                gg["south"],
+                connectivity=WetFaces(nn["ocean"], gg["native_mapping"]),
             )
             ex = paired_exchange(grid, gg["area"], gg["H"])
             ga, co = temperature_forms(

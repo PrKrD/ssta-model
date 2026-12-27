@@ -134,6 +134,7 @@ def preflight(root):
             data["east"],
             data["south"],
             kernel=kernel,
+            connectivity=data["connectivity"],
         )
         exchange = paired_exchange(grid, data["area"], data["H"])
         plain = diffusion_stepper(g, data, settings["gamma_w_m2_k"], 1000.0)
@@ -192,6 +193,7 @@ def preflight(root):
             "atmospheric_PC_forcing_varies": True,
             "Ekman_PC_heating_varies": True,
             "mean_face_sha256": {"east": checksum(cache / f"{h}.npz")},
+            "masked_advection": grid.operator_identity(),
             "paired_supported_area_m2": float(
                 data["area"][exchange["supported"]].sum()
             ),

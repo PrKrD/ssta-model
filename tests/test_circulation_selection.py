@@ -56,7 +56,7 @@ def test_selected_runtime_uses_saved_mask_faces_and_paired_closure(tmp_path):
     H = np.full(shape, 100.0)
     east = np.ones(shape)
     south = np.zeros(shape)
-    grid = MaskedMUSCL(area * H, core, east, south)
+    grid = MaskedMUSCL.idealized(area * H, core, east, south)
     ex = paired_exchange(grid, area, H)
     data = {
         "latitude": lat,
@@ -71,7 +71,7 @@ def test_selected_runtime_uses_saved_mask_faces_and_paired_closure(tmp_path):
     }
     item = {
         "data": data,
-        "grid": MaskedMUSCL(area * H, original, east, south),
+        "grid": MaskedMUSCL.idealized(area * H, original, east, south),
         "exchange": "original",
     }
     folder = tmp_path / "data/processed/cnes_cls22_candidate"
@@ -102,6 +102,7 @@ def test_selected_runtime_uses_saved_mask_faces_and_paired_closure(tmp_path):
             k: (("latitude", "longitude"), v)
             for k, v in {
                 "area": np.ones(native_shape),
+                "ocean": np.ones(native_shape, "i1"),
                 "H": np.full(native_shape, 100.0),
                 "active": np.ones(native_shape, "i1"),
                 "faces": np.ones(native_shape, "i1"),

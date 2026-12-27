@@ -11,7 +11,7 @@ from scipy.sparse import coo_matrix, load_npz, save_npz
 from ssta_model.core.configuration import load_configuration
 from ssta_model.paths import cache_root, resolve_path, source_key
 from ssta_model.physics.horizontal_diffusion import DiffusionGeometry
-from ssta_model.physics.masked_advection import supported_geometry
+from ssta_model.physics.masked_advection import WetFaces, supported_geometry
 
 from .model_inputs import extratropics, spherical_cell_areas
 from .prepare import checksum
@@ -104,37 +104,32 @@ def prepare_cache(root):
     base = cache_root(root) / "preview"
     base.mkdir(parents=True, exist_ok=True)
     paths = sources(root)
-    stamps = {
-        source_key(root, p): [p.stat().st_size, p.stat().st_mtime_ns] for p in paths
-    }
-    index = base / "index.json"
-    prior = json.loads(index.read_text()) if index.exists() else {}
-    if prior.get("stamps") == stamps:
-        folder = base / prior["identity"]
-        manifest = json.loads((folder / "manifest.json").read_text())
-        if all(
-            checksum(folder / name) == digest
-            for name, digest in manifest["products"].items()
-        ):
-            return (
-                folder,
-                manifest,
-                {"seconds": perf_counter() - started, "reused": True},
-            )
     fingerprints = {source_key(root, p): checksum(p) for p in paths}
     identity = cache_identity(
-        {"schema": "half-degree-wet-footprints-v1", "sources": fingerprints}
+        {"schema": "half-degree-wet-footprints-v2", "sources": fingerprints}
     )
     folder = base / identity
     if folder.exists():
         # Rebuilding identical Static assets changes mtimes, not scientific identity.
         # Recheck hashes before reuse; never overwrite a damaged cache in place.
         manifest = json.loads((folder / "manifest.json").read_text())
-        if manifest.get("sources") == fingerprints and all(
-            checksum(folder / name) == digest
-            for name, digest in manifest["products"].items()
+        expected = {
+            "north.npz",
+            "south.npz",
+            "north_overlap.npz",
+            "south_overlap.npz",
+            "era5.npy",
+            "display_area.npy",
+        }
+        if (
+            manifest.get("identity") == identity
+            and set(manifest["products"]) == expected
+            and manifest.get("sources") == fingerprints
+            and all(
+                checksum(folder / name) == digest
+                for name, digest in manifest["products"].items()
+            )
         ):
-            index.write_text(json.dumps({"stamps": stamps, "identity": identity}))
             return (
                 folder,
                 manifest,
@@ -180,7 +175,10 @@ def prepare_cache(root):
             circulation.H, surface.H, equal_nan=True
         ) or not np.array_equal(circulation.model_active.values == 1, active):
             raise ValueError("Circulation/H/domain mismatch")
-        wet = extratropics(ocean, hemisphere).ocean.values == 1
+        raw = extratropics(ocean, hemisphere).ocean.values
+        if not np.isin(raw, [0, 1]).all():
+            raise ValueError("Unknown native wet footprint")
+        wet = raw == 1
         native = dict(
             latitude=surface.latitude.values,
             longitude=surface.longitude.values,
@@ -219,7 +217,7 @@ def prepare_cache(root):
         ]:
             coarse["diffusion_" + name] = getattr(geometry, name)
         # No full native input cube is retained in the static cache.
-        np.savez(folder / f"{hemisphere}.npz", **coarse)
+        np.savez(folder / f"{hemisphere}.npz", native_ocean=wet, **coarse)
         weights = footprint_weights(
             native["latitude"],
             native["longitude"],
@@ -262,13 +260,16 @@ def prepare_cache(root):
         "description": "Exact native active wet-footprint spherical overlap; uniform subcell wet fraction; clipped to existing extratropical display geometry",
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
-    index.write_text(json.dumps({"stamps": stamps, "identity": identity}))
     return folder, manifest, {"seconds": perf_counter() - started, "reused": False}
 
 
 def load_cached(folder, hemisphere):
     with np.load(folder / f"{hemisphere}.npz") as archive:
         data = {name: archive[name] for name in archive.files}
+    if "native_ocean" in data:
+        data["connectivity"] = WetFaces(
+            data.pop("native_ocean"), data["native_mapping"]
+        )
     left, right, conductance = (
         data["diffusion_" + k] for k in ["left", "right", "conductance"]
     )

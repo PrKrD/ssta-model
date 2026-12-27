@@ -282,7 +282,7 @@ def test_enabled_zero_transport_recovers_coupled_runner(
             self.initial, _ = initial_temperature(
                 surface, config["initial_conditions"], hemisphere
             )
-            self.grid = MaskedMUSCL(
+            self.grid = MaskedMUSCL.idealized(
                 area.values * surface.H.values,
                 valid,
                 np.zeros(valid.shape),

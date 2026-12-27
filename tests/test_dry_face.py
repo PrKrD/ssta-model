@@ -7,6 +7,18 @@ import pytest
 
 from ssta_model.analysis import dry_face as audit
 from ssta_model.core.advection_acceleration import load_kernel
+from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
+
+
+def production(source, data, kernel):
+    return MaskedMUSCL(
+        data["area"] * data["H"],
+        data["core"],
+        data["east"],
+        data["south"],
+        connectivity=WetFaces(source["ocean"], data["mapping"]),
+        kernel=kernel,
+    )
 
 
 @pytest.fixture(scope="module")
@@ -16,13 +28,21 @@ def kernel(tmp_path_factory):
     return None
 
 
-def test_external_wall(kernel):
+def test_legacy_wall_characterization(kernel):
     rows = audit.synthetic(kernel)
     assert [r["east_K"] for r in rows] == [0.5, 0, 0, 0]
     assert [r["after_K"] for r in rows] == pytest.approx([-0.026252, 0, 0, 0], abs=5e-7)
     for r in rows:
         assert r["closed_m3_s"] == 0 and r["open_m3_s"] > 0
         assert r["relative"] < 1e-12
+
+
+def test_production_wall(kernel):
+    rows = audit.synthetic(kernel, candidate=production)
+    for a, b in zip(rows[2:4], rows[4:], strict=True):
+        assert b == dict(a, mode="production")
+        assert b["east_K"] == b["rate_K_s"] == b["after_K"] == 0
+        assert not b["eligible"]
 
 
 @pytest.mark.parametrize("axis,sign", [(1, 1), (1, -1), (0, 1), (0, -1)])
@@ -81,6 +101,9 @@ def test_directional_oracle(kernel, axis, sign, kind):
         assert data["east" if axis else "south"][position] == 0
         assert bool(gross[position]) == (kind == "cancel")
     old, ref = audit.grids(data, faces, kernel)
+    corrected = production(source, data, kernel)
+    for key in ["slope_x", "slope_y", "outward", "flux", "divergence", "absolute_rate"]:
+        np.testing.assert_array_equal(getattr(corrected, key), getattr(ref, key))
     np.testing.assert_array_equal(old.flux, ref.flux)
     np.testing.assert_array_equal(
         old.slope_y if axis else old.slope_x, ref.slope_y if axis else ref.slope_x
@@ -96,7 +119,7 @@ def test_directional_oracle(kernel, axis, sign, kind):
             field[at(-1)] = -gradient if mode == "monotone" else gradient
             if mode == "constant":
                 field[:] = gradient
-            for grid in (old, ref):
+            for grid in (old, ref, corrected):
                 t = field.ravel()[grid.active]
                 g = (np.full(grid.open.sum(), gradient if mode == "constant" else 0.0),)
                 q, r, res = audit.evaluate(grid, t, g)
@@ -104,7 +127,7 @@ def test_directional_oracle(kernel, axis, sign, kind):
                     gradient / 2
                     if mode == "monotone"
                     and kind != "fringe"
-                    and not (kind == "dry" and grid is ref)
+                    and not (kind == "dry" and grid is not old)
                     else 0.0
                 )
                 if mode == "constant":

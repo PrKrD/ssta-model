@@ -16,6 +16,7 @@ from ssta_model.boundary_consistency import write_json
 from ssta_model.historical_transport import load_context
 from ssta_model.physics.masked_advection import (
     MaskedMUSCL,
+    WetFaces,
     neighbours,
     supported_geometry,
 )
@@ -278,7 +279,15 @@ def boundary_summary(data, native=None):
                 "unknown_faces": int(active[i].sum()),
             }
         )
-    grid = MaskedMUSCL(data["area"] * data["H"], core, data["east"], data["south"])
+    grid = MaskedMUSCL(
+        data["area"] * data["H"],
+        core,
+        data["east"],
+        data["south"],
+        connectivity=WetFaces(data["ocean"])
+        if native is None
+        else WetFaces(native["ocean"], data["native_mapping"]),
+    )
     nl = grid.native_left[grid.open]
     nr = grid.native_right[grid.open]
     outside = np.where(grid.has_left[grid.open], nr, nl)

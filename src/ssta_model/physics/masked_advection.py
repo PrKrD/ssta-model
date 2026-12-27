@@ -1,8 +1,78 @@
 """Packed MUSCL topology on supported subsets; no missing-ocean flux invention."""
 
+import hashlib
+from dataclasses import dataclass
+from pathlib import Path
+
 import numpy as np
 
 from .advection import TransportGrid
+
+OPERATOR = "masked-muscl-mc/wet-pairs-v2"
+LEGACY = "masked-muscl-mc/core-only-v1"
+_LEGACY = object()
+
+
+def _digest(a):
+    a = np.ascontiguousarray(a)
+    h = hashlib.sha256(str((a.shape, a.dtype.str)).encode())
+    h.update(a.view(np.uint8))
+    return h.hexdigest()
+
+
+@dataclass(frozen=True, init=False, eq=False)
+class WetFaces:
+    """Static physical connectivity. East wraps; the final south edge is absent."""
+
+    east: np.ndarray
+    south: np.ndarray
+    ocean_sha256: str
+    mapping_sha256: str
+
+    def __init__(self, ocean, mapping=None):
+        wet = np.asarray(ocean)
+        if (
+            wet.ndim != 2
+            or not wet.size
+            or np.ma.is_masked(ocean)
+            or not np.isin(wet, [0, 1]).all()
+        ):
+            raise ValueError("Missing or unknown native ocean connectivity")
+        wet = wet.astype(bool, copy=False)
+        if mapping is None:
+            mapping = np.arange(wet.size).reshape(wet.shape)
+        m = np.asarray(mapping)
+        if m.shape != wet.shape or m.dtype.kind not in "iu" or np.ma.is_masked(mapping):
+            raise ValueError("Invalid native block mapping")
+        m = m.astype(np.int64, copy=False)
+        nx = int(m[0, -1]) + 1
+        if nx < 1 or nx > wet.shape[1]:
+            raise ValueError("Invalid longitude block count")
+        y, x = m[:, 0] // nx, m[0]
+        if (
+            x[0] != 0
+            or y[0] != 0
+            or not np.isin(np.diff(x), [0, 1]).all()
+            or not np.isin(np.diff(y), [0, 1]).all()
+            or not np.array_equal(m, y[:, None] * nx + x)
+        ):
+            raise ValueError("Expected ordered rectangular native block mapping")
+        # Inspect actual boundary children, not velocities or block wet fractions.
+        last_x = np.r_[np.flatnonzero(np.diff(x)), len(x) - 1]
+        last_y = np.r_[np.flatnonzero(np.diff(y)), len(y) - 1]
+        east = wet[:, last_x] & wet[:, (last_x + 1) % wet.shape[1]]
+        south = np.zeros((len(last_y), wet.shape[1]), bool)
+        south[:-1] = wet[last_y[:-1]] & wet[last_y[:-1] + 1]
+        for name, a, axis, last in [
+            ("east", east, 0, last_y),
+            ("south", south, 1, last_x),
+        ]:
+            mask = np.logical_or.reduceat(a, np.r_[0, last[:-1] + 1], axis=axis)
+            object.__setattr__(
+                self, name, np.frombuffer(mask.tobytes(), bool).reshape(mask.shape)
+            )
+        object.__setattr__(self, "ocean_sha256", _digest(wet))
+        object.__setattr__(self, "mapping_sha256", _digest(m))
 
 
 def neighbours(a, exterior=False):
@@ -82,8 +152,26 @@ class MaskedMUSCL(TransportGrid):
     No implicit matrix or full-grid state is built per substep.
     """
 
-    def __init__(self, volume, core, east, south, *, kernel=None):
+    @classmethod
+    def idealized(cls, volume, core, east, south, *, kernel=None):
+        """Explicit synthetic contract: fully wet rectangular parent."""
+        return cls(
+            volume,
+            core,
+            east,
+            south,
+            connectivity=WetFaces(np.ones(core.shape, bool)),
+            kernel=kernel,
+        )
+
+    @classmethod
+    def legacy(cls, *args, **kwargs):
+        """Historical characterization only; no prospective production default."""
+        return cls(*args, connectivity=_LEGACY, **kwargs)
+
+    def __init__(self, volume, core, east, south, *, connectivity, kernel=None):
         self.kernel = kernel
+        self.connectivity = connectivity
         self.shape = core.shape
         self.active = np.flatnonzero(core)
         if not len(self.active):
@@ -103,6 +191,22 @@ class MaskedMUSCL(TransportGrid):
         self.slope_y = (adjacent_ids[2].ravel()[self.active] >= 0) & (
             adjacent_ids[3].ravel()[self.active] >= 0
         )
+        if isinstance(connectivity, WetFaces):
+            if connectivity.east.shape != core.shape:
+                raise ValueError("Connectivity and computational geometry differ")
+            for axis, mask, wet, flux in [
+                (1, self.slope_x, connectivity.east, east),
+                (0, self.slope_y, connectivity.south, south),
+            ]:
+                touch = core | np.roll(core, -1, axis)
+                if axis == 0:
+                    touch[-1] = False
+                if np.any(touch & ~wet & (flux != 0)):
+                    raise ValueError("Transport across disconnected native interface")
+                mask &= (wet & np.roll(wet, 1, axis)).ravel()[self.active]
+                mask.flags.writeable = False
+        elif connectivity is not _LEGACY:
+            raise ValueError("Explicit wet connectivity required")
         native = np.arange(core.size).reshape(core.shape)
         native_right = np.roll(native, -1, 1)
         lefts, rights, nsleft, nsright, fluxes, axes = [], [], [], [], [], []
@@ -181,6 +285,46 @@ class MaskedMUSCL(TransportGrid):
             self._sx = np.empty(n)
             self._sy = np.empty(n)
             self._q = np.empty(len(self.flux))
+
+    def operator_identity(self):
+        """Separate reconstruction identity from unchanged physical geometry."""
+        c = self.connectivity
+        return {
+            "scheme": LEGACY if c is _LEGACY else OPERATOR,
+            "connectivity": None
+            if c is _LEGACY
+            else dict(
+                ocean=c.ocean_sha256,
+                mapping=c.mapping_sha256,
+                east=_digest(c.east),
+                south=_digest(c.south),
+            ),
+            "packed": {
+                k: _digest(getattr(self, k))
+                for k in (
+                    "active",
+                    "volume",
+                    "native_left",
+                    "native_right",
+                    "flux",
+                    "axis",
+                    "slope_x",
+                    "slope_y",
+                )
+            },
+            "sources": {
+                p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in (Path(__file__), Path(__file__).with_name("advection.py"))
+            },
+            "backend": "numpy" if self.kernel is None else self.kernel.implementation,
+            "numpy": np.__version__,
+        }
+
+    def require_compatible(self, execution):
+        if execution.get("masked_advection") != self.operator_identity():
+            raise ValueError(
+                "Missing or incompatible masked advection restart identity"
+            )
 
     def rhs(self, t, boundary, order=2):
         if self.kernel is None:

@@ -11,7 +11,19 @@ import numpy as np
 from scipy.sparse import coo_matrix
 
 from ssta_model.physics.horizontal_diffusion import DiffusionGeometry, build_diffusion
-from ssta_model.physics.masked_advection import neighbours
+from ssta_model.physics.masked_advection import WetFaces, neighbours
+
+
+def block_faces(native, data):
+    """Bind the physical parent to the exact half-degree grid, including poles."""
+    m, lat, lon, _ = block_layout(native.latitude.values, native.longitude.values, 2)
+    if "native_mapping" in data:
+        np.testing.assert_array_equal(m, data["native_mapping"])
+    for key, expected in [("latitude", lat), ("longitude", lon)]:
+        np.testing.assert_array_equal(expected, data[key])
+    if "ocean" not in native:
+        raise ValueError("Missing native wet mask")
+    return WetFaces(native.ocean.values, m)
 
 
 def cache_identity(specification):

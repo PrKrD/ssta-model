@@ -17,7 +17,11 @@ from ssta_model.data.prepare import checksum
 from ssta_model.data.runtime import initial_temperature, load_hemisphere
 from ssta_model.forcing.historical import reconstruct_month
 from ssta_model.physics.horizontal_diffusion import build_diffusion
-from ssta_model.physics.masked_advection import MaskedMUSCL, supported_geometry
+from ssta_model.physics.masked_advection import (
+    MaskedMUSCL,
+    WetFaces,
+    supported_geometry,
+)
 
 
 def write_manifest(root):
@@ -110,7 +114,13 @@ def prepare_profile(root="runs/sst_performance_study"):
             wet,
             valid,
         )
-        grid = MaskedMUSCL(area * h, geom["core"], geom["east"], geom["south"])
+        grid = MaskedMUSCL(
+            area * h,
+            geom["core"],
+            geom["east"],
+            geom["south"],
+            connectivity=WetFaces(wet),
+        )
         dg = build_diffusion(lat, lon, area, h, valid, 1000.0)
         diff = DiffusionStepper(
             dg, h, area, 1025, 3990, 16.072239642825945, **config["solver"]

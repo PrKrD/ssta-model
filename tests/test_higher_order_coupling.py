@@ -174,7 +174,7 @@ def test_constant_field_under_compatible_nonzero_flow(scheme):
     data, g, original = example()
     core = np.zeros(original.shape, bool)
     core.ravel()[original.active] = True
-    grid = MaskedMUSCL(
+    grid = MaskedMUSCL.idealized(
         data["area"] * data["H"], core, np.full(core.shape, 100.0), np.zeros(core.shape)
     )
     # Isolate compatible inflow/transport; diffusion's nullspace is tested below.

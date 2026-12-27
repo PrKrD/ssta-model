@@ -165,7 +165,9 @@ def test_inflow_uses_matched_parameters_and_physical_stage_time():
     shape = (8, 16)
     core = np.zeros(shape, bool)
     core[2:-2, 2:-2] = True
-    grid = MaskedMUSCL(np.full(shape, 1e10), core, np.ones(shape), np.zeros(shape))
+    grid = MaskedMUSCL.idealized(
+        np.full(shape, 1e10), core, np.ones(shape), np.zeros(shape)
+    )
     inflow = MonthlyInflow(grid, np.full(shape, 1.0), np.full(shape, 3.0))
     new, info = inflow.substep(
         np.full(shape, 2.0),

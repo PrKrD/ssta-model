@@ -263,6 +263,7 @@ class MonthlyRunner:
             self.data["east"],
             self.data["south"],
             kernel=item["grid"].kernel,
+            connectivity=item["grid"].connectivity,
         )
         self.identity = geometry_identity(item)
         self.locations = read(root / OLD / f"{h}_locations.json")
@@ -407,6 +408,7 @@ class MonthlyRunner:
                 "days": self.days,
                 "control": self.control,
                 "geometry_identity": self.identity,
+                "masked_advection": self.grid.operator_identity(),
                 "source_selection": self.item["circulation_selection"],
                 "boundary": "no advection"
                 if self.control

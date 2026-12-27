@@ -91,8 +91,13 @@
       "confidence": "high",
       "external": "**Demonstrable software defect.** S/R. Dry-face connectivity is absent from MC slope eligibility. Heat closure cannot detect it. Appendix 1, Test 2.",
       "investigation": "Coarse MUSCL cases. Inventory affected faces first. Propose a directional connected-water stencil and a regression requiring zero change across a wall. H3, half a day to inventory, 1–2 days to fix and verify if approved.",
-      "status": "Confirmed in NumPy and C; historical E3 exposure and instantaneous effects verified. Production unchanged.",
-      "outstanding": "Directional connectivity correction and bounded paired sensitivity recommended, not authorized. Accumulated impact unknown."
+      "A02": {
+        "status": "Confirmed in NumPy and C; historical E3 exposure and instantaneous effects verified. Production unchanged.",
+        "outstanding": "Directional connectivity correction and bounded paired sensitivity recommended, not authorized. Accumulated impact unknown."
+      },
+      "A02b_evidence": "2026-12-28: docs/a02b_muscl_connectivity_correction.md; wet-pairs-v2 matches A02 oracle and all 36 fixed-state samples; no physical transport change.",
+      "status": "Implementation prospectively corrected and verified in NumPy and C. Historical executions remain legacy.",
+      "outstanding": "Historical scientific impact pending A02c paired trajectory sensitivity; not started."
     },
     {
       "finding": "F11",

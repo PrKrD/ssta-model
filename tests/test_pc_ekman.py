@@ -189,7 +189,7 @@ def test_changing_monthly_flow_rebuilds_cfl_and_preserves_uniform_tracer():
         east = np.broadcast_to(
             strength * (1 + 0.5 * np.sin(np.arange(16))), shape
         ).copy()
-        grid = MaskedMUSCL(volume, core, east, np.zeros(shape))
+        grid = MaskedMUSCL.idealized(volume, core, east, np.zeros(shape))
         inflow = MonthlyInflow(grid, state, state)
         new, info = inflow.substep(
             state, None, None, None, 86400, offset=0, month_duration=86400, final=True

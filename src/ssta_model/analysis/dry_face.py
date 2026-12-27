@@ -67,7 +67,7 @@ def coast_distance(source, data):
 def grids(data, faces, kernel):
     core = data["core"]
     args = (data["area"] * data["H"], core, data["east"], data["south"])
-    old, new = (MaskedMUSCL(*args, kernel=kernel) for _ in range(2))
+    old, new = (MaskedMUSCL.legacy(*args, kernel=kernel) for _ in range(2))
     for axis, mask, (_, wet, _) in zip(
         (1, 0), (new.slope_x, new.slope_y), faces, strict=True
     ):
@@ -109,7 +109,7 @@ def evaluate(grid, t, g):
     return q, rate, float(residual)
 
 
-def synthetic(kernel=None):
+def synthetic(kernel=None, *, candidate=None):
     lat = 45 - 0.25 * np.arange(8)
     lon = np.arange(1440) * 0.25
     area = spherical_cell_areas(
@@ -128,11 +128,11 @@ def synthetic(kernel=None):
     )
     data = aggregate(source)
     rows = []
-    for mode, grid in zip(
-        ("original", "reference"),
-        grids(data, oracle(source, data), kernel),
-        strict=True,
-    ):
+    original, reference = grids(data, oracle(source, data), kernel)
+    operators = {"original": original, "reference": reference}
+    if candidate is not None:
+        operators["production"] = candidate(source, data, kernel)
+    for mode, grid in operators.items():
         i = np.ravel_multi_index((1, 3), grid.shape)
         k = np.flatnonzero(grid.active == i).item()
         face = np.flatnonzero((grid.native_left == i) & (grid.axis == 0)).item()

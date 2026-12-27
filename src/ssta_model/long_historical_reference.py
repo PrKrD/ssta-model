@@ -438,6 +438,9 @@ def production(root, resume=False):
             assert accepted == 1916
             return read(out / "production_complete.json")
         context, items = setup(root)
+        for key in order()[:accepted]:
+            _, h, _ = key.split("/")
+            items[h]["grid"].require_compatible(read(out / key / "execution.json"))
         forcing = {h: provider(root, h) for h in HEMISPHERES}
         for h, item in items.items():
             initial = out / f"initial_{h}.nc"
@@ -543,6 +546,7 @@ def production(root, resume=False):
                 )
 
             def validate(destination):
+                item["grid"].require_compatible(read(destination / "execution.json"))
                 return audit_case(
                     root,
                     destination,
@@ -582,6 +586,9 @@ def production(root, resume=False):
                     )
 
                 def validate_reference(destination):
+                    item["grid"].require_compatible(
+                        read(destination / "execution.json")
+                    )
                     return audit_case(
                         root,
                         destination,

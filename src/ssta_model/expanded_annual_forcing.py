@@ -481,6 +481,9 @@ def production(root):
         "configuration": config(root),
         "geometry_identity": {h: geometry_identity(i) for h, i in items.items()},
         "geometry_reference": config(root)["inputs"]["reference"],
+        "masked_advection": {
+            h: i["grid"].operator_identity() for h, i in items.items()
+        },
         "forcing_inputs": read(out / "forcing_inputs.json"),
         "initialization": "Exactly zero model and new same-forcing control; independent continuous trajectory; no original boundary histories reused",
     }
@@ -514,6 +517,7 @@ def production(root):
             previous = states["control", h]
             cp = accepted_path(root, "control", h, BASELINE_MONTHS[index])
             if cp.exists():
+                item["grid"].require_compatible(read(cp / "execution.json"))
                 diagnostics(cp)
                 following = get_state(cp / "states.nc")
             else:
@@ -522,6 +526,7 @@ def production(root):
             initial = states["model", h]
             mp = accepted_path(root, "model", h, BASELINE_MONTHS[index])
             if mp.exists():
+                item["grid"].require_compatible(read(mp / "execution.json"))
                 diagnostics(mp)
                 states["model", h] = get_state(mp / "states.nc")
             else:
@@ -537,6 +542,8 @@ def production(root):
             diagnostics(mp)
             if index in [1, 13]:
                 ref = out / "numerical_verification" / h / str(BASELINE_MONTHS[index])
+                if ref.exists():
+                    item["grid"].require_compatible(read(ref / "execution.json"))
                 if not ref.exists():
                     MonthlyRunner(
                         root,

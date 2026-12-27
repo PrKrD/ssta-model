@@ -191,7 +191,12 @@ def validate_physics(root):
                     )
                 )
                 grid = MaskedMUSCL(
-                    data["area"] * data["H"], data["core"], east, south, kernel=kernel
+                    data["area"] * data["H"],
+                    data["core"],
+                    east,
+                    south,
+                    kernel=kernel,
+                    connectivity=data["connectivity"],
                 )
                 state, info = advance_month(
                     data,

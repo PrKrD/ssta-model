@@ -38,7 +38,7 @@ def test_readonly_advection_quadratic_probe_preserves_states_and_closes():
     east = np.full(grid.shape, 100.0)
     east[2, 5] *= 2
     args = (data["area"] * data["H"], core, east, np.zeros(grid.shape))
-    plain, probe = CellProbe(*args), QuadraticProbe(*args)
+    plain, probe = CellProbe.idealized(*args), QuadraticProbe.idealized(*args)
     old = np.broadcast_to(np.linspace(-0.3, 0.4, grid.shape[1]), grid.shape).copy()
 
     def boundary(t):
@@ -113,7 +113,9 @@ def test_internal_flux_defect_matches_upwind_jump_energy_for_step_profile():
     core.ravel()[grid.active] = True
     east = np.full(grid.shape, 100.0)
     east[2, 5] *= 2
-    probe = QuadraticProbe(data["area"] * data["H"], core, east, np.zeros(grid.shape))
+    probe = QuadraticProbe.idealized(
+        data["area"] * data["H"], core, east, np.zeros(grid.shape)
+    )
     old = np.zeros(grid.shape)
     old[2:4, 5:7] = 1.0
 

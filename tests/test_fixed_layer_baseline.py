@@ -58,7 +58,9 @@ def test_cell_probe_returns_original_advection_result_and_rk_quadrature():
     # Reuse the exact represented grid faces from the existing controlled case.
     east = np.full(grid.shape, 100.0)
     east[2, 5] *= 2
-    probe = CellProbe(data["area"] * data["H"], core, east, np.zeros(grid.shape))
+    probe = CellProbe.idealized(
+        data["area"] * data["H"], core, east, np.zeros(grid.shape)
+    )
     old = np.broadcast_to(np.linspace(-0.2, 0.2, grid.shape[1]), grid.shape).copy()
 
     def boundary(t):

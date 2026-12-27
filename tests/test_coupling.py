@@ -54,7 +54,7 @@ def test_boundary_interpolation_uses_intermediate_offsets_and_finishes_month():
     core = np.zeros(shape, bool)
     core[1:-1, 2:-2] = True
     adapter = AdvectionStepper.__new__(AdvectionStepper)
-    adapter.grid = MaskedMUSCL(
+    adapter.grid = MaskedMUSCL.idealized(
         np.ones(shape) * 100, core, np.ones(shape) * 1e-6, np.zeros(shape)
     )
     adapter.core = core
@@ -116,7 +116,7 @@ def test_reducing_shared_step_reduces_operator_order_difference():
 
     class Transport:
         def __init__(self):
-            self.grid = MaskedMUSCL(
+            self.grid = MaskedMUSCL.idealized(
                 volume, valid, volume / (3 * 86400), np.zeros(shape)
             )
 

@@ -47,7 +47,12 @@ def preflight(root):
         wind = load_faces(wind_folder, h)
         east, south = monthly_faces(wind, data["pcs"][1], data["east"], data["south"])
         grid = MaskedMUSCL(
-            data["area"] * data["H"], data["core"], east, south, kernel=kernel
+            data["area"] * data["H"],
+            data["core"],
+            east,
+            south,
+            kernel=kernel,
+            connectivity=data["connectivity"],
         )
         e = paired_exchange(grid, data["area"], data["H"])
         mean_grid = MaskedMUSCL(
@@ -56,6 +61,7 @@ def preflight(root):
             data["east"],
             data["south"],
             kernel=kernel,
+            connectivity=data["connectivity"],
         )
         mean_e = paired_exchange(mean_grid, data["area"], data["H"])
         # Algebra independently uses one reconstructed face tracer and one state.
@@ -68,7 +74,12 @@ def preflight(root):
             wind, data["pcs"][2], data["east"], data["south"]
         )
         next_grid = MaskedMUSCL(
-            data["area"] * data["H"], data["core"], current, following, kernel=kernel
+            data["area"] * data["H"],
+            data["core"],
+            current,
+            following,
+            kernel=kernel,
+            connectivity=data["connectivity"],
         )
         next_e = paired_exchange(next_grid, data["area"], data["H"])
         assert not np.array_equal(e["lambda"], next_e["lambda"], equal_nan=True)

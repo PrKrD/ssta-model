@@ -452,6 +452,7 @@ def analyse(root):
             with xr.open_dataset(candidate / f"{name}_{h}_coarse.nc") as ds:
                 data = arrays(ds)
             configurations[name] = data
+            data["connectivity"] = context["hemispheres"][h]["grid"].connectivity
             grid, report = graph_audit(data)
             graphs[name + " " + h] = report
             numerical = numerical_fields(data, grid, diffmap)
@@ -616,6 +617,9 @@ def verify(root):
                 )[core]
             )
             assert np.all(cd["known_outer_faces"][core] == 1)
+            from ssta_model.physics.masked_advection import WetFaces
+
+            cd["connectivity"] = WetFaces(nd["ocean"], mapping)
             grid, _ = graph_audit(cd)
             np.testing.assert_allclose(
                 grid.divergence,

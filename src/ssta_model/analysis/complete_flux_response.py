@@ -416,8 +416,14 @@ def component_and_boundary_ledgers(root):
             H = g.H.values
             active = g.active.values.astype(bool)
             latitude = g.latitude.values
+            from ssta_model.data.circulation_selection import supplied_faces
+
             grid = MaskedMUSCL(
-                A * H, g.core.values.astype(bool), g.east.values, g.south.values
+                A * H,
+                g.core.values.astype(bool),
+                g.east.values,
+                g.south.values,
+                connectivity=supplied_faces(root, h),
             )
         qfields = {"turbulent": raw.fields[0], "shortwave": sw, "longwave": lw}
         for t, month in enumerate(MONTHS[1:]):

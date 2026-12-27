@@ -39,8 +39,8 @@ def test_probe_retains_original_state_and_integrated_RK_budget_bitwise():
     east = np.ones(shape)
     east[:, 4] = 2.0
     south = np.zeros(shape)
-    a = MaskedMUSCL(volume, core, east, south)
-    b = ProbeGrid(volume, core, east, south)
+    a = MaskedMUSCL.idealized(volume, core, east, south)
+    b = ProbeGrid.idealized(volume, core, east, south)
     state = np.random.default_rng(5).uniform(0, 1, shape)
 
     def boundary(t):
@@ -137,7 +137,7 @@ def test_actual_paired_process_stage_accounting_uses_two_quadratures():
         "area": np.ones_like(depth),
         "active": np.ones_like(depth, bool),
     }
-    grid = ProbeGrid(
+    grid = ProbeGrid.idealized(
         depth, np.ones_like(depth, bool), np.array([[1.0, 0.0]]), np.zeros_like(depth)
     )
     s = DiffusionStepper(

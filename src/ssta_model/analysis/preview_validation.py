@@ -34,6 +34,7 @@ def validate(root):
             data["east"],
             data["south"],
             kernel=kernel,
+            connectivity=data["connectivity"],
         )
         with (
             xr.open_dataset(

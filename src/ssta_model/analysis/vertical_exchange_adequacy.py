@@ -31,6 +31,7 @@ from ssta_model.data.argo_fixed_layer import (
     pressure_depth,
 )
 from ssta_model.data.argo_thermodynamics import aligned_historical_sources
+from ssta_model.data.circulation_selection import supplied_faces
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import aggregate, block_layout
 from ssta_model.depth_dependent_circulation import geometry
@@ -132,7 +133,13 @@ def global_exchange(root, out, cfg):
         with xr.open_dataset(root / E3 / f"E3_{h}_coarse.nc") as d:
             base = d.load()
         area, depth, core = base.area.values, base.H.values, base.core.values == 1
-        grid = MaskedMUSCL(area * depth, core, base.east.values, base.south.values)
+        grid = MaskedMUSCL(
+            area * depth,
+            core,
+            base.east.values,
+            base.south.values,
+            connectivity=supplied_faces(root, h),
+        )
         exchange = paired_exchange(grid, area, depth)
         up, lam = exchange["up_m3_s"], exchange["lambda"]
         for key in ("divergence_m3_s", "up_m3_s", "down_m3_s", "S_u", "lambda"):

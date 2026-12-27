@@ -209,7 +209,8 @@ def compute_hemisphere(root, baseline, cache, manifest, h, provenance):
         model = ds.load()
     for key in ["latitude", "longitude", "area", "H", "active", "core"]:
         np.testing.assert_array_equal(model[key].values, data[key])
-    grid = MaskedMUSCL(
+    # This diagnostic reproduces the pinned S01 baseline, not a new experiment.
+    grid = MaskedMUSCL.legacy(
         data["area"] * data["H"], data["core"], data["east"], data["south"]
     )
     exchange = paired_exchange(grid, data["area"], data["H"])

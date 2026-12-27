@@ -254,14 +254,25 @@ def integrate(data, wind, patch, times, *, variable, kernel=None, cfl=0.25, spoo
                 else (data["east"], data["south"])
             )
             grid = MaskedMUSCL(
-                data["area"] * data["H"], data["core"], *faces, kernel=kernel
+                data["area"] * data["H"],
+                data["core"],
+                *faces,
+                kernel=kernel,
+                connectivity=data["connectivity"],
             )
             previous_month = month
+            operator = grid.operator_identity()
         state, info = advance(
             grid, state, float((stop - start) / np.timedelta64(1, "s")), cfl=cfl
         )
         records.append(
-            {"start": str(start), "end": str(stop), "pc_index": month, **info}
+            {
+                "start": str(start),
+                "end": str(stop),
+                "pc_index": month,
+                "masked_advection": operator,
+                **info,
+            }
         )
         if stop == times[index]:
             frames[index] = state
@@ -303,7 +314,11 @@ def run(root, region="atlantic"):
     # This short refinement gate precedes the complete five-year integration.
     february_faces = monthly_faces(wind, pcs[1], north["east"], north["south"])
     grid = MaskedMUSCL(
-        north["area"] * north["H"], north["core"], *february_faces, kernel=kernel
+        north["area"] * north["H"],
+        north["core"],
+        *february_faces,
+        kernel=kernel,
+        connectivity=north["connectivity"],
     )
     refined = [
         advance(grid, initial, 7 * 86400, cfl=c)[0] for c in [0.25, 0.125, 0.0625]

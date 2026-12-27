@@ -21,7 +21,11 @@ from ssta_model.data.wind_stress import (
 from ssta_model.forcing.historical import reconstruct_month
 from ssta_model.paint_drop import REGIONS, START, advance, integrate, load_inputs
 from ssta_model.paths import resolve_path
-from ssta_model.physics.masked_advection import MaskedMUSCL, supported_geometry
+from ssta_model.physics.masked_advection import (
+    MaskedMUSCL,
+    WetFaces,
+    supported_geometry,
+)
 
 
 def metrics(state, data):
@@ -243,9 +247,15 @@ def spatial(root, region):
         if shutil.which("cc")
         else None
     )
-    fine_grid = MaskedMUSCL(volume, shared, ef, sf, kernel=kernel)
+    fine_grid = MaskedMUSCL(
+        volume, shared, ef, sf, kernel=kernel, connectivity=WetFaces(ocean)
+    )
     coarse_grid = MaskedMUSCL(
-        data["area"] * data["H"], data["core"], *coarse_faces, kernel=kernel
+        data["area"] * data["H"],
+        data["core"],
+        *coarse_faces,
+        kernel=kernel,
+        connectivity=data["connectivity"],
     )
     fine, fi = advance(fine_grid, native_initial, 7 * 86400)
     coarse, ci = advance(coarse_grid, coarse_initial, 7 * 86400)

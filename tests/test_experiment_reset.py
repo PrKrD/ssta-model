@@ -218,22 +218,32 @@ def test_identical_static_rebuild_reuses_hash_bound_cache(tmp_path, monkeypatch)
     monkeypatch.setattr(preview_cache, "sources", lambda root: [source])
     fingerprints = {"static.json": digest(source)}
     identity = cache_identity(
-        {"schema": "half-degree-wet-footprints-v1", "sources": fingerprints}
+        {"schema": "half-degree-wet-footprints-v2", "sources": fingerprints}
     )
     base = tmp_path / "runs/application_cache/preview"
     folder = base / identity
     folder.mkdir(parents=True)
-    (folder / "input.npy").write_bytes(b"validated cached input")
+    products = {}
+    for name in (
+        "north.npz",
+        "south.npz",
+        "north_overlap.npz",
+        "south_overlap.npz",
+        "era5.npy",
+        "display_area.npy",
+    ):
+        (folder / name).write_bytes(b"validated cached input")
+        products[name] = digest(folder / name)
     manifest = {
         "identity": identity,
         "sources": fingerprints,
-        "products": {"input.npy": digest(folder / "input.npy")},
+        "products": products,
     }
     (folder / "manifest.json").write_text(json.dumps(manifest))
     (base / "index.json").write_text(json.dumps({"stamps": {}, "identity": identity}))
     returned, _, timing = preview_cache.prepare_cache(tmp_path)
     assert returned == folder and timing["reused"]
-    assert json.loads((base / "index.json").read_text())["stamps"]
-    (folder / "input.npy").write_bytes(b"changed cache")
+    assert json.loads((base / "index.json").read_text())["stamps"] == {}
+    (folder / "north.npz").write_bytes(b"changed cache")
     with pytest.raises(ValueError, match="integrity"):
         preview_cache.prepare_cache(tmp_path)

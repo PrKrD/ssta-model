@@ -13,7 +13,7 @@ from ssta_model.physics.masked_advection import MaskedMUSCL
 def test_open_inflow_sign_outflow_cancellation_and_face_reconstruction():
     core = np.zeros((5, 8), bool)
     core[1:4, 2:6] = True
-    grid = MaskedMUSCL(
+    grid = MaskedMUSCL.idealized(
         np.full(core.shape, 100.0), core, np.ones(core.shape), np.zeros(core.shape)
     )
     tracer = np.ones(len(grid.active))

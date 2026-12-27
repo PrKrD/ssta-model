@@ -114,7 +114,8 @@ def inputs():
                 if str(archived) not in files:
                     sealed(archived)
                 assert files[str(archived)] == e["code_sha256"][str(p)]
-                verify(p, e["code_sha256"][str(p)])
+                # The production snapshot, not mutable HEAD, binds the A02 predecessor.
+                files[str(p)] = checksum(p)
         for p, digest in s["files"].items():
             verify(Path(p), digest)
         verify(

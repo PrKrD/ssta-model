@@ -23,7 +23,7 @@ def example(flow=1.0):
     east = np.full(shape, flow * 100.0)
     south = np.zeros(shape)
     east[2, 5] *= 2
-    grid = MaskedMUSCL(area * h, core, east, south)
+    grid = MaskedMUSCL.idealized(area * h, core, east, south)
     data = dict(
         H=h,
         area=area,
@@ -46,7 +46,7 @@ def test_zero_flow_missing_and_known_zero_land_faces():
     east = np.zeros(grid.shape)
     east[2, 4] = np.nan
     with pytest.raises(ValueError, match="Unknown face"):
-        MaskedMUSCL(
+        MaskedMUSCL.idealized(
             data["area"] * data["H"], e["supported"], east, np.zeros(grid.shape)
         )
 
@@ -299,13 +299,17 @@ def test_monthly_faces_drive_exchange_and_mean_selection_exactly():
     mask = np.zeros(mean.shape, bool)
     mask.ravel()[mean.active] = True
     base = paired_exchange(
-        MaskedMUSCL(data["area"] * data["H"], mask, a, b), data["area"], data["H"]
+        MaskedMUSCL.idealized(data["area"] * data["H"], mask, a, b),
+        data["area"],
+        data["H"],
     )
     pc = np.zeros(12)
     pc[0] = 2.0
     a, b = monthly_faces(prepared, pc, east, south)
     current = paired_exchange(
-        MaskedMUSCL(data["area"] * data["H"], mask, a, b), data["area"], data["H"]
+        MaskedMUSCL.idealized(data["area"] * data["H"], mask, a, b),
+        data["area"],
+        data["H"],
     )
     assert current["divergence_m3_s"][2, 5] == 2 * base["divergence_m3_s"][2, 5]
     assert current["lambda"][2, 5] == 2 * base["lambda"][2, 5]
