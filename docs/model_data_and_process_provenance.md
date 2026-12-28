@@ -5039,3 +5039,35 @@ sensitivity is not a historical correction. F08/F20 remain limited by
 the absent counterfactual. Recommend only a separately authorized February
 2009 matched-input regional refinement test; no A04c, A05 or V05 execution.
 No physical inputs, production implementation or historical seals changed.
+
+## 2026-12-28 — A04c: short-term common-support spatial refinement
+
+The user authorized February 2009 regional comparison only, strengthening
+A04b's proposal with direct contrast recovery, an independent child flux
+alternative and half-day evolution. [Frozen plan](../runs/a04c/declaration.json)
+at accepted abeb24e072cc4466df81ee4c528d59e4393e0181; [methods and results](a04c_regional_spatial_refinement.md);
+[completion, manifests and authorized document transitions](../runs/a04c/completion.json).
+A preview-core mismatch was detected before integration; retain only
+thermal cache geometry and use verified E3 transport, as historically.
+Legacy core-only-v1 RMS and contrast recovery both passed for both halos.
+Use wet-pairs-v2 on both scientific grids; no changes to A01b selection,
+F10/F11 resolution, production settings, caches or predecessor seals.
+
+The 0.25° subdivision inherits wet support and spherical area, parent
+fixed H, initial T, forcing and paired divergence, not new currents.
+Project linear or transverse-shear targets onto child flux constraints;
+~8.9% relative internal transport difference. Full factorial 600/900 km,
+12/6 h ABA including RK refinement. Maximum temporal C sensitivity .01577%,
+halo and reconstruction G changes .0000141 and .06872 percentage points.
+Scaled E and content residuals <3.22e−15. At 600 km, 12 h, Q90 contrast
+.0019112523 → .0019102722 K² (−9.80e−7 K², −.05131% of fine). All eight
+primary monthly comparisons slightly negative. The linear first/final
+week response reversed from −2.58% to +1.69%; shifted and clipped supports
+can also change the sign. Internal MC removal declined but diffusion
+removal increased; neither work change measures observable recovery.
+
+Outcome B rejects a material positive response in this bounded test,
+not the A04a synthetic mechanism or A04b historical work. A developed
+smoothed start, one month and unchanged physical information cannot
+identify the recoverable model–Argo variance fraction. A05 basis and
+truncation recommended, not commenced. V05 remains deferred.

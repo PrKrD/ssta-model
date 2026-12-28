@@ -1475,3 +1475,15 @@ Both Q3 state and applied source passed the spatial screen. F08/F20
 advanced, historical variance attribution still open; F10/F11 unchanged.
 Bounded Q3 refinement justified before A05, not authorized or begun.
 V05 postponed; no production or historical product change.
+
+## 2026-12-28 — A04c completed: no material February gain
+
+[Report](docs/a04c_regional_spatial_refinement.md) · [receipt](runs/a04c/completion.json).
+Both legacy recovery gates passed at 600/900 km. Matched corrected Q90
+1°–4° time-mean contrast .0019112523 → .0019102722 K² at 600 km,
+12 h linear (−.05131% of fine). All eight primary comparisons negative
+and small; week one −2.58%, final week +1.69%. Secondary supports change
+the sign, not materiality. Less MC removal accompanied more physical
+diffusion work. Outcome B: A05 atmospheric basis/truncation next, not
+started. No inference of multiyear recoverable variance, production
+change or V05 authorization.
