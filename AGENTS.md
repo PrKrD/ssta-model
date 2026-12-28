@@ -25,22 +25,27 @@ failing command outside the sandbox through the normal approval process and
 compare results. Do not recommend reinstalling tools based solely on a sandbox
 failure.
 
-## Research provenance maintenance
+## Documentation responsibilities
 
-Before substantial research work, read [PROJECT_STATE.md](PROJECT_STATE.md) and
-[the cumulative research provenance](docs/model_data_and_process_provenance.md).
-Update both incrementally when completing every experiment or material
-methodological change; the experiment is not fully documented until both reflect
-its findings and decisions. The provenance document is the principal cumulative
-research-history/methodology record for the master's dissertation. Record
-scientific reasoning, significant user decisions, negative results, limitations,
-acceptance/rejection/deferral and authoritative evidence. Use dated corrections or
-explained superseding decisions rather than silently revising historical findings;
-keep original execution evidence immutable. Account explicitly for authorized
-live-document hash changes; never rewrite historical manifests or ignore mismatches.
-Distinguish results, hypotheses, proposals and authorization. Minor engineering
-without scientific relevance may use a brief note or Git history instead of
-adding routine provenance noise.
+Before substantial work read [current state](PROJECT_STATE.md), then the
+relevant topics in [scientific provenance](PROVENANCE.md). Follow the
+[experiment index](docs/experiment_index.md) to applicable reports, source,
+configurations and evidence. Consult immutable originals for historical
+questions; routine onboarding does not require the entire archive.
+
+- [README](README.md) is the overview, installation, usage and navigation entry.
+- Replace superseded state with current scientific and engineering authority,
+  latest completed milestone, decisions, limitations and roadmap.
+- Maintain root provenance by topic when methods, data or assumptions change.
+  Explain significant supersessions with dated amendments and evidence links.
+- Add a concise index entry after each completed scientific experiment and
+  important engineering or maintenance milestone. Keep detailed methodology,
+  quantitative outcomes, rejected proposals, decisions, limitations and
+  reproduction instructions in individual reports. Distinguish observation,
+  inference, proposal and authorization. Minor engineering needs no research diary.
+- Preserve exact archives and execution evidence. Account explicitly for
+  authorized live-document hash transitions. Never rewrite historical manifests,
+  substitute a redirect for historical bytes or bypass a mismatch.
 
 ## Deliberate scientific artifact retirement
 

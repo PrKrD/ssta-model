@@ -80,7 +80,7 @@ object each month, retaining its core, limiter, RK2 and CFL policy. Compatible
 new controls retain explicitly keyed float64 boundary states; old float32-only
 controls are not silently treated as exact inflow. Independently estimated pumping and S_u remain diagnostics in the combined path;
 its exchange instead uses the actual horizontal face divergence. See the
-[master process provenance](model_data_and_process_provenance.md). `data/preview_cache.py` owns validated
+[scientific provenance](../PROVENANCE.md). `data/preview_cache.py` owns validated
 static inputs and wet-footprint overlap to unchanged viewer geometry. Preview
 results share interactive concurrency/retention; promoted scientific evidence
 is protected separately. No native research configuration is changed.

@@ -1,5 +1,11 @@
 # SST anomaly model
 
+[Current state](PROJECT_STATE.md) · [Scientific provenance](PROVENANCE.md) ·
+[Experiment index](docs/experiment_index.md) · [Development guidance](AGENTS.md)
+
+The description below covers the legacy workflow. For the fixed-layer
+research references and their limitations, start with the current state.
+
 A fixed, geographically varying mixed-layer SST anomaly model driven by
 historical 12-mode atmospheric forcing and raw turbulent heat-flux regressions.
 The primary historical simulation uses ERA5-targeted bilinear H, conservative

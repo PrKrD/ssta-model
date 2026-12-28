@@ -1,0 +1,706 @@
+# Scientific provenance · fixed winter layer
+
+[Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
+[Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
+
+## Purpose
+
+This is the sole current scientific methods and data-lineage reference.
+Use it to trace a reported quantity from its input to its comparison. For
+exact executed settings follow the named case, not the newest default.
+The [A14 synthesis](docs/a14_scientific_synthesis.md) sets the interpretation
+boundary; [A13](docs/a13_audit_register_closure.md) records what the independent
+audit did and did not settle. E00 changes their navigation, not their findings.
+
+The original global SST question motivates a test of how weather creates
+anomalies, how circulation redistributes them and why some persist. In a
+deep winter layer the same surface energy is diluted through more water,
+and the same surface feedback relaxes the anomaly more slowly. A fixed
+winter reservoir lets us isolate those effects without prescribing a
+seasonally moving boundary. It cannot by construction demonstrate summer
+isolation and winter re-emergence. A persistent signal can also result
+from persistent forcing or loss of rapid variations. These explanations
+are distinguishable in principle, not identified by a lag correlation.
+
+### State and energy
+
+Following [Czaja, 25 November 2026, Eq. 1 and notation](docs/notation.md),
+z is upward, H positive downward as a thickness, θ potential temperature
+at 0 dbar. Write Θ for the mean over −H to 0 and T for its anomaly.
+An implementation name such as SST does not make T a skin temperature.
+For area A and volume V = AH, anomalous heat is ρcₚVT joules, with constant
+ρ = 1025 kg/m³ and cₚ = 3990 J/(kg K). Temperature differences in K and °C
+have the same scale. The prognostic anomaly is neither an absolute
+temperature nor full-depth ocean heat content. Salinity enters a diagnostic
+conversion, not a prognostic equation.
+
+The [state definition](docs/a14_model_specification.md#1-what-is-warm-f01)
+distinguishes the background removed to formulate the evolution from the
+climatology chosen later for scoring. For horizontal transport per width U,
+upward import rate b⁺ and incoming anomaly T_b, the concentration equation is
+
+$$
+\partial_t T =
+-\frac{\mathbf U}{H}\cdot\nabla_hT+
+\frac{b^+}{H}(T_b-T)+
+\frac{\nabla_h\cdot(\kappa H\nabla_h T)}{H}+
+\frac{F'_{\rm turb}+Q'_{\rm Ek}-\gamma T}{\rho c_p H}.
+$$
+
+Every term is K/s. Downward heating is positive. Wind acting on a prescribed
+gradient is written as equivalent heating, not another measured flux across
+the surface. Background balance, layer-uniform advection and local properties
+of departing water are closures. In particular a vertical average of a
+velocity–temperature product is not generally the product of the averages.
+Neither unresolved shear covariance nor an additive correction for it has
+been measured here.
+
+For the [conservative derivation and source errata](docs/a14_model_specification.md#2-from-heat-to-concentration--f17),
+keep Eq. 8's heat flux divided by ρcₚH, form products before averaging in
+Eqs. 12–14, and do not add Eq. 16's folded Ekman transport to explicit mean
+transport. Expanding Eq. 17 gives a left-side drift −∇(κH)/H, a velocity.
+Dropping the denominator or using only κ times a Laplacian for variable H
+changes the model. These are dimensional and algebraic qualifications,
+not changes to the notes.
+
+## Geometry
+
+### Constructing the heat reservoir
+
+Use the [H reconstruction](docs/h_rebuild.md) and
+[ERA5 transfer](docs/h_era5_candidate.md) with the
+[input guide](data/README.md). De Boyer Montégut 2023
+(mld_dr003_ref10m_v2023.nc, DOI 10.17882/91774) supplies 1° monthly
+climatologies using a 0.03 kg/m³ density threshold relative to 10 m.
+The release year is not the observation year. Preserve source ocean,
+coverage and observation-count information. Select the maximum positive
+finite valid depth at each source point. Twelve valid months are not
+required. “Late winter” denotes the deepest climatological approximation,
+not a constraint on the month of the maximum.
+
+Take that maximum first. Interpolate periodically to ERA5 water using
+positive valid ocean corners with renormalised bilinear weights. No
+supported corner means missing, not nearest-neighbour fill. Poleward of
+89.5° absolute latitude the flagged containing-cell exception applies to
+eligible active points. The north and south surface H products named
+era5_bilinear preserve original eligibility even where interpolation
+creates additional finite values. [V04-M](docs/v04m_fixed_layer_depth_audit.md)
+records the depth range and support checks. This procedure adds no measured
+resolution and does not guarantee independent bathymetric consistency.
+[V04-N](docs/v04n_fixed_layer_depth_sensitivity.md) changed the linked H
+dependencies, not just heat capacity: containing-cell H widened the original
+deep variance gap by 1.17% of that gap. This does not test seasonal physics.
+
+### Which water counts?
+
+Use the following [A14 support definitions](docs/a14_model_specification.md#4-support-and-sampling-index--f15)
+throughout. N has 721 latitude rows before selection and longitudes 0 to
+359.75°E. Classify full cells by land fraction rather than multiplying
+their area by an ocean fraction. The January 1979 SST validity screen
+survives even in zero-start experiments. There are 232,211 northern and
+274,670 southern active native cells. Do not divide a core statistic by
+all 506,881 cells.
+
+| ID | Support and denominator | Limits / exact definition |
+|---|---|---|
+| N | ERA5 project 0.25° grid, decreasing latitude, cyclic 1440 longitudes, centre ≥20°N or ≤20°S; lsm < .5, positive finite H, all original 12 slopes finite, original initial validity. | [Mask](src/ssta_model/data/model_inputs.py), [runtime](src/ssta_model/data/runtime.py). Neither γ reliability nor perennial ice exclusion defines active water. |
+| H | [Winter depth](docs/v04m_fixed_layer_depth_audit.md): de Boyer Montégut valid positive source-ocean monthly maximum **before** masked bilinear remapping. Native active north 10.2567–1221.185 m, south 21.1507–569.496 m. | Missing months excluded, not required to number twelve. No new bathymetry assertion. Containing-cell alternative is not adopted. |
+| P | Two 141×720 parent arrays, nominal 0.5°, factor-two native grouping with clipped edges. A = sum active areas, V = sum AH, H_eff = V/A. | [Cache](src/ssta_model/data/preview_cache.py). Spherical A = R² Δλ (sin φN − sin φS), radians, R = 6371229 m. No filling dry pieces. |
+| E3 | [Complete faces](docs/v01e_modern_circulation.md): all active children have complete faces and every outer face known. [Coverage](docs/v01g_expanded_cnes_transport.md) 211.389 million km² / active area = 92.630156%. | Coast closed; missing ocean not land. Unsupported active fringe retains thermal physics and diffusion, no advective update or paired exchange. |
+
+No diffusive link crosses a dry or excluded tropical edge. A wet thermal
+neighbour with insufficient velocity support can still exchange heat by
+diffusion. Parent-mean depth is not a substitute for individual native
+depths when constructing the observational integral. The area radius above
+differs from the 6371000 m transport radius. Preserve both in reconstruction;
+do not infer exact common geometry from similar-looking arrays.
+
+## Atmosphere
+
+### Pressure to applied heating
+
+The [archived source identities](configs/m04_scientific_sources.json)
+and [V03-B configuration](configs/v03b_expanded_seasonal_forcing.toml)
+identify the MSLP and surface inputs. Historical paths in configurations
+describe execution, not a request to consult an old checkout. The pressure
+object beginning 2374cdda supplies msl; the surface object beginning
+3fa99ca7 supplies avg_slhtf and avg_ishf (latent and sensible heat rates,
+W/m²), avg_iews and avg_inss (east and north stresses, N/m²).
+Use the selected training window, not all available years. Align month
+labels, not identical timestamps. Different forecast hours and source
+changes matter to interpretation even when every month joins.
+
+For Jan 1979–Oct 2026, 574 ERA5 monthly labels, align 00 UTC pressure with
+06 UTC surface by month. For each hemisphere use all longitudes 20–90°
+including land. Subtract each calendar month's mean from MSLP in hPa, multiply
+by √cos φ (exact poles zero). Diagonalize XXᵀ/(n−1); standardized time scores
+Z = √(n−1) times retained orthonormal eigenvectors. No local scaling, trend
+removal or day weighting. Keep historical orientation and ordering. V02-R
+applies the original 12-mode slopes without the stored intercept; B/L use 24 per hemisphere, annual, no intercept.
+For calendar anomalies Y of turbulent latent plus sensible rates or each stress,
+β = ZᵀY/(n−1), prediction Zβ. Apply original scores without window recentering.
+Do not rotate maps without the matching scores. Pressure explained variance
+is not flux power or the variance of heating divided by thermal capacity.
+
+For east/north stress in N/m² and signed Coriolis f in s⁻¹,
+**V**′Ek = (τ′y,−τ′x)/(ρ f); Q′Ek = −ρcₚ **V**′Ek·∇Θ̄.
+Use wet gradients of the equally weighted twelve 1979–2025 ERA5 SST
+climatologies. The native stress transform is restricted to supported ocean
+10–85° absolute latitude, intersected with the thermal mask. Unsupported
+gradient contribution counts zero, not measured zero; reject missing required
+rates. Aggregate by active area, then divide by parent capacity. Hold through
+the actual month. Mean Ekman is already in U; variable advection of T is off.
+No explicit radiation in B0. D uses realized anomalies; F72 projects realized
+joint tendencies; J1 adds realized radiation and removes explicit damping.
+None is a newly identified stochastic atmosphere.
+
+The [original Annual12 characterization](docs/v03a_atmospheric_forcing_characterization.md)
+and [historical loader](src/ssta_model/forcing/historical.py) explain the
+supplied standardized predictors, ordered modes 1–12, and joint annual
+slopes per original training standard deviation. Preserve hemispheric
+domains: global regression maps from separate predictors must not be
+summed. Check contiguous labels, order, scale and component signs before
+multiplication. The [Annual24 preparation](docs/v03b2_expanded_annual_forcing.md)
+uses separately verified hemispheric products; preserve the northern
+verified_offline and southern verified_analysis distinction. Neither is
+refitted inside the ocean loop. A failed seasonal alternative is not
+authority for switching maps with the current month.
+
+### What pressure misses
+
+[A05](docs/a05_atmospheric_basis_and_truncation.md) finds 91.12% northern
+and 92.94% southern pressure variance retained by 24 modes. On the common
+observation grid, however, combined local tendency variance is only
+18.271 of 43.955 (mK/day)² and retention of 1°–4° contrast is 22.02%.
+The 50.81% flux-equivalent fraction answers a different question because
+dividing by H changes spatial weights. Turbulent and wind contributions
+covary; summing their separate variances would omit twice the covariance.
+
+[V04-D](docs/v04d_unreconstructed_atmospheric_forcing.md) keeps realized
+target anomalies instead of projecting them. [V04-E](docs/v04e_atmospheric_representation.md)
+compresses joint tendencies directly; [F0](docs/v04f_f72_historical_forcing.md)
+uses the realized F72 coordinates. Neither supplies a generator.
+[A05b](docs/a05b_pressure_regularization.md) and
+[A05c](docs/a05c_constrained_pressure_regularization.md) do not justify
+adoption: held gain 4.8075 points missed five; constrained contrast gain
+0.288 points over uniform ridge missed one. Failure of those screens
+does not identify the best possible pressure predictor. Monthly means
+also discard within-month covariance. Keep signed residual dependence,
+held spatial contrast and temporal structure separate from fitted power.
+
+## Feedback
+
+The [surface preparation](docs/era5_comparison.md) uses ERA5 SST from
+a longer January 1940–October 2026 object. Processed January 1979–October
+2026 anomalies against the 1979–2025 monthly calendar serve surface
+comparisons and legacy initialization. The twelve climatological means
+also supply the background for wind heating. They do not measure a
+fixed-layer horizontal gradient. For damping, trace SST, sea ice and
+turbulent rates through [V03-G](docs/v03g_surface_feedback.md) and
+[A07](docs/a07_air_sea_feedback.md). Preserve the SST input transition
+near September 2007 and provisional ERA5T September–October 2026 labels.
+No homogenization or stationarity guarantee follows from continuity.
+
+Historical γ came from area averaging positive reliable lag-one
+−Cov(Sₜ₋₁,Qₜ)/Cov(Sₜ₋₁,Sₜ), S observed SST, not T. Require complete
+open-water fields, S sample SD ≥.1 K, positive denominator and r≥.2 across
+lags 1–3 on common response times; see A07 for near-zero guard and selection.
+Observed weather persistence, averaging and SST response confound the estimate.
+If a flux includes −λS and one also subtracts γT, correlated cooling may
+overlap. S is prescribed, however, so this is not two derivatives with
+respect to T. Feeding a state-dependent net flux back and adding the same
+feedback explicitly would count it twice. Preserve conditional interpretation
+and the covariance of wind and turbulent heating.
+
+Select the primary turbulent lag-one diagnostic from the supplied SST
+damping product. Ice fraction must stay at or below 0.05 for the open-water
+calibration screen. Pool 303,211 positive reliable extratropical ocean
+cells by spherical area, not equal hemisphere weights. The independently
+recovered 16.072239642825938 is consistent at roundoff with the
+[configured scalar](configs/surface_damping.toml); do not replace the
+stored value. Apply one positive γ on the active domain, not only where
+it was estimated. The relaxation time ρcₚH/γ grows with depth, and a
+negative anomaly is warmed towards zero.
+
+Adding γ times observed SST to training flux and later subtracting a
+model response is a hypothesis, not a sign correction. The test with
+observed SST supplied at evaluation has extra information. Same-layer
+blocked gain was only 0.95% (471.55 versus 476.08 W²/m⁴) and worsened on
+Q90. [Radiative prediction](docs/v03f_radiative_forcing.md) failed the
+combined held test. [J1](docs/v04j_complete_flux_replay.md) changed two
+things together, adding realized radiation and setting explicit γ to
+zero. Its excessive variability and weak pattern agreement reject it as
+reference, not radiation as a physical process. [J2](docs/v04j2_damping_sensitivity.md)
+brackets the historical value with 8 and 24 W m⁻² K⁻¹ under matched
+forcing. Lower damping raises variance but worsens persistence; higher
+damping reduces variance further. No recalibration follows.
+
+## Circulation
+
+The mean circulation uses original ERA5 **forecast mean-rate** turbulent stress components `avg_iews` (eastward, GRIB 235041) and `avg_inss` (northward, GRIB 235042), both N m⁻². Their recorded `moda` monthly mean-rate semantics mean **no division by 86,400 or by a calendar month's seconds**. These are not ERA5 MSLP-derived PC regressions, and stress is not reconstructed from mean winds.
+
+Average the 564 months January 1979–December 2025 equally, not by days.
+Use [direct mean preparation](docs/mean_circulation_preparation.md) and
+[implementation](src/ssta_model/data/mean_circulation.py). With signed
+f = 2Ω sin φ, Ω = 7.2921 × 10⁻⁵ s⁻¹, use the same stress rotation as
+for anomalies. Mean V_Ek is a transport per width. Divide by H once for
+velocity. Upward pumping is its spherical divergence, including latitude
+variation of f and of zonal lengths. Supported derivative stencils are
+narrower than the stress transformation. The historical time-varying
+wind branch and its offline pumping diagnostic must not be imported
+as a second mean flow or a varying bottom term.
+
+The geostrophic component comes from the original **Maximenko/Niiler mean dynamic ocean topography** (`Maximenko_dyntopo.nc`), nominally representative of **1992–2002**, on a 0.5° source grid with limited latitude coverage (approximately 66.5°S–77.5°N). Its MDOT is converted from centimetres to metres. The duplicate periodic longitude endpoint is verified and removed before computing cyclic derivatives.
+
+For that legacy branch g = 9.81 m/s²; eastward velocity is −g/f times
+the northward height gradient and northward velocity is +g/f times the
+eastward gradient. [V01-E](docs/v01e_modern_circulation.md) assessed a
+different source without immediately promoting it. For the later
+[expanded reference](docs/v01g_expanded_cnes_transport.md) use the supplied
+east/north geostrophic velocities of CNES-CLS22, not a new differentiation
+of the older MDT. The 0.125° product represents 1993–2012; 2003 is a label,
+not an instantaneous current. Mediterranean and Black Sea gaps are not
+zeros. Units of m on err_u/v do not establish velocity uncertainties.
+Preserve the documented source masks and face support, including the
+[expanded implementation](src/ssta_model/expanded_cnes_transport.py).
+
+U = H v_geo + V_Ek is neither coeval nor an observed vertical integral.
+[V04-H](docs/v04h_depth_dependent_circulation.md) constrained relative
+shear, not absolute flow. [H2](docs/v04h2_coeval_surface_reference.md)
+formed 180 monthly means from 5,479 regional DUACS dates; a common MDT
+and epoch/processing differences limit independence. Large velocity
+anomalies need not transport the appropriate temperature gradient.
+[I and I2](docs/v04i2_anomalous_transport_representativeness.md) found
+large conditional sources but worse residuals with augmentation.
+[A08](docs/a08_transport_sampling.md) shows that sampling can even change
+projection sign. Do not insert a geostrophic source or scale velocities
+from residual magnitude alone.
+
+Unlike the H transfer, the CNES velocity transfer uses strict periodic
+bilinear interpolation, requiring every positive-weight corner. The
+0.0625° offset ordinarily gives four contributors. Do not renormalize
+missing corners, extrapolate latitude or call this a conservative remap.
+Conservation enters when constructing shared transports.
+
+## Exchange
+
+### Water first, then heat
+
+At constant volume the signed upward supply u equals div U. The notes'
+Sᵤ = −u is positive downward. Import b⁺ = max(u,0) and export b⁻ =
+max(−u,0) are rates in m/s, not two observed gross flows. At discrete
+faces first take adjacent native H times velocity and average the products.
+Use edge lengths with the correct latitude and orientation (southward
+means negative northward). Sum native signed exterior transports onto
+parent faces; internal shared contributions cancel. Do not multiply a
+coarse speed by a new coarse thickness.
+
+For outward F in m³/s, D = ΣF, B↑ = max(D,0), B↓ = max(−D,0).
+[Paired exchange](src/ssta_model/physics/paired_exchange.py) uses these
+same faces. Summing positive native rates instead would retain unresolved
+counterflows. With face tracer q, the advective and bottom heat budget,
+divided by ρcₚ, is V dT/dt = −ΣFq + B↑T_b − B↓T. The algorithm groups
+−ΣFq + DT in advection and B↑(T_b−T) in thermal evolution. At one state
+these sum exactly to the budget. At different split stages keep the signed
+quadrature mismatch. Local water leaving below removes heat, but does
+not independently cool the water that remains.
+
+An open boundary instead takes incoming q from a thermal control at the
+actual stage time, interpolating the arithmetic control face value between
+monthly endpoints. Outgoing q is adjacent interior T. The control receives
+no return signal. Closed physical coast, missing circulation and open
+core edges therefore have different meanings. [V03-E](docs/v03e_transport_boundary_diagnosis.md)
+found interface artifacts, yet fully supported interior variability
+remains weak. A control contrast changes horizontal transport, bottom
+exchange and boundary work together.
+
+### What comes from below?
+
+Zero in B0/D0/L0 means zero incoming **anomaly**, not zero inflow or water
+at 0°C. [V04-A](docs/v04a_subsurface_anomaly_diagnosis.md) uses valid
+adjacent vertical brackets at native H before mapping. Never extrapolate
+below measured support. [B1](docs/v04b_prescribed_subsurface.md) and D1
+apply the covered incoming-transport contribution, not an area-average
+donor. The B1 source spans 60 months with 87.192711% original transport
+coverage. Uncovered import contributes zero anomaly without renormalizing;
+the sink uses all import. The source and target share Argo information.
+
+[V04-O](docs/v04o_vertical_exchange_adequacy.md) verifies algebra, not
+physical rates. At fixed rates [A09](docs/a09_donor_work.md) finds
+exchange RMS falls from 0.00487379 to 0.00196585 K/day on 19,177 complete
+positive-import footprints in 2004–18. This is not a measured gross
+crossing flux. In the coupled experiment deep variance rose 77.40%
+relative to B0 but closed only 12.15% of the original deep gap.
+[History-only memory](docs/v04c_statistical_subsurface_memory.md) improved
+one tendency error without passing covariance and structure requirements.
+[Oleander eligibility](docs/v04o1_oleander_eligibility.md) found no target
+hits under the frozen intersection. Neither establishes an independent
+replacement closure.
+
+## Numerics
+
+### Discrete operators
+
+Use the [executed algorithm](docs/a14_model_specification.md#6-executed-finite-volume-scheme)
+for stage formulas, slope tests, cap handling and the full signed work
+identity. The implementation separates [face support](src/ssta_model/physics/masked_advection.py),
+[advection](src/ssta_model/physics/advection.py),
+[thermal graph](src/ssta_model/physics/horizontal_diffusion.py)
+and [coupling](src/ssta_model/core/higher_order_coupling.py).
+
+- Across each wet native link, κ = 1000 m²/s multiplies harmonic H and
+  face length divided by separation. Project opposing exchanges to parents.
+  This mixes anomalies down-gradient and conserves pair heat, not each
+  cell's variance. Do not add a vertical diffusivity. A fully active polar
+  row shares one degree of freedom with summed mass, flux and area.
+  Omit zero-distance zonal links and reject ambiguous partial caps.
+- Divide each actual month into ceil(seconds/43200) equal pieces.
+  Advance advection half, thermal full, advection half. Use equal advective
+  substeps with maximum cell sum of absolute face transports times substep
+  divided by volume ≤0.25. MUSCL with monotonized central slopes uses
+  upwind reconstruction; turn the slope off at extrema or without eligible
+  neighbours. SSPRK2 averages the starting value and a second Euler result.
+  Check stage envelopes rather than clipping.
+- Crank–Nicolson treats linear loss and graph mixing implicitly at midpoint.
+  With diagonal volume M and loss matrix L, solve with M + δL/2 on the
+  left, M − δL/2 on the old state and δ times the volume-scaled source.
+  Conjugate-gradient relative tolerance is 1e−14. Solver convergence alone
+  does not verify time accuracy or physical closure.
+
+### Historical defects and diagnostics
+
+[A02](docs/a02_dry_face_connectivity.md) identified reconstruction across
+dry apertures despite core membership. [A02b](docs/a02b_muscl_connectivity_correction.md)
+requires both directional wet pairs, independent of net flow. Preserve
+core-only-v1 for historical identity, wet-pairs-v2 prospectively.
+[A02c](docs/a02c_connectivity_trajectory_sensitivity.md) supersedes the
+earlier uncertainty about accumulation **for B0 only**. Largest saved
+difference 0.00849249 K at the Netherlands donor; no O02 footprint exceeded
+1e−6 K. This does not explain the variance shortfall or prove equivalence
+on arbitrary runs.
+
+Separate water and heat closure from quadratic content Z = ΣVT²/2.
+Use actual increments times midpoint T, retaining boundary, cut, divergence,
+paired, projection and RK contributions. Internal centred residual is zero,
+upwind loses |F|(ΔT)²/2 and limited reconstruction can have either sign.
+Graph diffusion contributes −ΣG(ΔT)². Neither Z nor a work fraction is
+centred area-weighted variance. Uniform tracers test consistency; the
+[historical Paint Drops](docs/archive/pre_e00/model_data_and_process_provenance.md#114-regional-expansion-and-read-only-numerical-audit)
+test transport, not measured ocean heating.
+
+[A04a](docs/a04a_numerical_attenuation.md) retained 43.0% versus 89.6%
+of initial spatial variance for 320 km translation after 30 days at
+40 versus 20 km spacing. [A04b](docs/a04b_historical_numerical_attenuation.md)
+found mean endpoint limiter removal magnitude 21.11% of diffusion work,
+not of the observed deficit. [A04c](docs/a04c_regional_spatial_refinement.md)
+did not recover the February 2009 Q90 contrast through the tested regional
+refinement. Separately, [zero physical diffusion](docs/v03d_zero_diffusion.md)
+raised local variance 7.90% over V03-B2 on 1979–84 endpoints and exposed
+interface contrasts. This is not the M experiment. Retain κ as a reference
+choice, not a local measurement. Time refinement cannot replace a spatial
+test.
+
+## Clocks
+
+The [legacy baseline](docs/baseline_sst.md) used the January 1979 ERA5
+surface anomaly on 1 February. Do not import it into the
+[fresh V02-R recovery](docs/v02r_fixed_layer_baseline.md) or B0.
+A failed V02 is not a completed baseline. V02-R has 60 intervals, 61
+states. February forcing is held over February, and the completed state
+is valid on 1 March. Stage evaluations are not independent samples and
+the two advection halves plus one thermal step advance one physical
+interval, not two. Retain actual month lengths, including leap days.
+Use [integrated diagnostics](src/ssta_model/fixed_layer_baseline.py)
+in J and K, dividing by elapsed days for K/day.
+
+The [L configuration](configs/v04l_long_historical_reference.toml)
+starts both trajectories from zero on 1 February 1979. December 2018
+is the last forcing month; 1 January 2019 is the final boundary. Select
+completed states, not the initial boundary, for 479 monthly values.
+Its 348 prior months before M alter both the state and the reservoir.
+A difference in variance contains twice the covariance with the increment;
+it is not independent variance supplied by spin-up. A chronological
+extension does not create pre-2004 mapped observations.
+
+## Observations
+
+### From profiles to a common footprint
+
+[O01](docs/o01_argo_fixed_layer_observations.md) establishes overlap
+geometry. [O01-T](docs/o01t_argo_potential_temperature.md) is the
+qualified thermodynamic target. RG2019 gridded Argo temperature and
+salinity provide 180 monthly maps from January 2004 through December 2018,
+58 levels at 2.5–1975 dbar. Reconstruct means plus anomalies, conditionally
+interpret temperature as in situ and practical salinity on PSS-78, use
+GSW for potential temperature at 0 dbar **before** integration. Source
+conventions are not independently certified; retain the flagged mapped
+sub-freezing estimate. Conversion preserved support, with anomaly RMS
+change 0.0002516 K and mean local variance change −0.09382%. Small
+sensitivity does not certify the absolute convention.
+
+Extend the shallowest valid value to the surface and integrate the
+interpolated profile to each native H with valid depth support. Map model
+to observation, not the reverse: combine by overlap volume, applying
+the same physical weights to parent temperatures. Weight regional
+statistics by active overlap **area** afterwards. Repeated parent values
+or a mapped profile used in several intersections do not create independent
+observations. See [evaluation code](src/ssta_model/statistical_evaluation.py)
+and the [common operator](src/ssta_model/analysis/prescribed_subsurface_response.py).
+
+| ID | Support and denominator | Limits / exact definition |
+|---|---|---|
+| O | [O01](docs/o01_argo_fixed_layer_observations.md), [O01-T](docs/o01t_argo_potential_temperature.md), [O02](docs/o02_statistical_evaluation.md): 1° mapped RG Argo, −65 to 80° coverage, 22,052 common footprints (7,273 N, 14,779 S), 191.618811 million km². | 83.967081% of active area. Native overlap can reach ±19.5° centres. Require all active contributions integrable throughout; retain partial E3 footprints. Fully E3 subset 20,203. |
+| M | O, Feb 2008–Jan 2013 Argo A, population variance after local time centring. Supplied model climatologies versus RG 2004–18 calendar anomalies. | 60 completed states excluding zero. V02-R Feb 1979–Jan 1984 **not coeval**. Argo B Feb 2013–Jan 2018. |
+| R | M subsets by effective H <50, 50–<150, ≥150 m; [front masks](src/ssta_model/analysis/long_reference.py) Gulf Stream 30–40N 80–60W, Extension 35–45N 60–40W, Kuroshio 30–45N 130–180E, Agulhas 50–30S 10–60E. | Renormalize area within selection; not numerical risk boxes. V03-E common masks: 18,598 fully supported ≥100 km from open faces vs 2,087 touching the support interface; native classes 6 vs 2/3/4 are distinct; G2's 18,513 cells are a different diagnostic. |
+| S | A07 S vs layer on O 2004–18 own calendars; 18,789 open subset. Calibration uses separate ocean screen ice ≤.05 throughout, 303,211 positive reliable cells. | Local winter DJF north/JJA south, summer reversed. Do not extrapolate to ice or transfer calibration counts to O. |
+| Q | [Q3](docs/v04q3_ecco_comparative_diagnosis.md) 48–56N 45–30W, 195 wet ECCO columns intersect 120 full-E3 O cells, 90 complete. Clip wet area, assume uniform mapped profile within overlap. | M dates but each product removes its own five-year calendar. B0 elapsed trapezoids: dense Feb 2008/09, 58 two-endpoint proxies. Not M endpoints. |
+| T | [A12](docs/a12_low_frequency.md) O Jan 2004–Dec 2018, L completed endpoints vs monthly mapped estimates, local mean removed. | Equal month index, no primary detrend; spatial averaging precedes local spectra. No mapping to pre-2004 observations. |
+
+### Measurement limits
+
+The observed SST-to-layer local variance ratio 1.724 and mean local
+correlation 0.555 on matched support are not a universal conversion.
+[A07](docs/a07_air_sea_feedback.md) gives winter correlation 0.641
+versus summer 0.461. A joint twelve-valid-month H, bathymetry, ice,
+gradient, interior and profile-density comparison remains absent.
+[A06](docs/a06_observational_uncertainty.md) asks what error would
+be required to close the Q departure amplitude gap: 0.566 K independent
+noise SD is a requirement under that model, not an error estimate.
+Correlated errors change the bound. Matching profile splits or independent
+maps with error covariance would be needed for ocean-truth attribution.
+
+## ECCO
+
+The [feasibility study](docs/v04p_ecco_feasibility.md),
+[frozen design](docs/v04q1_ecco_experimental_design.md) and
+[363-object acquisition](docs/v04q2a_ecco_acquisition.md) precede
+the [native budget](docs/v04q2b_ecco_reconstruction.md). ECCO is a
+model-assisted comparator, not direct observations or another term in B0.
+Keep native fractional and two staircase cuts and instantaneous thickness
+including free surface. Its heat conversion is 1029 × 3994, not the B0
+constant. For thickness h, arithmetic endpoint midpoint m, seconds τ,
+heat convergence Qᵢ per area and volume convergence vᵢ per area, assign
+
+$$
+J_i=\tau\,[Q_i/(1029\times3994)-T_m v_i]/h_m.
+$$
+
+This follows from Δ(hT) = h_m ΔT + T_m Δh. Pair before mapping so a
+uniform reference shift cancels. Include steps and exterior faces in
+lateral transport, remove signed top from vertical for lower exchange,
+book surface mass and heat once with nonshortwave and absorbed shortwave,
+and assign zero volume to diffusion. Carry both residuals, not an invented
+freshwater temperature. Subtract phase-total increment per phase second
+times actual exposure, retaining the fitted sum minus cyclic endpoint
+climate change as a calendar correction, not ocean work.
+
+Work is anomaly midpoint times increment in K² per interval. Group before
+splitting signs; anomalous Ekman belongs with ocean for B0 in this
+comparison. [A10](docs/a10_ecco_pairing.md) demonstrates why raw
+horizontal rankings can change with temperature reference. Preserve
+[Q3](docs/v04q3_ecco_comparative_diagnosis.md) state comparisons, not
+unqualified raw attribution. See [paired contract](docs/a14_model_specification.md#5-ecco-is-a-comparator-not-another-b0-term--f13)
+for the full signed partition.
+
+## Inference
+
+### Three different denominators
+
+[Common table](docs/v04k_model_adequacy.md) and [history pair](docs/v04l_long_historical_reference.md).
+Feb 2008–Jan 2013, same 22,052 footprints, original supplied anomalies, 60
+completed endpoints vs monthly mapped estimates. Centre each series in time,
+no linear detrend. V is area mean of population temporal variances (K²);
+R is temporal variance of the area mean. Ratios divide V by Argo A V or
+take the square root of that quotient, **not** the mean of local SDs.
+Lag one is the area mean of local monthly correlations.
+
+| Case | V K² | V ratio | SD ratio | Lag one | R K² |
+|---|---:|---:|---:|---:|---:|
+| Argo_A | 0.181189 | 1.0000 | 1.0000 | 0.5759 | 0.00102579 |
+| B0 | 0.042920 | 0.2369 | 0.4867 | 0.7935 | 0.00059819 |
+| B_control | 0.060342 | 0.3330 | 0.5771 | 0.8459 | 0.00067370 |
+| B1 | 0.053469 | 0.2951 | 0.5432 | 0.8104 | 0.00062029 |
+| F0 | 0.060720 | 0.3351 | 0.5789 | 0.7635 | 0.00086496 |
+| D0 | 0.066085 | 0.3647 | 0.6039 | 0.7398 | 0.00083084 |
+| D1 | 0.073237 | 0.4042 | 0.6358 | 0.7473 | 0.00094485 |
+| J1 | 0.258461 | 1.4265 | 1.1943 | 0.8419 | 0.02340906 |
+| J2-L | 0.060058 | 0.3315 | 0.5757 | 0.8274 | 0.00086936 |
+| J2-H | 0.033841 | 0.1868 | 0.4322 | 0.7623 | 0.00045506 |
+| L0 | 0.044352 | 0.2448 | 0.4948 | 0.7965 | 0.00058939 |
+| L_control | 0.062930 | 0.3473 | 0.5893 | 0.8487 | 0.00065047 |
+
+B0 and B1 have Annual24 and respectively zero and prescribed mapped incoming
+anomalies. D0 and D1 repeat that donor contrast with raw turbulent and wind
+targets. F0 uses realized joint F72. J1 changes radiation and feedback together;
+J2-L/H separately impose γ of 8/24. These start at zero in February 2008.
+L0 and L_control instead have 348 prior months from February 1979. Each
+transport-free control keeps its own forcing, damping and diffusion and feeds
+the matched boundary; removing transport also removes paired exchange and
+reservoir advection. No control is a pure geostrophic ablation.
+
+On M the [V04-K comparison](docs/v04k_model_adequacy.md) shows that the
+transport-free control is already too weak. The full package reduces local
+variance further. North Atlantic 400–800 km area-product weighted pair
+correlation is 0.740 versus 0.461 observed; spatial correlation of the
+variance maps across O is only 0.243. Neither quantity measures time-matched
+regional correlation. Deep M variance is 0.021705 versus 0.159940 K²;
+[L0](docs/v04l_long_historical_reference.md) reaches 0.022883, closing
+0.852% of that gap using unrounded values. Regional subsets overlap and
+must not be added as causal fractions.
+
+### Q · Why a box average is insufficient
+
+[Spatial decomposition](docs/a03_spatial_temporal_variability.md) · [seasonal table](docs/v04q3_ecco_comparative_diagnosis.md).
+Use the same months but the Q120 clipped area, B0 monthly proxy and each
+product's own five-year monthly climate. For local anomalies x, subtract
+the weighted box mean to get departures d. Since weighted d sums to zero,
+V = R + D, where D is area mean temporal variance of d. D includes gradients,
+not just eddies.
+
+| Q120 K² | V | R | D |
+|---|---:|---:|---:|
+| Argo | .432469 | .094125 | .338343 |
+| B0 proxy | .094083 | .075730 | .018353 |
+| ECCO monthly | .161218 | .110589 | .050629 |
+
+B0/Argo retains 80.46% of R but 5.42% of D (23.29% on the SD scale).
+The departure gap accounts for 94.56% of the local gap **by identity, not
+cause**. Pooled departure r = .069, MSE .345865 K²; 1 − MSE/D_observed =
+−.022 against zero departures. Correcting amplitude alone cannot locate
+anomalies. Q90 complete-only D retention is about .051; Q120 endpoints
+give .060. DJF/MAM/JJA/SON local K² on Q120 are .122/.144/.078/.033 B0
+vs .532/.291/.312/.594 Argo. No season fixes the mismatch. Separately,
+S on O gives mean local SST–layer r .641 in winter and .461 in summer
+([A07](docs/a07_air_sea_feedback.md)); even winter is not identity.
+
+The [observed budget](docs/v04g_observed_heat_budget.md) spans 179
+midpoint intervals. [G2](docs/v04g2_transport_representativeness.md)
+shows why omitting evaluated advection can lower residual RMS without
+demonstrating that the ocean lacks advection. Lifting a mapped mean
+back to model cells changes gradients; a perfect-model check on smooth
+fields is not an observational error bound.
+
+### T · Memory is not power
+
+[A12](docs/a12_low_frequency.md) matched 2004–18. Population local variance,
+equal monthly index, positive one-sided rectangular bins after local mean
+removal, no primary detrending. Correlation divides a covariance by SDs:
+scaling a persistent sequence down leaves its normalized memory unchanged.
+Loss of rapid variations can also increase lag correlation.
+
+| T, 1° | Argo K² | L0 K² | L0/Argo variance | SD ratio |
+|---|---:|---:|---:|---:|
+| Faster than annual | .095583 | .008973 | .094 | .306 |
+| 1–7 years inclusive | .069670 | .029020 | .417 | .645 |
+| Longer than 7 years | .040709 | .013244 | .325 | .570 |
+
+Slow power occupies .258 of L0 total .051237 vs .198 of Argo .205962 K²,
+yet is smaller in absolute terms. [A03](docs/a03_spatial_temporal_variability.md)
+finds fast deficits of .08661, .03758 and .02007 K² at 1°, 4° and 8°
+after identical aggregation; the 8° slow gap remains .02192. Resolution
+matters, but broad anomalies are missing too. The two slow bins represent
+15 and 7.5 years. Deep control slow variance ratio 1.025 becomes 1.257
+with joint detrending; a near match is not validation. Five slow bins in
+479 model months add no observations.
+
+[A11](docs/a11_finite_record.md) separates refitting and selection
+from independent replication. The 3,125 ordered single-year resamples
+represent just 126 multisets. Retain ranges as descriptive, not confidence
+from thousands of independent years. Overlapping windows, product reuse
+and repeated candidate selection preclude an untouched validation claim.
+
+## Reference
+
+Use the [B configuration](configs/v04b_prescribed_subsurface.toml) for
+the structural comparison and L for prehistory. Neither is a calibrated
+winner. Always record case and parent, quantity, unit, gradient and
+anomaly references, depth, mask and denominator, dates and initial state,
+forcing labels and valid times, observation operator, aggregation order,
+fit, detrending, operator version and uncertainty.
+
+[A01](docs/a01_historical_result_identity.md) and
+[A01b](docs/a01b_case_selection_cache_correction.md) separate a prospective
+case-selection/cache defect from unaffected historical scientific results.
+Require explicit supported cases and verified cache identity. Never fall
+back to another run or assume an existing cache is correct. F11 is distinct
+from F10's changed numerical traces. The [case resolver](src/ssta_model/analysis/reference_cases.py)
+can reconstruct an absent compact endpoint product only from authenticated
+native files of the requested phase. A corrupt or contradictory product
+fails; B_control is never B0. The [stage cache](src/ssta_model/analysis/reference_cache.py)
+binds the whole transaction to its definition, ordered inputs and output
+inventory. A partial set is not a cache hit.
+
+The [original findings](docs/a01_findings.json) and
+[closure ledger](docs/a13_closure.json) retain severity, evidence, residual
+questions and ownership. This compact crosswalk follows the
+[A13 decisions](docs/a13_audit_register_closure.md); answered does not mean
+a proposed mechanism succeeded.
+
+| Finding | Question | Disposition |
+|---|---|---|
+| F01 | Target identity | answered |
+| F02 | Spatial deficit | answered |
+| F03 | Benchmark uncertainty | limitation |
+| F04 | Feedback identification | limitation |
+| F05 | Forcing representation | partial |
+| F06 | Transport residuals | limitation |
+| F07 | Incoming water | limitation |
+| F08 | Spatial attenuation | answered |
+| F09 | Low-frequency information | limitation |
+| F10 | Dry-face reconstruction | corrected |
+| F11 | Case and cache identity | corrected |
+| F12 | Temporal operators | limitation |
+| F13 | ECCO reference partition | answered |
+| F14 | Inference and selection | limitation |
+| F15 | Support and geometry | partial |
+| F16 | Stationarity and clocks | partial |
+| F17 | Notes and units | answered |
+| F18 | Polar metrics | deferred engineering |
+| F19 | Portable reproduction | deferred engineering |
+| F20 | Quadratic controls | answered |
+
+## Future
+
+Historical experiments, audit references, engineering equivalence benchmarks
+and historical V04-R replay retain **γ = 16.072239642825945 W m⁻² K⁻¹**
+except for explicit experimental overrides. **γ = 16 W m⁻² K⁻¹** is the
+intended future V05 convention only. It has not been applied here.
+Read the [roadmap](PROJECT_STATE.md#roadmap) for authority, the
+[engineering handoff](docs/a14_engineering_handoff.md) for preservation
+tests and the [research design](docs/a14_future_research_design.md) for
+conditional proposals. Historical playback, numerical reproduction,
+interactive exploration and headless integration require different labels.
+
+Emulating Annual24, reproducing joint realized weather statistics and
+identifying autonomous innovations are not interchangeable. Define the
+target before testing a generator. Preserve cross-component dependence,
+evaluate held spatial and temporal structure and address feedback within
+training folds. A stationary generator does not establish a stationary
+ocean. Four independent 250-year members with spin-up separate are
+[A12 planning guidance](docs/a12_low_frequency.md), not a production
+requirement. Long simulations could estimate model distributions under
+assumptions; they cannot extend the observed record or establish decadal
+forecast skill.
+
+## Evidence
+
+Follow the [experiment index](docs/experiment_index.md) to the report
+and exact configuration. [A14's frozen ledger](docs/a14_index.json)
+is a historical crosswalk. Reports describe what ran; source at a newer
+commit does not prove execution. The [archive guide](docs/archive/pre_e00/README.md)
+locates the complete dated history, including rejected branches, original
+labels, file identities and amended decisions. Use the original commit
+and path for a sealed document, never a compatibility page.
+
+Apply the [retention policy](docs/scientific_data_retention_policy.md)
+before reproduction. Tracked instructions and compact evidence are not
+all inputs. Local ignored receipts and products need exact hash checks.
+[M02](docs/m02_artifact_retirement.md) records 2,494 targeted retirements,
+not permission to ignore missing outputs. [M03](docs/m03_external_scientific_archival.md)
+records 3,990 external archival records and user-confirmed transfer, not
+a fresh check of external storage. [M04](docs/m04_globetest_retirement.md)
+records the 13-part, 23,544-item readback and source consolidation.
+Consult the registry rather than accessing the retired sibling. Check
+unexpected changes or absences as failures; distinguish compact evidence
+verification from full rerun readiness. No data restoration or new
+scientific execution accompanies this migration.

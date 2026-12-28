@@ -31,8 +31,9 @@ src/ssta_model/
 experiments/                     thin scientific commands with stable entry points
 tests/                           numerical, input, API, integrity and path tests
 frontend/                        Cesium/Vite; Static assets and API URLs unchanged
+PROVENANCE.md                    current scientific lineage and limitations
 docs/
-  model_data_and_process_provenance.md  current scientific lineage and limitations
+  experiment_index.md            historical decisions and evidence
   baseline_sst.md                 protected baseline verification instructions
   archive/investigations/         indexed historical circulation/advection reports
   archive/experiment_evidence/    retained compact results and provenance

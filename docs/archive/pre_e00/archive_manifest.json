@@ -1,0 +1,28 @@
+{
+  "milestone": "E00",
+  "commit": "87c4aa254faad4f16b9754c21812103b6bbb75a5",
+  "archived_utc": "2026-12-28T18:52:13.390054+00:00",
+  "purpose": "Immutable post-A14 records before topic consolidation; preserve all wording, errors, original paths and prior authority.",
+  "documents": [
+    {
+      "original": "PROJECT_STATE.md",
+      "archive": "docs/archive/pre_e00/PROJECT_STATE.md",
+      "bytes": 127030,
+      "lines": 1647,
+      "words": 14412,
+      "sha256": "cc98ba2810fe28b01e8dd125e8a2d9574a105372f073b032a28e6c0e0920613a",
+      "blob": "632c6875d2b2df73be548d3aa2396621a995a4b5",
+      "verified": "byte-identical to pre-migration working file and commit blob"
+    },
+    {
+      "original": "docs/model_data_and_process_provenance.md",
+      "archive": "docs/archive/pre_e00/model_data_and_process_provenance.md",
+      "bytes": 451743,
+      "lines": 5366,
+      "words": 54668,
+      "sha256": "8416ac885e3b441393fabb7e12b9426a0a440fc9580c6fb5d89ca2d0a902919a",
+      "blob": "766e9d0ce8929334d9a7c08d3c399ac567138b52",
+      "verified": "byte-identical to pre-migration working file and commit blob"
+    }
+  ]
+}
