@@ -61,6 +61,11 @@ The package rejects optimized imports to keep scientific assertions active.
 For clean CI and local tests use the install line below in a fresh virtual
 environment, then run `python -m pytest --collect-only -q` and
 `python -m pytest -ra`. No viewer export is required for portable tests.
+For a small offline [scientific smoke test](docs/engineering/e02a4_execution_and_restart.md)
+from the checkout, run `python -m pytest -ra tests/test_portable_history.py`.
+This uses temporary synthetic inputs, real solvers and NetCDF, not viewer
+assets or retained observations. A C compiler enables the native comparison.
+
 The [engineering register](docs/engineering/README.md) explains scope and exclusions.
 
 Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in

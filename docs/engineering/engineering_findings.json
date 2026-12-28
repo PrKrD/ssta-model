@@ -91,19 +91,31 @@
       "original": "e01_original_findings.json#/records/2",
       "severity": "Medium",
       "owner": "E02a-4",
-      "scope": "The open end of a restart journal trusts its own file inventory",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Prospective v2 monthly L/N transaction contracts and portable execution",
+      "status": "Corrected and verified",
+      "disposition": "The final marker admitted an empty inventory. Derive scheduled sets independently, verify the passing audit and bind every receipt to a separate durable commit record. No corrupt published history established.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-4",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 adversarial fixture, E05 before long runs.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Original revisions for historical journals. Local commits cannot detect coordinated rollback; full-scale checkpoint and storage qualification remains.",
+      "reopen": "Reopen on failed control, changed journal or execution contract, inconsistent replay or contradictory historical evidence.",
+      "verification_evidence": [
+        "e02a4_execution_and_restart.md",
+        "../../tests/portable_history.py",
+        "../../tests/test_portable_history.py",
+        "../../tests/test_accepted_history.py"
+      ],
+      "checks": "Single and multiple tail substitutions, gaps, omitted evidence, stale heads, crash boundaries, exact resumed fields and process exclusion.",
+      "future_owner": "E05"
     },
     "ENG-004": {
       "original": "e01_original_findings.json#/records/3",
@@ -137,9 +149,9 @@
       "original": "e01_original_findings.json#/records/4",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "Frozen prospective B/control resolver and runner admission",
+      "scope": "Frozen B resolver plus synthetic control and coupled execution through writer and reload",
       "status": "Partially mitigated",
-      "disposition": "B previously read baseline parameters and local literals. Resolve from frozen B, compare constructed solver and operator, pass effective record to writer. Legacy B is not v2.",
+      "disposition": "Separate configuration owners were a risk. Frozen parameters now traced through actual half-day synthetic execution, controls, native and NumPy metadata, audits and receipts; no historical B execution claim.",
       "history": [
         {
           "date": "2026-12-29",
@@ -150,16 +162,30 @@
           "date": "2026-12-29",
           "stage": "E02a-2",
           "status": "Partially mitigated"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-4",
+          "status": "Partially mitigated",
+          "prior_scope": "Frozen prospective B/control resolver and runner admission",
+          "prior_disposition": "B previously read baseline parameters and local literals. Resolve from frozen B, compare constructed solver and operator, pass effective record to writer. Legacy B is not v2.",
+          "prior_outstanding": "Native writer, control provenance across months and complete command replay not exercised. Exclude from benchmarks.",
+          "prior_checks": "Mutate config, backend, phase, operator, timestep, CFL, support and coefficients; build matched NumPy pair.",
+          "prior_reopen": "Reopen on regression or extension beyond Frozen prospective B/control resolver and runner admission, including failed controls: Mutate config, backend, phase, operator, timestep, CFL, support and coefficients; build matched NumPy pair.",
+          "prior_future_owner": "E02a-4 / E03"
         }
       ],
-      "outstanding": "Native writer, control provenance across months and complete command replay not exercised. Exclude from benchmarks.",
-      "reopen": "Reopen on regression or extension beyond Frozen prospective B/control resolver and runner admission, including failed controls: Mutate config, backend, phase, operator, timestep, CFL, support and coefficients; build matched NumPy pair.",
+      "outstanding": "Full native B command, historical versus prospective paired inputs, shared configuration ownership and deployment layouts remain unqualified.",
+      "reopen": "Reopen on failed control, changed journal or execution contract, inconsistent replay or contradictory historical evidence.",
       "verification_evidence": [
         "e02a2_case_and_input_qualification.md",
-        "../../tests/test_case_qualification.py"
+        "../../tests/test_case_qualification.py",
+        "e02a4_execution_and_restart.md",
+        "../../tests/portable_history.py",
+        "../../tests/test_portable_history.py"
       ],
-      "future_owner": "E02a-4 / E03",
-      "checks": "Mutate config, backend, phase, operator, timestep, CFL, support and coefficients; build matched NumPy pair."
+      "future_owner": "E03",
+      "checks": "Mutated coefficients, backend, operator, dates, source, donor, phase, precision and labels. Exact decoded restart across months."
     },
     "ENG-006": {
       "original": "e01_original_findings.json#/records/5",
@@ -258,19 +284,30 @@
       "original": "e01_original_findings.json#/records/9",
       "severity": "Medium",
       "owner": "E02a-4",
-      "scope": "No direct research runner fixture was found in the inspected portable tests",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Portable two-hemisphere MonthlyRunner regression and restart",
+      "status": "Corrected and verified",
+      "disposition": "No direct real runner regression at E01. A separate synthetic adapter executes the real observer, solvers, NetCDF, physical audit, journal and fresh-process reload. No historical replay inferred.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-4",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 before restructuring. Recheck at E06.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Held cases and independent acceptance remain; no global throughput, browser or arbitrary intra-month persistence.",
+      "reopen": "Reopen on failed control, changed journal or execution contract, inconsistent replay or contradictory historical evidence.",
+      "verification_evidence": [
+        "e02a4_execution_and_restart.md",
+        "../../tests/portable_history.py",
+        "../../tests/test_portable_history.py"
+      ],
+      "checks": "Leap February and March, signed budgets, NumPy/C, interrupted writing, wrong labels, rejected science, cross-member and process restart.",
+      "future_owner": "E06"
     },
     "ENG-011": {
       "original": "e01_original_findings.json#/records/10",

@@ -805,3 +805,11 @@ checks the signed face graph against embedded incoming exchange and reduced
 thermal operators. Pure advection bounds use only stage-available inflows,
 not dummy outflows. No flux, parameter, connectivity policy or historical
 interpretation changed.
+
+**29 December 2026 · [E02a-4 publication contract](docs/engineering/e02a4_execution_and_restart.md).**
+Prospective L/N journal acceptance requires scheduled membership, a passing
+physical audit and a separate committed receipt digest. A state flag or a
+candidate alone is not acceptance. Use original revisions and seals for
+historical journals; no conversion or replacement. The portable two-month
+synthetic case uses the frozen numerical settings, not the historical input
+identity. No scientific result, parameter or integration rule changed.

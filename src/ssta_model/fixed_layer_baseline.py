@@ -277,9 +277,7 @@ class MonthlyRunner:
             connectivity=item["grid"].connectivity,
         )
         self.identity = geometry_identity(item)
-        self.locations = (
-            [] if preflight_only else read(root / OLD / f"{h}_locations.json")
-        )
+        self.locations = [] if preflight_only else self._locations()
         self.masks = {
             "full_active": self.data["active"],
             "E3_support": self.data["core"],
@@ -292,9 +290,18 @@ class MonthlyRunner:
             },
         }
 
+    def _locations(self):
+        return read(self.root / OLD / f"{self.h}_locations.json")
+
+    def _resolved(self, phase, backend):
+        if self.configuration_path != reference.CONFIG or not np.array_equal(
+            self.months, reference.MONTHS
+        ):
+            raise ValueError("Executed B calendar or configuration differs")
+        return reference.resolve(self.root, phase, self.h, self.days, backend)
+
     def effective_case(self):
         from ssta_model.core import higher_order_coupling, preview
-        from ssta_model.data.annual24 import PAIRS
         from ssta_model.expanded_annual_forcing import AnnualForcing
         from ssta_model.physics.paired_exchange import verify_pair
 
@@ -312,9 +319,7 @@ class MonthlyRunner:
             )
         )
         if (
-            c != reference.resolve(self.root, phase, self.h, self.days, backend)
-            or self.configuration_path != reference.CONFIG
-            or not np.array_equal(self.months, reference.MONTHS)
+            c != self._resolved(phase, backend)
             or selection["source"] + "/" + selection["support"] != c.circulation
             or operator["scheme"] != c.operator
             or operator != self.item["grid"].operator_identity()
@@ -333,19 +338,7 @@ class MonthlyRunner:
             raise ValueError("Executed B settings differ from resolved case")
         if not self.control:
             verify_pair(self.data, self.s, self.grid, self.item["exchange"])
-        f = self.forcing_provider
-        if not self.preflight_only and (
-            (f.identity.get("basis_sha256"), f.identity.get("runtime_sha256"))
-            != PAIRS[self.h]
-            or f.identity.get("historical_months") != self.months.astype(str).tolist()
-            or f.pcs.shape != (61, 24)
-            or any(
-                v.shape != (24, *self.data["active"].shape)
-                or not np.array_equal(np.isfinite(v[0]), self.data["active"])
-                for v in (f.turbulent, f.ekman)
-            )
-        ):
-            raise ValueError("Invalid B forcing identity or support")
+        self._check_forcing()
         return dict(
             **asdict(c),
             geometry=self.identity,
@@ -363,6 +356,23 @@ class MonthlyRunner:
                 for k in ("latitude", "longitude")
             },
         )
+
+    def _check_forcing(self):
+        from ssta_model.data.annual24 import PAIRS
+
+        f = self.forcing_provider
+        if not self.preflight_only and (
+            (f.identity.get("basis_sha256"), f.identity.get("runtime_sha256"))
+            != PAIRS[self.h]
+            or f.identity.get("historical_months") != self.months.astype(str).tolist()
+            or f.pcs.shape != (61, 24)
+            or any(
+                v.shape != (24, *self.data["active"].shape)
+                or not np.array_equal(np.isfinite(v[0]), self.data["active"])
+                for v in (f.turbulent, f.ekman)
+            )
+        ):
+            raise ValueError("Invalid B forcing identity or support")
 
     def month(
         self,

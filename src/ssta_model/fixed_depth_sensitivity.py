@@ -26,7 +26,12 @@ from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import projected_diffusion
 from ssta_model.expanded_annual_forcing import setup
 from ssta_model.fixed_layer_baseline import MonthlyRunner
-from ssta_model.long_historical_reference import REQUIRED, audit_case, endpoint
+from ssta_model.long_historical_reference import (
+    REQUIRED,
+    audit_case,
+    endpoint,
+    monthly_contract,
+)
 from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
 from ssta_model.physics.paired_exchange import paired_exchange, temperature_forms
 from ssta_model.prescribed_subsurface_experiment import (
@@ -240,6 +245,13 @@ def run(root, stage):
                 "forcing": {h: forcing[h].identity for h in HEMISPHERES},
             },
             keys,
+            monthly_contract(
+                root,
+                out,
+                MONTHS,
+                cfg["numerics"]["verification_months"],
+                depth_case=True,
+            ),
         )
         prefix = history.verified_prefix()
         for key in keys[:prefix]:
@@ -289,10 +301,11 @@ def run(root, stage):
                     months=MONTHS,
                     configuration_path=CONFIG,
                     frozen=prepared["source"],
+                    completed_states=detailed,
                 )
 
             folder = out / key
-            summary, mode = recover_or_compute(
+            summary, _ = recover_or_compute(
                 root,
                 folder,
                 REQUIRED,
@@ -329,9 +342,11 @@ def run(root, stage):
                 file_records(root, folder),
                 deps,
                 verification,
-                {**summary, "recovery": mode},
+                summary,
             )
             print(position + 1, key, flush=True)
+        if history.verified_prefix() != len(keys):
+            raise ValueError("Incomplete depth history")
         atomic_json(
             out / "production_complete.json",
             {

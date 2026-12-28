@@ -15,8 +15,10 @@ import xarray as xr
 from ssta_model.accepted_history import (
     AcceptedHistory,
     atomic_json,
+    checked_path,
     exclusive_writer,
     file_records,
+    pending,
     recover_or_compute,
     verify_files,
 )
@@ -55,6 +57,153 @@ REQUIRED = [
     "local_histories.json",
 ]
 RHO_CP = 1025 * 3990
+
+
+def monthly_contract(root, out, months, verification_months, *, depth_case=False):
+    """Derive L/N membership from the frozen schedule, never from a receipt."""
+
+    def members(folder, names):
+        paths = {str((folder / n).relative_to(root)) for n in names}
+        checked_path(root, folder.relative_to(root))
+        if {
+            p.name for p in folder.iterdir() if p.name != ".DS_Store" and not pending(p)
+        } != set(names):
+            raise ValueError(f"Unexpected monthly products: {folder}")
+        for path in paths:
+            if not checked_path(root, path).is_file():
+                raise ValueError("Invalid monthly product")
+        return paths
+
+    def contract(key, audit):
+        phase, h, label = key.split("/")
+        i = int(np.searchsorted(months, np.datetime64(label, "M")))
+        month = months[i]
+        end = (month + 1).astype("datetime64[s]")
+        seconds = int((end - month.astype("datetime64[s]")) / np.timedelta64(1, "s"))
+        expected = dict(
+            phase=phase,
+            hemisphere=h,
+            index=i,
+            month=str(month),
+            endpoint=str(end),
+            duration_seconds=seconds,
+            passed=True,
+        )
+        if (
+            not i
+            or str(month) != label
+            or phase not in PHASES
+            or h not in HEMISPHERES
+            or any(audit.get(k) != v for k, v in expected.items())
+        ):
+            raise ValueError("Wrong monthly audit")
+
+        def check_audit(record):
+            limits = {
+                "cellwise_closure_K": 3e-13,
+                "heat_content_change_relative_error": 1e-8,
+                "boundary_import_relative_error": 1e-12,
+            }
+            if any(not 0 <= record[k] < limit for k, limit in limits.items()):
+                raise ValueError("Invalid physical audit residual")
+            for name in (
+                "independent_source_energies",
+                "damping_and_paired_energy_checks",
+            ):
+                if not record[name] or not all(
+                    0
+                    <= row["relative_error"]
+                    < (1e-12 if name == "independent_source_energies" else 1e-10)
+                    for row in record[name].values()
+                ):
+                    raise ValueError("Invalid energy audit")
+            if not all(
+                np.isfinite(record[k])
+                for k in (
+                    "minimum_K",
+                    "maximum_K",
+                    "area_mean_K",
+                    "volume_mean_K",
+                    "signed_heat_J",
+                    "heat_content_change_J",
+                    "actual_import_J",
+                    "actual_export_J",
+                    "predicted_control_import_J",
+                )
+            ):
+                raise ValueError("Nonfinite monthly audit")
+
+        check_audit(audit)
+        deps = set()
+
+        def require(which, index):
+            if index:
+                path = out / which / h / str(months[index]) / "states.nc"
+            elif not depth_case:
+                path = out / f"initial_{h}.nc"
+            else:
+                return
+            deps.add(str(path.relative_to(root)))
+
+        require(phase, i - 1)
+        if phase == "L0":
+            require("L_control", i - 1)
+            require("L_control", i)
+        proof = "independent_physical_audit.json"
+        names = REQUIRED + ([] if depth_case else [proof])
+        folder = out / key
+        files = members(folder, names)
+
+        def validate(directory, days):
+            execution = read(directory / "execution.json")
+            if (
+                execution["index"] != i
+                or execution["month"] != label
+                or execution["control"] is not (phase == "L_control")
+                or execution["days"] != days
+            ):
+                raise ValueError("Wrong monthly execution")
+            if not depth_case:
+                result = read(directory / proof)
+                check_audit(result)
+                if (
+                    result.get("passed") is not True
+                    or any(result.get(k) != v for k, v in expected.items())
+                    or (days == 0.5 and result != audit)
+                ):
+                    raise ValueError("Wrong physical proof")
+
+        validate(folder, 0.5)
+        verification = set()
+        if label in verification_months:
+            fine = (
+                out / ("refinement" if depth_case else "numerical_verification") / key
+            )
+            verification = members(fine, names)
+            validate(fine, 0.25)
+            prefix = f"half_quarter_{phase}_{h}_{i if depth_case else label}"
+            for suffix in (".json", "_physical.json"):
+                name = str((out / (prefix + suffix)).relative_to(root))
+                verification.add(name)
+                report = read(checked_path(root, name))
+                if suffix == "_physical.json" and [
+                    row["time_seconds"] for row in report["rows"]
+                ] != list(range(43200, seconds + 1, 43200)):
+                    raise ValueError("Incomplete physical refinement")
+                if suffix == ".json" and (
+                    report["all_passed"] is not True
+                    or report["failures"]
+                    or {row["time_seconds"] for row in report["rows"]}
+                    != set(range(43200, seconds + 1, 43200))
+                    or not all(row["passed"] is True for row in report["rows"])
+                    or report["hemisphere"] != h
+                    or report["left_sha256"] != checksum(folder / "states.nc")
+                    or report["right_sha256"] != checksum(fine / "states.nc")
+                ):
+                    raise ValueError("Wrong refinement proof")
+        return files, deps, verification
+
+    return contract
 
 
 def config(root):
@@ -174,6 +323,7 @@ def audit_case(
     months=MONTHS,
     configuration_path=CONFIG,
     frozen=None,
+    completed_states=False,
 ):
     """Independent actual-calendar source/heat/paired/damping/boundary audit."""
     summary = case_summary(folder)
@@ -202,17 +352,106 @@ def audit_case(
         "geometry_identity"
     ] != geometry_identity(item):
         raise ValueError(f"{folder}: phase or geometry mismatch for {phase}")
+    if (
+        execution["source_selection"] != item["circulation_selection"]
+        or (phase == "L_control" and "prescribed_source_identity" in execution)
+        or (
+            phase == "L0"
+            and execution["prescribed_source_identity"]["enabled"] is not False
+        )
+    ):
+        raise ValueError("Different circulation or donor")
     if execution["forcing_identity"] != forcing.identity:
         raise ValueError(f"{folder}: forcing identity mismatch")
-    for name, digest in execution["code_sha256"].items():
-        if frozen[name] != digest:
-            raise ValueError(f"{folder}: source digest mismatch for {name}")
+    sources = {
+        k: v
+        for k, v in frozen.items()
+        if k.startswith("src/ssta_model/") and k.endswith(".py")
+    }
+    if not sources or execution["code_sha256"] != sources:
+        raise ValueError("Incomplete or changed execution source inventory")
+    count = int(duration / days)
+    step = days * 86400
+    pattern = (
+        [("B", step, 0)]
+        if phase == "L_control"
+        else [("A", step / 2, 0), ("B", step, 0), ("A", step / 2, step / 2)]
+    )
+    stages = read(folder / "stages.json")
+    assert [
+        (
+            s["month"],
+            s["coupling_index"],
+            s["operator"],
+            s["dt_seconds"],
+            s["physical_offset_seconds"],
+        )
+        for s in stages
+    ] == [
+        (str(month), j + 1, kind, dt, j * step + offset)
+        for j in range(count)
+        for kind, dt, offset in pattern
+    ]
+    monitor = read(folder / "monitor.json")
+    assert [(s["month"], s["operator"], s["dt_seconds"]) for s in monitor] == [
+        (s["month"], s["operator"], s["dt_seconds"]) for s in stages
+    ]
+    assert len(read(folder / "solves.json")) == count
+    assert len(read(folder / "advection.json")) == (
+        0 if phase == "L_control" else 2 * count
+    )
+
+    def coordinates(dataset):
+        for axis in ("latitude", "longitude"):
+            np.testing.assert_array_equal(dataset[axis], data[axis])
+
     with xr.open_dataset(folder / "states.nc") as d:
+        coordinates(d)
+        assert set(d.data_vars) == {"temperature_anomaly"}
+        assert (
+            d.temperature_anomaly.dims == ("time", "latitude", "longitude")
+            and d.temperature_anomaly.units == "K"
+        )
+        assert (
+            d.attrs["accepted"] == 1
+            and d.attrs["month"] == str(month)
+            and d.attrs["days"] == days
+        )
+        times = np.arange(count + 1) * step if completed_states else np.array([seconds])
+        np.testing.assert_array_equal(d.elapsed_seconds, times)
+        np.testing.assert_array_equal(
+            d.time, month.astype("datetime64[s]") + times.astype("timedelta64[s]")
+        )
+        if completed_states:
+            saved = d.temperature_anomaly.values
+            for state, sample in zip(
+                saved[1:], monitor[len(pattern) - 1 :: len(pattern)], strict=True
+            ):
+                assert (
+                    state[active].min() == sample["minimum_K"]
+                    and state[active].max() == sample["maximum_K"]
+                )
+                geometry = item["geometry"]
+                reduced = geometry.reduce(state, V[active]) / geometry.mass
+                assert (
+                    float(np.sum(geometry.mass * reduced**2))
+                    == sample["volume_weighted_square_norm_K2_m3"]
+                )
+            np.testing.assert_array_equal(saved[0], previous)
+            assert (
+                np.isfinite(saved[:, active]).all()
+                and np.isnan(saved[:, ~active]).all()
+            )
         assert d.temperature_anomaly.dtype == np.dtype("float64")
         assert d.time.values[-1] == (month + 1).astype("datetime64[ns]")
         final = d.temperature_anomaly.values[-1].copy()
         assert np.isfinite(final[active]).all() and np.isnan(final[~active]).all()
     budget = read(folder / "budget.json")
+    assert (
+        budget["month"] == str(month)
+        and budget["coupling_pieces"] == count
+        and budget["coupling_dt_seconds"] == step
+    )
     exchange = read(folder / "physical_exchange.json")
     source_errors = {}
     with xr.open_dataset(folder / "tendencies.nc") as d:
@@ -220,6 +459,21 @@ def audit_case(
         assert d.attrs["interval_end"] == str((month + 1).astype("datetime64[s]"))
         components = [*PROCESSES, "numerical_residual"] + (
             [] if phase == "L_control" else [SOURCE_NAME]
+        )
+        coordinates(d)
+        assert set(d.data_vars) == set(components) | {
+            "net_tendency",
+            "native_cap_projection",
+        }
+        for field in d.data_vars.values():
+            assert (
+                field.dims == ("latitude", "longitude")
+                and field.units == "K/day"
+                and field.dtype == np.float64
+            )
+            assert np.isfinite(field.values[active]).all()
+        np.testing.assert_array_equal(
+            d.net_tendency.values[active], ((final - previous) / duration)[active]
         )
         closure = float(
             abs(
@@ -364,9 +618,7 @@ def make_runner(root, context, item, h, phase, forcing, days):
 
 def status(root):
     out = root / OUT
-    markers = (
-        list((out / "accepted").rglob("*.json")) if (out / "accepted").exists() else []
-    )
+    markers = list((out / "committed").rglob("*.json"))
     try:
         with exclusive_writer(out):
             active = False
@@ -438,7 +690,13 @@ def production(root, resume=False):
                 out / "source_identity_preflight.json"
             ),
         }
-        history = AcceptedHistory(root, out, identity, order())
+        history = AcceptedHistory(
+            root,
+            out,
+            identity,
+            order(),
+            monthly_contract(root, out, MONTHS, cfg["numerics"]["verification_months"]),
+        )
         accepted = history.verified_prefix()
         if already_complete:
             if accepted != 1916:
@@ -565,6 +823,7 @@ def production(root, resume=False):
                     previous,
                     cb,
                     ca,
+                    completed_states=checkmonth,
                 )
 
             audit, recovery_mode = recover_or_compute(
@@ -609,6 +868,7 @@ def production(root, resume=False):
                         cb,
                         ca,
                         days=0.25,
+                        completed_states=True,
                     )
 
                 reference_audit, _ = recover_or_compute(
@@ -689,7 +949,7 @@ def production(root, resume=False):
                     "/1916",
                     flush=True,
                 )
-        if len(list((out / "accepted").rglob("*.json"))) != 1916:
+        if history.verified_prefix() != 1916:
             raise ValueError("V04-L requires 1916 accepted cases before completion")
         reports = {}
         for month in cfg["numerics"]["verification_months"]:

@@ -11,10 +11,11 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
-**29 December 2026 · [E02a-3](e02a3_numerical_interface_safety.md), Outcome B.**
-Eleven findings are corrected and verified (001, 002, 004, 011–013, 015,
-031–034), three partially mitigated (005–007), nine open. Admission is not a portable run. Keep mixed-layout and display-dependent
-setup out of E02b. The table retains original ownership.
+**29 December 2026 · [E02a-4](e02a4_execution_and_restart.md), Outcome B.**
+Thirteen findings are corrected and verified (001–004, 010–013, 015,
+031–034), three partially mitigated (005–007), seven open. The portable
+pair does not qualify historical commands, mixed layouts or display inputs.
+The table retains original ownership.
 
 ## How to read and update the register
 

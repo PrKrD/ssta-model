@@ -1,10 +1,11 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E02a-3](docs/engineering/e02a3_numerical_interface_safety.md) · Outcome B.**
-Supported numerical interfaces are qualified for E02a-4, not benchmarking.
-State scatter, paired operator identity and inflow-only stage bounds passed
-bounded controls. E02a-1/2 safeguards stand; ENG-005–007 remain partial.
-Portable execution, output and restart remain unqualified.
+**29 December 2026 · [E02a-4](docs/engineering/e02a4_execution_and_restart.md) · Outcome B.**
+The synthetic two-month path is qualified for bounded E02b comparisons,
+including matched control, NumPy/C, lossless output and completed-month
+restart. This is not global throughput or historical command qualification.
+ENG-005–007 remain partial. Prospective journals require v2; preserve
+original readers and seals for historical products.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -173,7 +174,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E02a-2** — Case identity, configuration ownership, forcing coordinates,
   input validation and cache qualification. Bounded qualification complete.
 - **E02a-3** (complete, B) — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
-- **E02a-4** — Portable end-to-end execution, output integrity and restart.
+- **E02a-4** (complete, B) — Portable end-to-end execution, output integrity and restart.
 - **E02b** — Profiling, resource measurements and numerical equivalence benchmarks.
 - **E03** — Selective restructuring and shared scientific execution architecture.
 - **E04** — Optimization only on measured need and benefit.

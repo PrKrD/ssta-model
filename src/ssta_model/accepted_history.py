@@ -3,6 +3,7 @@
 import fcntl
 import json
 import os
+import re
 import socket
 import uuid
 from contextlib import contextmanager
@@ -41,6 +42,8 @@ def atomic_json(path, value):
 def exclusive_writer(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
+    if out.is_symlink() or (out / "writer.lock").is_symlink():
+        raise ValueError("Unsafe writer directory or lock")
     stream = (out / "writer.lock").open("a")
     try:
         try:
@@ -54,11 +57,16 @@ def exclusive_writer(out):
         stream.close()
 
 
+def pending(path):
+    """Scratch links left by atomic_json are not published transaction members."""
+    return re.fullmatch(r"\..+\.json\.[0-9a-f]{32}\.pending", path.name) is not None
+
+
 def file_records(root, folder):
     return {
         str(p.relative_to(root)): checksum(p)
         for p in sorted(Path(folder).rglob("*"))
-        if p.is_file() and p.name != ".DS_Store"
+        if p.is_file() and p.name != ".DS_Store" and not pending(p)
     }
 
 
@@ -70,8 +78,8 @@ def verify_files(root, records):
 
 def durable_files(root, records):
     """Flush accepted state/proof data before publishing its durable receipt."""
-    directories = set()
     root = Path(root).resolve()
+    directories = {root}
     for name in records:
         path = root / name
         with path.open("rb") as stream:
@@ -88,79 +96,184 @@ def durable_files(root, records):
             os.close(fd)
 
 
-class AcceptedHistory:
-    """Only a contiguous prefix of the predeclared global dependency order is valid."""
+def checked_path(root, path):
+    """Only plain root-relative names, no symlinks even in parent components."""
+    path = Path(path)
+    if path.is_absolute() or ".." in path.parts or not path.parts:
+        raise ValueError(f"Unsafe transaction path: {path}")
+    target = Path(root)
+    for part in path.parts:
+        target /= part
+        if target.is_symlink():
+            raise ValueError(f"Symlink in transaction: {target}")
+    return target
 
-    def __init__(self, root, out, identity, order):
-        self.root, self.out, self.identity, self.order = (
-            Path(root),
-            Path(out),
-            identity,
-            order,
-        )
+
+class AcceptedHistory:
+    """V2: an independently specified inventory and one immutable head per prefix."""
+
+    def __init__(self, root, out, identity, order, contract):
+        self.root, self.out = Path(root), Path(out)
+        checked_path(self.root, self.out.relative_to(self.root))
+        self.identity, self.order, self.contract = identity, tuple(order), contract
+        if len(set(self.order)) != len(self.order):
+            raise ValueError("Duplicate transaction")
+        self.count = None
+        self.previous = None
 
     def marker(self, key):
         return self.out / "accepted" / (key + ".json")
 
-    def verified_prefix(self):
-        count = 0
-        gap = False
-        prior_digest = None
-        for key in self.order:
-            path = self.marker(key)
-            if not path.exists():
-                gap = True
-                continue
-            if gap:
-                raise ValueError("Noncontiguous accepted history: " + key)
-            receipt = json.loads(path.read_text())
-            if receipt["identity"] != self.identity or receipt["key"] != key:
-                raise ValueError(
-                    "Accepted configuration/source identity mismatch: " + key
-                )
-            if receipt["previous_global_receipt_sha256"] != prior_digest:
-                raise ValueError("Accepted receipt chain changed: " + key)
-            verify_files(self.root, receipt["files"])
-            verify_files(self.root, receipt["dependencies"])
-            verify_files(self.root, receipt["verification_files"])
-            prior_digest = checksum(path)
-            count += 1
-        actual = (
-            len(list((self.out / "accepted").rglob("*.json")))
-            if (self.out / "accepted").exists()
-            else 0
+    def head(self, key):
+        return self.out / "committed" / (key + ".json")
+
+    def draft(self, key):
+        return self.out / "prepared" / (key + ".json")
+
+    def _validate(self, key, receipt):
+        if not isinstance(receipt, dict) or not isinstance(receipt.get("audit"), dict):
+            raise ValueError("Malformed acceptance record")
+        if set(receipt) != {
+            "version",
+            "identity",
+            "key",
+            "previous_global_receipt_sha256",
+            "accepted_at_UTC",
+            "audit",
+            "files",
+            "dependencies",
+            "verification_files",
+            "sizes",
+        } or (
+            receipt["version"] != 2
+            or receipt["identity"] != self.identity
+            or receipt["key"] != key
+            or receipt["previous_global_receipt_sha256"] != self.previous
+            or receipt["audit"].get("passed") is not True
+            or datetime.fromisoformat(receipt["accepted_at_UTC"]).tzinfo is None
+        ):
+            raise ValueError("Invalid receipt or chain: " + key)
+        expected = self.contract(key, receipt["audit"])
+        sizes = {}
+        for field, names in zip(
+            ("files", "dependencies", "verification_files"), expected, strict=True
+        ):
+            records = receipt[field]
+            if not isinstance(records, dict) or set(records) != set(names):
+                raise ValueError("Wrong transaction membership: " + field)
+            for name in records:
+                p = checked_path(self.root, name)
+                if not p.is_file() or p.stat().st_size == 0:
+                    raise ValueError("Missing or empty product: " + name)
+                sizes[name] = p.stat().st_size
+            verify_files(self.root, records)
+        if receipt["sizes"] != sizes:
+            raise ValueError("Transaction size mismatch")
+
+    def _binding(self, position, digest):
+        return dict(
+            version=2,
+            position=position,
+            key=self.order[position],
+            receipt_sha256=digest,
         )
-        if actual != count:
-            raise ValueError("Unknown accepted-case marker; not part of declared order")
+
+    def verified_prefix(self):
+        self.count = None
+        self.previous = None
+        known = set()
+        count = 0
+        for position, key in enumerate(self.order):
+            marker, head, draft = self.marker(key), self.head(key), self.draft(key)
+            for path in (marker, head, draft):
+                checked_path(self.root, path.relative_to(self.root))
+                if path.exists() and not path.is_file():
+                    raise ValueError("Invalid journal entry")
+            if not head.exists() and not marker.exists() and not draft.exists():
+                break
+            if draft.exists():
+                known.add(draft)
+                if marker.exists() and not draft.samefile(marker):
+                    raise ValueError("Conflicting prepared receipt")
+            if not head.exists():
+                if not draft.exists():
+                    raise ValueError("Missing committed head")
+                self._validate(key, json.loads(draft.read_bytes()))
+                if marker.exists():
+                    known.add(marker)
+                break  # must re-audit and explicitly finish publication
+            if not marker.is_file():
+                raise ValueError("Missing accepted receipt")
+            digest = checksum(marker)
+            if json.loads(head.read_bytes()) != self._binding(position, digest):
+                raise ValueError("Changed committed receipt")
+            self._validate(key, json.loads(marker.read_bytes()))
+            known.update((marker, head))
+            self.previous = digest
+            count += 1
+        for directory in ("accepted", "committed", "prepared"):
+            for p in (self.out / directory).rglob("*"):
+                if p.is_symlink() or (
+                    not p.is_dir() and p not in known and not pending(p)
+                ):
+                    raise ValueError(
+                        "Unknown or noncontiguous journal entry: " + str(p)
+                    )
+        self.count = count
         return count
 
     def accept(self, position, files, dependencies, verification_files, audit):
+        if self.count is None:
+            self.verified_prefix()
+        if position != self.count or not 0 <= position < len(self.order):
+            raise ValueError("Not the next uncommitted transaction")
         key = self.order[position]
-        if position and not self.marker(self.order[position - 1]).is_file():
-            raise ValueError(
-                "Cannot accept a case before its preceding control/model dependency"
-            )
-        verify_files(self.root, files)
-        verify_files(self.root, dependencies)
-        verify_files(self.root, verification_files)
-        durable_files(self.root, files | dependencies | verification_files)
-        atomic_json(
-            self.marker(key),
-            {
-                "key": key,
-                "identity": self.identity,
-                "files": files,
-                "dependencies": dependencies,
-                "verification_files": verification_files,
-                "audit": audit,
-                "accepted_at_UTC": datetime.now(timezone.utc).isoformat(),
-                "previous_global_receipt_sha256": checksum(
-                    self.marker(self.order[position - 1])
-                )
-                if position
-                else None,
+        marker, head, draft = self.marker(key), self.head(key), self.draft(key)
+        for path in (marker, head, draft):
+            checked_path(self.root, path.relative_to(self.root))
+        if position and (
+            checksum(self.marker(self.order[position - 1])) != self.previous
+            or json.loads(self.head(self.order[position - 1]).read_bytes())
+            != self._binding(position - 1, self.previous)
+        ):
+            raise ValueError("Predecessor changed")
+        records = files | dependencies | verification_files
+        receipt = dict(
+            version=2,
+            key=key,
+            identity=self.identity,
+            files=files,
+            dependencies=dependencies,
+            verification_files=verification_files,
+            audit=audit,
+            previous_global_receipt_sha256=self.previous,
+            accepted_at_UTC=datetime.now(timezone.utc).isoformat(),
+            sizes={
+                name: checked_path(self.root, name).stat().st_size for name in records
             },
         )
+        self._validate(key, receipt)
+        durable_files(self.root, records)
+        if draft.exists():
+            prior = json.loads(draft.read_bytes())
+            receipt["accepted_at_UTC"] = prior["accepted_at_UTC"]
+            if prior != receipt:
+                raise ValueError("Prepared transaction changed")
+        else:
+            atomic_json(draft, receipt)
+            durable_files(self.root, [draft.relative_to(self.root)])
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        if not marker.exists():
+            os.link(draft, marker)
+        elif not draft.samefile(marker):
+            raise ValueError("Conflicting receipt")
+        durable_files(self.root, [marker.relative_to(self.root)])
+        digest = checksum(marker)
+        atomic_json(head, self._binding(position, digest))
+        durable_files(self.root, [head.relative_to(self.root)])
+        draft.unlink()
+        self.previous = digest
+        self.count += 1
 
 
 def recover_or_compute(
@@ -168,7 +281,11 @@ def recover_or_compute(
 ):
     """Adopt complete audited output after interruption; only incomplete work may rerun."""
     folder = Path(folder)
+    checked_path(root, folder.relative_to(root))
+    checked_path(root, Path(incomplete_root).relative_to(root))
     if folder.exists():
+        if any(p.is_symlink() or not p.is_file() for p in folder.iterdir()):
+            raise ValueError("Unsafe candidate member")
         if any(
             (folder / name).exists()
             for name in ["failure.json", "cell_closure_failure.json"]
@@ -182,6 +299,14 @@ def recover_or_compute(
             try:
                 return validate(folder), "reused_complete_candidate"
             except (json.JSONDecodeError, EOFError, OSError) as error:
+                # A missing dependency or device/permission failure is not a
+                # truncated product. Do not archive and rerun on arbitrary I/O.
+                if isinstance(error, OSError) and (
+                    error.errno not in (-51, -101)
+                    or not error.filename
+                    or Path(error.filename).parent != folder
+                ):
+                    raise
                 # No receipt exists for this candidate. Interrupted output can
                 # leave a truncated final JSON/NetCDF despite all names existing.
                 # Physical/configuration AssertionError is deliberately NOT caught.

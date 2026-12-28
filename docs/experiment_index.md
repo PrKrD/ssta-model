@@ -194,9 +194,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E02a-1](engineering/e02a1_verification_hardening.md) | E01 | Register, CI recovery and verification hardening | Same-commit publication gate; see report and completion receipt | M |
 | [E02a-2](engineering/e02a2_case_and_input_qualification.md) | E02a-1 | B/control admission, forcing, cache and clock checks | Outcome B; six scoped corrections, three partial; no integration | M |
 | [E02a-3](engineering/e02a3_numerical_interface_safety.md) | E02a-2 | State, exchange and inflow guards | Outcome B; ENG-011–013 verified on bounded numerical routes | M |
+| [E02a-4](engineering/e02a4_execution_and_restart.md) | E02a-3 | Portable monthly pair, output and journal restart | Outcome B; ENG-003/010 scoped verification, ENG-005 partial | M |
 
 ## Deferred work
 
-**D** · E02a-4 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E02b and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.
