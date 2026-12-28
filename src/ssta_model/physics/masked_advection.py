@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .advection import TransportGrid
+from .advection import TransportGrid, masked_step, require_state
 
 OPERATOR = "masked-muscl-mc/wet-pairs-v2"
 LEGACY = "masked-muscl-mc/core-only-v1"
@@ -170,6 +170,12 @@ class MaskedMUSCL(TransportGrid):
         return cls(*args, connectivity=_LEGACY, **kwargs)
 
     def __init__(self, volume, core, east, south, *, connectivity, kernel=None):
+        if (
+            core.ndim != 2
+            or core.dtype != bool
+            or any(np.shape(a) != core.shape for a in (volume, east, south))
+        ):
+            raise ValueError("Expected aligned volume, boolean core and face grids")
         self.kernel = kernel
         self.connectivity = connectivity
         self.shape = core.shape
@@ -286,6 +292,63 @@ class MaskedMUSCL(TransportGrid):
             self._sy = np.empty(n)
             self._q = np.empty(len(self.flux))
 
+        self.graph_identity = self.transport_identity()
+        self._source_faces = (_digest(east), _digest(south))
+
+    def verify_transport(self, data):
+        if self.transport_identity() != self.graph_identity:
+            raise ValueError("Changed packed transport graph")
+        if "east" in data or "south" in data:
+            if (
+                "east" not in data
+                or "south" not in data
+                or self._source_faces != (_digest(data["east"]), _digest(data["south"]))
+            ):
+                raise ValueError("Different declared transport faces")
+        if "connectivity" in data and self.connectivity is not _LEGACY:
+            c = data["connectivity"]
+            if (c.ocean_sha256, c.mapping_sha256) != self.graph_identity[1]:
+                raise ValueError("Different declared wet connectivity")
+
+    def transport_identity(self):
+        """Bind packed ordering, donors, incidence, stencils and transport at admission."""
+        keys = (
+            "active",
+            "volume",
+            "native_left",
+            "native_right",
+            "left",
+            "right",
+            "has_left",
+            "has_right",
+            "left_cell",
+            "right_cell",
+            "left_flux",
+            "right_flux",
+            "left_edge",
+            "right_edge",
+            "slope_sign",
+            "east_count",
+            "open",
+            "open_cell",
+            "outward",
+            "donor",
+            "flux",
+            "axis",
+            "slope_x",
+            "slope_y",
+            "absolute_rate",
+            "inward_rate",
+            "divergence",
+        )
+        arrays = [getattr(self, k) for k in keys]
+        arrays.extend(self.slope_neighbours)
+        if self.kernel is not None:
+            arrays.append(self.boundary_index)
+        c = self.connectivity
+        topology = LEGACY if c is _LEGACY else (c.ocean_sha256, c.mapping_sha256)
+        return self.shape, topology, tuple(_digest(a) for a in arrays)
+
     def operator_identity(self):
         """Separate reconstruction identity from unchanged physical geometry."""
         c = self.connectivity
@@ -327,11 +390,12 @@ class MaskedMUSCL(TransportGrid):
             )
 
     def rhs(self, t, boundary, order=2):
+        if np.shape(t) != self.volume.shape:
+            raise ValueError("Packed tracer shape differs from active volume")
+        require_state(t, self.volume.shape)
         if self.kernel is None:
             return self.rhs_numpy(t, boundary, order)
         t = np.ascontiguousarray(t, dtype="f8")
-        if t.shape != self.volume.shape:
-            raise ValueError("Packed tracer shape differs from active volume")
         if order != 2 or not np.isfinite(t).all():
             raise ValueError("Finite MUSCL tracer required")
         (g,) = boundary
@@ -365,6 +429,7 @@ class MaskedMUSCL(TransportGrid):
 
     def reconstructed_faces(self, t, boundary, order=2):
         """Instantaneous shared MUSCL traces; also available to offline diagnostics."""
+        require_state(t, self.volume.shape)
         if order != 2 or not np.isfinite(t).all():
             raise ValueError("Finite MUSCL tracer required")
         west, east, north, south = self.slope_neighbours
@@ -402,9 +467,4 @@ class MaskedMUSCL(TransportGrid):
         }
 
     def step(self, field, duration, boundary, cfl=0.25):
-        result, diagnostics = self.advance(
-            np.asarray(field).ravel()[self.active], duration, boundary, "muscl", cfl=cfl
-        )
-        new = field.copy()
-        new.ravel()[self.active] = result
-        return new, diagnostics
+        return masked_step(self, field, duration, boundary, cfl)

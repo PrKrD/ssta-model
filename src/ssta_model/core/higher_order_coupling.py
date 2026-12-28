@@ -2,6 +2,9 @@
 
 import numpy as np
 
+from ssta_model.physics.advection import require_state
+from ssta_model.physics.paired_exchange import verify_pair
+
 from .coupling import supported_heating
 from .preview import MonthlyInflow
 
@@ -51,6 +54,8 @@ def advance_month(
     stop_seconds=None,
     start_seconds=0.0,
     prescribed_sources=None,
+    transport=None,
+    exchange=None,
 ):
     """Full implicit stage ledgers, with stage-average CN thermodynamic work.
 
@@ -109,6 +114,34 @@ def advance_month(
         ):
             raise ValueError("Named finite active prescribed heat fluxes required")
         forcing = forcing + np.where(valid, field, 0.0)
+    require_state(initial, valid.shape)
+    if not np.isfinite(initial[valid]).all():
+        raise ValueError("Nonfinite active initial state")
+    if transport is None:
+        transport = "control" if grid is None else "paired"
+    if transport == "paired":
+        if grid is None or not hasattr(grid, "verify_transport"):
+            raise ValueError("Paired transport requires a masked graph")
+        verify_pair(data, stepper, grid, exchange)
+    elif transport == "control":
+        stepper.check_operator()
+        if (
+            grid is not None
+            or stepper.additional_rate is not None
+            or exchange is not None
+        ):
+            raise ValueError("Thermal control cannot use transport or exchange")
+    elif transport == "isolated":
+        # No unverified joint MUSCL + replacement route. Non-MUSCL manufactured
+        # operators and stand-alone thermal column tests are not physical pairs.
+        if exchange is not None or (
+            grid is not None
+            and hasattr(grid, "verify_transport")
+            and (stepper.additional_rate is not None or "core" in data)
+        ):
+            raise ValueError("Cannot bypass paired transport")
+    else:
+        raise ValueError("Unknown transport intent")
     state = initial.copy()
     inflow = (
         None

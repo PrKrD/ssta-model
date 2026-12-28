@@ -13,6 +13,26 @@ from scipy.sparse import coo_matrix, eye
 from scipy.sparse.linalg import splu
 
 
+def require_state(field, shape):
+    """Scientific states are oriented float64 arrays; never coerce or alias."""
+    if (
+        not isinstance(field, np.ndarray)
+        or field.shape != shape
+        or field.dtype != np.float64
+        or np.ma.isMaskedArray(field)
+    ):
+        raise ValueError(f"Expected float64 temperature state of shape {shape}")
+
+
+def masked_step(grid, field, duration, boundary, cfl):
+    require_state(field, grid.shape)
+    packed = field.flat[grid.active]
+    result, diagnostics = grid.advance(packed, duration, boundary, "muscl", cfl=cfl)
+    new = np.array(field, copy=True, order="C")
+    new.flat[grid.active] = result
+    return new, diagnostics
+
+
 @dataclass
 class TransportGrid:
     volume: np.ndarray
@@ -91,7 +111,8 @@ class TransportGrid:
         return np.where(a * b > 0, np.sign(a) * magnitude, 0.0)
 
     def face_states(self, t, boundary, order):
-        if t.shape != self.volume.shape or not np.isfinite(t).all():
+        require_state(t, self.volume.shape)
+        if not np.isfinite(t).all():
             raise ValueError("Invalid tracer")
         west, east, north, south = boundary
         ny, nx = t.shape
@@ -162,6 +183,7 @@ class TransportGrid:
         }
 
     def implicit(self, t, boundary, dt):
+        require_state(t, self.volume.shape)
         started = perf_counter()
         if dt not in self.factors:
             system = (
@@ -183,6 +205,30 @@ class TransportGrid:
         _, budget = self.rhs(new, boundary, 1)
         return new, budget
 
+    def incoming(self, boundary):
+        """Only exterior donors with nonzero inward transport affect the bound."""
+        if self.volume.ndim == 1:
+            (values,) = boundary
+            if not values.size and not hasattr(self, "outward"):
+                return ()  # closed two-direction periodic diagnostic
+            if values.shape != self.outward.shape or not np.isfinite(values).all():
+                raise ValueError("Unsupported baseline boundary state")
+            return (values[self.outward < 0],)
+        west, east, north, south = boundary
+        ny, nx = self.volume.shape
+        if (
+            west.shape != east.shape
+            or west.shape != (ny,)
+            or north.shape != south.shape
+            or north.shape != (nx,)
+            or not all(np.isfinite(a).all() for a in boundary)
+        ):
+            raise ValueError("Unsupported boundary tracer values")
+        latitudes = (north[self.south[0] > 0], south[self.south[-1] < 0])
+        if self.periodic_x:
+            return latitudes
+        return (*latitudes, west[self.east[:, 0] > 0], east[self.east[:, -1] < 0])
+
     def advance(
         self, t, duration, boundary, method, *, offset=0.0, cfl=0.8, max_step=None
     ):
@@ -203,40 +249,53 @@ class TransportGrid:
             limit = min(limit, max_step)
         n = max(1, int(np.ceil(duration / limit)))
         dt = duration / n
-        state = np.asarray(t, dtype=float).copy()
+        require_state(t, self.volume.shape)
+        if not np.isfinite(t).all():
+            raise ValueError("Finite advection state required")
+        state = np.array(t, copy=True)
         initial = state.copy()
         external = correction = 0.0
         min_before = float(state.min())
         max_before = float(state.max())
         bounds_min = min_before
         bounds_max = max_before
+
+        def include(boundary_values):
+            # Earlier inflow may persist, but a future donor cannot bound stage 1.
+            nonlocal bounds_min, bounds_max
+            for values in self.incoming(boundary_values):
+                if values.size:
+                    bounds_min = min(bounds_min, float(values.min()))
+                    bounds_max = max(bounds_max, float(values.max()))
+
+        def outside(values):
+            return not (
+                values.min() >= bounds_min - 2e-11
+                and values.max() <= bounds_max + 2e-11
+            )
+
         for k in range(n):
             begin = offset + k * dt
             end = offset + (k + 1) * dt
-            g0 = boundary(begin)
-            g1 = boundary(end)
-            bounds_min = min(
-                [bounds_min, *(float(a.min()) for a in (*g0, *g1) if a.size)]
-            )
-            bounds_max = max(
-                [bounds_max, *(float(a.max()) for a in (*g0, *g1) if a.size)]
-            )
             if method == "implicit":
+                g1 = boundary(end)
+                include(g1)
                 new, budget = self.implicit(state, g1, dt)
             else:
+                g0 = boundary(begin)
+                include(g0)
                 rate, b0 = self.rhs(state, g0, 2 if method == "muscl" else 1)
                 stage = state + dt * rate
-                if stage.min() < bounds_min - 2e-11 or stage.max() > bounds_max + 2e-11:
+                if outside(stage):
                     raise RuntimeError(
                         "Forward-Euler reconstruction stage violated the envelope"
                     )
                 if method == "muscl":
+                    g1 = boundary(end)
+                    include(g1)
                     rate2, b1 = self.rhs(stage, g1, 2)
                     stage2 = stage + dt * rate2
-                    if (
-                        stage2.min() < bounds_min - 2e-11
-                        or stage2.max() > bounds_max + 2e-11
-                    ):
+                    if outside(stage2):
                         raise RuntimeError(
                             "Second forward-Euler stage violated the envelope"
                         )
@@ -244,7 +303,7 @@ class TransportGrid:
                     budget = {name: 0.5 * (b0[name] + b1[name]) for name in b0}
                 else:
                     new, budget = stage, b0
-            if new.min() < bounds_min - 2e-11 or new.max() > bounds_max + 2e-11:
+            if outside(new):
                 raise RuntimeError(
                     "Advection created an extremum beyond initial/inflow envelope"
                 )

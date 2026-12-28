@@ -53,9 +53,77 @@ def paired_exchange(grid, area, depth):
     result.update(
         supported=supported,
         boundary_adjacent=boundary,
+        graph_identity=grid.graph_identity,
         volume_balance_residual_m3_s=residual,
     )
     return result
+
+
+def verify_pair(data, stepper, grid, declared=None):
+    """Verify physical and reduced operators before either split stage can run."""
+    valid, area, depth = data["active"], data["area"], data["H"]
+    g = stepper.geometry
+    if (
+        valid.dtype != bool
+        or g.shape != valid.shape
+        or grid.shape != valid.shape
+        or area.shape != g.shape
+        or depth.shape != g.shape
+        or not np.array_equal(g.active, np.flatnonzero(valid))
+        or not np.all(
+            np.isfinite(area[valid])
+            & (area[valid] > 0)
+            & np.isfinite(depth[valid])
+            & (depth[valid] > 0)
+        )
+    ):
+        raise ValueError("Invalid paired thermal geometry")
+    if "latitude" in data:
+        lat = np.asarray(data["latitude"])
+        if lat.shape != (g.shape[0],) or not np.all(np.diff(lat) < 0):
+            raise ValueError("Invalid paired latitude order")
+        ids = np.arange(valid.size).reshape(valid.shape)
+        polar = abs(lat) == 90
+        ids[polar] = ids[polar, :1]
+        mapping = np.unique(ids[valid], return_inverse=True)[1]
+        if not np.array_equal(mapping, g.mapping):
+            raise ValueError("Different paired polar reduction")
+    if "longitude" in data:
+        lon = np.asarray(data["longitude"])
+        if lon.shape != (g.shape[1],) or not np.all(np.diff(lon) > 0):
+            raise ValueError("Invalid paired longitude order")
+    grid.verify_transport(data)
+    stepper.check_operator()
+    native = area[valid] * depth[valid]
+    if (
+        not np.array_equal(stepper.native_area, area[valid])
+        or not np.array_equal(stepper.native_mass, native)
+        or not np.array_equal(g.mass, np.bincount(g.mapping, weights=native))
+        or not np.array_equal(g.area, np.bincount(g.mapping, weights=area[valid]))
+    ):
+        raise ValueError("Different paired area, depth or volume")
+    if not np.array_equal(grid.volume, (area * depth).ravel()[grid.active]):
+        raise ValueError("Different packed paired volume")
+    e = paired_exchange(grid, area, depth)
+    support = e["supported"]
+    if np.any(support & ~valid) or (
+        "core" in data and not np.array_equal(data["core"], support)
+    ):
+        raise ValueError("Different paired core support")
+    if declared is not None:
+        if declared.get("graph_identity") != grid.graph_identity:
+            raise ValueError("Advection and vertical exchange use different faces")
+        for key in ("supported", "divergence_m3_s", "up_m3_s", "down_m3_s", "lambda"):
+            if key not in declared or not np.array_equal(
+                declared[key], e[key], equal_nan=True
+            ):
+                raise ValueError("Implicit exchange and advection use different faces")
+    expected = np.where(support, e["lambda"], 0.0)
+    # One cap temperature multiplies sum_i V_i lambda_i, not an arithmetic mean.
+    if not np.array_equal(stepper.additional_rate, expected) or not np.array_equal(
+        stepper.additional_mass_rate, g.reduce(expected, native)
+    ):
+        raise ValueError("Implicit exchange differs from paired transport")
 
 
 def temperature_forms(grid, tracer, face_tracer, subsurface=0.0):

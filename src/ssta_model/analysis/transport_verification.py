@@ -10,7 +10,7 @@ from ssta_model.core.diffusion import DiffusionStepper
 from ssta_model.core.higher_order_coupling import schedule
 from ssta_model.physics.horizontal_diffusion import DiffusionGeometry
 from ssta_model.physics.masked_advection import MaskedMUSCL
-from ssta_model.physics.paired_exchange import temperature_forms
+from ssta_model.physics.paired_exchange import temperature_forms, verify_pair
 from ssta_model.transport_verification import RHO_CP
 
 
@@ -81,6 +81,8 @@ class ProbeGrid(MaskedMUSCL):
 
 def process_interval(data, grid, s, state, duration, *, paired):
     """Existing A/B kernels and ABA schedule; all non-transport sources are zero."""
+    if paired:
+        verify_pair(data, s, grid)
     stages = []
     initial = state.copy()
     valid = data["active"]

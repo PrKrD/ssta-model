@@ -798,3 +798,10 @@ Consult the registry rather than accessing the retired sibling. Check
 unexpected changes or absences as failures; distinguish compact evidence
 verification from full rerun readiness. No data restoration or new
 scientific execution accompanies this migration.
+
+**29 December 2026 · [E02a-3 execution contract](docs/engineering/e02a3_numerical_interface_safety.md).**
+Scientific temperatures require exact grid shape and float64. Paired admission
+checks the signed face graph against embedded incoming exchange and reduced
+thermal operators. Pure advection bounds use only stage-available inflows,
+not dummy outflows. No flux, parameter, connectivity policy or historical
+interpretation changed.

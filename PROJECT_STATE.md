@@ -1,10 +1,10 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E02a-2](docs/engineering/e02a2_case_and_input_qualification.md) · Outcome B.**
-The [E02a-1](docs/engineering/e02a1_verification_hardening.md) publication gate
-passed. Prepared B/control admission and selected input and clock contracts
-are qualified for E02a-3, not for benchmarking. Full command ownership,
-historical/display dependencies and mixed layouts remain partly mitigated.
+**29 December 2026 · [E02a-3](docs/engineering/e02a3_numerical_interface_safety.md) · Outcome B.**
+Supported numerical interfaces are qualified for E02a-4, not benchmarking.
+State scatter, paired operator identity and inflow-only stage bounds passed
+bounded controls. E02a-1/2 safeguards stand; ENG-005–007 remain partial.
+Portable execution, output and restart remain unqualified.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -172,7 +172,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E02a-1** — Registration, CI recovery and scientific verification guards.
 - **E02a-2** — Case identity, configuration ownership, forcing coordinates,
   input validation and cache qualification. Bounded qualification complete.
-- **E02a-3** — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
+- **E02a-3** (complete, B) — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
 - **E02a-4** — Portable end-to-end execution, output integrity and restart.
 - **E02b** — Profiling, resource measurements and numerical equivalence benchmarks.
 - **E03** — Selective restructuring and shared scientific execution architecture.

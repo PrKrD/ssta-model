@@ -4,6 +4,9 @@ from dataclasses import replace
 
 import numpy as np
 
+from ssta_model.physics.advection import require_state
+from ssta_model.physics.paired_exchange import verify_pair
+
 from .coupling import refined_month
 from .diffusion import DiffusionStepper
 
@@ -33,6 +36,9 @@ class MonthlyInflow:
     """One matched monthly control pair, interpolated at physical RK stage times."""
 
     def __init__(self, grid, previous, following, *, diagnostics=None):
+        if hasattr(grid, "shape"):
+            for endpoint in (previous, following):
+                require_state(endpoint, grid.shape)
         self.grid = grid
         self.diagnostics = diagnostics
         left, right = grid.native_left[grid.open], grid.native_right[grid.open]
@@ -109,6 +115,11 @@ def advance_month(
             grid.divergence, paired_exchange["divergence_m3_s"].ravel()[grid.active]
         ):
             raise ValueError("Advection and vertical exchange use different faces")
+    require_state(state, data["active"].shape)
+    if not np.isfinite(state[data["active"]]).all():
+        raise ValueError("Nonfinite active initial state")
+    if paired_exchange is not None and grid is not None:
+        verify_pair(data, stepper, grid, paired_exchange)
     month = np.datetime64(month, "M")
     start = month.astype("datetime64[s]")
     end = (month + 1).astype("datetime64[s]")

@@ -599,7 +599,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
                         applied,
                     )
                 current, info = advance_month(
-                    data,
+                    dict(data, east=east, south=south) if wind is not None else data,
                     stepper,
                     grid if settings["advection"] else None,
                     current,

@@ -1,8 +1,25 @@
 """Symmetric implicit finite-volume solve, separated from input/output and forcing."""
 
+import hashlib
+
 import numpy as np
 from scipy.sparse import diags
 from scipy.sparse.linalg import LinearOperator, cg, splu
+
+from ssta_model.physics.advection import require_state
+
+
+def _signature(*arrays):
+    digest = hashlib.sha256()
+    for a in arrays:
+        a = np.ascontiguousarray(a)
+        digest.update(str((a.shape, a.dtype.str)).encode())
+        digest.update(a.view(np.uint8))
+    return digest.digest()
+
+
+def _sparse_parts(m):
+    return m.shape, m.data, m.indices, m.indptr
 
 
 class DiffusionStepper:
@@ -34,6 +51,8 @@ class DiffusionStepper:
             raise ValueError(
                 "Positive rho/cp and nonnegative gamma are required for an SPD system"
             )
+        if np.shape(depth) != geometry.shape or np.shape(area) != geometry.shape:
+            raise ValueError("Invalid thermal field shape")
         self.geometry = geometry
         self.native_mass = (np.asarray(area) * depth).ravel()[geometry.active]
         self.native_area = np.asarray(area).ravel()[geometry.active]
@@ -62,6 +81,49 @@ class DiffusionStepper:
             self.additional_rate = rate
             self.additional_mass_rate = geometry.reduce(rate, self.native_mass)
 
+        self._operator = self._operator_signature()
+        self._built = {}
+
+    def _operator_signature(self):
+        g = self.geometry
+        return _signature(
+            g.shape,
+            g.active,
+            g.mapping,
+            g.mass,
+            g.area,
+            g.left,
+            g.right,
+            g.conductance,
+            *_sparse_parts(g.matrix),
+            *_sparse_parts(g.line_matrix),
+            self.native_area,
+            self.native_mass,
+            self.gamma,
+            self.rho_cp,
+            *(
+                ()
+                if self.additional_rate is None
+                else (self.additional_rate, self.additional_mass_rate)
+            ),
+        )
+
+    def check_operator(self):
+        """Once at coupling admission, not inside each linear iteration or stage."""
+        if (
+            self._operator != self._operator_signature()
+            or self.systems.keys() != self._built.keys()
+        ):
+            raise ValueError("Changed thermal operator or stale systems")
+        for key, (matrix, preconditioner) in self.systems.items():
+            original, factor, signature = self._built[key]
+            if (
+                matrix is not original
+                or preconditioner is not factor
+                or signature != _signature(*_sparse_parts(matrix))
+            ):
+                raise ValueError("Stale thermal matrix or factorisation")
+
     def step(self, temperature, forcing, dt):
         if self.diagnostics is not None:
             from time import perf_counter
@@ -69,7 +131,7 @@ class DiffusionStepper:
             started = perf_counter()
             setup_seconds = 0.0
         g = self.geometry
-        temperature = np.asarray(temperature, dtype="f8")
+        require_state(temperature, g.shape)
         forcing = np.asarray(forcing, dtype="f8")
         if temperature.shape != g.shape or forcing.shape != g.shape:
             raise ValueError("Diffusion state/forcing shapes differ from the geometry")
@@ -113,6 +175,11 @@ class DiffusionStepper:
                 matrix.shape, matvec=inverse.solve, dtype="f8"
             )
             self.systems[key] = (matrix, preconditioner)
+            self._built[key] = (
+                matrix,
+                preconditioner,
+                _signature(*_sparse_parts(matrix)),
+            )
             if self.diagnostics is not None:
                 setup_seconds = perf_counter() - setup_started
         matrix, preconditioner = self.systems[key]

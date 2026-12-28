@@ -2,6 +2,8 @@
 
 import numpy as np
 
+from ssta_model.physics.advection import require_state
+
 from .integration import backward_euler
 
 
@@ -48,6 +50,9 @@ def refined_month(
     prescribed_support=None,
     historical_advection_weight=None,
 ):
+    require_state(temperature, valid.shape)
+    if not np.isfinite(temperature[valid]).all():
+        raise ValueError("Nonfinite active temperature")
     pieces = int(np.ceil(duration / (max_days * 86400)))
     delta = duration / pieces
     state = temperature.copy()

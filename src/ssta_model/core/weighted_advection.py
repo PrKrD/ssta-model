@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from ssta_model.physics.advection import TransportGrid
+from ssta_model.physics.advection import TransportGrid, masked_step
 
 
 class WeightedAdvection(TransportGrid):
@@ -29,9 +29,4 @@ class WeightedAdvection(TransportGrid):
         }
 
     def step(self, field, duration, boundary, cfl=0.25):
-        result, diagnostics = self.advance(
-            np.asarray(field).ravel()[self.active], duration, boundary, "muscl", cfl=cfl
-        )
-        updated = field.copy()
-        updated.ravel()[self.active] = result
-        return updated, diagnostics
+        return masked_step(self, field, duration, boundary, cfl)

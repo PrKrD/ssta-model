@@ -108,7 +108,7 @@ def preflight(root):
                 np.where(e["supported"], e["lambda"], 0.0),
             )
             fields[days], budgets[str(days)] = advance_month(
-                data,
+                dict(data, east=east, south=south),
                 step,
                 grid,
                 data["initial"],

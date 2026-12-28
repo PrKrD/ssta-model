@@ -192,6 +192,7 @@ def test_constant_field_under_compatible_nonzero_flow(scheme):
         old,
         old,
         scheme=scheme,
+        transport="isolated",
         max_days=7,
         ekman=np.zeros(core.shape),
     )
@@ -241,6 +242,7 @@ def test_aba_actual_boundary_calls_use_first_and_second_physical_halves():
         zero,
         np.ones(original.shape),
         scheme="c2",
+        transport="isolated",
         max_days=28,
         ekman=zero,
     )
@@ -315,6 +317,7 @@ def test_noncommuting_affine_split_orders_against_independent_exponential():
                 np.zeros(valid.shape),
                 np.zeros(valid.shape),
                 scheme=scheme,
+                transport="isolated",
                 max_days=28 / n,
                 ekman=np.zeros(valid.shape),
             )

@@ -296,6 +296,7 @@ class MonthlyRunner:
         from ssta_model.core import higher_order_coupling, preview
         from ssta_model.data.annual24 import PAIRS
         from ssta_model.expanded_annual_forcing import AnnualForcing
+        from ssta_model.physics.paired_exchange import verify_pair
 
         c = self.case
         operator = self.grid.operator_identity()
@@ -330,6 +331,8 @@ class MonthlyRunner:
             or type(self.forcing_provider) is not AnnualForcing
         ):
             raise ValueError("Executed B settings differ from resolved case")
+        if not self.control:
+            verify_pair(self.data, self.s, self.grid, self.item["exchange"])
         f = self.forcing_provider
         if not self.preflight_only and (
             (f.identity.get("basis_sha256"), f.identity.get("runtime_sha256"))
@@ -551,6 +554,8 @@ class MonthlyRunner:
                 previous,
                 following,
                 scheme="c2",
+                transport="control" if self.control else "paired",
+                exchange=None if self.control else self.item["exchange"],
                 max_days=self.days,
                 ekman=ek,
                 stages=stages,

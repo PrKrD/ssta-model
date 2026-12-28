@@ -97,6 +97,7 @@ def test_actual_cn_source_sign_energy_and_state_increment(base):
         None,
         None,
         scheme="c2",
+        transport="isolated",
         max_days=0.5,
         ekman=np.zeros_like(old),
         prescribed_sources={"incoming_subsurface_heating": flux},
@@ -134,6 +135,7 @@ def test_equal_incoming_and_local_anomalies_no_generalized_exchange():
         None,
         None,
         scheme="c2",
+        transport="isolated",
         max_days=0.5,
         ekman=np.zeros_like(old),
         prescribed_sources={"incoming_subsurface_heating": flux},
@@ -167,6 +169,7 @@ def test_zero_source_bitwise_recovers_original_operator_and_geometry():
             max_days=0.5,
             ekman=np.zeros(grid.shape),
             prescribed_sources=extra,
+            transport="isolated",
         )
         states.append(state)
     np.testing.assert_array_equal(*states)

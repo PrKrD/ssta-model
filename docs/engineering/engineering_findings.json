@@ -276,55 +276,85 @@
       "original": "e01_original_findings.json#/records/10",
       "severity": "Medium",
       "owner": "E02a-3",
-      "scope": "The packed step can return a different heat change from the one it reports",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Float64 scientific state, packed NumPy/C v1/v2 and rectangular transport",
+      "status": "Corrected and verified",
+      "disposition": "Lossy scatter and equal-size shape confusion broke local change despite a closed ledger. Validate before dispatch and scatter into owned storage. Retained B endpoints support expected precision, not every intermediate.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-3",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 regression fixture, E03 interface boundary before E05 or V04-R reuse",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Unlabelled equal-shape permutations cannot be inferred.",
+      "reopen": "Reopen on failed controls or new state, graph, solver or stage routes outside this scope.",
+      "verification_evidence": [
+        "e02a3_numerical_interface_safety.md",
+        "../../tests/test_numerical_interfaces.py"
+      ],
+      "checks": "Pulse increments, layouts, support, signed content and invalid types/shapes.",
+      "future_owner": "E03"
     },
     "ENG-012": {
       "original": "e01_original_findings.json#/records/11",
       "severity": "Medium",
       "owner": "E02a-3",
-      "scope": "A higher-order step can close its heat budget with exchange attached to the wrong cells",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Paired higher-order and preview admission, both connectivity policies and backends",
+      "status": "Corrected and verified",
+      "disposition": "Displaced rates cooled the wrong cell with closed budgets. Verify graph, physical reduction, embedded rates and cached solver before transport. No displaced historical case established.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-3",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 negative case, E03 case construction before E04 cache reuse",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "No concurrent mutation or retrospective factor identity; isolated operators are not case admission.",
+      "reopen": "Reopen on failed controls or new state, graph, solver or stage routes outside this scope.",
+      "verification_evidence": [
+        "e02a3_numerical_interface_safety.md",
+        "../../tests/test_numerical_interfaces.py"
+      ],
+      "checks": "Rolled/sign/support faults, foreign graph, cap reduction, stale operator and factors, donor and control.",
+      "future_owner": "E03"
     },
     "ENG-013": {
       "original": "e01_original_findings.json#/records/12",
       "severity": "Medium",
       "owner": "E02a-3",
-      "scope": "Unused control values at outflow can conceal a stage extremum",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Packed NumPy/C v1/v2 and rectangular advection stages",
+      "status": "Corrected and verified",
+      "disposition": "Unused outflow hid injected extrema. Bound each stage by available inflows and initial core only. No actual historical overshoot demonstrated.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-3",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 independent guard before E04 kernel comparisons",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "No retrospective stage reconstruction or forced thermal maximum principle.",
+      "reopen": "Reopen on failed controls or new state, graph, solver or stage routes outside this scope.",
+      "verification_evidence": [
+        "e02a3_numerical_interface_safety.md",
+        "../../tests/test_numerical_interfaces.py"
+      ],
+      "checks": "Both signs, stage timing, monthly controls, seam, zero flow, true inflow and closed ring.",
+      "future_owner": "E03"
     },
     "ENG-014": {
       "original": "e01_original_findings.json#/records/13",
