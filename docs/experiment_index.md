@@ -186,9 +186,15 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E00](e00_documentation_migration.md) | A14 | Archive and reorganize documentation | One current provenance; historical layouts retained | M |
 | [E00b](e00b_documentation_corrections.md) | E00 | Verify scientific wording and proofread the index | Clarified the SST proxy, circulation sources, wavelength and spectral order; no model or result changes | M |
 
+## Engineering qualification
+
+| Stage | Predecessor | Scope | Decision | Status |
+|---|---|---|---|---|
+| [E01](engineering/README.md) | E00b | Independent engineering audit | Outcome C; 23 findings open at closure, no historical invalidation demonstrated | M |
+| [E02a-1](engineering/e02a1_verification_hardening.md) | E01 | Register, CI recovery and verification hardening | Same-commit publication gate; see report and completion receipt | M |
+
 ## Deferred work
 
-**D** · E01 independent review comes next, not started. E02–E06 are
-conditional; V04-R, V05 and long integrations remain proposals in the
-[current sequence](../PROJECT_STATE.md#roadmap). Older next-action
-paragraphs, including earlier S06 and V06 labels, are not authorizations.
+**D** · E02a-2 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+are not started. Older next-action paragraphs, including earlier S06 and V06
+labels, are not authorizations.

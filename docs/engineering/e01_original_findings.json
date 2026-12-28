@@ -1,0 +1,717 @@
+{
+  "schema_version": 2,
+  "project": "PrKrD/ssta-model",
+  "revision": "801b2a583727659a90fa37abe21498c1a0449222",
+  "stage": "E01c",
+  "local_evidence": "E01b-01 reviewed. Partial metadata and selected historical records. See E01c-evidence.md section 7.",
+  "accepted": false,
+  "records": [
+    {
+      "id": "ENG-001",
+      "title": "Published Python CI cannot collect the scientific suite",
+      "category": "Demonstrated software defect",
+      "severity": "High",
+      "confidence": "High. Direct GitHub Actions job logs and matching imports.",
+      "evidence": [
+        ".github/workflows/ci.yml:10-30 checks job, pip install and pytest. pyproject.toml:10-28 optional extras.",
+        "tests/test_fixed_depth_response.py:3 → src/ssta_model/analysis/fixed_depth_response.py:6 and tests/test_oleander_eligibility.py:3 → src/ssta_model/analysis/oleander_eligibility.py:10 import matplotlib.",
+        "tests/test_vertical_exchange_adequacy.py:3 → src/ssta_model/analysis/vertical_exchange_adequacy.py:10 imports gsw.",
+        "https://github.com/PrKrD/ssta-model/actions/runs/52370040505/job/161983548572 and job 161983548577. Both logs contain collected 923 items / 3 errors. README.md:57-65 omits observations."
+      ],
+      "behaviour": "The CI install includes dev and api. Two tests require visualization and one requires observations during import. The 3.11 job failed, 3.12 was cancelled with the same collection errors. Frontend succeeded.",
+      "significance": "There is no passing published regression gate for this revision.",
+      "scientific_effect": "Physics or analysis regressions can go untested. This is a failure of test execution, with no inference about the answers.",
+      "engineering_effect": "Local results can depend on extra packages already present. A number of collected items is not a pass count.",
+      "remedy": "Use a clean full-test environment with dev, api, visualization and observations on both Python versions. Record resolved versions, native compiler and skip reasons. Document a second, explicitly limited minimal import check.",
+      "alternative": "Lazy-load optional plotting in methods that need it and still run a fully provisioned observation job. Keep required scientific tests enabled.",
+      "complexity": "Low",
+      "migration_risk": "Resolving GSW with the existing NumPy <2 constraint must be checked on target platforms. Do not mask errors by broad skips.",
+      "verification": "On authorised clean runners require collect-only and full pytest -ra results on both versions, include C coverage and justify skips. Retain the frontend build and tests. New failures are separate findings.",
+      "dependencies": "Compatible Python wheels and existing project dependency policy.",
+      "stage": "Before relying on E02 baselines. No production change needed.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1466–1481,1597–1603",
+        "assessment": "CI still blocks qualification",
+        "basis": "GSW 3.6.19 and Matplotlib 3.11.2 appear in the local package metadata. No imports or suite were run. A furnished local environment can conceal the clean-runner dependency gap."
+      }
+    },
+    {
+      "id": "ENG-002",
+      "title": "Python optimisation can remove scientific acceptance gates",
+      "category": "Demonstrated software defect",
+      "severity": "High",
+      "confidence": "High for removed checks. No evidence of optimised historical execution.",
+      "evidence": [
+        "src/ssta_model/analysis/recovered_baseline.py:24-70 case_summary. src/ssta_model/long_historical_reference.py:60-94 config, 185-215 and 229-297 audit_case, 402-439 production.",
+        "src/ssta_model/prescribed_subsurface_experiment.py:377-387 production. experiments/run_v04l_long_reference.py:19-32 entry. experiments/a05.py:175 uses assert for the debug check itself.",
+        "E01a_guard_checks.py runs the unchanged case_summary definition with compile optimisation levels 0 and 1 and synthetic records.",
+        "experiments/a01/reconcile.py:16-21 provides an explicit guard before output. src/ssta_model/long_historical_reference.py:385-391 uses an explicit thread-policy check."
+      ],
+      "behaviour": "A fabricated maximum CFL of 0.5 is rejected normally but returned in a summary at optimisation level 1. Assertions can disappear in identity, resource, timing and budget checks. Explicit exceptions and np.testing calls remain.",
+      "significance": "The process could declare acceptance after silently omitting intended checks. A solver exception elsewhere does not replace independent review of persisted data.",
+      "scientific_effect": "An invalid clock, unqualified configuration or out-of-limit diagnostic could escape review. This probe bypassed the solver to isolate the reader.",
+      "engineering_effect": "Changing interpreter launch flags changes the verification contract without a source change.",
+      "remedy": "Reject optimised Python explicitly at scientific entry points before any writes. Convert production validation assertions to explicit exceptions as each active boundary is touched. Log optimisation level and preserve test assertions.",
+      "alternative": "Initially require a single checked launcher for frozen scripts and forbid direct unguarded execution in the case guide.",
+      "complexity": "Low for startup guard, medium for selective replacement",
+      "migration_risk": "Failure types are part of interruption handling. Update recovery tests so invalid physics stays fatal. Preserve execution archives.",
+      "verification": "Repeat bad CFL, swapped phase, wrong digest, nonzero initial and over-limit physical residual under normal, -O and -OO. Require early refusal or the same rejection. Exercise library entry points as well as CLIs.",
+      "dependencies": "E01b execution context. Distinguish derived checks from direct solver guards.",
+      "stage": "Before generating E02 reference evidence, then E03.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1462–1481,1552–1561",
+        "assessment": "Current shell exposure narrowed",
+        "basis": "The reported Python 3.11.6 had optimise level 0. No historical interpreter flags were established. B enforces its two thread settings with assert. L uses an explicit guard. The E01a failed-reader example remains decisive."
+      }
+    },
+    {
+      "id": "ENG-003",
+      "title": "The open end of a restart journal trusts its own file inventory",
+      "category": "Demonstrated software defect",
+      "severity": "Medium",
+      "confidence": "High for the isolated marker reader. No altered published L receipt established.",
+      "evidence": [
+        "src/ssta_model/accepted_history.py:57-69 file_records and verify_files, 105-163 verified_prefix and accept, 166-205 recover_or_compute.",
+        "src/ssta_model/long_historical_reference.py:41-56 REQUIRED, 157-164 dependencies, 426-443 production, 528-569 and 645-647 receipt creation. tests/test_accepted_history.py:29-73.",
+        "src/ssta_model/analysis/long_reference.py:984-1041 _production, _native_inputs and sealed_parent provide stronger published checks. E01a_guard_checks.py exercises the unsealed tail."
+      ],
+      "behaviour": "The prefix checks declared hashes, identity, order, count and the predecessor link. A final receipt has no successor to bind it. A changed listed endpoint failed. With its files map emptied in an otherwise valid last marker, the same synthetic journal still verified length 1.",
+      "significance": "Write-time required names and a contiguous predecessor chain do not independently establish membership during recovery. The demonstration needs a parseable malformed tail. Lost or modified listed files normally fail.",
+      "scientific_effect": "A stale endpoint or incomplete audit could be accepted by this layer before continuation. Other operator and publication checks may still stop it.",
+      "engineering_effect": "A reusable restart interface needs an independent expected schema, including the control bracket and refinement products.",
+      "remedy": "Derive required products and dependency paths per phase, hemisphere, date and refinement status. Validate audit status and state schema, forbid extra or missing members, bind the latest marker digest to an independent commit record and validate on resume.",
+      "alternative": "Keep the current immutable historical reader and add a separate pre-resume validator for a versioned working journal.",
+      "complexity": "Medium",
+      "migration_risk": "Do not alter historical receipts or require unavailable M03 arrays for compact-only review. Explicitly classify the gap between marker and head publication.",
+      "verification": "Corrupt, omit and add last-marker members, swap dependencies, truncate the final record and interrupt each commit step. Demand failure or explicit recovery without duplicate work. Verify resumed states, ledgers and exact membership against uninterrupted controls.",
+      "dependencies": "Case-specific inventories, sealed execution identity, independent durable receipt for the tip.",
+      "stage": "E02 adversarial fixture, E05 before long runs.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1529–1534,1567–1579",
+        "assessment": "Receipt sample does not close the recovery issue",
+        "basis": "Reported L completion is internally consistent. The sampled November 1999 control receipt is an intermediate link, not the unbound last receipt. The missing February 1979 arrays are consistent with M03 and provide no evidence of a malformed marker."
+      }
+    },
+    {
+      "id": "ENG-004",
+      "title": "The donor API accepts the placeholder month as the final donor sample",
+      "category": "Potential correctness defect requiring verification",
+      "severity": "Low",
+      "confidence": "High for index semantics. Current B and D production loops start at 1.",
+      "evidence": [
+        "src/ssta_model/prescribed_subsurface_experiment.py:321-374 provider and SubsurfaceSource.__call__, 426-459 production. src/ssta_model/unreconstructed_atmospheric_forcing.py:440-460 production.",
+        "src/ssta_model/fixed_layer_baseline.py:239-252 and 282-318 MonthlyRunner.month. src/ssta_model/long_historical_reference.py:38,134-140 order.",
+        "E01a_guard_checks.py synthetic donor labels 1, 60 and 0 returned sentinels 1, 60 and 60."
+      ],
+      "behaviour": "Forcing has an initial label at index zero. The enabled donor has 60 intervals indexed by index minus one. Index zero selects the last interval and the runner creates a destination before checking the index.",
+      "significance": "A new replay, restart or range adapter might supply a zero-based interval.",
+      "scientific_effect": "An invalid first donor could change heating and still conserve the resulting prescribed energy.",
+      "engineering_effect": "Different conventions across sources make generic slicing fragile.",
+      "remedy": "Use labelled start and end times. Reject index zero, negative indices and out-of-range indices before opening any output. Verify the donor calendar and north/south concatenation.",
+      "alternative": "Wrap frozen providers in one explicit date-to-index adapter per historical calendar.",
+      "complexity": "Low",
+      "migration_risk": "January placeholders must stay intact. Do not shift the underlying monthly arrays.",
+      "verification": "For full B1 and D1 provider fixtures, compare first and last dates, leap month and deliberately shifted time labels. Require invalid calls to leave no output.",
+      "dependencies": "E1 and E7, case calendar and source fingerprints.",
+      "stage": "E02 negative case, E03 adapter.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1540–1561",
+        "assessment": "No affected historical run demonstrated",
+        "basis": "B1 enabled its prescribed source in the sampled first month. The caller follows an index starting at one. Keep the invalid-zero sentinel for future range and replay adapters."
+      }
+    },
+    {
+      "id": "ENG-005",
+      "title": "Declared B settings and executed settings have separate owners",
+      "category": "Architectural weakness",
+      "severity": "Medium",
+      "confidence": "High from tracing setup, configuration and execution. Published values examined agree.",
+      "evidence": [
+        "configs/v04b_prescribed_subsurface.toml:1-31. src/ssta_model/prescribed_subsurface_experiment.py:59-68 config, 390-402 definition, 426-481 runner construction.",
+        "src/ssta_model/fixed_layer_baseline.py:220-269 MonthlyRunner.__init__, 401-451 month. src/ssta_model/baseline_sst.py:35-72 configuration. src/ssta_model/numerical_convergence.py:151-167 stepper.",
+        "src/ssta_model/expanded_annual_forcing.py:434-440 setup. src/ssta_model/expanded_cnes_transport.py:34-56 settings and runtime. src/ssta_model/analysis/connectivity_pair.py:102-147 pair.",
+        "B 85fcf48863dd478cb6b6b82d7a8638f629582cac and L 6216ba01143d74547af30441db5eb58af6d90dd8, src/ssta_model/physics/masked_advection.py:85-105 and src/ssta_model/fixed_layer_baseline.py:260-266,400-430. E00b src/ssta_model/physics/masked_advection.py:167-209. E01c_operator_check.py."
+      ],
+      "behaviour": "The B TOML is recorded. Runtime gamma and kappa come through the protected legacy baseline. The B loop supplies 0.5 and 0.25 days, the runner fixes CN and 1e-14 and requests c2. E3 comes from V01-G. Current wet connectivity is passed through the grid. A02c explicitly supplies the old and new grids.",
+      "significance": "A TOML digest or B0 name alone cannot tell a replayer which scientific operator and defaults were executed.",
+      "scientific_effect": "Rerunning current defaults could silently exchange v1 for v2 or describe a changed configuration without having used it. No present numerical mismatch is alleged.",
+      "engineering_effect": "Changing multiple independent declarations is error-prone and makes benchmark identities hard to audit.",
+      "remedy": "Resolve a small immutable case record once, compare requested, frozen and effective settings explicitly, and pass the effective record to both stepper and writer. Fail before output on disagreement. Preserve the independent historical definitions.",
+      "alternative": "Use case-specific validators over frozen drivers before extracting common setup.",
+      "complexity": "Medium",
+      "migration_risk": "Do not generalise sensitivity overrides or assume one universal time step. Explicitly label the failed one-day V02 and the different legacy preview.",
+      "verification": "Trace actual coefficients, solver, support, operator, backend, month count and clock to the command manifest. Mutate one setting at a time in fixtures and require a matching executed change or rejection. Hold the historical B0 and prospective B0 pair separately.",
+      "dependencies": "A01b routing and E01b historical source identities.",
+      "stage": "E02 freeze first. E03 consolidate incrementally.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1522–1528,1552–1565",
+        "assessment": "Historical operator distinction independently corroborated",
+        "basis": "The returned Python hash matches both B and L publication files. All 32 NumPy fixtures matched explicit legacy. The top-level B module remained unchanged while the monthly grid construction changed. Input signs, clock and original binary still need case-level evidence."
+      }
+    },
+    {
+      "id": "ENG-006",
+      "title": "The research runner depends on retained historical experiments and display-era caches",
+      "category": "Architectural weakness",
+      "severity": "Medium",
+      "confidence": "High for the dependencies. Partial local presence. Full executability unverified.",
+      "evidence": [
+        "src/ssta_model/historical_transport.py:82-156 load_context. src/ssta_model/expanded_annual_forcing.py:434-440 setup. src/ssta_model/fixed_layer_baseline.py:254-280 MonthlyRunner.__init__.",
+        "src/ssta_model/prescribed_subsurface_experiment.py:347-364 SubsurfaceSource. src/ssta_model/long_historical_reference.py:338-356 make_runner.",
+        "src/ssta_model/data/preview_cache.py:84-109 sources and prepare_cache. src/ssta_model/core/advection_acceleration.py:15-36 load_kernel.",
+        "docs/a01_historical_result_identity.md:37-61, experiments/a01/reconcile.py:259-274 and src/ssta_model/analysis/long_reference.py:984-1041,1058-1099 establish the difference between sealed compact and native paths."
+      ],
+      "behaviour": "B and L reach a protected baseline, S01 products, V04-B production source archive, a specific preview cache, a C compiler and earlier diagnostic locations. Even disabled SubsurfaceSource hashes the B donor file. The base cache builder fingerprints Static display geometry. Historical context reads an existing cache.",
+      "significance": "The heritage checks are meaningful evidence. Requiring every one to initialise a prospective headless case couples execution to storage and application history.",
+      "scientific_effect": "Bypassing one dependency to unblock a run could alter geometry, weights or the evidentiary identity.",
+      "engineering_effect": "An omitted visual cache or inherited evidence item can block research setup. A superficially optional compiler is mandatory along this path.",
+      "remedy": "Freeze a scoped input manifest for prospective runs with required geometry, graph, sources, support, clock, solver and approved identities. Keep original checks in a reproduction adapter. Generate display overlap separately. Treat disabled-source lineage separately from actual input reads.",
+      "alternative": "First implement a read-only readiness report that enumerates the current prerequisites, with no simulation or cache build.",
+      "complexity": "Medium",
+      "migration_risk": "Do not remove S01, pinned, Static or donor files as presumed redundant. A new prepared bundle must match the old physical and observation operators.",
+      "verification": "Run a small headless fixture with no frontend assets and no retired sibling. Check active masks, graph, control, areas, H and exact case hashes. Original historical checks must still reject mismatches.",
+      "dependencies": "E01b dependency inventory, ENG-005, E3 and E7.",
+      "stage": "E02 readiness, E03 boundaries.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1489–1502,1520–1534,1587",
+        "assessment": "Partial local prerequisites identified",
+        "basis": "Both annual runtimes, the B donor and B production directory were reported. Static and pinned roots exist. The exact S01 cache binding, complete immutable inputs and executable have not been qualified. Historical L native arrays are outside the current local route."
+      }
+    },
+    {
+      "id": "ENG-007",
+      "title": "Historical preparation and current access resolve different data roots",
+      "category": "Reproducibility weakness",
+      "severity": "Medium",
+      "confidence": "High from explicit path construction. No sibling was accessed.",
+      "evidence": [
+        "src/ssta_model/paths.py:20-27 data_root and 57-83 resolve_path/source_key. src/ssta_model/data/circulation_selection.py:59-93 select_circulation. src/ssta_model/data/original_sources.py:11-27 scientific_source and verify_original_sources.",
+        "src/ssta_model/prescribed_subsurface_experiment.py:71-89,105-138 prepare. src/ssta_model/atmospheric_representation.py:116-175 target_context. experiments/verify_retained_research.py:17-55 dispatch.",
+        "configs/v03b2_expanded_annual_forcing.toml:1-9, src/ssta_model/expanded_annual_forcing.py:156-175 materialize, docs/m04_globetest_retirement.md:103-119."
+      ],
+      "behaviour": "Some functions honour SSTA_DATA_ROOT. Others open checkout-relative data. B prepare writes preservation files before consulting the retired sibling. A historical atmospheric analysis opens sibling inputs. The M04 source action differs from the older two-repository required action.",
+      "significance": "An absolute override does not relocate every scientific dependency. Historical commands can fail after partial writes.",
+      "scientific_effect": "A mixed checkout and alternate root could combine different data versions. Sealed hashes and comparisons can stop some cases.",
+      "engineering_effect": "The current setup instructions cannot guarantee portable reproduction. A failed prepare may leave a directory which correctly blocks retries.",
+      "remedy": "Classify every active command as current, archived-layout only or compact review. Preflight path existence, ownership, approved aliases, bytes and free space before creating destinations. Route active reads through one resolver with exact fingerprints.",
+      "alternative": "Declare checkout-local inputs mandatory for the historical adapter and explicitly reject unsupported overrides. Preserve original absolute paths only in historical records.",
+      "complexity": "Low to medium",
+      "migration_risk": "A broad string replacement could destroy provenance or accidentally enable unintended sibling access.",
+      "verification": "With an isolated fixture check alternate absolute data root, absent sibling, missing raw input, same name with changed bytes and forbidden symlink. No partial output on rejected preflight. Compare logical identities and exact relocation mappings.",
+      "dependencies": "M04 registry, historical ledgers and local retained-input status.",
+      "stage": "E02 command classification, E03 portable input boundary.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1481,1502–1514",
+        "assessment": "Size agreement supports portability planning only",
+        "basis": "All 20 M04 destinations reportedly matched expected sizes. The data-root override was unset. No content hash, relocated-root run or independent reproduction was performed."
+      }
+    },
+    {
+      "id": "ENG-008",
+      "title": "The long driver repeatedly hashes the package and rebuilds the case order",
+      "category": "Suspected performance bottleneck",
+      "severity": "Medium",
+      "confidence": "High for repeated work. Wall-time share unmeasured.",
+      "evidence": [
+        "src/ssta_model/boundary_consistency.py:51-55 code_records. src/ssta_model/fixed_layer_baseline.py:401-435 MonthlyRunner.month.",
+        "src/ssta_model/long_historical_reference.py:130-140 order and 402-435, 503-521 production. src/ssta_model/data/prepare.py:47-52 checksum.",
+        "All 253 listed package Python files total 3,976,144 bytes at E00b. The fixed L schedule has 1,916 hemisphere-phase months."
+      ],
+      "behaviour": "Each monthly runner writes code_records before starting its integration timer. The frozen-manifest comprehension also calls code_records inside its filter. Each remaining-case calculation rebuilds order(). Only Python files enter that scan. Current native identity is separately present in masked_advection.",
+      "significance": "At E00b source size, one pass per ordinary L case would read 7.62 GB of logical source bytes over 484,748 file visits. Recreating the complete order once per case constructs 3,671,056 keys. This is a static estimate excluding verification and filesystem cache effects.",
+      "scientific_effect": "Removing validation without a stable execution snapshot would permit mid-run drift. Preserving evidence is essential.",
+      "engineering_effect": "Metadata and tiny-file work occur outside the reported integration timer. Repeated order creation scales quadratically if the same pattern is extended.",
+      "remedy": "Measure first. Compute the schedule once. For new jobs bind each case to one immutable source and native-build manifest, verify before use and resume, and detect any live mutation before acceptance.",
+      "alternative": "Keep the existing per-case records for historical replication. Avoid redundant scans inside the comprehension while continuing per-month verification.",
+      "complexity": "Low for schedule hoisting, medium for integrity changes",
+      "migration_risk": "A Git revision alone omits dirty files, compiled binaries and changed helpers. Never retrofit old manifests.",
+      "verification": "Count file opens and hashed bytes, separately time cold/warm preflight, alter a helper and binary in isolated copies and demand rejection. Check identical order and case evidence.",
+      "dependencies": "ENG-003, execution snapshot and E9 timing boundaries.",
+      "stage": "E02 quantify. E03 or E04 only when justified.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1567–1577",
+        "assessment": "Estimate revised for expanded source inventory",
+        "basis": "The receipt supplies a 1,916-case denominator. The current package scan now includes the previously missing physical audit module. Repeated hashing remains a structural estimate. The publication tree may have had a different source count."
+      }
+    },
+    {
+      "id": "ENG-009",
+      "title": "Active guidance mixes historical viewer policies with current routes",
+      "category": "Documentation inconsistency",
+      "severity": "Low",
+      "confidence": "High for source contradictions. Availability of local bundles unverified.",
+      "evidence": [
+        "README.md:48-65, docs/architecture.md:44-61,197-199 and docs/repository_structure.md:12-33.",
+        "configs/pinned_experiments.toml:90-101, src/ssta_model/pinned_experiments.py:12-39 pinned_entries, src/ssta_model/viewer_experiments.py:86-135.",
+        "frontend/src/ui/DampingControls.ts:9-51, src/ssta_model/interactive_preview.py:31-41 parameters, src/ssta_model/numerical_convergence.py:151-167 stepper."
+      ],
+      "behaviour": "The exclusive README catalogue omits visible N03 and V02 entries, the latter backed by V02-R. The architecture page describes fixed seven-day viewer coupling and later a three-day UI versus seven-day API default. It also says research never passes the extra diagonal, although full E3 runs do.",
+      "significance": "Readers may start from the wrong runtime, assume an archived case is available or confuse V02 failure with V02-R recovery.",
+      "scientific_effect": "A mistaken comparison can conflate physics, initialisation, integration and boundary conditions.",
+      "engineering_effect": "Onboarding requires reconciling obsolete and current instructions despite strong E00 indexing.",
+      "remedy": "Add one short current route table linked from README and architecture. Show defaults, quantities, precision, required assets, current versus historical actions and what verify can write. Keep the eight-document crosswalk.",
+      "alternative": "Clearly scope older sections to their executed revision and add one correction note.",
+      "complexity": "Low",
+      "migration_risk": "Record any authorised live-document hash transitions. Never edit frozen snapshots or prior reports.",
+      "verification": "Compare route table to parsed registry, request defaults and resolved scientific settings. Retest navigation and current links and compare with a clean environment.",
+      "dependencies": "ENG-001 and ENG-007. E00 and E00b transition records.",
+      "stage": "Small E03 documentation patch.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1491–1496",
+        "assessment": "Current documentation discrepancies remain",
+        "basis": "Root sizes do not establish bundle membership, application catalogues or launch defaults. The tested distinctions between API and UI remain necessary."
+      }
+    },
+    {
+      "id": "ENG-010",
+      "title": "No direct research runner fixture was found in the inspected portable tests",
+      "category": "Reproducibility weakness",
+      "severity": "Medium",
+      "confidence": "High for absence of a literal constructor in the tracked Python test trees. Moderate for the broader coverage gap because indirect calls remain possible.",
+      "evidence": [
+        "tests/test_higher_order_coupling.py:163-250,250-399 solver and clock fixtures. tests/test_accepted_history.py:14-155 journal tests. tests/test_reference_integrity.py:115-263,308-415,489-530 selection and transaction fixtures.",
+        "src/ssta_model/fixed_layer_baseline.py:220-292,345-462,526-667 MonthlyRunner. src/ssta_model/analysis/connectivity_pair.py:102-151 pair exercises real B runner with historical data.",
+        "tests/test_wet_faces.py:65-87 compiled and retained paths. AST scan of all 121 tracked Python test files found no literal MonthlyRunner constructor call.",
+        "tests/test_long_historical_reference.py:11-34 covers chronology, order and repeated retain_json without a complete worker or restart."
+      ],
+      "behaviour": "Tests exercise operators and synthetic history separately. A02c has real runner use with retained data. The 121 scanned test modules do not directly construct the central monthly runner. Static calls cannot exclude indirect or dynamic coverage.",
+      "significance": "The join of case selection, control endpoints, observers, state precision, files and resume needs a portable regression test.",
+      "scientific_effect": "An otherwise conservative kernel may operate on the wrong month, exchanged files, wrong support or rounded boundaries.",
+      "engineering_effect": "A failed published collection and local-data gating make it harder to diagnose assembly regressions.",
+      "remedy": "Add one small two-hemisphere production-path fixture with unequal volumes, an open edge, a wall, a full cap, a fringe and a leap boundary. Include a writer interruption and a second process resume. Preserve independently computed expected arrays.",
+      "alternative": "First drive the existing runner with tiny in-memory source adapters and a private filesystem. Keep an authorised retained-data acceptance job separate.",
+      "complexity": "Medium",
+      "migration_risk": "Mocking the integrator itself would lose the coverage sought. Fixtures must avoid protected destinations and production build directories.",
+      "verification": "Check the real reader, dispatch, solver, observer, NetCDF, receipt and reload paths. Inject one wrong label, partial product and wrong donor. Assert exact refusal or the agreed numerical result and record actual branch coverage.",
+      "dependencies": "ENG-001, ENG-005, E1–E8 and local build availability.",
+      "stage": "E02 before restructuring. Recheck at E06.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1428–1449,1601–1603",
+        "assessment": "Strengthened static coverage claim",
+        "basis": "All 121 listed test modules were scanned. The five added modules include checks for L calendar, ordering and repeat receipt handling. There is still no direct MonthlyRunner constructor in those test trees. Runtime coverage is unknown."
+      }
+    },
+    {
+      "id": "ENG-011",
+      "title": "The packed step can return a different heat change from the one it reports",
+      "category": "Demonstrated software defect",
+      "severity": "Medium",
+      "confidence": "High for the reusable interface. No historical exposure demonstrated.",
+      "evidence": [
+        "src/ssta_model/physics/advection.py:186-208,254-275 TransportGrid.advance casts to float and calculates diagnostics on the packed result.",
+        "src/ssta_model/physics/masked_advection.py:329-340,404-410 MaskedMUSCL.rhs and step. The compiled path checks the packed shape after gathering. The full-field scatter inherits the caller dtype.",
+        "src/ssta_model/prescribed_subsurface_experiment.py:426-459 uses floating zero and NaN initialisation. src/ssta_model/fixed_layer_baseline.py:193-207 CellProbe.step checks the scattered increment.",
+        "E01a_num_checks.py state_contract, isolated NumPy execution. A 2 by 4 closed zonal ring accepted shapes 4 by 2 and 1 by 8."
+      ],
+      "behaviour": "One 1 K anomaly on unit volumes, unit eastward transport and a 0.1 s step yielded [0.905, 0.095, 0, 0] in float64. Reported content change was +2.78e-17 K m³ for all inputs. Recomputed from returned fields it was -2.98e-8 for float32 and -1 for int64.",
+      "significance": "The standalone scientific step accepts an incorrectly oriented or low-precision field without a reliable indication. The higher-level cell checks and normal float64 initialisation mitigate this in the inspected research route.",
+      "scientific_effect": "A display or serialised array accidentally reused as input can shift cell locations or lose heat while the packed ledger still appears closed.",
+      "engineering_effect": "The shared interface is unsafe to expose directly to restart, visual and batch adapters.",
+      "remedy": "Validate full shape and scientific dtype at the caller boundary before gathering. Require float64 science states and validate mask and coordinate identity on import. Preserve the existing float64 arithmetic and check the returned state against its ledger.",
+      "alternative": "An explicitly separate exploratory importer may convert permitted input arrays to a fresh float64 field before stepping. It must not promote a lossy snapshot to an accepted restart.",
+      "complexity": "Low",
+      "migration_risk": "Previously accepted convenience inputs may require explicit conversion. Keep historical arrays and their existing interpretation intact.",
+      "verification": "Retain the closed ring and transposed-array probes. Reject incompatible inputs before dispatch on both backends. Test noncontiguous float64 views with correct orientation, fringe invariance, inactive NaNs, per-cell increments and the actual returned volume integral.",
+      "dependencies": "E2, E3, E5 and E7. Identify dtype and axis order at each state ingestion point.",
+      "stage": "E02 regression fixture, E03 interface boundary before E05 or V04-R reuse",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1520–1534,1552–1565",
+        "assessment": "Historical input exposure remains unproved",
+        "basis": "The historical and present scatter implementations preserve the input array dtype. An execution hash does not report actual supplied array dtype or shape. The tested production initialiser uses float. Repeat on the supported stack."
+      }
+    },
+    {
+      "id": "ENG-012",
+      "title": "A higher-order step can close its heat budget with exchange attached to the wrong cells",
+      "category": "Potential correctness defect requiring verification",
+      "severity": "Medium",
+      "confidence": "High for the interface gap. The inspected CNES selector protects its normal input path.",
+      "evidence": [
+        "src/ssta_model/core/higher_order_coupling.py:35-70,112-118,139-161,197-210 advance_month combines a grid and a separately supplied thermal stepper.",
+        "src/ssta_model/core/preview.py:90-108 advance_month explicitly checks paired exchange on the older route.",
+        "src/ssta_model/data/circulation_selection.py:129-148 select_circulation recomputes and compares the E3 exchange arrays. src/ssta_model/numerical_convergence.py:151-167 stepper uses the selected rate.",
+        "src/ssta_model/fixed_layer_baseline.py:250-268,493-525 MonthlyRunner constructs a probe and books the split mismatch. tests/test_higher_order_coupling.py:106-141 tests a correctly paired example.",
+        "E01a_num_checks.py exchange_contract, isolated NumPy and SciPy execution with one completed 43,200 s interval."
+      ],
+      "behaviour": "A single positive east face of 100 m³/s over 1e8 m³ cells gives an upward relaxation of 1e-6 s⁻¹ in cell 0. With uniform 1 K, zero other sources and losses, the correctly paired first two cells returned [0.95771339, 0.99909647] K. Rolling only the rate to cell 1 returned [1, 0.95861692] K. Both calls passed, with relative coupled residuals 1.11e-15 and 1.13e-16 respectively.",
+      "significance": "Global energy checks compare work against the supplied diagonal. They cannot establish that the diagonal came from the same signed face graph. This is a deliberately mismatched input to the generic function, with no evidence of a wrong historic pairing.",
+      "scientific_effect": "A misrouted rate changes where subsurface dilution acts. A split mismatch alone cannot distinguish this from the effects of staggered quadrature.",
+      "engineering_effect": "A new shared runner, hot-swapped circulation, cached stepper or resumed member could bypass the current construction guarantees.",
+      "remedy": "At construction or restart of a paired scientific case, bind grid, support, packed ordering, volume, signed divergence and upward rate together. Check the actual reduced diagonal against this pairing before reusing a factorisation. Require zero applied rates off support and keep separately declared unpaired and control cases available.",
+      "alternative": "Derive the thermal exchange inside a single paired-case factory and retain the general numerical routine for explicitly labelled controlled experiments.",
+      "complexity": "Low to medium",
+      "migration_risk": "A blanket requirement in the generic integrator would break deliberate ablations, older experiments and manufactured tests.",
+      "verification": "For a declared paired case, reject a rolled or stale rate, a changed sign, mismatched support and stale factorisation before the first A stage. Accept the correct case and verify its local and integrated signed work. Keep control and unmixed synthetic tests.",
+      "dependencies": "E1, E2, E5 and E7. Declare exchange policy and preserve the original case selector.",
+      "stage": "E02 negative case, E03 case construction before E04 cache reuse",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1520–1534,1552–1565",
+        "assessment": "No evidence of a displaced historical rate",
+        "basis": "The enabled donor and historical operator hash do not identify the exact thermal diagonal or confirm face-to-rate equality. Keep the deliberate displacement as a negative case."
+      }
+    },
+    {
+      "id": "ENG-013",
+      "title": "Unused control values at outflow can conceal a stage extremum",
+      "category": "Demonstrated software defect in a diagnostic guard",
+      "severity": "Medium",
+      "confidence": "High for the guard. No spontaneous violation by the production stencil observed.",
+      "evidence": [
+        "src/ssta_model/core/preview.py:29-52 MonthlyInflow supplies values for every open face.",
+        "src/ssta_model/physics/advection.py:209-250 TransportGrid.advance expands the extrema with all entries of both boundary arrays before testing Euler stages.",
+        "src/ssta_model/physics/masked_advection.py:254-255,380-384 MaskedMUSCL.reconstructed_faces and src/ssta_model/physics/muscl_kernel.c:27-31 muscl_rhs use interior temperature at outflow.",
+        "E01a_num_checks.py envelope_contract injects a deliberately faulty conservative rate to isolate the inherited stage guard."
+      ],
+      "behaviour": "For initial core [0, -0.5, -1] K and zero inflow, an injected [+1, -1, 0] K/s rate over 0.1 s creates +0.1 K. With 0 K dummy outflow the first guard rejects it. Changing only the unused outflow control to +1 K makes it pass with relative residual 2.78e-17.",
+      "significance": "The claimed initial and inflow envelope is wider than the physically available donor range. The manufactured error tests the detector, not the physical stencil.",
+      "scientific_effect": "An erroneous future stencil can introduce new extrema without triggering this guard. This example does not invalidate historical fields.",
+      "engineering_effect": "A future backend acceptance test relying only on the current guard could yield a false pass.",
+      "remedy": "Compute an independent audit envelope from the initial core and actual incoming faces at permitted stage times. For the packed path use outward < 0. Preserve the historical guard alongside the stricter check until differences have been assessed.",
+      "alternative": "Add the independent envelope first to the E02 verifier with a small held-out limiting and sign fixture. Decide production enforcement after classifying any historical trips.",
+      "complexity": "Low for packed faces, medium across both rectangular and packed representations",
+      "migration_risk": "A tighter guard could halt an old run and requires explicit versioning. Never clip a state or widen the bound to force agreement.",
+      "verification": "Mutate only a dummy outflow control and demand identical physical results and verdicts. Both injected violations must fail. Exercise each sign, a completely closed ring, true inflow extrema and both SSP stages.",
+      "dependencies": "E3 and E5. Separate open, inflow and outflow indices.",
+      "stage": "E02 independent guard before E04 kernel comparisons",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1552–1565",
+        "assessment": "Same base advection file at B, L and E00b",
+        "basis": "The published advection.py hashes agree. The synthetic detector weakness remains relevant to both operator versions. No observed physical overshoot is inferred."
+      }
+    },
+    {
+      "id": "ENG-014",
+      "title": "Research timings include overlapping diagnostics and repeated face work",
+      "category": "Suspected performance bottleneck",
+      "severity": "Medium",
+      "confidence": "High for nested timer scopes, repeated NumPy work and the supplied B1 historical fraction. The present isolated cost share remains unmeasured.",
+      "evidence": [
+        "src/ssta_model/physics/masked_advection.py:329-331,386-402 rhs_numpy reconstructs faces once. src/ssta_model/analysis/transport_verification.py:42-60 ProbeGrid.rhs and src/ssta_model/fixed_layer_baseline.py:131-168 CellProbe.rhs each reconstruct again on NumPy and consume the kernel trace on C.",
+        "src/ssta_model/fixed_layer_baseline.py:345-380,434-462,633-666 MonthlyRunner.month wraps the actual step, then measures separate cell and stage work.",
+        "src/ssta_model/core/diffusion.py:104-118,165-185 DiffusionStepper.step stores systems and invokes diagnostics internally. src/ssta_model/core/solver_diagnostics.py:6-25 solver_record performs a sparse matvec and percentile sort.",
+        "src/ssta_model/extended_coupling.py:130-164 StageMonitor.sample computes roughness, gradients and extrema. src/ssta_model/long_historical_reference.py:338-362,544-549 and src/ssta_model/prescribed_subsurface_experiment.py:426-459 use MonthlyRunner.",
+        "At V04-B publication, src/ssta_model/fixed_layer_baseline.py:351-379,432-460,525-664 and src/ssta_model/prescribed_subsurface_experiment.py:443-462. At V04-L publication, src/ssta_model/long_historical_reference.py:76-83,533-538,698-715. E01c-evidence.md section 7.5."
+      ],
+      "behaviour": "With CellProbe on NumPy there are three reconstructions per RHS, six per SSPRK2 substep. C reuses the mutable trace. The reported advection time includes probe work. Implicit time includes solver diagnostics, whose own timer ends before the callback. Timing categories cannot be summed as disjoint costs. The A and B step scopes and the subsequent cell accumulation are sequential children of integration. Monitor and solver diagnostics cannot be added indiscriminately to inclusive totals.",
+      "significance": "Attribution can overstate kernel costs or misstate the effect of replacing one language backend.",
+      "scientific_effect": "Removing the probes wholesale would discard the evidence required to detect altered phase, excessive smoothing and signed exchange errors.",
+      "engineering_effect": "Extra passes over packed arrays, per-stage reductions, weighted sorting and diagnostic histories may be costly in a long integration. No current speedup follows from the static count.",
+      "remedy": "In E02 measure inclusive and exclusive times with identical accepted outputs and observer schedules. If material, expose the exact stage trace to synchronous diagnostics with a documented buffer lifetime. Keep independent replay checks off the hot path and retain mandatory guards.",
+      "alternative": "Leave production arithmetic and observations unchanged if their measured share is small. Select optional high-volume diagnostics only through an explicit output profile.",
+      "complexity": "Low for timing boundaries, medium for trace reuse",
+      "migration_risk": "A borrowed C trace expires at the next RHS and cannot be shared concurrently. Moving independent validation into the kernel could hide defects. Preserve summation order where required.",
+      "verification": "Record counts of RHS calls, reconstructions, solves, matrix reuse, writes and reductions. Compare matched observer policies and full ledgers, including per-cell quadrature, face traces, control import and signed work. Keep an independent diagnostic replay. Include an ordinary endpoint-only case matching a verification case in month, phase, operator, starting state and instrumentation where possible. Label the output policy explicitly.",
+      "dependencies": "E3, E5, E6 and E9. Freeze the same case, compilation identity and observer schedule.",
+      "stage": "E02 attribution, E04 only if measured",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1536–1585",
+        "assessment": "Historical measurement supports advection as the first profiling target",
+        "basis": "The B1 north February 2008 advection scope covered 57.54% of 5.3711 s integration. It includes the diagnostic probe. All five full-model output samples were verification months. No current kernel-only cost or speedup was measured."
+      }
+    },
+    {
+      "id": "ENG-015",
+      "title": "The generic thermal path cannot tell missing required Ekman heating from unsupported heating",
+      "category": "Potential correctness defect requiring verification",
+      "severity": "Medium",
+      "confidence": "High for isolated behaviour. Production exposure depends on the provider and follow-up audits.",
+      "evidence": [
+        "src/ssta_model/core/higher_order_coupling.py:96-111,148-151,251-261 advance_month. src/ssta_model/fixed_layer_baseline.py:53-61 implicit_increments.",
+        "src/ssta_model/forcing/historical.py:10-30 reconstruct_month. src/ssta_model/expanded_annual_forcing.py:198-200,281-308 materialize.",
+        "src/ssta_model/analysis/prescribed_subsurface_response.py:572-583 audit and src/ssta_model/long_historical_reference.py:231-246 audit_case. E01a_num_checks.py missing_heating."
+      ],
+      "behaviour": "One active-cell NaN and a true zero both produced 0 K and 0 J in a source-only half day. The generic coupler rejects infinities but zero-fills NaNs without receiving a support mask. The in-run increment uses the same convention.",
+      "significance": "Zero is appropriate for deliberately unsupported contributions. A missing required rate must be treated differently.",
+      "scientific_effect": "An unexpected gap could silently suppress heating at the generic interface. The B and L audits compare the original fields and can expose a discrepancy.",
+      "engineering_effect": "The issue becomes material when admitting new sources, moving checks or reducing diagnostics.",
+      "remedy": "Require a validated support contract at provider entry, reject nonfinite required rates before zeroing known unsupported contributions, and persist the support denominator.",
+      "alternative": "Use a sealed finite-on-active effective field with a separate immutable coverage layer.",
+      "complexity": "Low to medium",
+      "migration_risk": "Preserve deliberate zero contributions, fringe behaviour and the broader thermal domain. Avoid reinterpreting historical NaNs globally.",
+      "verification": "Test one true wet zero, one missing supported value, one unsupported point, one dry point and a mixed parent. Check both hemispheres, denominator and heat over real seconds.",
+      "dependencies": "E1, E2, ENG-032 and the original wind support.",
+      "stage": "E02 negative fixture before generalising forcing.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1520–1527,1552–1565",
+        "assessment": "Source presence does not settle support validity",
+        "basis": "Both annual runtime files were reported by size only. Missingness on the required wind support still needs a negative example with the actual reader."
+      }
+    },
+    {
+      "id": "ENG-021",
+      "title": "The preview preparation key omits inputs used on a cold build",
+      "category": "Reproducibility weakness",
+      "severity": "Medium",
+      "confidence": "High for dependency omission. No evidence that an existing run used stale data.",
+      "evidence": [
+        "src/ssta_model/data/preview_cache.py:65–111 sources, prepare_cache key construction, 112–144 warm return before configuration load, 155–169 and 182–207 area, initialisation and aggregation",
+        "configs/historical_surface_flux_bilinear_h.toml:16–20 initial_conditions",
+        "src/ssta_model/core/configuration.py:57–79 load_configuration",
+        "src/ssta_model/data/runtime.py:166–186 initial_temperature",
+        "src/ssta_model/data/model_inputs.py:355–408 spherical_cell_areas",
+        "src/ssta_model/interactive_preview.py:103–121 identity, 386–388 run_preview",
+        "src/ssta_model/baseline_sst.py:97–109 preflight, 276–298 run",
+        "src/ssta_model/historical_transport.py:82–133 load_context"
+      ],
+      "behaviour": "The warm key fingerprints many datasets, geometry assets and five helpers, but excludes the TOML governing initial conditions and the area and configuration helpers. A hit returns before configuration validation. A changed helper may change the outer run identity while reusing previously computed geometry. The build writes directly into the key directory. An incomplete directory can block reuse.",
+      "significance": "A cold build and a warm hit need to denote the same declared inputs. The old Baseline SST generator also calls this builder. Historical context loading separately selects the S01-recorded cache and checks products against the cache manifest.",
+      "scientific_effect": "A changed initialisation could be concealed or a changed area routine could leave stale stored weights. No changed archive or invalidated reference trajectory was observed.",
+      "engineering_effect": "A newly keyed run can inherit old preprocessing. Interruptions require manual investigation.",
+      "remedy": "Resolve and validate the approved ERA5 January 1979 initial policy before lookup. Version the key with the consumed settings and helper fingerprints. Populate a private directory, check declared and actual members, write completion last and publish atomically. Retain the existing S01-addressed cache unchanged.",
+      "alternative": "Freeze a separately sealed prepared-input bundle for each approved experiment and reject changed dependencies without rebuilding.",
+      "complexity": "Low to medium",
+      "migration_risk": "Unconditional key replacement can strand protected replay dependencies or duplicate large prepared products.",
+      "verification": "Use isolated tiny sources. Change only the initial policy, area helper or wet map and require a new key or explicit rejection. Hold bytes fixed while changing timestamps and require stable identity. Interrupt before the final manifest and require no visible valid hit. Prove historical lookup still selects original bytes.",
+      "dependencies": "E01b inventory of active and S01-bound products and original seals. A14 E1, E3 and E7.",
+      "stage": "E02 negative tests, then a bounded cache correction before new builds",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1491–1496,1587",
+        "assessment": "Only a sampled preview manifest",
+        "basis": "The partial preview key names two dependencies and several products. Its epoch and complete dependency set were not shown. No real stale hit is inferred."
+      }
+    },
+    {
+      "id": "ENG-022",
+      "title": "Preview result verification can accept an incomplete file inventory",
+      "category": "Demonstrated software defect",
+      "severity": "Medium",
+      "confidence": "High. Reproduced in an isolated call to the published verifier.",
+      "evidence": [
+        "src/ssta_model/interactive_preview.py:124–162 verify_result, 428–448 run_preview cache hit, 777–812 seal and summary, 902–905 export_preview",
+        "tests/test_interactive_preview.py:258–299 test_result_integrity_and_configuration_isolation",
+        "src/ssta_model/baseline_sst.py:86–94 existing_evidence",
+        "src/ssta_model/viewer_experiments.py:168–194 experiment_asset, separate per-asset pinned verification"
+      ],
+      "behaviour": "The verifier checks every digest supplied in the record and checks frame names and byte counts. It does not derive the required scientific files, require a digest for every frame or compare the frame hash stored in the display manifest. The ordinary preview summary containing diagnostics is written after the model/display inventory. An isolated one-tile probe passed with display files only. A changed frame failed while listed and passed after its hash entry was omitted.",
+      "significance": "A positive result is used to qualify reusable previews and some older validation evidence. Later consumers may fail when opening a missing model directory. The positive result alone does not establish a complete scientific run.",
+      "scientific_effect": "An unlisted changed frame can misrepresent the saved state. Preview diagnostics read from an unbound summary can drift independently. No damaged published experiment was established.",
+      "engineering_effect": "Failures may emerge during copying or reading. Repeated cache hits copy entire output trees and inherit earlier summary fields.",
+      "remedy": "Define versioned required member sets from the case, calendar and enabled terms. Compare the inventory with those sets and actual products. Bind scientific diagnostics, identifiers and timestamps to a completion record. Keep per-request timings separate.",
+      "alternative": "Make the current check explicitly display-only and require a stronger scientific verifier before cache reuse, evidence checks and replay.",
+      "complexity": "Medium",
+      "migration_risk": "Legacy records differ in scope. Keep original seals and give each legacy schema an explicit read path.",
+      "verification": "Reject missing and surplus members, missing hemisphere, missing digest, same-size altered bytes, wrong duration, shifted time and changed diagnostics. Accept genuine complete fixtures. Check the distinct pinned path separately.",
+      "dependencies": "E01b examples of preserved legacy manifests. E7 identity and recovery.",
+      "stage": "E02 fixture and evidence qualification, E03 or E05 writer change",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1491–1496,1587",
+        "assessment": "Different manifest class sampled",
+        "basis": "A preview input cache manifest is not a completed job result inventory. It cannot resolve the controlled omitted-entry failure."
+      }
+    },
+    {
+      "id": "ENG-023",
+      "title": "One control reuse path writes rounded values as float64 boundary states",
+      "category": "Demonstrated software defect",
+      "severity": "Low",
+      "confidence": "High for storage semantics. Scientific trajectory impact unproven.",
+      "evidence": [
+        "src/ssta_model/interactive_preview.py:233–248 reusable_control eligibility, 302–349 precision and first-month comparison, 501–512 run_preview reuse, 618–629 and 670–673 boundary writer",
+        "frontend/src/ui/DampingControls.ts:39–42 current viewer settings",
+        "docs/architecture.md:78–81 intended control precision"
+      ],
+      "behaviour": "With advection disabled, a compatible legacy seven-day request can reuse the ordinary float32 control instead of control_boundary. The writer always promotes the returned array to float64 and describes it as suitable for identical inflow. In a one-cell stubbed reuse test, 0.1 became 0.10000000149011612 after promotion.",
+      "significance": "Output dtype alone cannot certify boundary provenance. This branch requires atmospheric forcing enabled, Ekman heating disabled and seven-day coupling. The three-day UI bypasses it.",
+      "scientific_effect": "The current nonadvecting job does not need inflow. A later advecting reuse checks the initial state and first integrated month in full precision and normally rejects rounded histories. Equal first values alone cannot certify every later state. No historical contamination demonstrated.",
+      "engineering_effect": "A misleading boundary field can produce avoidable cache rejection or unsafe future reuse by a less strict reader.",
+      "remedy": "Whenever publishing a reusable boundary, read and validate the genuine full-precision source or compute it afresh. Tag its lineage independently of storage dtype.",
+      "alternative": "Omit the reusable boundary when only a reduced-precision control exists. Keep this explicit in the schema.",
+      "complexity": "Low",
+      "migration_risk": "Existing files retain their original meaning. Do not repair them by recasting or rewriting their seals.",
+      "verification": "Use a source with exactly representable first two states and a later non-representable state. Chain a nonadvecting request into an advecting one. Require bitwise identity of every promised boundary or refusal before reuse.",
+      "dependencies": "ENG-022 inventory policy and E7 replay eligibility.",
+      "stage": "Before adapting legacy controls to E05 or V04-R. No block on independent fixed-layer profiling.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1491–1496,1587",
+        "assessment": "Constrained branch remains unqualified",
+        "basis": "Neither the selected prior control nor a precise boundary array was sampled. An actual trajectory difference remains unproved."
+      }
+    },
+    {
+      "id": "ENG-024",
+      "title": "The playback date can move ahead of the displayed field",
+      "category": "Potential correctness defect requiring verification",
+      "severity": "Medium",
+      "confidence": "High for asynchronous ordering. Frequency and visible duration require a browser test.",
+      "evidence": [
+        "frontend/src/main.ts:49–79 showFrame, 92–111 configurePlayback",
+        "frontend/src/ui/PlaybackControls.ts:50–59 show",
+        "frontend/src/PlaybackController.ts:93–110 tick",
+        "frontend/src/data/comparison.ts:116–139 ComparisonData.frame",
+        "frontend/tests/playback.test.mjs:25–119 clock tests"
+      ],
+      "behaviour": "The playback callback starts an asynchronous field request and immediately updates the labelled timeline. The generation guard discards obsolete responses, but the prior field remains visible until a successful current request. On failure playback pauses and the status changes, without restoring the last successful timeline label.",
+      "significance": "A seek, slow read or failed read can leave the timeline and globe referring to different records. Under sustained delay each completed fetch can already be obsolete.",
+      "scientific_effect": "Users could attribute a pattern to the wrong month. Scientific integration is unaffected.",
+      "engineering_effect": "Nominal clock advances may greatly exceed successfully displayed frames. Eviction from a promise map does not cancel pending requests.",
+      "remedy": "Keep requested and presented indices distinct. Commit field, time, legend and picking metadata together on success. Expose pending or failed state, cap in-flight work and pause exact replay until the selected frame is ready.",
+      "alternative": "For exploratory animation permit explicit dropping of superseded display frames while retaining the last successful presented date and exact manual stepping.",
+      "complexity": "Low to medium",
+      "migration_risk": "Backpressure can reduce visible animation speed. It must leave the integration clock and saved timestamps untouched.",
+      "verification": "Use delayed, reversed, failed and cancelled fetches, rapid seeks and a dataset switch. Assert that the visible date, picked value and field always share an experiment and frame. Measure successful presentations, dropped requests, p95 seek latency and maximum outstanding bytes.",
+      "dependencies": "E05 immutable frame identity and E7 replay checks.",
+      "stage": "V04-R, after E06 scientific acceptance",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1496,1601–1603",
+        "assessment": "Browser reproduction deferred to V04-R",
+        "basis": "No browser was launched. The race is a source-based hypothesis requiring delayed and reordered frame tests."
+      }
+    },
+    {
+      "id": "ENG-031",
+      "title": "The Ekman heating cache can accept unverified products",
+      "category": "Demonstrated software defect",
+      "severity": "Medium",
+      "confidence": "High for cache-hit validation. No evidence that a retained product is damaged.",
+      "evidence": [
+        "src/ssta_model/data/ekman_mean_gradient.py:53-93 prepare_heating derives a key but trusts the product list and identity on a hit. Lines 138-188 write four products directly under the destination. Lines 192-194 load_heating reads the requested archive independently.",
+        "src/ssta_model/interactive_preview.py:399-407,469-474 uses returned identity and loads products. src/ssta_model/baseline_sst.py:97-114,126-131 preflight also uses these products.",
+        "E01 isolated probe used extracted prepare_heating, load_heating, checksum and cache_identity with synthetic paths, files and path resolvers. A correctly keyed folder with identity 'other' and products {} was returned. One unlisted NPZ supplied the sentinel coefficient 99."
+      ],
+      "behaviour": "The loader recomputes input fingerprints, then verifies only items listed in the cached manifest. An empty table passes all(). It does not compare the returned identity, base or source table with the expected values. An interrupted writer can also leave a destination with no complete manifest that blocks a fresh mkdir.",
+      "significance": "A wrong but readable file in the computed directory can enter a preview. An absent archive can fail only later. This scope is distinct from the protected reference-stage cache.",
+      "scientific_effect": "An unverified stress-gradient coefficient or support fraction can change displayed heating or legacy baseline inputs. No historical effect established.",
+      "engineering_effect": "A partial folder can block recovery. A hit can pass its own incomplete declaration.",
+      "remedy": "Before reuse check schema, expected identity, base, sources, exact four product names, directory contents, regular-file status and all checksums. Bind generator dependencies including stress validation. Stage privately, verify, publish once and preserve conflicting directories.",
+      "alternative": "For a bounded replay, use an independently sealed read-only bundle and disable cache creation.",
+      "complexity": "Low for rejection checks, medium for transactional publication.",
+      "migration_risk": "Keep existing receipts and products immutable. Use a new schema or a verified compatibility reader.",
+      "verification": "E1 and E7. Reject empty, omitted, additional, swapped, altered, incorrectly labelled or interrupted entries before materialising coefficients. Verify both hemispheres and a valid cold/warm pair.",
+      "dependencies": "Attested base geometry, expected source and output inventory.",
+      "stage": "E02 negative fixtures before any cache-backed reference. E03 or E05 repair before V04-R.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1491–1496,1587",
+        "assessment": "No real damaged heating product shown",
+        "basis": "A base preview cache listing does not validate membership in the separate heating cache. The demonstrated synthetic hit still warrants failure tests."
+      }
+    },
+    {
+      "id": "ENG-032",
+      "title": "The V04-B Annual24 loader loses predictor and map labels",
+      "category": "Potential correctness defect requiring verification",
+      "severity": "Medium",
+      "confidence": "High for the provider boundary. Original execution inputs and upstream seals remain unverified locally.",
+      "evidence": [
+        "src/ssta_model/prescribed_subsurface_experiment.py:321-344 provider, 426-441 production. src/ssta_model/expanded_annual_forcing.py:98-109 AnnualForcing and 348-368 original map dimensions and mode labels.",
+        "src/ssta_model/forcing/historical.py:10-30 reconstruct_month. src/ssta_model/fixed_layer_baseline.py:239-249,302-317 MonthlyRunner. src/ssta_model/long_historical_reference.py:97-127,402-413 has additional L-specific checks.",
+        "tests/test_expanded_annual_forcing.py:8-27 exercises the contraction and inconsistent dimensions. In an isolated B provider probe, 24 labelled modes with only two nonzero entries, scores (1,2) and slopes (3,7), gave 17. Reversing the first two labelled map rows together with their labels gave 13, with no error. Dataset and fingerprint I/O were mocked."
+      ],
+      "behaviour": "The B loader validates a contiguous calendar window, drops coordinates via .values and records current digests. It does not itself enforce the signed basis pairing, expected hashes, exact mode order, map coordinates, support or units. A permutation can retain valid shapes.",
+      "significance": "Hash recording alone cannot establish that the referenced pair was the approved one. Production preflight and independent reconstructions can provide additional protection. This probe demonstrates a reusable-loader weakness, not a historically swapped input.",
+      "scientific_effect": "A wrong slope-to-score pairing can change both atmospheric and Ekman forcing while each subsequent heat budget closes.",
+      "engineering_effect": "Parallel B, L and early annual providers differ in their validation and time slicing.",
+      "remedy": "Require an independently bound pair of input fingerprints, hemisphere, joint mode labels, signs, dimensions, coordinates, units, full calibration calendar and selected forcing bracket at one typed loading boundary. Keep explicit case-specific time slicing and immutable as-executed readers.",
+      "alternative": "Use a sealed case preflight wrapper over the original provider and verify its results against independent target projections.",
+      "complexity": "Low to medium.",
+      "migration_risk": "Different historical files may encode label conventions differently. Reject unknown layouts and preserve original scores, ordering and intercept policy.",
+      "verification": "E1. Mutate one mode order, score sign, longitude seam, hemisphere, units, first valid month and dependency hash in separate copies. Require early refusal. An explicitly paired sign change must preserve the contraction as a mathematical test, without changing historical identity.",
+      "dependencies": "Local basis and coefficient seals, exact execution manifest, authentic calibration labels.",
+      "stage": "E02 before constructing reference cases, consolidate in E03.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1520–1528,1552–1565",
+        "assessment": "Annual24 products located, pairing unverified",
+        "basis": "The north and south file sizes provide no guarantee of mode, sign, coordinate or time alignment. The local search did not capture the complete forcing_identity record."
+      }
+    },
+    {
+      "id": "ENG-033",
+      "title": "Longitude chunk boundaries can split a parent during Annual24 preparation",
+      "category": "Demonstrated software defect in a non-default configuration",
+      "severity": "Low",
+      "confidence": "High for the isolated aggregation. Published width 240 is aligned.",
+      "evidence": [
+        "configs/v03b2_expanded_annual_forcing.toml:11-17 sets width 240. src/ssta_model/data/preview.py:38-70 block_layout groups adjacent pairs.",
+        "src/ssta_model/expanded_annual_forcing.py:239-259,311-323,347-368,393-408 materialize. src/ssta_model/analysis/forcing_characterization.py:7-28 block_operator and apply.",
+        "E01 isolated block_layout, block_operator and apply with the same tile assignment on two rows of [1,1,2,8,3,3] gave [1,5,3] with width 2, [1,8,3] with width 3."
+      ],
+      "behaviour": "Each tile normalises over the active children it sees and assigns its result to all included parents. A later tile can overwrite a partially represented parent. Both local OLS routes use the same sub-operator. The later historical aggregate check could detect the difference after writing the coefficient files.",
+      "significance": "I/O tuning should not modify a scientific coefficient. The example changes only a synthetic partition. This is not a failure of the configured historical width.",
+      "scientific_effect": "Splitting a pair can bias the applied turbulent and Ekman heat input along tile edges.",
+      "engineering_effect": "A bad width may consume preparation time and leave partially verified outputs.",
+      "remedy": "Select by whole parent groups or reject boundaries that split a mapped parent before writing. Assert unique assignment and full active-area denominators against frozen geometry.",
+      "alternative": "Accumulate unnormalised weighted sums and areas over all chunks and divide once if arbitrary partitions become necessary.",
+      "complexity": "Low for the current factor-two layout.",
+      "migration_risk": "Retain the original reduction order and 240-wide historical reference. A general accumulator can alter rounding.",
+      "verification": "E1 and E3. Compare unsplit and aligned tiles with unequal child values, unequal areas, a dry child and the cyclic edge. Odd partitions must reject before output or reproduce the same parent means within a preregistered roundoff bound.",
+      "dependencies": "Parent map and active areas.",
+      "stage": "E02 fixture. E04 only if retuning or reusing this preparation path.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1520–1521",
+        "assessment": "No non-default production width evidenced",
+        "basis": "File sizes do not establish tile alignment. Retain the odd-width counterexample as a preprocessing test."
+      }
+    },
+    {
+      "id": "ENG-034",
+      "title": "Argo spectral records carry model endpoint times without observation times",
+      "category": "Reproducibility weakness",
+      "severity": "Medium",
+      "confidence": "High for current output metadata. Historical files and downstream interpretation unverified.",
+      "evidence": [
+        "src/ssta_model/data/argo_fixed_layer.py:13-45 monthly_coordinates and src/ssta_model/argo_potential_temperature.py:150-154,326-349 process preserve mapped monthly midpoints.",
+        "src/ssta_model/analysis/long_reference.py:389-404 observation_context, 758-800 _spectra and 966-980 inventory. Every Argo and model record gets actual_endpoint_times = months + 1.",
+        "src/ssta_model/statistical_evaluation.py:1096-1154 export_series retains dataset-specific clocks. docs/v04l_long_historical_reference.md:57-60 distinguishes the sampling. February 2008 RG midpoint from the extracted monthly_coordinates is 15 February 12:00. The spectral endpoint expression gives 1 March 00:00."
+      ],
+      "behaviour": "The observed window is selected by calendar label. Its actual representative times and bounds are discarded in the spectral report. The shared field can denote the comparison model's endpoint, but its owner is unnamed even in an Argo-only JSON file.",
+      "significance": "A downstream reader could mistake the comparison endpoint for an observation time.",
+      "scientific_effect": "No change to the equal-month Fourier inputs is shown. Relabelling an interval estimate as an instantaneous endpoint could mislead later alignment, plotting or lag interpretations.",
+      "engineering_effect": "Standalone records lack sufficient information to reconstruct sample semantics.",
+      "remedy": "Record quantity, sample kind, label, observation midpoint and bounds separately from the corresponding model endpoint. Keep historical records immutable and document the existing field through an interpretation note.",
+      "alternative": "Supply a signed companion time-axis table referenced by the record rather than copying all dates.",
+      "complexity": "Low.",
+      "migration_risk": "Renaming a signed historical field in place would break identities. Version only future products.",
+      "verification": "E7 and E8. Compare all Argo records with their time coordinates and bounds for 28–31 day months, including February 2008. Check model endpoints and the unaltered sample order and spectra independently.",
+      "dependencies": "O01-T time axis and bounds, L forcing-month table.",
+      "stage": "E02 sampling contract and E05 output schema before V04-R.",
+      "status": "Open at E01c",
+      "e01c_review": {
+        "local_lines": "1529–1534,1567–1579",
+        "assessment": "No contradictory historical clock evidence",
+        "basis": "The production final date and the sampled 30-day receipt are consistent. Neither addresses the ownership of observation time labels in the derived spectral JSON."
+      }
+    }
+  ],
+  "outcome": "C",
+  "audit_closed": true,
+  "implementation_authorised": false,
+  "decision": "Qualify a bounded reference path before broad optimisation or restructuring. No demonstrated corruption of the published B or L science.",
+  "evidence_window_utc": [
+    "2026-12-28T20:33:48Z",
+    "2026-12-28T20:35:41Z"
+  ],
+  "coverage": {
+    "retrieved_files": 851,
+    "listed": 1367,
+    "reported_tracked": 1419,
+    "names_omitted": 52,
+    "python_files_scanned": 583
+  },
+  "priority_counts": {
+    "High": 2,
+    "Medium": 17,
+    "Low": 4
+  },
+  "review_key": "local_lines refer to the supplied E01b-01 transcript. The finding status remains open until verified remediation or explicit exclusion of the affected path. Review notes identify changes in evidence since E01a. Historical comparisons use the exact B and L publications listed in section 7.3 of the evidence appendix."
+}

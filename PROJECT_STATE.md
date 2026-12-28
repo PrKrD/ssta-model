@@ -1,10 +1,12 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E00b](docs/e00b_documentation_corrections.md) complete, Outcome A (documentation).** The scientific
-reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
-The next task is **E01, independent repository architecture and engineering
-audit**. It has not started. No engineering redesign, new integration, parameter
-change or stochastic experiment is authorized by this record.
+**29 December 2026 · [E01](docs/engineering/README.md) closed, Outcome C.**
+The owner accepted the independent audit, not broad engineering changes.
+[E02a-1](docs/engineering/e02a1_verification_hardening.md) covers clean CI and
+verification hardening; its final receipt binds the tested commit and decision.
+The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
+No historical trajectory was demonstrated invalid. No new integration, parameter
+change, restructuring or optimization is authorized by this record.
 
 ## Research question
 
@@ -159,26 +161,25 @@ input identities and explicit version transitions.
 
 ## Roadmap
 
-The user inserted E00 and E00b after A14, superseding only its immediate sequence.
-[A14's published handoff](docs/a14_engineering_handoff.md) remains intact.
+The [engineering register](docs/engineering/engineering_findings.json) controls
+finding dispositions. E00 and E00b consolidated and corrected documentation;
+[A14's handoff](docs/a14_engineering_handoff.md) remains frozen. E10
+(reproducibility and failure containment) and E11 (end-to-end scientific
+delivery) extend E1–E9 as acceptance families, not milestones.
 
-- **E00** — Documentation consolidation and migration, completed. Historical
-  links require their original context; no scientific implementation changed.
-- **E00b** — Scientific documentation corrections and editorial verification, completed.
-- **E01** — Independent repository architecture and engineering audit, next.
-  The second independent fixer should inspect the actual repository directly
-  or cooperate with local Codex through a documented review and implementation
-  workflow. Independently compare these new documents with code, configurations
-  and evidence. This page is not proof of agreement.
-- **E02–E06**, conditional on E01: E02 performance profiling and numerical
-  equivalence benchmarks; E03 repository restructuring and consolidation;
-  E04 computational kernel and simulation optimisation; E05 storage,
-  checkpointing, restart and visualisation interfaces; E06 independent
-  engineering verification and acceptance.
-- **V04-R** — Interactive visual model restoration and historical replay.
-  **V05** — Stochastic atmospheric forcing development. Neither is active.
-  Later stages concern long integrations, ensembles, scientific analysis
-  and dissertation preparation. [Future design](docs/a14_future_research_design.md)
-  treats four independent 250-year members with separate spin-up as
-  conditional precision planning, not a production requirement or evidence
-  of real-world skill.
+- **E01** — Independent audit closed with 23 findings open at closure.
+- **E02a-1** — Registration, CI recovery and scientific verification guards.
+- **E02a-2** — Case identity, configuration ownership, forcing coordinates,
+  input validation and cache qualification. Not started.
+- **E02a-3** — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
+- **E02a-4** — Portable end-to-end execution, output integrity and restart.
+- **E02b** — Profiling, resource measurements and numerical equivalence benchmarks.
+- **E03** — Selective restructuring and shared scientific execution architecture.
+- **E04** — Optimization only on measured need and benefit.
+- **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
+- **E06** — Independent engineering verification and acceptance.
+- **V04-R** — Interactive restoration and historical replay.
+- **V05** — Stochastic atmospheric forcing development. Later long integrations,
+  ensembles, analysis and dissertation work remain conditional. The
+  [future design](docs/a14_future_research_design.md) is precision planning,
+  not a production requirement or evidence of predictive skill.

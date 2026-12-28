@@ -1,0 +1,69 @@
+# Engineering evidence and ownership
+
+**E01 closed, Outcome C (29 December 2026).** The owner accepted Astra Pro's
+independent audit at its stated scope, not the software for broad changes.
+All 23 findings were open: 2 High, 17 Medium, 4 Low. E01b-01 was sufficient;
+no further general investigation is required. Neither invalid historical B/L
+results nor permission to implement changes followed from the audit.
+
+Read the unchanged [audit](e01_independent_audit.md), [evidence](e01_evidence.md)
+and [original records](e01_original_findings.json). Their original filenames
+and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
+The original acceptance flag records engineering acceptance, not audit closure.
+
+## How to read and update the register
+
+The [live register](engineering_findings.json) is an amendment layer. Resolve
+each original JSON pointer and check its ID before inheriting the fields
+listed in `inherited`. The original verification text is the minimum, not a
+claim that it passed. Keep the original severity, numbering gaps and historical
+exposure separate from prospective correction. Append dated evidence, scope,
+risk, actions and reopening criteria; never overwrite the originals. Assign
+new issues distinct IDs outside this snapshot. The table below projects title,
+severity and proposed owner only; the JSON controls disposition.
+
+**Open** means unresolved. **Investigating** records active work; **partially
+mitigated** requires a named residual route. **Corrected pending verification**
+does not authorize reliance. **Corrected and verified** applies only to the
+tested scope. For ENG-001 apply the register's publication gate: the final
+local receipt supplies the dated closing amendment for that exact commit,
+without a second commit changing the tested SHA. Without matching evidence
+retain pending status. Reopen on regression.
+
+## Ownership and sequence
+
+| ID | Severity | Owner | Original title |
+|---|---|---|---|
+| ENG-001 | High | E02a-1 | Published Python CI cannot collect the scientific suite |
+| ENG-002 | High | E02a-1 | Python optimisation can remove scientific acceptance gates |
+| ENG-003 | Medium | E02a-4 | The open end of a restart journal trusts its own file inventory |
+| ENG-004 | Low | E02a-2 | The donor API accepts the placeholder month as the final donor sample |
+| ENG-005 | Medium | E02a-2 | Declared B settings and executed settings have separate owners |
+| ENG-006 | Medium | E02a-2 | The research runner depends on retained historical experiments and display-era caches |
+| ENG-007 | Medium | E02a-2 | Historical preparation and current access resolve different data roots |
+| ENG-008 | Medium | E02b | The long driver repeatedly hashes the package and rebuilds the case order |
+| ENG-009 | Low | E03 | Active guidance mixes historical viewer policies with current routes |
+| ENG-010 | Medium | E02a-4 | No direct research runner fixture was found in the inspected portable tests |
+| ENG-011 | Medium | E02a-3 | The packed step can return a different heat change from the one it reports |
+| ENG-012 | Medium | E02a-3 | A higher-order step can close its heat budget with exchange attached to the wrong cells |
+| ENG-013 | Medium | E02a-3 | Unused control values at outflow can conceal a stage extremum |
+| ENG-014 | Medium | E02b | Research timings include overlapping diagnostics and repeated face work |
+| ENG-015 | Medium | E02a-2 | The generic thermal path cannot tell missing required Ekman heating from unsupported heating |
+| ENG-021 | Medium | E05 | The preview preparation key omits inputs used on a cold build |
+| ENG-022 | Medium | E05 | Preview result verification can accept an incomplete file inventory |
+| ENG-023 | Low | E05 | One control reuse path writes rounded values as float64 boundary states |
+| ENG-024 | Medium | V04-R | The playback date can move ahead of the displayed field |
+| ENG-031 | Medium | E02a-2 | The Ekman heating cache can accept unverified products |
+| ENG-032 | Medium | E02a-2 | The V04-B Annual24 loader loses predictor and map labels |
+| ENG-033 | Low | E02a-2 | Longitude chunk boundaries can split a parent during Annual24 preparation |
+| ENG-034 | Medium | E02a-2 | Argo spectral records carry model endpoint times without observation times |
+
+Follow the [roadmap](../../PROJECT_STATE.md#roadmap). Before E02b, qualify the
+chosen headless cases, input and operator identities, state and exchange
+interfaces, portable fixture, containment and restart. Exclude unqualified
+viewer paths and caches; ENG-021/022 need adversarial fixtures before reuse,
+ENG-023 must not supply reference boundaries. E02b measures ENG-008/014,
+not permission to optimize. E03–E05 remedies depend on evidence. E06 and
+V04-R are separate gates. Apply E10 (reproducibility and failure containment)
+and E11 (end-to-end scientific delivery) alongside [A14 E1–E9](../a14_engineering_handoff.md);
+these are acceptance families, not milestones.

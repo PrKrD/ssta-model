@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "source_sha256": "790c4dcc817e5b4293893ba92aff41f60d2f735141e6e3096893fec7b96b68be",
+  "inherited": {
+    "historical_exposure": "e01c_review",
+    "risk": [
+      "scientific_effect",
+      "engineering_effect",
+      "migration_risk"
+    ],
+    "proposed_correction": "remedy",
+    "minimum_acceptance": "verification",
+    "source_and_tests": "evidence",
+    "dependencies": "dependencies"
+  },
+  "publication_gate": {
+    "id": "ENG-001",
+    "evidence": "runs/e02a1/completion.json",
+    "requires": "Published E02a-1 SHA equals verified main and push run HEAD; checks (3.11), checks (3.12), frontend successful; skips reviewed and native coverage verified",
+    "on_success": "Corrected and verified",
+    "otherwise": "Corrected pending verification"
+  },
+  "findings": {
+    "ENG-001": {
+      "original": "e01_original_findings.json#/records/0",
+      "severity": "High",
+      "owner": "E02a-1",
+      "scope": "Full portable Python CI on 3.11 and 3.12; retain frontend",
+      "status": "Corrected pending verification",
+      "disposition": "Apply the publication gate below at the E02a-1 commit",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-1",
+          "status": "Corrected pending verification"
+        }
+      ],
+      "outstanding": "Require same-commit CI evidence",
+      "reopen": "Clean collection, matrix, quality or frontend regression",
+      "verification_evidence": [
+        "e02a1_verification_hardening.md",
+        "../../.github/workflows/ci.yml",
+        "../../README.md"
+      ]
+    },
+    "ENG-002": {
+      "original": "e01_original_findings.json#/records/1",
+      "severity": "High",
+      "owner": "E02a-1",
+      "scope": "Normal package imports and dependent CLI execution; reject optimized interpreters",
+      "status": "Corrected and verified",
+      "disposition": "Prospective correction; optimized execution unsupported",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-1",
+          "status": "Corrected and verified"
+        }
+      ],
+      "outstanding": "Retain the guard until every dependent gate has explicit validation",
+      "reopen": "Any supported route bypasses validation or publishes after rejection",
+      "verification_evidence": [
+        "e02a1_verification_hardening.md",
+        "../../tests/test_verification_modes.py",
+        "../../src/ssta_model/__init__.py",
+        "../../src/ssta_model/analysis/recovered_baseline.py",
+        "../../src/ssta_model/long_historical_reference.py",
+        "../../src/ssta_model/prescribed_subsurface_experiment.py"
+      ]
+    },
+    "ENG-003": {
+      "original": "e01_original_findings.json#/records/2",
+      "severity": "Medium",
+      "owner": "E02a-4",
+      "scope": "The open end of a restart journal trusts its own file inventory",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 adversarial fixture, E05 before long runs.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-004": {
+      "original": "e01_original_findings.json#/records/3",
+      "severity": "Low",
+      "owner": "E02a-2",
+      "scope": "The donor API accepts the placeholder month as the final donor sample",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 negative case, E03 adapter.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-005": {
+      "original": "e01_original_findings.json#/records/4",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "Declared B settings and executed settings have separate owners",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 freeze first. E03 consolidate incrementally.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-006": {
+      "original": "e01_original_findings.json#/records/5",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "The research runner depends on retained historical experiments and display-era caches",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 readiness, E03 boundaries.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-007": {
+      "original": "e01_original_findings.json#/records/6",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "Historical preparation and current access resolve different data roots",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 command classification, E03 portable input boundary.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-008": {
+      "original": "e01_original_findings.json#/records/7",
+      "severity": "Medium",
+      "owner": "E02b",
+      "scope": "The long driver repeatedly hashes the package and rebuilds the case order",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 quantify. E03 or E04 only when justified.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-009": {
+      "original": "e01_original_findings.json#/records/8",
+      "severity": "Low",
+      "owner": "E03",
+      "scope": "Active guidance mixes historical viewer policies with current routes",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "Small E03 documentation patch.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-010": {
+      "original": "e01_original_findings.json#/records/9",
+      "severity": "Medium",
+      "owner": "E02a-4",
+      "scope": "No direct research runner fixture was found in the inspected portable tests",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 before restructuring. Recheck at E06.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-011": {
+      "original": "e01_original_findings.json#/records/10",
+      "severity": "Medium",
+      "owner": "E02a-3",
+      "scope": "The packed step can return a different heat change from the one it reports",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 regression fixture, E03 interface boundary before E05 or V04-R reuse",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-012": {
+      "original": "e01_original_findings.json#/records/11",
+      "severity": "Medium",
+      "owner": "E02a-3",
+      "scope": "A higher-order step can close its heat budget with exchange attached to the wrong cells",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 negative case, E03 case construction before E04 cache reuse",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-013": {
+      "original": "e01_original_findings.json#/records/12",
+      "severity": "Medium",
+      "owner": "E02a-3",
+      "scope": "Unused control values at outflow can conceal a stage extremum",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 independent guard before E04 kernel comparisons",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-014": {
+      "original": "e01_original_findings.json#/records/13",
+      "severity": "Medium",
+      "owner": "E02b",
+      "scope": "Research timings include overlapping diagnostics and repeated face work",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 attribution, E04 only if measured",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-015": {
+      "original": "e01_original_findings.json#/records/14",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "The generic thermal path cannot tell missing required Ekman heating from unsupported heating",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 negative fixture before generalising forcing.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-021": {
+      "original": "e01_original_findings.json#/records/15",
+      "severity": "Medium",
+      "owner": "E05",
+      "scope": "The preview preparation key omits inputs used on a cold build",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 negative tests, then a bounded cache correction before new builds",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": [],
+      "isolation": "Exclude this preview/control route from headless qualification; require negative fixture before reuse."
+    },
+    "ENG-022": {
+      "original": "e01_original_findings.json#/records/16",
+      "severity": "Medium",
+      "owner": "E05",
+      "scope": "Preview result verification can accept an incomplete file inventory",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 fixture and evidence qualification, E03 or E05 writer change",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": [],
+      "isolation": "Exclude this preview/control route from headless qualification; require negative fixture before reuse."
+    },
+    "ENG-023": {
+      "original": "e01_original_findings.json#/records/17",
+      "severity": "Low",
+      "owner": "E05",
+      "scope": "One control reuse path writes rounded values as float64 boundary states",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "Before adapting legacy controls to E05 or V04-R. No block on independent fixed-layer profiling.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": [],
+      "isolation": "Exclude this preview/control route from headless qualification; require negative fixture before reuse."
+    },
+    "ENG-024": {
+      "original": "e01_original_findings.json#/records/18",
+      "severity": "Medium",
+      "owner": "V04-R",
+      "scope": "The playback date can move ahead of the displayed field",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "V04-R, after E06 scientific acceptance",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-031": {
+      "original": "e01_original_findings.json#/records/19",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "The Ekman heating cache can accept unverified products",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 negative fixtures before any cache-backed reference. E03 or E05 repair before V04-R.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-032": {
+      "original": "e01_original_findings.json#/records/20",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "The V04-B Annual24 loader loses predictor and map labels",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 before constructing reference cases, consolidate in E03.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-033": {
+      "original": "e01_original_findings.json#/records/21",
+      "severity": "Low",
+      "owner": "E02a-2",
+      "scope": "Longitude chunk boundaries can split a parent during Annual24 preparation",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 fixture. E04 only if retuning or reusing this preparation path.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    },
+    "ENG-034": {
+      "original": "e01_original_findings.json#/records/22",
+      "severity": "Medium",
+      "owner": "E02a-2",
+      "scope": "Argo spectral records carry model endpoint times without observation times",
+      "status": "Open",
+      "disposition": "Unresolved; proposed ownership only",
+      "history": [
+        {
+          "date": "2026-12-29",
+          "stage": "E01",
+          "status": "Open"
+        }
+      ],
+      "outstanding": "E02 sampling contract and E05 output schema before V04-R.",
+      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "verification_evidence": []
+    }
+  }
+}

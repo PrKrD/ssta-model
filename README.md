@@ -56,11 +56,18 @@ available and disposable independently of these scientific archives.
 
 ## Start locally
 
+Use ordinary Python (no `-O`, `-OO` or optimization environment setting).
+The package rejects optimized imports to keep scientific assertions active.
+For clean CI and local tests use the install line below in a fresh virtual
+environment, then run `python -m pytest --collect-only -q` and
+`python -m pytest -ra`. No viewer export is required for portable tests.
+The [engineering register](docs/engineering/README.md) explains scope and exclusions.
+
 Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in
 `data/processed/`:
 
 ```sh
-python -m pip install -e ".[dev,api,visualization]"
+python -m pip install -e ".[dev,api,visualization,observations]"
 python experiments/export_static_viewer.py
 python -m uvicorn ssta_model.api:app --reload
 ```

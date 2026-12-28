@@ -375,15 +375,17 @@ class SubsurfaceSource:
 
 
 def production(root):
-    assert all(
+    if not all(
         os.environ.get(k) == "1" for k in ["OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"]
-    )
+    ):
+        raise RuntimeError("V04-B requires OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=1")
     out = root / DESTINATION
     if (out / "production_started.json").exists():
         raise FileExistsError(
             "Diagnose/preserve previous production; no silent restart"
         )
-    assert read(out / "source_verification.json")["mapping_conserves_allocated_heat"]
+    if not read(out / "source_verification.json")["mapping_conserves_allocated_heat"]:
+        raise ValueError("V04-B source mapping failed allocated heat conservation")
     started = perf_counter()
     archive(root, "production")
     save(out / "production_started.json", {"started": True})

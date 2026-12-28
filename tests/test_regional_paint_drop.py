@@ -8,6 +8,7 @@ import xarray as xr
 
 from ssta_model.analysis.paint_drop_audit import centroid, periodic_grid_distance
 from ssta_model.paint_drop import REGIONS, choose_patch, integrate, load_inputs
+from ssta_model.physics.masked_advection import WetFaces
 
 
 @pytest.mark.parametrize("region", list(REGIONS))
@@ -97,6 +98,7 @@ def test_snapshot_spool_matches_in_memory_float64_integration(tmp_path):
     data = dict(
         core=core,
         active=core,
+        connectivity=WetFaces(core),
         area=np.ones(shape) * 10,
         H=np.ones(shape),
         east=np.ones(shape) * 1e-5,

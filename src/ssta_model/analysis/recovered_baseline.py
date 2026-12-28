@@ -1,5 +1,6 @@
 """Completed recovered V02 analysis using original native weights and ledgers."""
 
+from math import isfinite
 from time import perf_counter
 
 import numpy as np
@@ -22,26 +23,41 @@ from ssta_model.targeted_convergence import read
 
 
 def case_summary(folder):
+    def checked(value, field, limit):
+        if not isfinite(value) or value > limit:
+            raise ValueError(
+                f"{folder}: {field}={value!r} must be finite and <= {limit}"
+            )
+        return value
+
+    def maximum(rows, field, limit, *, default=None):
+        values = (checked(row[field], field, limit) for row in rows)
+        return max(values) if default is None else max(values, default=default)
+
     p = read(folder / "performance.json")
     b = read(folder / "budget.json")
     s = read(folder / "solves.json")
     st = read(folder / "stages.json")
     a = read(folder / "advection.json")
     m = read(folder / "monitor.json")
-    assert all(not x["rejected"] and x["cg_status"] == 0 for x in s)
+    for i, solve in enumerate(s):
+        if solve["rejected"] or solve["cg_status"] != 0:
+            raise ValueError(
+                f"{folder}: rejected step or failed cg_status at solve {i}"
+            )
     r = {
         "path": str(folder),
         "performance": p,
         "budget": b,
-        "maximum_physical_W_m2": max(x["physical_maximum_W_m2"] for x in s),
-        "maximum_physical_relative": max(
-            x["physical_norm_relative_residual"] for x in s
+        "maximum_physical_W_m2": maximum(s, "physical_maximum_W_m2", 1e-6),
+        "maximum_physical_relative": maximum(
+            s, "physical_norm_relative_residual", 1e-10
         ),
-        "maximum_stage_relative": max(x["relative_budget_residual"] for x in st),
-        "maximum_advection_relative": max(
-            (x["relative_budget_residual"] for x in a), default=0.0
+        "maximum_stage_relative": maximum(st, "relative_budget_residual", 1e-10),
+        "maximum_advection_relative": maximum(
+            a, "relative_budget_residual", 1e-10, default=0.0
         ),
-        "maximum_CFL": max((x["max_absolute_face_CFL"] for x in a), default=0.0),
+        "maximum_CFL": maximum(a, "max_absolute_face_CFL", 0.25 + 1e-12, default=0.0),
         "minimum_K": min(x["minimum_K"] for x in m),
         "maximum_K": max(x["maximum_K"] for x in m),
         "maximum_neighbour_contrast_K": max(
@@ -50,23 +66,18 @@ def case_summary(folder):
         "maximum_gradient_K_100km": max(x["gradient_rms_K_100km"] for x in m),
         "maximum_high_mode_K": max(abs(x["high_mode_projection_K"]) for x in m),
     }
-    assert (
-        r["maximum_physical_W_m2"] <= 1e-6 and r["maximum_physical_relative"] <= 1e-10
+    checked(b["whole_step_relative_budget"], "whole_step_relative_budget", 1e-8)
+    checked(
+        p["maximum_cell_closure_tolerance_ratio"],
+        "maximum_cell_closure_tolerance_ratio",
+        1,
     )
-    assert (
-        r["maximum_stage_relative"] <= 1e-10
-        and r["maximum_advection_relative"] <= 1e-10
-        and r["maximum_CFL"] <= 0.25 + 1e-12
-    )
-    assert (
-        b["whole_step_relative_budget"] <= 1e-8
-        and p["maximum_cell_closure_tolerance_ratio"] <= 1
-    )
-    assert all(
-        x["temperature_quadrature"] == "reduced old/new average"
-        for x in st
-        if x["operator"] == "B"
-    )
+    for stage in st:
+        if (
+            stage["operator"] == "B"
+            and stage["temperature_quadrature"] != "reduced old/new average"
+        ):
+            raise ValueError(f"{folder}: invalid B temperature_quadrature")
     return r
 
 

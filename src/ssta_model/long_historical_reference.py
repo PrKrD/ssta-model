@@ -70,7 +70,8 @@ def config(root):
     assert cfg["simulation"]["end_time"] == "2019-01-01T00:00:00"
     assert cfg["simulation"]["first_forcing_month"] == "1979-02"
     assert cfg["simulation"]["last_forcing_month"] == "2018-12"
-    assert cfg["simulation"]["trajectories"] == ["L_control", "L0"]
+    if cfg["simulation"]["trajectories"] != ["L_control", "L0"]:
+        raise ValueError("V04-L requires trajectories L_control then L0")
     assert cfg["physics"]["incoming_subsurface_anomaly"] == "zero"
     assert cfg["physics"]["rho"] == 1025 and cfg["physics"]["cp"] == 3990
     assert cfg["numerics"]["verification_months"] == [
@@ -85,7 +86,8 @@ def config(root):
         cfg["numerics"]["coupling_days"] == 0.5
         and cfg["numerics"]["reference_days"] == 0.25
     )
-    assert cfg["numerics"]["cg_rtol"] == 1e-14 and cfg["numerics"]["cfl"] == 0.25
+    if cfg["numerics"]["cg_rtol"] != 1e-14 or cfg["numerics"]["cfl"] != 0.25:
+        raise ValueError("V04-L requires cg_rtol=1e-14 and cfl=0.25")
     assert [cfg["numerics"][k] for k in ["rms_K", "p99_K", "maximum_K"]] == [
         0.005,
         0.01,
@@ -197,17 +199,22 @@ def audit_case(
     execution = read(folder / "execution.json")
     if frozen is None:
         frozen = read(root / OUT / "execution_sources/production/manifest.json")
-    assert (
-        execution["configuration_sha256"] == frozen[configuration_path]
-        and execution["days"] == days
-    )
-    assert execution["month"] == str(month) and execution["index"] == index
-    assert execution["control"] == (phase == "L_control") and execution[
+    if (
+        execution["configuration_sha256"] != frozen[configuration_path]
+        or execution["days"] != days
+    ):
+        raise ValueError(f"{folder}: configuration digest or step mismatch")
+    if execution["month"] != str(month) or execution["index"] != index:
+        raise ValueError(f"{folder}: expected {month} at index {index}")
+    if execution["control"] != (phase == "L_control") or execution[
         "geometry_identity"
-    ] == geometry_identity(item)
-    assert execution["forcing_identity"] == forcing.identity
+    ] != geometry_identity(item):
+        raise ValueError(f"{folder}: phase or geometry mismatch for {phase}")
+    if execution["forcing_identity"] != forcing.identity:
+        raise ValueError(f"{folder}: forcing identity mismatch")
     for name, digest in execution["code_sha256"].items():
-        assert frozen[name] == digest
+        if frozen[name] != digest:
+            raise ValueError(f"{folder}: source digest mismatch for {name}")
     with xr.open_dataset(folder / "states.nc") as d:
         assert d.temperature_anomaly.dtype == np.dtype("float64")
         assert d.time.values[-1] == (month + 1).astype("datetime64[ns]")
@@ -330,7 +337,8 @@ def audit_case(
 
 def retain_json(path, value):
     if path.exists():
-        assert read(path) == value
+        if read(path) != value:
+            raise ValueError(f"Retained evidence mismatch: {path}")
     else:
         atomic_json(path, value)
 
@@ -382,6 +390,11 @@ def status(root):
     }
 
 
+def _verify_initial(initial, active):
+    if not np.all(endpoint(initial)[active] == 0):
+        raise ValueError(f"{initial}: expected zero initial anomaly on active cells")
+
+
 def production(root, resume=False):
     cfg = config(root)
     out = root / OUT
@@ -401,7 +414,8 @@ def production(root, resume=False):
             )
         frozen = read(out / "execution_sources/production/manifest.json")
         verify_files(root, frozen)
-        assert read(out / "implementation_acceptance.json")["passed"]
+        if not read(out / "implementation_acceptance.json")["passed"]:
+            raise ValueError("V04-L implementation acceptance failed")
         sources = read(out / "source_identity_preflight.json")
         for h in HEMISPHERES:
             assert (
@@ -435,7 +449,8 @@ def production(root, resume=False):
         history = AcceptedHistory(root, out, identity, order())
         accepted = history.verified_prefix()
         if already_complete:
-            assert accepted == 1916
+            if accepted != 1916:
+                raise ValueError(f"V04-L completion has only {accepted} verified cases")
             return read(out / "production_complete.json")
         context, items = setup(root)
         for key in order()[:accepted]:
@@ -462,7 +477,7 @@ def production(root, resume=False):
                     ),
                     initial,
                 )
-            assert np.all(endpoint(initial)[item["data"]["active"]] == 0)
+            _verify_initial(initial, item["data"]["active"])
         invocation = (
             datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
             + "_"
@@ -570,7 +585,8 @@ def production(root, resume=False):
             )
             proof = folder / "independent_physical_audit.json"
             if proof.exists():
-                assert read(proof) == audit
+                if read(proof) != audit:
+                    raise ValueError(f"Independent physical audit mismatch: {proof}")
             else:
                 atomic_json(proof, audit)
             verification_files = {}
@@ -681,14 +697,16 @@ def production(root, resume=False):
                     "/1916",
                     flush=True,
                 )
-        assert len(list((out / "accepted").rglob("*.json"))) == 1916
+        if len(list((out / "accepted").rglob("*.json"))) != 1916:
+            raise ValueError("V04-L requires 1916 accepted cases before completion")
         reports = {}
         for month in cfg["numerics"]["verification_months"]:
             for h in HEMISPHERES:
                 for phase in PHASES:
                     name = f"half_quarter_{phase}_{h}_{month}"
                     record = read(out / (name + ".json"))
-                    assert record["all_passed"]
+                    if not record["all_passed"]:
+                        raise ValueError(f"V04-L numerical verification failed: {name}")
                     reports[name] = record
         retain_json(
             out / "numerical_acceptance.json",
