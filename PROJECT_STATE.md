@@ -1,3 +1,5 @@
+> **Current authority: A13, 29 December 2026.** Outcome B; A14 next, not begun. See [closure](docs/a13_audit_register_closure.md) and the dated roadmap below. Earlier “latest” labels are historical.
+
 > **Latest: V04-O offline analysis (26 December 2026).** Fixed-volume pairing passes; absolute rates remain observationally unidentified and the zero incoming anomaly matters thermally. See the [V04-O report](docs/v04o_vertical_exchange_adequacy.md).
 
 > **V04-N completed (26 December 2026).** The controlled containing-cell H pair passed all numerical gates but widened the original deep variance deficit. The bilinear production representation remains unchanged. See the [V04-N report](docs/v04n_fixed_layer_depth_sensitivity.md).
@@ -483,9 +485,17 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 | V04-I | Complete offline: conditional heating significant, but paired observed-state augmentation increases residual variance; no integration/source recommendation. The proposed snapshot benchmark is now completed as V04-I2; integration/source remain deferred. [Report](docs/v04i_anomalous_geostrophic_transport.md). |
 | V04-I2 | Complete offline. Large heating persists with direct gradients/native MUSCL, substantial local geometry/exchange disagreement. **Defer source/integration pending physical depth/gradient/exchange constraints; no automatic tuning or acquisition.** [Report](docs/v04i2_anomalous_transport_representativeness.md). |
 | V04-J | Scientific replay complete; execution/accounting accepted, multi-metric response rejected as reference. No stochastic promotion. Exact scoped publication outcome/SHAs in completion receipt. One next action: consolidated adequacy/uncertainty synthesis, not started. [Report](docs/v04j_complete_flux_replay.md). |
-| Audit closeout | Remaining independent register review and scientific synthesis recommended after A12. Not authorized or started. |
-| V04-R | Historical Model Visualization and Scientific Replay planned after the audit programme and before V05. Preserve γ = 16.072239642825945 W m⁻² K⁻¹ for historical experiments, audits and replay. Not started. |
-| V05 | Stochastic atmospheric generation deferred. Confirmed future reference γ = 16 W m⁻² K⁻¹ (28 December 2026); not implemented through A12. No generator fit or synthetic series exists from V04-E. |
+| A13 | Independent scientific audit register closure. |
+| A14 | Integrated scientific synthesis and model specification. |
+| E01 | Independent repository architecture and engineering audit. |
+| E02 | Performance profiling, reference benchmarks and numerical equivalence criteria. |
+| E03 | Repository restructuring, consolidation and maintainability. |
+| E04 | Computational kernel and simulation performance optimisation. |
+| E05 | Storage, checkpointing, restart, headless execution and visualisation interfaces. |
+| E06 | Independent engineering verification and acceptance. |
+| V04-R | Restoration of the interactive visual simulation and scientifically faithful historical replay. |
+| V05 | Stochastic atmospheric forcing development. |
+| Subsequent stages | Long integrations, ensembles, scientific analysis and dissertation preparation. |
 | V06 | Long-timescale reference model deferred; no accepted decadal/interdecadal reference trajectory yet. |
 | S06 onward | Later scientific sensitivities, conditional on an established reference and explicit experiment authorization. Earlier N03 recommendation does not override subsequent CNES/E3 configuration decisions. |
 
@@ -1603,3 +1613,25 @@ near-match nor 479 model-only months establishes decadal skill. Independent
 statistical members help precision but cannot extend observation. No changed
 operators, generator, coefficient or integration. Recommend remaining-register
 review and synthesis only; section 8 retains the replay and future V05 order.
+
+## 29 December 2026 — A13 independent scientific audit register closure
+
+**Outcome B.** The [review](docs/a13_audit_register_closure.md) and [linked dispositions](docs/a13_closure.json) supplement rather than replace A01–A12. The external audit (SHA-256 4d107860b125379d95809caaa34f25387af9c2859f026ed4f88c15900ad3ccde) agrees with all 20 original rows; 19 register versions retain severity and intent. Two software corrections (F10, F11) have bounded historical impact checks, not retroactive application. Six questions answered within scope, seven accepted limitations, three partial (fixed-map oracle, joint support, stationarity), two engineering deferrals. No material synthesis blocker. Keep the mapped fixed-H structural deficit separate from numerical attenuation, feedback identification, mapping error and unvalidated transport or donor physics. Paired work limits ECCO attribution. Two matched slow bins do not validate decadal skill; four independent 250-year members are conditional planning only. No scientific promotion, experiment or parameter change.
+
+A12 publication 661f2e407bb3548787c4e86aa6442f1b371b83ec is the baseline. Local runs/a13/declaration.json binds predecessor identities, before/ preserves both maintained documents and the unchanged register, transitions.json records only state and provenance old/new hashes. See history.json, reconciliation.json, integrity.json and completion.json there for amendments, checks and publication. Retirement and relocation ledgers support historical interpretation, not universal reruns. This dated decision supersedes earlier forward plans, not execution records.
+
+User-approved order (only A13 undertaken here):
+
+1. A13 — Independent scientific audit register closure.
+2. A14 — Integrated scientific synthesis and model specification.
+3. E01 — Independent repository architecture and engineering audit.
+4. E02 — Performance profiling, reference benchmarks and numerical equivalence criteria.
+5. E03 — Repository restructuring, consolidation and maintainability.
+6. E04 — Computational kernel and simulation performance optimisation.
+7. E05 — Storage, checkpointing, restart, headless execution and visualisation interfaces.
+8. E06 — Independent engineering verification and acceptance.
+9. V04-R — Restoration of the interactive visual simulation and scientifically faithful historical replay.
+10. V05 — Stochastic atmospheric forcing development.
+11. Subsequent stages — Long integrations, ensembles, scientific analysis and dissertation preparation.
+
+E02–E06 details depend on E01. Prefer direct repository inspection by a second independent fixer, alternatively an independent reviewer coordinated with local Codex. Require measured performance, scientific equivalence and independent acceptance while preserving reference identities, historical reproducibility and experiment traceability. Historical experiments, audit references, engineering equivalence benchmarks and historical V04-R replay retain γ = 16.072239642825945 W m⁻² K⁻¹. Only future V05 intends γ = 16 W m⁻² K⁻¹. Next: A14, not started.

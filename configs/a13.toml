@@ -1,0 +1,11 @@
+base="661f2e407bb3548787c4e86aa6442f1b371b83ec"
+audit="4d107860b125379d95809caaa34f25387af9c2859f026ed4f88c15900ad3ccde"
+register="ae645aec48002536499da7f50f1b356d22ab599670bb525257a8b198e941e780"
+receipt="ffa93baa830cf871aeb9bf1398faeb18e648dfa1255640d0bc478bccd74cbf05"
+scope="All original C rows and material subquestions; separately map narrative, appendices, H0–5, viva and J. Read-only evidence review through A12. No simulation, new data, retired tree access, restoration, engineering, A14 or promotion."
+classes=["corrected","answered","limitation","partial","deferred engineering","deferred science","blocker","superseded"]
+rules="Corrected requires executable change plus verification and historical reach check. Answered requires direct scoped evidence. Limitation accepts a demonstrated inference boundary. Partial records missing tests. Deferred requires owner and gate. Superseded needs evidence of nonapplicability. Block on essential identity failure, unresolved material contradiction or missing indispensable evidence. Preserve severity and distinguish investigation from adequacy."
+decision="A reconciled, no material outstanding requirements; B reconciled with qualifications and future requirements; C specific bounded pre-synthesis evidence gap; D essential integrity or scientific conflict. Never infer authorization."
+products="Report, linked twenty-row ledger and action gates, extra concerns, roadmap, amendment history, checks, transitions, integrity and live publication receipt."
+preservation="Copy live predecessors exactly; verify A12 inputs with explicit transitions and products, local archive and retirement ledgers; no inherited missing-file waiver. Generated records only in fresh runs/a13."
+estimate="5–15 min verification; <2 GB RSS; <100 MB additional storage. Single-threaded metadata, hashes and focused tests."

@@ -5334,3 +5334,25 @@ receipt ([ledger](../runs/a12/transitions.json)). No restoration or new
 integration. Recommend remaining independent register review and scientific
 synthesis, not initiated. Historical γ = 16.072239642825945 W m⁻² K⁻¹
 through audits and planned V04-R, then 16 for deferred V05 only.
+
+## 29 December 2026 — A13 independent scientific audit register closure
+
+**Outcome B.** The [review](./a13_audit_register_closure.md) and [linked dispositions](./a13_closure.json) supplement rather than replace A01–A12. The external audit (SHA-256 4d107860b125379d95809caaa34f25387af9c2859f026ed4f88c15900ad3ccde) agrees with all 20 original rows; 19 register versions retain severity and intent. Two software corrections (F10, F11) have bounded historical impact checks, not retroactive application. Six questions answered within scope, seven accepted limitations, three partial (fixed-map oracle, joint support, stationarity), two engineering deferrals. No material synthesis blocker. Keep the mapped fixed-H structural deficit separate from numerical attenuation, feedback identification, mapping error and unvalidated transport or donor physics. Paired work limits ECCO attribution. Two matched slow bins do not validate decadal skill; four independent 250-year members are conditional planning only. No scientific promotion, experiment or parameter change.
+
+A12 publication 661f2e407bb3548787c4e86aa6442f1b371b83ec is the baseline. Local runs/a13/declaration.json binds predecessor identities, before/ preserves both maintained documents and the unchanged register, transitions.json records only state and provenance old/new hashes. See history.json, reconciliation.json, integrity.json and completion.json there for amendments, checks and publication. Retirement and relocation ledgers support historical interpretation, not universal reruns. This dated decision supersedes earlier forward plans, not execution records.
+
+User-approved order (only A13 undertaken here):
+
+1. A13 — Independent scientific audit register closure.
+2. A14 — Integrated scientific synthesis and model specification.
+3. E01 — Independent repository architecture and engineering audit.
+4. E02 — Performance profiling, reference benchmarks and numerical equivalence criteria.
+5. E03 — Repository restructuring, consolidation and maintainability.
+6. E04 — Computational kernel and simulation performance optimisation.
+7. E05 — Storage, checkpointing, restart, headless execution and visualisation interfaces.
+8. E06 — Independent engineering verification and acceptance.
+9. V04-R — Restoration of the interactive visual simulation and scientifically faithful historical replay.
+10. V05 — Stochastic atmospheric forcing development.
+11. Subsequent stages — Long integrations, ensembles, scientific analysis and dissertation preparation.
+
+E02–E06 details depend on E01. Prefer direct repository inspection by a second independent fixer, alternatively an independent reviewer coordinated with local Codex. Require measured performance, scientific equivalence and independent acceptance while preserving reference identities, historical reproducibility and experiment traceability. Historical experiments, audit references, engineering equivalence benchmarks and historical V04-R replay retain γ = 16.072239642825945 W m⁻² K⁻¹. Only future V05 intends γ = 16 W m⁻² K⁻¹. Next: A14, not started.
