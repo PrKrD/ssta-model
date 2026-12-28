@@ -142,14 +142,42 @@ For calendar anomalies Y of turbulent latent plus sensible rates or each stress,
 Do not rotate maps without the matching scores. Pressure explained variance
 is not flux power or the variance of heating divided by thermal capacity.
 
-For east/north stress in N/m² and signed Coriolis f in s⁻¹,
-**V**′Ek = (τ′y,−τ′x)/(ρ f); Q′Ek = −ρcₚ **V**′Ek·∇Θ̄.
-Use wet gradients of the equally weighted twelve 1979–2025 ERA5 SST
-climatologies. The native stress transform is restricted to supported ocean
-10–85° absolute latitude, intersected with the thermal mask. Unsupported
-gradient contribution counts zero, not measured zero; reject missing required
-rates. Aggregate by active area, then divide by parent capacity. Hold through
-the actual month. Mean Ekman is already in U; variable advection of T is off.
+The theoretical gradient is that of background fixed-layer potential
+temperature, $\nabla_h\overline{\Theta}$. The [implemented approximation](docs/ekman_mean_gradient_forcing.md)
+is $\nabla_h\overline{\Theta}\approx\nabla_h\overline{T}_{\rm SST}$.
+Neither is the gradient of prognostic layer anomaly $T=\Theta'$.
+For anomalous east/north stress (N m⁻²) and signed Coriolis parameter
+$f$ (s⁻¹), transport per width (m² s⁻¹) and equivalent heating (W m⁻²) are
+
+$$
+\mathbf V'_{\rm Ek}=(\tau'_y,-\tau'_x)/(\rho f),\qquad
+Q'_{\rm Ek}=-\rho c_p\,\mathbf V'_{\rm Ek}\cdot\nabla_h\overline{T}_{\rm SST}.
+$$
+
+With gradient in K m⁻¹, the local concentration tendency (K s⁻¹) is
+
+$$
+\frac{Q'_{\rm Ek}}{\rho c_p H}
+=-\frac{\mathbf V'_{\rm Ek}}{H}\cdot\nabla_h\overline{T}_{\rm SST}.
+$$
+
+[Preparation](src/ssta_model/data/ekman_mean_gradient.py) equally weights
+all twelve finite 1979–2025 ERA5 SST monthly climatologies. Use the
+[centred five-wet-point gradient](src/ssta_model/physics/ekman_mean_gradient.py)
+with cyclic longitude, no extrapolation at edges, gaps or poles. Restrict
+the native stress transform to supported ocean at 10–85° absolute latitude
+intersected with the thermal mask. Reject missing required rates. Unsupported
+gradient contributions are omitted, not measured zeros. For a parent, sum
+supported native $A_i Q'_i$ and divide by $\rho c_p\sum_{\rm active} A_i H_i$;
+do not renormalize by supported area or multiply separately averaged fields.
+Hold through the actual month. Mean Ekman transport in U advects T;
+[anomalous advection of T is off](configs/v04b_prescribed_subsurface.toml).
+
+A surface climatology need not capture gradients through the full winter
+layer. [A07](docs/a07_air_sea_feedback.md) shows that surface and layer
+anomalies differ seasonally; it did not test the accuracy of this background
+gradient proxy.
+
 No explicit radiation in B0. D uses realized anomalies; F72 projects realized
 joint tendencies; J1 adds realized radiation and removes explicit damping.
 None is a newly identified stochastic atmosphere.
@@ -250,19 +278,43 @@ narrower than the stress transformation. The historical time-varying
 wind branch and its offline pumping diagnostic must not be imported
 as a second mean flow or a varying bottom term.
 
-The geostrophic component comes from the original **Maximenko/Niiler mean dynamic ocean topography** (`Maximenko_dyntopo.nc`), nominally representative of **1992–2002**, on a 0.5° source grid with limited latitude coverage (approximately 66.5°S–77.5°N). Its MDOT is converted from centimetres to metres. The duplicate periodic longitude endpoint is verified and removed before computing cyclic derivatives.
+### Current expanded scientific reference
 
-For that legacy branch g = 9.81 m/s²; eastward velocity is −g/f times
-the northward height gradient and northward velocity is +g/f times the
-eastward gradient. [V01-E](docs/v01e_modern_circulation.md) assessed a
-different source without immediately promoting it. For the later
-[expanded reference](docs/v01g_expanded_cnes_transport.md) use the supplied
-east/north geostrophic velocities of CNES-CLS22, not a new differentiation
-of the older MDT. The 0.125° product represents 1993–2012; 2003 is a label,
-not an instantaneous current. Mediterranean and Black Sea gaps are not
-zeros. Units of m on err_u/v do not establish velocity uncertainties.
-Preserve the documented source masks and face support, including the
-[expanded implementation](src/ssta_model/expanded_cnes_transport.py).
+[V01-G](docs/v01g_expanded_cnes_transport.md) implements the CNES-CLS22
+branch used by [V02-R](docs/v02r_fixed_layer_baseline.md) and the B, D
+and L transport runs. Use **supplied eastward and northward surface
+geostrophic velocities** on the 0.125° grid, representing 1993–2012.
+The 2003 label is not an instantaneous current. Mediterranean and Black
+Sea gaps are not zeros; err_u/v metadata in m do not establish velocity
+error bars.
+
+[V01-E](docs/v01e_modern_circulation.md) documents strict periodic bilinear
+interpolation to ERA5 water. The 0.0625° offset ordinarily gives four
+corners. Require every positive-weight contributor, with no renormalization
+or latitude extrapolation. This is not a conservative velocity remap.
+The [E3 implementation](src/ssta_model/expanded_cnes_transport.py) extends
+surface velocity uniformly through H, adds direct ERA5 mean Ekman transport
+once, and sums signed native face transports. All active children must
+have complete faces and every outer face must be known. Coverage and shared
+face conservation do not validate the assumed depth mean.
+
+### Historical geostrophic implementation
+
+The [legacy baseline](docs/baseline_sst.md) used [Maximenko/Niiler MDT](docs/mean_circulation_preparation.md)
+(`Maximenko_dyntopo.nc`, nominal 1992–2002, sparse epoch metadata).
+The 0.5° grid spans approximately 66.5°S–77.5°N. [Preparation](src/ssta_model/data/mean_circulation.py)
+converts MDOT from centimetres to metres, verifies and removes the duplicate
+longitude endpoint, then differentiates with cyclic longitude. With
+g = 9.81 m/s² and signed f, eastward velocity is −g/f times the northward
+height gradient and northward velocity is +g/f times the eastward gradient.
+Interpolate the resulting components strictly to ERA5 water. This derivation
+did not generate the supplied CNES velocities.
+
+### Transition and limitations
+
+V01-E assessed CNES before V01-G made expanded transport an explicit
+option. The later scientific reference does not change legacy defaults,
+nor does either geostrophic source supply the reconstructed wind anomalies.
 
 U = H v_geo + V_Ek is neither coeval nor an observed vertical integral.
 [V04-H](docs/v04h_depth_dependent_circulation.md) constrained relative
@@ -275,12 +327,6 @@ large conditional sources but worse residuals with augmentation.
 [A08](docs/a08_transport_sampling.md) shows that sampling can even change
 projection sign. Do not insert a geostrophic source or scale velocities
 from residual magnitude alone.
-
-Unlike the H transfer, the CNES velocity transfer uses strict periodic
-bilinear interpolation, requiring every positive-weight corner. The
-0.0625° offset ordinarily gives four contributors. Do not renormalize
-missing corners, extrapolate latitude or call this a conservative remap.
-Conservation enters when constructing shared transports.
 
 ## Exchange
 
@@ -388,9 +434,15 @@ centred area-weighted variance. Uniform tracers test consistency; the
 [historical Paint Drops](docs/archive/pre_e00/model_data_and_process_provenance.md#114-regional-expansion-and-read-only-numerical-audit)
 test transport, not measured ocean heating.
 
-[A04a](docs/a04a_numerical_attenuation.md) retained 43.0% versus 89.6%
-of initial spatial variance for 320 km translation after 30 days at
-40 versus 20 km spacing. [A04b](docs/a04b_historical_numerical_attenuation.md)
+[A04a](docs/a04a_numerical_attenuation.md) used a synthetic wave of
+**320 km wavelength** advected east at 0.1 m/s for 30 days (259.2 km
+travelled). Without physical diffusion, the finite-volume comparison
+retained 43.0% and 89.6% of initial spatial variance at 40 km and 20 km
+grid spacing, respectively. Refining time alone at 40 km raised retention
+only to 43.03%. This demonstrates scale-dependent numerical attenuation,
+not its share of the historical observed variance deficit.
+
+[A04b](docs/a04b_historical_numerical_attenuation.md)
 found mean endpoint limiter removal magnitude 21.11% of diffusion work,
 not of the observed deficit. [A04c](docs/a04c_regional_spatial_refinement.md)
 did not recover the February 2009 Q90 contrast through the tested regional
@@ -454,7 +506,7 @@ and the [common operator](src/ssta_model/analysis/prescribed_subsurface_response
 | R | M subsets by effective H <50, 50–<150, ≥150 m; [front masks](src/ssta_model/analysis/long_reference.py) Gulf Stream 30–40N 80–60W, Extension 35–45N 60–40W, Kuroshio 30–45N 130–180E, Agulhas 50–30S 10–60E. | Renormalize area within selection; not numerical risk boxes. V03-E common masks: 18,598 fully supported ≥100 km from open faces vs 2,087 touching the support interface; native classes 6 vs 2/3/4 are distinct; G2's 18,513 cells are a different diagnostic. |
 | S | A07 S vs layer on O 2004–18 own calendars; 18,789 open subset. Calibration uses separate ocean screen ice ≤.05 throughout, 303,211 positive reliable cells. | Local winter DJF north/JJA south, summer reversed. Do not extrapolate to ice or transfer calibration counts to O. |
 | Q | [Q3](docs/v04q3_ecco_comparative_diagnosis.md) 48–56N 45–30W, 195 wet ECCO columns intersect 120 full-E3 O cells, 90 complete. Clip wet area, assume uniform mapped profile within overlap. | M dates but each product removes its own five-year calendar. B0 elapsed trapezoids: dense Feb 2008/09, 58 two-endpoint proxies. Not M endpoints. |
-| T | [A12](docs/a12_low_frequency.md) O Jan 2004–Dec 2018, L completed endpoints vs monthly mapped estimates, local mean removed. | Equal month index, no primary detrend; spatial averaging precedes local spectra. No mapping to pre-2004 observations. |
+| T | [A12](docs/a12_low_frequency.md) O Jan 2004–Dec 2018, L completed endpoints vs monthly mapped estimates, local mean removed. | Equal month index, no primary detrend; aggregate to the selected scale, then average local powers after transforming each series. No mapping to pre-2004 observations. |
 
 ### Measurement limits
 
@@ -582,9 +634,42 @@ fields is not an observational error bound.
 
 ### T · Memory is not power
 
-[A12](docs/a12_low_frequency.md) matched 2004–18. Population local variance,
-equal monthly index, positive one-sided rectangular bins after local mean
-removal, no primary detrending. Correlation divides a covariance by SDs:
+Start with the volume-mapped 1° footprints, not native grid spectra.
+For [A03](docs/a03_spatial_temporal_variability.md) coarser comparisons,
+form area-weighted series within connected components of each 2°, 4° or
+8° bin first. Connectivity requires a shared wet edge within the bin;
+these scales are not wavelengths. At the selected scale normalize active
+overlap areas to weights $w_i$ summing to one.
+
+The [matched analysis](experiments/history_a12.py) uses supplied anomalies
+(including Argo's 2004–18 monthly climatology), not a new common seasonal
+fit. Remove each series' temporal mean. As in [V04-L](docs/v04l_long_historical_reference.md),
+linear detrending is a separate sensitivity; calendar refits and joint
+calendar/trend projections are not primary. For N equally indexed months
+the [rectangular estimator](src/ssta_model/analysis/low_frequency.py)
+takes each unscaled temporal DFT Z and assigns one-sided bin power
+$P=m|Z|^2/N^2$ in K², with m = 2 except at DC and even-N Nyquist (1).
+Exclude DC from bands; positive bins sum to population variance after
+centring. Density divides bin power by 12/N cycles per year.
+
+For processed series $T_i(t)$, let $\bar T(t)=\sum_i w_i T_i(t)$
+and $d_i(t)=T_i(t)-\bar T(t)$. At each frequency:
+
+$$
+P_{\rm local}=\sum_i w_i P[T_i],\qquad
+P_{\rm regional}=P[\bar T],\qquad
+P_{\rm departure}=\sum_i w_i P[d_i].
+$$
+
+**Local** averages powers after squaring; **regional** averages series
+(or complex amplitudes) before squaring. With fixed common support,
+identical weights, linear preprocessing and normalization, the weighted
+departure amplitude sums to zero. The cross term therefore vanishes:
+$P_{\rm local}=P_{\rm regional}+P_{\rm departure}$ bin by bin.
+Regional divided by nonzero local power measures the share surviving
+spatial cancellation, not pairwise magnitude-squared coherence. The
+table below reports **local** band powers for the [A12](docs/a12_low_frequency.md)
+matched 2004–18 record. Correlation divides a covariance by SDs:
 scaling a persistent sequence down leaves its normalized memory unchanged.
 Loss of rapid variations can also increase lag correlation.
 

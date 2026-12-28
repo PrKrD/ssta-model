@@ -1,6 +1,6 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · E00 complete, Outcome B (documentation).** The scientific
+**29 December 2026 · [E00b](docs/e00b_documentation_corrections.md) complete, Outcome A (documentation).** The scientific
 reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 The next task is **E01, independent repository architecture and engineering
 audit**. It has not started. No engineering redesign, new integration, parameter
@@ -159,11 +159,12 @@ input identities and explicit version transitions.
 
 ## Roadmap
 
-The user inserted E00 after A14, superseding only its immediate sequence.
+The user inserted E00 and E00b after A14, superseding only its immediate sequence.
 [A14's published handoff](docs/a14_engineering_handoff.md) remains intact.
 
 - **E00** — Documentation consolidation and migration, completed. Historical
   links require their original context; no scientific implementation changed.
+- **E00b** — Scientific documentation corrections and editorial verification, completed.
 - **E01** — Independent repository architecture and engineering audit, next.
   The second independent fixer should inspect the actual repository directly
   or cooperate with local Codex through a documented review and implementation
