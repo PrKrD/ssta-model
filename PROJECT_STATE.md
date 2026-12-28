@@ -1544,3 +1544,14 @@ only .95% and reverses in Q90. No autonomous forcing or causal fixed-layer
 coefficient identified. A05–A05c stays closed. Recommend only A08 F06
 transport scale/phase, not authorized or begun. V04-R remains planned after
 the audits and before deferred V05.
+
+## 2026-12-28 — A08 transport sampling (F06)
+
+[Report](docs/a08_transport_sampling.md). Outcome B. Historical G/G2
+reproduced; horizontal/paired projections −.02833/−.03077. On 8° boxes
+paired b=.05438 versus −.02209 on identical children, r=.03012; no
+material recovery across either origin, time integration or small current
+crossings. Exact translation can alias to −.42441, but actual aliasing
+is unidentified. Preserve the discrepancy, not a circulation-error claim.
+No tuning, new integration or follow-on authorized. Recommend only A09
+(F07 incoming water). V04-R remains planned after audits before deferred V05.

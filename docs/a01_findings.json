@@ -78,8 +78,12 @@
       "confidence": "high for limitation",
       "external": "**Unresolved transport.** R/S/P. B, G2, I2, O. The exact anomaly equation has first-order anomalous currents, shear and donor terms. Evaluated transport has little instantaneous alignment with the required tendency.",
       "investigation": "V01–Q3. Test scale and phase before inferring bad currents. Compare required tendency with paired transport and bounds for derivative aliasing. H4, 1–2 days.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A08: Outcome B. Paired projection −.030765; 8° .05438, r=.03012. Persistent diagnostic mismatch, not identified circulation error.",
+      "outstanding": "Real aliasing and compensating terms remain unidentified. No circulation correction authorized.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F07",

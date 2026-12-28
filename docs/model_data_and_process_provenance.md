@@ -5210,3 +5210,27 @@ Keep A06 qualifications, V03-H closure and V04-J/J2 decisions. Outcome B:
 conditional historical approximation only; no replacement, tuning or
 stochastic implementation. Recommend only A08 F06 transport scale/phase.
 No follow-on started; V04-R remains planned after audits before deferred V05.
+
+## 2026-12-28 — A08 · transport representativeness and sampling (F06/H4)
+
+[Report](a08_transport_sampling.md) and [declaration](../runs/a08/declaration.json)
+at A07 c6ca764. Preserve the historical G/G2 core-only operator separately
+from A02b. Replayed all mapped snapshots and B accounting, B0 and D0
+saved rates and lifts; F0 bulk remains retired. No new integrations.
+On 18,513 fixed footprints, 179 actual midpoint gaps, local duration
+centering then area weighting, R RMS .02893270 K/day; projecting R+A
+onto A gives −.028325, R+A+E onto A+E −.030765. The pair includes
+divergence and zero-anomaly obduction exactly once. Matched 8° selection
+accounts for +.00868 and averaging +.07646 (r=.0301, opposite origin
+r=.0281); six-gap integration b=−.04786. All three native blocks and
+small-displacement groups remain negative. None of 36 primary contrasts
+passes the joint recovery gate. Smooth-model lift controls do not bound
+rough observed gradients. Exact .75-wavelength translation yields −.42441
+under trapezoids; use only verified synthetic tables (first zero-duration
+control superseded). If transport were exact, unresolved centred RMS must
+be at least .02461 K/day for the pair, not a measured physical term.
+
+Outcome B: retain G/G2 diagnostic mismatch without attributing it to
+invalid circulation, correcting velocity or estimating recovered variance.
+Mapping, aliasing, common errors and physical compensation remain confounded.
+Recommend A09 F07 only, not begun. V04-R after audits before deferred V05.

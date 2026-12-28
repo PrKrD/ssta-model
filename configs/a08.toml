@@ -1,0 +1,16 @@
+base="c6ca7642632fff938d84eadc543b1a7039428506"
+receipt="5ae27b3754651b75f9c4e8ff271c79b3d863db498af5ea74e3f3355a4ba11979"
+primary="G B midpoint Y=diff(theta)/days; C=raw turbulent+raw anomalous Ekman+gamma+diffusion; R=Y-C-A-E. Compare R+T to T=A or A+E by area mean of duration-centred local covariance / corresponding variance. Also pooled intercept and through origin."
+space="18513 fixed G footprints; A03 connected labels shifts 0,1 degree. Require n² complete 1-degree children, each >=99.99% spherical wet area; 2,4,8 deg. Native vs same children, strict 8 nested plus intersection of origins where feasible. Volume sensitivity. Regions as whole means not gradients."
+regions="G masks incl hemispheres basins boundary interior H <50,50-150,>=150; A03 Gulf_Stream Extension Kuroshio Agulhas Q90. O02 speed >=.2 m/s, <.05; lambda >1/30d vs rest; upper area quartile G background layer gradient. Regional boxes only homogeneous membership."
+chi="Overlap-volume mean hypot(native Mx/H / zonal width, My/H / meridional width) times mean actual gap, spherical radius 6371 km; no net cancellation; require full vectors. Bins [0,.25,.5,1,infinity); compare same children. Also area speed, net, speed weighted and min/max clock."
+time="Actual midpoint durations, telescope endpoints and sum each integral; rolling spans 1,2,3,6; 2 centred secant. Nonoverlap from first as sensitivity. Three 59-gap blocks 2004/09/14 starts, modern 2008+, leave one block out, DJF/MAM/JJA/SON by left month. No cross-gap joins. Descriptive ranges not iid."
+lags=[-2,-1,0,1,2]
+phase="positive = evaluated later, common central 175, target durations; equal-index one-sided cross power conj(required)*evaluated, five disjoint 35-gap rectangular demeaned segments, spatially pooled before coherence."
+speeds=[0,0.01,0.025,0.05,0.1,0.2,0.5]
+km=[100,200,320,345.6,640,1000,2000]
+days=[1,7,15,28,29,30,31]
+wave="128 uniform phases, endpoint/midpoint/exact integral, equal box and actual midpoint clock unequal monthly widths; 0.5 degree equatorial FV, centred and replicated 1 degree lift; singular amplitudes <=1e-12 relative to derivative, ratio rtol 1e-9 atol 1e-11. Controls chi=0,.5,1,.75,1e-6."
+controls="B0,D0 retained G2 native, volume lift, saved applied rates. F0 retired, sealed summaries only. Signed process matrices. Algebra scaled 1e-10, empirical variance floor 1e-16 K²/day²; <10 boxes or <24 intervals descriptive only."
+decision="D accounting failure; C inadequate matched evidence; A if either complete scale or integrated span closes >=0.2 absolute projection gap to one with b>=.2, correlation +.1 and centred RMS down >=10% for pair vs matched fine/one gap, >=25% G area, both applicable origins and >=2/3 blocks. Otherwise B if substantial mismatch persists. Displacement preference needs >=.2 difference in b gain and .1 correlation gain between extreme classes across origins. Thresholds require much more than near-zero audit rounding, one fifth missing slope and V04-O 10% discrepancy yardstick."
+resources="Estimate 5–25 min single thread, 2.5 GB RSS target <4 GB, 100 MB retained <1 GB. Benchmark first. No integrations/restores. Other comparisons exploratory."
