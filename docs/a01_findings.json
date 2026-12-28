@@ -49,8 +49,12 @@
       "confidence": "high",
       "external": "**Forcing representation.** P/S. V03-B, V04-E/F and E3 below. Pressure truncation and the choice of spatial norm select different missing structures. Held-out target projection is compression.",
       "investigation": "Annual24, F72 and V05. Report separate source and response metrics by depth, scale and band. Freeze training and evaluation. H2, 1–2 days using retained scores.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A05: Confirmed source loss. Annual24 retains 41.57% combined tendency power, 22.02% contrast; P72 held gain 4.81 points. Outcome B.",
+      "outstanding": "One proposed blocked turbulent-slope shrinkage test at fixed P72, not authorized. Historical recoverable temperature fraction unmeasured.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F06",

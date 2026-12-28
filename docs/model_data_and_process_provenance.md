@@ -5071,3 +5071,29 @@ not the A04a synthetic mechanism or A04b historical work. A developed
 smoothed start, one month and unchanged physical information cannot
 identify the recoverable model–Argo variance fraction. A05 basis and
 truncation recommended, not commenced. V05 remains deferred.
+
+## 2026-12-28 — A05: pressure dimension versus heating prediction
+
+Following A04c, the user authorized offline investigation only.
+[Report](a05_atmospheric_basis_and_truncation.md) and
+[declaration](../runs/a05/declaration.json) bind the accepted e055c81
+lineage, original ERA5 bytes, fixed gradient and H, annual regression
+and 574 common months. Verified historical operators separately; no
+retired source access. A signed heat-integral reduction required pairwise
+summation, not tolerance relaxation. Both attempts retained.
+
+Annual24 captures >91% of pressure power in both hemispheres but only
+33.93/62.37% of turbulent/Ekman O02 tendency variance. Positive covariance
+matters: 41.57% combined, 22.02% 1°–4° contrast, 41.88% subannual.
+Modes 25–72 leave 74.4% of the original combined residual. Five training-only
+blocked fits improve pooled combined skill 33.72→38.52%, +4.8075 points
+versus 5 required; omission sensitivity straddles the gate. The additional
+held contrast check (not a gate) worsens 12.02→8.84%. Periodic local
+thermal retention rises 41.48→50.22%, versus 82.14% from target-based
+F72 compression. Consistent with V04-D/E/F amplitude gains without deep
+or pattern adequacy; neither a causal attribution nor a recoverable share
+of the Argo deficit. Feedback, estimation error and predictor insufficiency
+remain confounded. Decision B: recommend only a nested blocked shrinkage
+test of turbulent slopes at fixed P72 and unchanged Ekman. No continuation
+authorized. [Receipt](../runs/a05/completion.json) binds the three exact
+history transitions including F05; predecessor manifests remain unchanged.

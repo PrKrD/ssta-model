@@ -1487,3 +1487,15 @@ the sign, not materiality. Less MC removal accompanied more physical
 diffusion work. Outcome B: A05 atmospheric basis/truncation next, not
 started. No inference of multiyear recoverable variance, production
 change or V05 authorization.
+
+## 2026-12-28 — A05 atmospheric basis and truncation (F05)
+
+[Offline audit](docs/a05_atmospheric_basis_and_truncation.md), base e055c81.
+Annual24 retains 91.12/92.94% of pressure variance north/south but
+41.57% of O02 combined tendency power and 22.02% of 1°–4° contrast.
+P72 raises these to 56.50/35.10%; held skill 33.72→38.52% misses the
+5-point gain gate, and supplementary held contrast skill declines.
+Joint F72 is target compression. Local filtering does not erase the loss
+or measure historical temperature recovery. Outcome B: recommend one
+blocked turbulent-slope shrinkage test at fixed P72, not authorized or
+started. No production, trajectory, A06 or V05 change.
