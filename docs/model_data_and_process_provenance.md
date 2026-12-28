@@ -5097,3 +5097,25 @@ remain confounded. Decision B: recommend only a nested blocked shrinkage
 test of turbulent slopes at fixed P72 and unchanged Ekman. No continuation
 authorized. [Receipt](../runs/a05/completion.json) binds the three exact
 history transitions including F05; predecessor manifests remain unchanged.
+
+## 2026-12-28 — A05b: regularization trades local skill for contrast
+
+User authorized the A05 offline follow-up, not a production change.
+[Report](a05b_pressure_regularization.md), [declaration](../runs/a05b/declaration.json)
+and [receipt](../runs/a05b/completion.json) bind base 6d32ec7, 7,092
+identities, original evidence and this three-document transition.
+Reconstructed A05 baseline, then trained calendar anomalies, EOFs and
+both regressions on three blocks per inner fit; four for outer refits.
+No new atmospheric information or ocean integration. Matched T24/E72
+gives 14.71% contrast skill, versus 12.02% Annual24 and 8.84% P72:
+extra Ekman helps; extra turbulent modes hurt contrast.
+
+Nested eigenvalue ridge λ=10 throughout (8.96–9.79 turbulent df) gives
+16.51%, above P72 in every block but only .58 points above uniform
+shrinkage. Local combined and thermal losses 9.16 and 2.08 points
+exceed both one-point limits even under single-block omissions. Contrast
+alone rewards amplitude suppression. Decision D, not evidence that
+pressure is exhausted or that any fraction of the Argo gap is recoverable.
+Recommend only a nested test constraining selection by local and thermal
+skill on the same grid. Not authorized or started. Broader sufficiency,
+residual physics and feedback unresolved. No A06 or V05 execution.

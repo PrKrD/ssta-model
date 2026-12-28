@@ -1499,3 +1499,13 @@ Joint F72 is target compression. Local filtering does not erase the loss
 or measure historical temperature recovery. Outcome B: recommend one
 blocked turbulent-slope shrinkage test at fixed P72, not authorized or
 started. No production, trajectory, A06 or V05 change.
+
+## 2026-12-28 — A05b regularization (F05)
+
+[Report](docs/a05b_pressure_regularization.md). A05's proposed test is
+now complete. All five nested fits chose eigenvalue ridge λ=10. Combined
+1°–4° held contrast skill 8.84→16.51% vs P72, but uniform shrinkage
+already reaches 15.93%. Local skill 38.52→29.36%, thermal 16.96→14.88%.
+Decision D: conflicting objectives. Recommend one constrained inner
+selection test with unchanged grid and local/thermal safeguards, not
+authorized or begun. No production change; V05 remains deferred.
