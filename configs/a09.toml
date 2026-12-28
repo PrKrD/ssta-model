@@ -1,0 +1,13 @@
+base="32a6160913e3dc285667a3a414b51842da5a1265"
+receipt="16956d5f61f749c6d3188769f2c07f2535b71564a01439524a527304d9fcb226"
+gamma=16.072239642825945
+primary="V04-A/O 180 RG months 2004–18. Complete positive U, fixed common receiver, E0=-kT, EB=k(B-T), k=86400U/V, donor work=kTB. Days times area, incoming or volume. Pooled O covariance plus local-centred alternatives; no independent error inference."
+classes=[7,30,90,180,365,1095]
+groups="Left inclusive days; separate no incoming. H <50,50–150,>=150. A08 geography, Q90, Southern Ocean south of 45S, speed <.05 and >=.2 m/s, upper gradient quartile; cross H/speed with time. Largest 1% absolute volume donor work. <10 descriptive."
+donor="Incoming weighted native H; first strictly deeper recorded sample and area base on common support. Equal T cancels, calendar climatology equals zero. Vertical weights after pt0; cosine, shared levels, coefficient mass, conditional white and coherent errors. No fit."
+support="B solver U full (relative 1e-10), partial, absent; unrenormalized fallback. Scenario 1 K missing anomaly, not an estimate. Original active geography; model endpoint states (both ends trapezoid) held against actual month source. Separate observed O work. A08 only on exact mapped B source to G, no footprint substitution."
+cases="B annual24 D raw, 0 zero 1 identical B mapped source; shared within-pair control. Feb 2008–Jan 2013 60 completed endpoints vs forcing-labelled Argo A, unrefitted. O02 area, within-location centring, spatial departures and A03 connected 4° contrasts shifts 0/1. Compare state and variance interactions."
+lags=[0,1,2,3,6,9,12,18,24]
+clock="Positive donor precedes layer. Equal index FFT and lags, actual days O work; DJF/JJA local winter/summer and recurrence; three 60 month blocks, leave out, 2008+, no gap pairs. A03 <1,1–7,>7 years; descriptive only. O four-face calendar products on thermal mask."
+decision="D accounting defect. Material if >=25% exchange RMS and >=50% reduction in negative work magnitude (allow sign change), both area and incoming global and >=2/3 blocks; O suggested >50% RMS, >90% covariance. Concentration if >2x share vs area. Structural recovery needs >=20% gap closure in fast and contrast and +.1 pattern correspondence without >.02 persistence deterioration, both pairs (A03, B). A08 material if +.2 b and +.1 r. C only with independent transferable donor evidence and structural recovery; B robust material without independent replacement; A if adequate within tested scope."
+numerics="Scaled 1e-10 identities, 1e-13 absolute near zero; variance floor 1e-16. Benchmark subsets before matrix. 5–30 min, 2.5 GB expected <4GB RSS, 100MB target <1GB. All other checks exploratory."

@@ -91,8 +91,12 @@
       "confidence": "high for sensitivity",
       "external": "**Incoming water.** P/R. B1 raises deep variance by 77.4% yet remains strongly deficient. O shows covariance changes at fixed rate. Anomalous donor water and divergence both matter.",
       "investigation": "B0, B1, C, D, O. Retain zero as a named limiting case. Condition paired work on exchange time, coverage and independent profile availability. H4, 1–2 days.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A09: Outcome B. Matched area exchange RMS falls 59.7%; B1 closes 12.15% of the deep variance deficit. Retain zero as a named limiting case.",
+      "outstanding": "Mapped donor and target share observations. Independent transfer and actual crossing temperatures unresolved; no replacement authorized.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F08",

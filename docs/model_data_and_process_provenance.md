@@ -5234,3 +5234,28 @@ Outcome B: retain G/G2 diagnostic mismatch without attributing it to
 invalid circulation, correcting velocity or estimating recovered variance.
 Mapping, aliasing, common errors and physical compensation remain confounded.
 Recommend A09 F07 only, not begun. V04-R after audits before deferred V05.
+
+## 2026-12-28 — A09 · F07 incoming water and thermal memory
+
+[Report](a09_donor_work.md) · [frozen declaration](../runs/a09/declaration.json)
+· [publication and exact live-document transitions](../runs/a09/completion.json).
+Starting at A08 32a6160, verified A/B/C/D/O identities, native source application
+and retained endpoints. No new integration. The fixed A/O comparison holds
+transport, state and support together: area RMS .004874 → .001966 K/day,
+work −.001059 → +.000035 K²/day; all blocks and upward weighting agree on
+material relief. Strong-current footprints account for 44% of absolute
+time-mean volume donor work on 4.3% of area. Only three deep <7-day footprints.
+118.652 Sv fallback remains unknown, not observed zero. The mapped layer and
+base share transformed levels (weight cosine .227; anomaly r=.863). No error
+partition or independent crossing-water evidence. Regional variable rates
+acting on background contrasts cannot be replaced by donor anomalies alone.
+
+Prescribing the mapped donor closes 7.63/12.15% of global/deep variance gaps
+under annual24 and 6.21/9.40% with raw forcing. Better variance maps coexist
+with excess persistence and little fast or spatial recovery. The compatible
+59-interval G projection remains near zero. Outcome B: keep the named
+zero-anomaly limit; reject promotion of mapped forcing or statistical memory.
+Do not infer missing atmospheric noise from the remaining deficit. Recommend
+only the F13 paired reference audit, not initiated. User confirms V04-R after
+audits before deferred V05, historical γ=16.072239642825945 W m⁻² K⁻¹ through
+replay, 16 for future V05 reference only. No coefficient or production change.

@@ -483,7 +483,8 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 | V04-I | Complete offline: conditional heating significant, but paired observed-state augmentation increases residual variance; no integration/source recommendation. The proposed snapshot benchmark is now completed as V04-I2; integration/source remain deferred. [Report](docs/v04i_anomalous_geostrophic_transport.md). |
 | V04-I2 | Complete offline. Large heating persists with direct gradients/native MUSCL, substantial local geometry/exchange disagreement. **Defer source/integration pending physical depth/gradient/exchange constraints; no automatic tuning or acquisition.** [Report](docs/v04i2_anomalous_transport_representativeness.md). |
 | V04-J | Scientific replay complete; execution/accounting accepted, multi-metric response rejected as reference. No stochastic promotion. Exact scoped publication outcome/SHAs in completion receipt. One next action: consolidated adequacy/uncertainty synthesis, not started. [Report](docs/v04j_complete_flux_replay.md). |
-| V05 | Stochastic atmospheric generation deferred until physical/statistical performance is assessed. No generator fit or synthetic series exists from V04-E. |
+| V04-R | Historical Model Visualization and Scientific Replay planned after the audit programme and before V05. Preserve γ = 16.072239642825945 W m⁻² K⁻¹ for historical experiments, audits and replay. Not started. |
+| V05 | Stochastic atmospheric generation deferred. Confirmed future reference γ = 16 W m⁻² K⁻¹ (28 December 2026); not implemented in A09. No generator fit or synthetic series exists from V04-E. |
 | V06 | Long-timescale reference model deferred; no accepted decadal/interdecadal reference trajectory yet. |
 | S06 onward | Later scientific sensitivities, conditional on an established reference and explicit experiment authorization. Earlier N03 recommendation does not override subsequent CNES/E3 configuration decisions. |
 
@@ -1555,3 +1556,14 @@ crossings. Exact translation can alias to −.42441, but actual aliasing
 is unidentified. Preserve the discrepancy, not a circulation-error claim.
 No tuning, new integration or follow-on authorized. Recommend only A09
 (F07 incoming water). V04-R remains planned after audits before deferred V05.
+
+## 2026-12-28 — A09 incoming water (F07)
+
+[Outcome B](docs/a09_donor_work.md): prescribed anomalies materially reduce
+diagnosed exchange damping at fixed rates in all three five-year blocks.
+807.786 of 926.438 Sv supported. B1's +77.40% deep variance closes only
+12.15% of the gap; persistence worsens and the A08 mismatch remains.
+Shared mapped columns preclude independent validation. Keep zero incoming
+anomaly as a named limiting case, not an adequate universal closure.
+No change to production or historical results. Recommend only F13 paired
+heat–volume reference audit (A10); no subsequent stage authorized or begun.
