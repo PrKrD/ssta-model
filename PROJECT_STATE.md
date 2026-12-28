@@ -1520,3 +1520,15 @@ retained. Outcome C closes this regularization investigation without
 production change. Preserve M4 for synthesis; recommend A06 observational
 uncertainty only, not begun. V04-R historical visualization and scientific
 replay remains planned after the audit series and before deferred V05.
+
+## 2026-12-28 — A06 observational uncertainty (F03)
+
+[Report](docs/a06_observational_uncertainty.md). Outcome A for the historical
+mapped target: B0/L0 retained 23.69/24.88% local and 9.49/9.39% fast
+variance. Q120 mean/departure 80.46/5.42%; complete cells 79.82/5.08%.
+Vertical, calendar and support checks preserve the principal deficits.
+Required uncorrelated Q departure error .566 K is not measured; no local
+mapping covariance or counts. No attribution to true ocean error, production
+change or reopening of A05. Recommend A07 (F04 identification) only, not
+authorized or begun. V04-R remains planned after the audit series before
+deferred V05.

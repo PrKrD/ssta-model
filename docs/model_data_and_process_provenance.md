@@ -5144,3 +5144,36 @@ synthesis, recommend only A06 observational uncertainty. No new stage
 started. Predictor information, feedback, stochastic residual meaning
 and historical temperature recovery remain unresolved. V04-R remains
 planned after the audit series, before deferred V05.
+
+## 2026-12-28 — A06: what can the mapped benchmark establish?
+
+[Investigation and inventory](a06_observational_uncertainty.md) ·
+[declaration](../runs/a06/declaration.json) · [receipt](../runs/a06/completion.json).
+Accepted A05c 273774979d5533de783429fa36158d6152935905 is the analysis
+base, not the operator behind the historical trajectories. Retain A01b
+selection safeguards and all original evidence. Carry forward predecessor
+document transitions; append both histories and supersede only F03 status
+and outstanding work, preserving the original pair and dated A03 context.
+
+Reproduced A03 and streamed the two Scripps RG2019 mapped T/SP files on
+unchanged O01/O01-T support. Conditional in-situ interpretation, 0 dbar θ,
+fixed native winter H, wet-volume then area weighting, no replacement.
+A mapped month is not a float cast or guaranteed interval average. Sparse
+early sampling, prior dependence, subfreezing source flag and unresolved
+space-time filtering remain. No uncertainty arrays, profile counts or
+independent ECCO truth. Coarsening vertical levels changes B anomalies by
+.01080 K RMS. All 48 registered checks retain <26% with maximum change
+1.66 percentage points. B/L retain 23.69/24.88% local, 2.78/3.13% 1–4°
+contrast and 9.49/9.39% subannual variance. Partial active footprints and
+shallow layers fare better; regional agreement is not universal. Q120 mean
+80.46% varies from 48.7 to 102.1% over omissions; departure 5.42% remains
+5.08% on complete support. For equal amplitudes, uncorrelated additive
+error would need .372/.393 K locally in B/L and .566 K in Q departures;
+even arbitrary covariance requires .446 K for the latter. These are
+transformed requirements, not empirical uncertainty or a model correction.
+
+Outcome A against RG, not proof of the true ocean variance or attribution.
+No further observational work essential for that scoped conclusion.
+A05–A05c closed. Recommend only A07 on F04 feedback identification; no
+subsequent stage authorized or started. V04-R remains planned after the
+audit programme before deferred V05.

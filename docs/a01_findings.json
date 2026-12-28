@@ -30,8 +30,12 @@
       "confidence": "high for dependence, uncertain magnitude",
       "external": "**Benchmark uncertainty.** P/S. O01-T, G2, Q3 and Appendix 3. Mapping can smooth true fronts or alias unresolved eddies. B1/D1 use Argo, ECCO fits overlapping observations.",
       "investigation": "O02 through Q3. Estimate error needed to change conclusions, use alternate maps or split-profile checks where available. H1 and H5, 1–3 days initially. No certified fraction attributable to noise.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized",
+      "status": "2026-12-28 A06: Outcome A against RG2019. Vertical, calendar and complete-support tests preserve weak variability. Q120 departure closure requires .566 K RMS under uncorrelated additive error, not a measured uncertainty.",
+      "outstanding": "Retain mapping, sampling, dependence and temporal qualifications. No quantified attribution to the true ocean or error correction; no new observation acquisition authorized.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      },
       "A03_context": "2026-12-28: Complete support and ECCO cuts preserve weak contrasts; overlapping mapped data cannot identify benchmark error. A06 open."
     },
     {
