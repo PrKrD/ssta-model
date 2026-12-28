@@ -1,22 +1,20 @@
 """V04-B: one prescribed-source sensitivity and contemporaneous reference."""
 
-import ast
 import os
 import resource
-import shutil
-import subprocess
-import tomllib
 from time import perf_counter
 
 import numpy as np
 import xarray as xr
 
+from ssta_model import b_case
 from ssta_model.analysis import variability as stat
 from ssta_model.analysis.prescribed_subsurface import incoming_allocation, map_incoming
 from ssta_model.analysis.recovered_baseline import case_summary
 from ssta_model.analysis.subsurface_anomaly import brackets, extract_samples
 from ssta_model.argo_observations import write_dataset
 from ssta_model.argo_potential_temperature import CONVENTION, SOURCE_S, SOURCE_T
+from ssta_model.artifact_retirement import bounded_path
 from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.boundary_consistency import code_records
 from ssta_model.data.argo_fixed_layer import (
@@ -37,10 +35,10 @@ from ssta_model.subsurface_anomaly_diagnosis import DESTINATION as PRIOR
 from ssta_model.subsurface_anomaly_diagnosis import O01, geometry
 from ssta_model.zero_initialized_policy import comparison
 
-CONFIG = "configs/v04b_prescribed_subsurface.toml"
+CONFIG = b_case.CONFIG
 DESTINATION = "runs/scientific_analysis/v04b_prescribed_subsurface"
 REPORT = "docs/v04b_prescribed_subsurface.md"
-MONTHS = np.datetime64("2008-01", "M") + np.arange(61)
+MONTHS = b_case.MONTHS
 CHANGED = [
     "src/ssta_model/fixed_layer_baseline.py",
     "src/ssta_model/core/higher_order_coupling.py",
@@ -57,7 +55,7 @@ SOURCE_NAME = "incoming_subsurface_heating"
 
 
 def config(root):
-    return tomllib.loads((root / CONFIG).read_text())
+    return b_case.frozen_config(root)
 
 
 def archive(root, phase):
@@ -72,71 +70,9 @@ def prepare(root, prior_log):
     out = root / DESTINATION
     if out.exists():
         raise FileExistsError("Preserve original V04-B evidence/attempts")
-    verified = ast.literal_eval(prior_log.read_text())
-    assert verified["verified"]
-    before = read(root / PRIOR / "preservation_before.json") | read(
-        root / PRIOR / "integrity.json"
+    raise RuntimeError(
+        "Historical B preparation requires retired evidence; use the frozen revision for provenance only"
     )
-    before.update(
-        {
-            str(p.relative_to(root)): checksum(p)
-            for p in (root / PRIOR).rglob("*")
-            if p.is_file() and p.name != ".DS_Store"
-        }
-    )
-    out.mkdir()
-    save(out / "preservation_before.json", before)
-    # Unique external inputs retain their original expected fingerprints.
-    external = {}
-    for path in before:
-        if path.endswith(("external_inputs.json", "forcing_inputs.json")):
-            record = read(root / path)
-            if isinstance(record, dict):
-                for name, digest in record.items():
-                    if (
-                        name.startswith("/")
-                        and isinstance(digest, str)
-                        and len(digest) == 64
-                    ):
-                        if name in external:
-                            assert external[name] == digest
-                        external[name] = digest
-    save(out / "external_inputs.json", external)
-    # Original live sources are archived before implementing their opt-in extension.
-    snapshot(root, out / "original_sources", CHANGED)
-    cfg = config(root)
-    other = root.parent / "globetest"
-    save(
-        out / "preflight.json",
-        {
-            "configuration": cfg,
-            "prior_readonly_verification": verified,
-            "runtime_estimate_source_seconds": cfg["output"][
-                "estimated_source_seconds"
-            ],
-            "runtime_estimate_integration_seconds": cfg["output"][
-                "estimated_integration_seconds"
-            ],
-            "peak_memory_estimate_bytes": cfg["output"]["estimated_peak_memory_bytes"],
-            "storage_limit_bytes": cfg["output"]["maximum_incremental_bytes"],
-            "free_bytes_before": shutil.disk_usage(root).free,
-            "base_commit": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=root, text=True
-            ).strip(),
-            "sibling_head": subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=other, text=True
-            ).strip(),
-            "sibling_status": subprocess.check_output(
-                ["git", "status", "--short"], cwd=other, text=True
-            ),
-            "sibling_ignore_sha256": checksum(other / ".gitignore"),
-            "source_convention": CONVENTION,
-            "declared_live_extensions": CHANGED,
-            "preservation_policy": "Original hashes remain unchanged; verify changed live-source original bytes in original_sources and new bytes against execution/publication snapshots. Verify every other inherited record at its original path.",
-        },
-    )
-    assert shutil.disk_usage(root).free > cfg["output"]["maximum_incremental_bytes"] * 2
-    return {"prepared": True, "preserved_records": len(before)}
 
 
 def materialize(root):
@@ -324,12 +260,10 @@ def provider(root, h):
         root
         / f"runs/scientific_analysis/v03b2_expanded_annual_forcing/coefficients/{h}_runtime.nc"
     )
-    with xr.open_dataset(path) as d:
-        turbulent, ekman = d.turbulent.values, d.ekman.values
+    from ssta_model.data.annual24 import load_pair
+
     basis = root / cfg["inputs"][h + "_basis"]
-    with xr.open_dataset(basis) as d:
-        ii = stat.calendar_window(d.time.values.astype("datetime64[M]"), "2008-01", 61)
-        pc = d.standardized_pc.values[ii]
+    pc, turbulent, ekman = load_pair(root, h, cfg["inputs"][h + "_basis"], MONTHS)
     return AnnualForcing(
         pc,
         turbulent,
@@ -344,18 +278,49 @@ def provider(root, h):
     )
 
 
+DONOR_SHA256 = "8156d7cc93134afabe4cd8a12144b2e09b061c4c41e16f24e3515066a664ed4e"
+
+
+def donor_values(d, h, shape):
+    n = int(np.prod(shape))
+    field = d.incoming_anomaly_transport
+    bounds = MONTHS[1:].astype("datetime64[s]")
+    mid = bounds + ((MONTHS[1:] + 1).astype("datetime64[s]") - bounds) // 2
+    if not np.array_equal(d.time.values, mid):
+        raise ValueError(
+            "Donor calendar must match Feb 2008 through Jan 2013 midpoints"
+        )
+    if (
+        h not in ("north", "south")
+        or field.dims != ("time", "computational_cell")
+        or field.attrs.get("units") != "K m3 s-1"
+        or not np.array_equal(d.computational_cell.values, np.arange(2 * n))
+        or d.attrs.get("geometry_reference")
+        != "V02-R North then South, original area/volume/active masks"
+    ):
+        raise ValueError("Donor hemisphere layout or units mismatch")
+    off = 0 if h == "north" else n
+    values = field.isel(computational_cell=slice(off, off + n)).values.reshape(
+        60, *shape
+    )
+    if not np.isfinite(values).all():
+        raise ValueError("Nonfinite donor transport")
+    return values
+
+
 class SubsurfaceSource:
     def __init__(self, root, h, item, enabled):
         self.enabled = enabled
         self.data = item["data"]
-        off = 0 if h == "north" else 101520
-        path = root / DESTINATION / "model_grid_subsurface_source.nc"
+        if h not in ("north", "south"):
+            raise ValueError("Invalid donor hemisphere")
+        path = bounded_path(root, DESTINATION + "/model_grid_subsurface_source.nc")
         self.m = None
         if enabled:
+            if checksum(path) != DONOR_SHA256:
+                raise ValueError("Unverified donor source fingerprint")
             with xr.open_dataset(path) as d:
-                self.m = d.incoming_anomaly_transport.values[
-                    :, off : off + 101520
-                ].reshape(60, *self.data["active"].shape)
+                self.m = donor_values(d, h, self.data["active"].shape)
         self.identity = {
             "source_sha256": checksum(path),
             "enabled": enabled,
@@ -364,6 +329,12 @@ class SubsurfaceSource:
         }
 
     def __call__(self, index):
+        if self.enabled and (
+            isinstance(index, (bool, np.bool_))
+            or not isinstance(index, (int, np.integer))
+            or not 1 <= index < len(MONTHS)
+        ):
+            raise ValueError("Donor interval index must be 1..60")
         active = self.data["active"]
         flux = np.full(active.shape, np.nan)
         flux[active] = (
@@ -386,10 +357,41 @@ def production(root):
         )
     if not read(out / "source_verification.json")["mapping_conserves_allocated_heat"]:
         raise ValueError("V04-B source mapping failed allocated heat conservation")
+    cfg = config(root)
+    if os.environ.get("SSTA_DATA_ROOT"):
+        raise ValueError("Historical B setup requires checkout-local inputs")
+    forcings = {h: provider(root, h) for h in ("north", "south")}
+    context, items = setup(root)
+    donors = {h: SubsurfaceSource(root, h, item, True) for h, item in items.items()}
+    runners = {}
+    states = {}
+    checks = {}
+    for phase in ["control", "B0", "B1"]:
+        for h, item in items.items():
+            runners[phase, h] = MonthlyRunner(
+                root,
+                context,
+                item,
+                h,
+                control=phase == "control",
+                days=cfg["numerics"]["coupling_days"],
+                b_case=b_case.resolve(
+                    root, phase, h, cfg["numerics"]["coupling_days"], "native"
+                ),
+                configuration_path=CONFIG,
+                forcing_provider=forcings[h],
+                months=MONTHS,
+                prescribed_source_provider=None
+                if phase == "control"
+                else donors[h]
+                if phase == "B1"
+                else SubsurfaceSource(root, h, item, False),
+            )
+            runners[phase, h].effective_case()
+            states[phase, h] = np.where(item["data"]["active"], 0.0, np.nan)
     started = perf_counter()
     archive(root, "production")
     save(out / "production_started.json", {"started": True})
-    context, items = setup(root)
     save(
         out / "definition.json",
         {
@@ -422,26 +424,6 @@ def production(root):
             ),
             out / f"initial_{h}.nc",
         )
-    runners = {}
-    states = {}
-    checks = {}
-    for phase in ["control", "B0", "B1"]:
-        for h, item in items.items():
-            runners[phase, h] = MonthlyRunner(
-                root,
-                context,
-                item,
-                h,
-                control=phase == "control",
-                days=0.5,
-                configuration_path=CONFIG,
-                forcing_provider=provider(root, h),
-                months=MONTHS,
-                prescribed_source_provider=None
-                if phase == "control"
-                else SubsurfaceSource(root, h, item, phase == "B1"),
-            )
-            states[phase, h] = np.where(item["data"]["active"], 0.0, np.nan)
     for index in range(1, 61):
         for h, item in items.items():
             previous = states["control", h]
@@ -470,13 +452,16 @@ def production(root):
                         context,
                         item,
                         h,
-                        days=0.25,
-                        configuration_path=CONFIG,
-                        forcing_provider=provider(root, h),
-                        months=MONTHS,
-                        prescribed_source_provider=SubsurfaceSource(
-                            root, h, item, phase == "B1"
+                        days=cfg["numerics"]["reference_days"],
+                        b_case=b_case.resolve(
+                            root, phase, h, cfg["numerics"]["reference_days"], "native"
                         ),
+                        configuration_path=CONFIG,
+                        forcing_provider=forcings[h],
+                        months=MONTHS,
+                        prescribed_source_provider=donors[h]
+                        if phase == "B1"
+                        else SubsurfaceSource(root, h, item, False),
                     )
                     r.month(
                         index, initial, previous, following, ref, completed_states=True

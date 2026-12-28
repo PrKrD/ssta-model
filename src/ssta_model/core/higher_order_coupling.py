@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from .coupling import supported_heating
 from .preview import MonthlyInflow
 
 SCHEMES = {
@@ -93,10 +94,9 @@ def advance_month(
     accepted_duration = (
         (completed - first) * delta if stop_seconds is not None or first else duration
     )
-    ekman = np.asarray(ekman, float)
-    if ekman.shape != atmospheric.shape or np.isinf(ekman).any():
-        raise ValueError("Invalid Ekman mean-gradient heating")
-    q = np.where(np.isfinite(ekman), ekman, 0)
+    q, _ = supported_heating(
+        ekman, valid, data.get("ekman_mean_gradient_support_fraction")
+    )
     forcing = atmospheric + q
     extras = {} if prescribed_sources is None else prescribed_sources
     for name, field in extras.items():

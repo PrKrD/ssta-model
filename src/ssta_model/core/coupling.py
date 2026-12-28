@@ -5,6 +5,26 @@ import numpy as np
 from .integration import backward_euler
 
 
+def supported_heating(values, active, fraction=None):
+    """Effective W/m² on full active area; zero fraction is explicit omission."""
+    q = np.asarray(values, float)
+    if q.shape != active.shape or np.isinf(q).any():
+        raise ValueError("Invalid Ekman mean-gradient heating")
+    required = active
+    if fraction is not None:
+        f = np.asarray(fraction)
+        if (
+            f.shape != active.shape
+            or not np.isfinite(f[active]).all()
+            or np.any((f[active] < 0) | (f[active] > 1))
+        ):
+            raise ValueError("Invalid Ekman support fraction")
+        required = active & (f > 0)
+    if not np.isfinite(q[required]).all():
+        raise ValueError("Missing required Ekman mean-gradient heating")
+    return np.where(required, q, 0.0), required
+
+
 def refined_month(
     temperature,
     forcing,
@@ -23,6 +43,7 @@ def refined_month(
     reverse,
     *,
     ekman_mean_gradient=None,
+    ekman_support_fraction=None,
     prescribed_transport=None,
     prescribed_support=None,
     historical_advection_weight=None,
@@ -34,12 +55,10 @@ def refined_month(
     volume = area[valid] * depth[valid]
     atmospheric = forcing
     if ekman_mean_gradient is not None:
-        q = np.asarray(ekman_mean_gradient, float)
-        if q.shape != forcing.shape or np.isinf(q).any():
-            raise ValueError("Invalid Ekman mean-gradient heating")
-        # Explicit omission of unsupported heating, retaining the active domain.
+        q, support = supported_heating(
+            ekman_mean_gradient, valid, ekman_support_fraction
+        )
         forcing = forcing.copy()
-        support = valid & np.isfinite(q)
         forcing[support] += q[support]
     prescribed_fluxes = {}
     if prescribed_transport:

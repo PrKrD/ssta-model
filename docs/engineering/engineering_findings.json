@@ -25,9 +25,9 @@
       "original": "e01_original_findings.json#/records/0",
       "severity": "High",
       "owner": "E02a-1",
-      "scope": "Full portable Python CI on 3.11 and 3.12; retain frontend",
-      "status": "Corrected pending verification",
-      "disposition": "Apply the publication gate below at the E02a-1 commit",
+      "scope": "E02a-1 same-SHA push gate",
+      "status": "Corrected and verified",
+      "disposition": "Receipt, tree and run 52390176969 agree; previous collection failure is historical.",
       "history": [
         {
           "date": "2026-12-29",
@@ -38,15 +38,24 @@
           "date": "2026-12-29",
           "stage": "E02a-1",
           "status": "Corrected pending verification"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "Require same-commit CI evidence",
+      "outstanding": "No additional gate for that commit.",
       "reopen": "Clean collection, matrix, quality or frontend regression",
       "verification_evidence": [
         "e02a1_verification_hardening.md",
         "../../.github/workflows/ci.yml",
-        "../../README.md"
-      ]
+        "../../README.md",
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_verification_modes.py"
+      ],
+      "future_owner": "E02a-1",
+      "checks": "Both Python jobs 949 passed/15 skipped, frontend 77, build and quality steps passed."
     },
     "ENG-002": {
       "original": "e01_original_findings.json#/records/1",
@@ -100,73 +109,114 @@
       "original": "e01_original_findings.json#/records/3",
       "severity": "Low",
       "owner": "E02a-2",
-      "scope": "The donor API accepts the placeholder month as the final donor sample",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Enabled B1/D1 prescribed transport",
+      "status": "Corrected and verified",
+      "disposition": "Index 0 returned sample 59; historical callers start at one. Authenticate ordered halves, midpoint clock and interval.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 negative case, E03 adapter.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "New extensions need a newly sealed donor and interval.",
+      "reopen": "Reopen on regression or extension beyond Enabled B1/D1 prescribed transport, including failed controls: Both halves, leap and final; reject 0, negative, 61, swapped bytes, shifted or duplicate dates.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E03",
+      "checks": "Both halves, leap and final; reject 0, negative, 61, swapped bytes, shifted or duplicate dates."
     },
     "ENG-005": {
       "original": "e01_original_findings.json#/records/4",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "Declared B settings and executed settings have separate owners",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Frozen prospective B/control resolver and runner admission",
+      "status": "Partially mitigated",
+      "disposition": "B previously read baseline parameters and local literals. Resolve from frozen B, compare constructed solver and operator, pass effective record to writer. Legacy B is not v2.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Partially mitigated"
         }
       ],
-      "outstanding": "E02 freeze first. E03 consolidate incrementally.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Native writer, control provenance across months and complete command replay not exercised. Exclude from benchmarks.",
+      "reopen": "Reopen on regression or extension beyond Frozen prospective B/control resolver and runner admission, including failed controls: Mutate config, backend, phase, operator, timestep, CFL, support and coefficients; build matched NumPy pair.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E02a-4 / E03",
+      "checks": "Mutate config, backend, phase, operator, timestep, CFL, support and coefficients; build matched NumPy pair."
     },
     "ENG-006": {
       "original": "e01_original_findings.json#/records/5",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "The research runner depends on retained historical experiments and display-era caches",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Headless prepared-input admission only",
+      "status": "Partially mitigated",
+      "disposition": "S01, pinned baseline, locations and display cache coupled to setup. Verify supplied graph, H, masks, areas, forcing and control before any step.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Partially mitigated"
         }
       ],
-      "outstanding": "E02 readiness, E03 boundaries.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Extract scientific inputs independently of historical/display preparation. No portable trajectory claimed.",
+      "reopen": "Reopen on regression or extension beyond Headless prepared-input admission only, including failed controls: Empty checkout except config; reject geometry, forcing, exchange and manifest drift.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E03",
+      "checks": "Empty checkout except config; reject geometry, forcing, exchange and manifest drift."
     },
     "ENG-007": {
       "original": "e01_original_findings.json#/records/6",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "Historical preparation and current access resolve different data roots",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Canonical M04 reads and heating dependencies",
+      "status": "Partially mitigated",
+      "disposition": "Mixed checkout, environment and retired paths. Pin registry; reject ambiguous, missing, aliased or wrongly relocated sources. Isolate historical preparation.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Partially mitigated"
         }
       ],
-      "outstanding": "E02 command classification, E03 portable input boundary.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Mixed CNES, S01 and historical reconstruction commands are not portable. Separate their resolvers before reuse.",
+      "reopen": "Reopen on regression or extension beyond Canonical M04 reads and heating dependencies, including failed controls: Alternative absolute root, same-size substitution, symlinks, mapping tamper and capacity refusal.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_original_sources.py",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E03",
+      "checks": "Alternative absolute root, same-size substitution, symlinks, mapping tamper and capacity refusal."
     },
     "ENG-008": {
       "original": "e01_original_findings.json#/records/7",
@@ -298,19 +348,30 @@
       "original": "e01_original_findings.json#/records/14",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "The generic thermal path cannot tell missing required Ekman heating from unsupported heating",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Explicit thermal and native gradient support",
+      "status": "Corrected and verified",
+      "disposition": "Missing active heat was silently omitted. Require finite values on defined support and preserve full active denominators. No historical corruption established.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 negative fixture before generalising forcing.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "No inference about unsupported water; legacy refits not qualified.",
+      "reopen": "Reopen on regression or extension beyond Explicit thermal and native gradient support, including failed controls: Wet zero, dry, unsupported, missing required stress, opposite signs and unequal-volume leap budget.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_heating_inventory.py",
+        "../../tests/test_ekman_mean_gradient.py"
+      ],
+      "future_owner": "E03",
+      "checks": "Wet zero, dry, unsupported, missing required stress, opposite signs and unequal-volume leap budget."
     },
     "ENG-021": {
       "original": "e01_original_findings.json#/records/15",
@@ -391,73 +452,113 @@
       "original": "e01_original_findings.json#/records/19",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "The Ekman heating cache can accept unverified products",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Heating cache v2 and its prepared consumers",
+      "status": "Corrected and verified",
+      "disposition": "E01 synthetic empty inventory accepted. Bind declared dependencies and verify four named products before publication or reuse. No real damage demonstrated.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 negative fixtures before any cache-backed reference. E03 or E05 repair before V04-R.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Not integrity of the upstream preview or result caches; retain ENG-021/022.",
+      "reopen": "Reopen on regression or extension beyond Heating cache v2 and its prepared consumers, including failed controls: Cold/warm, source and base drift, incomplete, extra, omitted, swapped, relabelled, linked, altered and interrupted.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_heating_inventory.py"
+      ],
+      "future_owner": "E05",
+      "checks": "Cold/warm, source and base drift, incomplete, extra, omitted, swapped, relabelled, linked, altered and interrupted."
     },
     "ENG-032": {
       "original": "e01_original_findings.json#/records/20",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "The V04-B Annual24 loader loses predictor and map labels",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Authenticated retained Annual24 V03-B2/B/L readers",
+      "status": "Corrected and verified",
+      "disposition": "Labels discarded before contraction. Check exact signed pairs and labelled calibration, support and spatial coordinates before conversion.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 before constructing reference cases, consolidate in E03.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Only these original pairs; new fits require separate qualification.",
+      "reopen": "Reopen on regression or extension beyond Authenticated retained Annual24 V03-B2/B/L readers, including failed controls: Both retained pairs; reject reordered modes, sign edits, seam, time, unit and hash drift even for equivalent contraction.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E03",
+      "checks": "Both retained pairs; reject reordered modes, sign edits, seam, time, unit and hash drift even for equivalent contraction."
     },
     "ENG-033": {
       "original": "e01_original_findings.json#/records/21",
       "severity": "Low",
       "owner": "E02a-2",
-      "scope": "Longitude chunk boundaries can split a parent during Annual24 preparation",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "V03-B2 native two-child longitude partition",
+      "status": "Corrected and verified",
+      "disposition": "Odd widths split a parent; no non-default historical use shown. Reject split or displaced parents before destination.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 fixture. E04 only if retuning or reusing this preparation path.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "Not a general regridding rule or authorization to regenerate.",
+      "reopen": "Reopen on regression or extension beyond V03-B2 native two-child longitude partition, including failed controls: Aligned tiles vs independent area sums, dry child and seam; odd widths and rolled mapping fail.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E03",
+      "checks": "Aligned tiles vs independent area sums, dry child and seam; odd widths and rolled mapping fail."
     },
     "ENG-034": {
       "original": "e01_original_findings.json#/records/22",
       "severity": "Medium",
       "owner": "E02a-2",
-      "scope": "Argo spectral records carry model endpoint times without observation times",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "scope": "Prospective L monthly spectral records",
+      "status": "Corrected and verified",
+      "disposition": "Historical Argo endpoint field described comparison time. Validate processed calendar and separate midpoint, bounds and model clock.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02a-2",
+          "status": "Corrected and verified"
         }
       ],
-      "outstanding": "E02 sampling contract and E05 output schema before V04-R.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "outstanding": "No reinterpretation of sealed records as midpoint or interpolated values.",
+      "reopen": "Reopen on regression or extension beyond Prospective L monthly spectral records, including failed controls: All eight overlap windows, 28–31 days, leap, reversed and shifted labels, identical spectral arrays.",
+      "verification_evidence": [
+        "e02a2_case_and_input_qualification.md",
+        "../../tests/test_case_qualification.py"
+      ],
+      "future_owner": "E03",
+      "checks": "All eight overlap windows, 28–31 days, leap, reversed and shifted labels, identical spectral arrays."
     }
   }
 }

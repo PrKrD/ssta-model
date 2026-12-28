@@ -106,22 +106,26 @@ class AnnualForcing:
         return reconstruct_month(pc, self.turbulent), reconstruct_month(pc, self.ekman)
 
     def __call__(self, index):
+        if (
+            not isinstance(index, (int, np.integer))
+            or isinstance(index, (bool, np.bool_))
+            or not 0 <= index < len(self.pcs)
+        ):
+            raise ValueError("Invalid Annual24 index")
         return self.sources(self.pcs[index])
 
 
 def provider(root, h):
     cfg = config(root)
     path = root / DESTINATION / "coefficients" / f"{h}_runtime.nc"
-    with xr.open_dataset(path) as d:
-        turbulent, ekman = d.turbulent.values, d.ekman.values
-    basis = root / cfg["inputs"][f"{h}_basis"]
-    with xr.open_dataset(basis) as d:
-        np.testing.assert_array_equal(
-            d.time.values[:61].astype("datetime64[M]"), BASELINE_MONTHS
-        )
-        pcs = d.standardized_pc.values[:61]
+    from ssta_model.data.annual24 import load_pair
+
+    basis = root / cfg["inputs"][h + "_basis"]
+    pc, turbulent, ekman = load_pair(
+        root, h, cfg["inputs"][h + "_basis"], BASELINE_MONTHS
+    )
     return AnnualForcing(
-        pcs,
+        pc,
         turbulent,
         ekman,
         {
@@ -133,6 +137,23 @@ def provider(root, h):
             "no_PC_recentering": True,
         },
     )
+
+
+def validate_tiles(mapping, width):
+    """Annual24 uses two adjacent native longitudes per parent, seam at zero."""
+    if type(width) is not int or width <= 0 or width % 2:
+        raise ValueError("Longitude chunk must contain whole two-child parents")
+    if mapping.ndim != 2 or not mapping.size:
+        raise ValueError("Empty parent mapping")
+    nx = mapping.shape[1]
+    if (
+        nx % 2
+        or mapping.dtype.kind not in "iu"
+        or not np.array_equal(mapping, mapping[:, :1] + np.arange(nx) // 2)
+        or mapping[0, 0] != 0
+        or not np.isin(np.diff(mapping[:, 0]), [0, nx // 2]).all()
+    ):
+        raise ValueError("Unexpected parent mapping or cyclic seam")
 
 
 def materialize(root):
@@ -148,6 +169,18 @@ def materialize(root):
         ]
         is False
     )
+    if os.environ.get("SSTA_DATA_ROOT"):
+        raise ValueError("Historical Annual24 preparation requires checkout-local data")
+    width = cfg["forcing"]["native_longitude_chunk"]
+    for h in ("north", "south"):
+        with np.load(root / cfg["inputs"]["preview_cache"] / f"{h}.npz") as cache:
+            mapping = cache["native_mapping"]
+            validate_tiles(mapping, width)
+            if mapping.shape != (281, 1440) or not np.array_equal(
+                mapping[:, 0] // 720, (np.arange(281) + int(h == "north")) // 2
+            ):
+                raise ValueError("Wrong Annual24 native grid or polar row")
+    surface = scientific_source(root, cfg["inputs"]["surface"])
     folder.mkdir()
     archive(root, "materialization")
     acc, checks, inputs = {}, {}, {}
@@ -159,7 +192,7 @@ def materialize(root):
                 inputs[str(path)] = checksum(path)
                 return stack.enter_context(xr.open_dataset(path, cache=False))
 
-            raw = opened(scientific_source(root, cfg["inputs"]["surface"]))
+            raw = opened(surface)
             basis = opened(root / cfg["inputs"][f"{h}_basis"])
             months = basis.time.values.astype("datetime64[M]")
             pcs = basis.standardized_pc.values
@@ -436,7 +469,8 @@ def setup(root):
     items = runtime(root, context, settings(root))
     original = read(root / config(root)["inputs"]["reference"] / "definition.json")
     for h, item in items.items():
-        assert geometry_identity(item) == original["geometry_identity"][h]
+        if geometry_identity(item) != original["geometry_identity"][h]:
+            raise ValueError("Historical geometry identity mismatch")
     return context, items
 
 

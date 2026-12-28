@@ -127,7 +127,8 @@ def preflight(root):
         data, g, _ = load_cached(cache, h)
         pcs = history[h + "_pcs"]
         np.testing.assert_array_equal(pcs[:24], data["pcs"])
-        heating = load_heating(heat_folder, h)
+        heating = load_heating(heat_folder, h, heat)
+        data["ekman_mean_gradient_support_fraction"] = heating["support_fraction"]
         grid = MaskedMUSCL(
             data["area"] * data["H"],
             data["core"],

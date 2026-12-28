@@ -1,6 +1,7 @@
 """Protected S02 experiments, reading the frozen baseline and verified S01 sources."""
 
 import json
+import os
 import subprocess
 import tomllib
 from pathlib import Path
@@ -80,6 +81,10 @@ def settings(root, variant):
 
 
 def load_context(root):
+    if os.environ.get("SSTA_DATA_ROOT"):
+        raise ValueError(
+            "Mixed historical transport context requires checkout-local data"
+        )
     root = Path(root)
     baseline = root / "runs/pinned_experiments/baseline_sst"
     verify_baseline(baseline)

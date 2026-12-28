@@ -48,3 +48,22 @@ def test_external_snapshot_and_amendments():
             f"| {key} | {row['severity']} | {row['owner']} | {record['title']} |"
             in table
         )
+
+
+def test_e02a2_scope_and_amendment_history():
+    register = json.loads((AREA / "engineering_findings.json").read_bytes())
+    rows = register["findings"]
+    gate = register["publication_gate"]
+    assert rows[gate["id"]]["history"][1]["status"] == gate["otherwise"]
+    ids = {1, 4, 5, 6, 7, 15, 31, 32, 33, 34}
+    changed = {
+        int(key[-3:]): amendment["status"]
+        for key, row in rows.items()
+        for amendment in row["history"]
+        if amendment["stage"] == "E02a-2"
+    }
+    assert set(changed) == ids
+    for i in ids:
+        assert changed[i] == (
+            "Partially mitigated" if i in (5, 6, 7) else gate["on_success"]
+        )

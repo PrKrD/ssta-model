@@ -41,9 +41,9 @@ def preflight(root):
     for h in ["north", "south"]:
         data, g, _ = load_cached(cache, h)
         f = np.einsum("k,kij->ij", data["pcs"][1], data["beta"])
-        q = np.einsum(
-            "k,kij->ij", data["pcs"][1], load_heating(heat_folder, h)["coefficient"]
-        )
+        heating = load_heating(heat_folder, h, heat_manifest)
+        data["ekman_mean_gradient_support_fraction"] = heating["support_fraction"]
+        q = np.einsum("k,kij->ij", data["pcs"][1], heating["coefficient"])
         wind = load_faces(wind_folder, h)
         east, south = monthly_faces(wind, data["pcs"][1], data["east"], data["south"])
         grid = MaskedMUSCL(

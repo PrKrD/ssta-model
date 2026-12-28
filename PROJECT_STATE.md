@@ -1,9 +1,10 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E01](docs/engineering/README.md) closed, Outcome C.**
-The owner accepted the independent audit, not broad engineering changes.
-[E02a-1](docs/engineering/e02a1_verification_hardening.md) covers clean CI and
-verification hardening; its final receipt binds the tested commit and decision.
+**29 December 2026 · [E02a-2](docs/engineering/e02a2_case_and_input_qualification.md) · Outcome B.**
+The [E02a-1](docs/engineering/e02a1_verification_hardening.md) publication gate
+passed. Prepared B/control admission and selected input and clock contracts
+are qualified for E02a-3, not for benchmarking. Full command ownership,
+historical/display dependencies and mixed layouts remain partly mitigated.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -170,7 +171,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E01** — Independent audit closed with 23 findings open at closure.
 - **E02a-1** — Registration, CI recovery and scientific verification guards.
 - **E02a-2** — Case identity, configuration ownership, forcing coordinates,
-  input validation and cache qualification. Not started.
+  input validation and cache qualification. Bounded qualification complete.
 - **E02a-3** — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
 - **E02a-4** — Portable end-to-end execution, output integrity and restart.
 - **E02b** — Profiling, resource measurements and numerical equivalence benchmarks.
@@ -179,7 +180,25 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
 - **E06** — Independent engineering verification and acceptance.
 - **V04-R** — Interactive restoration and historical replay.
+- **U01–U12** — Personal scientific understanding and consolidation.
 - **V05** — Stochastic atmospheric forcing development. Later long integrations,
   ensembles, analysis and dissertation work remain conditional. The
   [future design](docs/a14_future_research_design.md) is precision planning,
   not a production requirement or evidence of predictive skill.
+
+
+### Owner-approved consolidation before V05
+
+After V04-R, use a separate interactive ChatGPT conversation with the
+repository, reports, original theoretical notes and restored visual model
+as appropriate. The aim is to derive, explain and independently defend the
+model, assumptions, experimental decisions and conclusions. Roadmap only.
+
+| Unit | Proposed focus | Unit | Proposed focus |
+|---|---|---|---|
+| U01 | Physical foundations and fixed winter layer | U07 | Argo preparation and observational evaluation |
+| U02 | Governing equations and conservation | U08 | Variance, covariance, persistence and spectral analysis |
+| U03 | Atmospheric forcing, pressure EOFs and regression | U09 | Experimental history and scientific decisions |
+| U04 | Air–sea feedback and thermal relaxation | U10 | Model inadequacy and unresolved mechanisms |
+| U05 | Ocean circulation, subduction and obduction | U11 | Stochastic modelling foundations |
+| U06 | Numerical methods, finite volumes and stability | U12 | Independent explanation and mock viva |

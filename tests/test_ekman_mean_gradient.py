@@ -91,7 +91,14 @@ def test_partial_coarse_tiles_preserve_native_supported_heat_and_missing():
     c = np.ones((12, 2, 4)) * np.arange(1.0, 13.0)[:, None, None]
     c[:, 0, 0] = np.nan
     c[:, :, 2:] = np.nan
-    coarse, fraction, support = coarse_heating(c, area, active, mapping, (1, 2))
+    coarse, fraction, support = coarse_heating(
+        c,
+        area,
+        active,
+        mapping,
+        (1, 2),
+        required=np.array([[False, True, False, False], [True, True, False, False]]),
+    )
     expected = np.sum(area[support]) / np.sum(area[mapping == 0])
     assert fraction[0, 0] == expected and fraction[0, 1] == 0
     assert np.isnan(coarse[:, :, 1]).all()
@@ -120,6 +127,8 @@ def test_zero_anomaly_generation_discrete_heat_budget_and_disabled_bitwise():
     zero = np.zeros(data["active"].shape)
     q = np.full_like(zero, 5.0)
     q[0] = np.nan
+    data["ekman_mean_gradient_support_fraction"] = np.ones_like(q)
+    data["ekman_mean_gradient_support_fraction"][0] = 0
     stepper = diffusion_stepper(geometry, data, 16.0, 1000.0)
     before, old = advance_month(data, stepper, None, zero, zero, "1979-02", 16.0)
     disabled, _ = advance_month(

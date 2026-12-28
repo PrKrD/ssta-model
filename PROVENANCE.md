@@ -474,6 +474,15 @@ A difference in variance contains twice the covariance with the increment;
 it is not independent variance supplied by spin-up. A chronological
 extension does not create pre-2004 mapped observations.
 
+**29 December 2026 · [E02a-2 clarification](docs/engineering/e02a2_case_and_input_qualification.md).**
+In historical L Argo spectra, `actual_endpoint_times` identifies the matching
+model boundary, not the observation date. Processed RG midpoints and bounds
+derive from source month labels. Prospective records retain both clocks;
+no interpolation, averaging or change to the spectrum follows. For anomalous
+Ekman gradient heating, omit only explicitly unsupported contributions;
+missing required heating fails. The numerator sums supported area times
+heating, while the thermal denominator retains the full active volume.
+
 ## Observations
 
 ### From profiles to a common footprint

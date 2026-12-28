@@ -49,7 +49,8 @@ def preflight(root):
     result = {"preparation": manifest, "engine": engine, "hemispheres": {}}
     for h in ["north", "south"]:
         data, geometry, _ = load_cached(cache, h)
-        heating = load_heating(folder, h)
+        heating = load_heating(folder, h, manifest)
+        data["ekman_mean_gradient_support_fraction"] = heating["support_fraction"]
         q = np.einsum("k,kij->ij", data["pcs"][1], heating["coefficient"])
         atmospheric = np.einsum("k,kij->ij", data["pcs"][1], data["beta"])
         stepper = diffusion_stepper(geometry, data, DEFAULT_GAMMA, 1000.0)

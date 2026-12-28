@@ -102,20 +102,12 @@ def provider(root, h):
         root
         / f"runs/scientific_analysis/v03b2_expanded_annual_forcing/coefficients/{h}_runtime.nc"
     )
+    from ssta_model.data.annual24 import load_pair
+
     basis = root / cfg["inputs"][h + "_basis"]
-    with xr.open_dataset(path) as d:
-        turbulent, ekman = d.turbulent.values, d.ekman.values
-        assert d.turbulent.attrs["units"] == "W m-2 per dimensionless PC"
-        assert d.ekman.attrs["units"] == "W m-2 per dimensionless PC"
-    with xr.open_dataset(basis) as d:
-        dates = d.time.values.astype("datetime64[M]")
-        pc = d.standardized_pc.values
-        np.testing.assert_array_equal(
-            dates, np.datetime64("1979-01", "M") + np.arange(574)
-        )
-        assert pc.shape == (574, 24) and np.isfinite(pc).all()
+    pc, turbulent, ekman = load_pair(root, h, cfg["inputs"][h + "_basis"], MONTHS)
     return AnnualForcing(
-        pc[:480],
+        pc,
         turbulent,
         ekman,
         {

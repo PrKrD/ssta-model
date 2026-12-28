@@ -5,16 +5,19 @@ import os
 import shutil
 import subprocess
 import tomllib
+from dataclasses import asdict
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
 import xarray as xr
 
+from ssta_model import b_case as reference
 from ssta_model.analysis.modern_circulation import domains, weighted_stats
 from ssta_model.analysis.transport_verification import ProbeGrid, content
 from ssta_model.baseline_sst import configuration
 from ssta_model.boundary_consistency import code_records, write_json
+from ssta_model.core.coupling import supported_heating
 from ssta_model.core.higher_order_coupling import advance_month
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_history import BASELINE_MONTHS
@@ -46,6 +49,8 @@ def implicit_increments(s, old, new, atm, ek, dt, prescribed_sources=None):
     representation is recorded separately and included in geometry redistribution.
     """
     g = s.geometry
+    active = np.zeros_like(ek, dtype=bool)
+    active.ravel()[g.active] = True
     before = g.reduce(old, s.native_mass) / g.mass
     after = g.reduce(new, s.native_mass) / g.mass
     avg = 0.5 * (before + after)
@@ -56,7 +61,7 @@ def implicit_increments(s, old, new, atm, ek, dt, prescribed_sources=None):
         ),
         "ekman_heating": g.expand(
             dt
-            * g.reduce(np.where(np.isfinite(ek), ek, 0.0), s.native_area)
+            * g.reduce(supported_heating(ek, active)[0], s.native_area)
             / (s.rho_cp * g.mass)
         ),
         "surface_damping": g.expand(-dt * g.area * s.gamma * avg / (s.rho_cp * g.mass)),
@@ -231,6 +236,8 @@ class MonthlyRunner:
         forcing_provider=None,
         months=None,
         prescribed_source_provider=None,
+        b_case=None,
+        preflight_only=False,
     ):
         self.root, self.context, self.item, self.h = root, context, item, h
         self.control, self.days = control, days
@@ -252,9 +259,13 @@ class MonthlyRunner:
         self.prescribed_source_provider = prescribed_source_provider
         self.data = item["data"]
         self.sink = SolverSink(item, f"V02_{h}_{'control' if control else 'main'}")
-        self.s = stepper(
-            item, configuration(root)[1], 1e-14, self.sink, control=control
-        )
+        if configuration_path == reference.CONFIG and b_case is None:
+            raise ValueError("Missing resolved B case")
+        self.case = b_case
+        self.preflight_only = preflight_only
+        params = b_case.parameters() if b_case else configuration(root)[1]
+        rtol = b_case.cg_rtol if b_case else 1e-14
+        self.s = stepper(item, params, rtol, self.sink, control=control)
         self.s.method = "crank_nicolson"
         self.monitor = StageMonitor(item, self.s)
         self.grid = CellProbe(
@@ -266,7 +277,9 @@ class MonthlyRunner:
             connectivity=item["grid"].connectivity,
         )
         self.identity = geometry_identity(item)
-        self.locations = read(root / OLD / f"{h}_locations.json")
+        self.locations = (
+            [] if preflight_only else read(root / OLD / f"{h}_locations.json")
+        )
         self.masks = {
             "full_active": self.data["active"],
             "E3_support": self.data["core"],
@@ -279,6 +292,75 @@ class MonthlyRunner:
             },
         }
 
+    def effective_case(self):
+        from ssta_model.core import higher_order_coupling, preview
+        from ssta_model.data.annual24 import PAIRS
+        from ssta_model.expanded_annual_forcing import AnnualForcing
+
+        c = self.case
+        operator = self.grid.operator_identity()
+        selection = self.item["circulation_selection"]
+        backend = "numpy" if self.grid.kernel is None else "native"
+        phase = (
+            "control"
+            if self.control
+            else (
+                "B1"
+                if getattr(self.prescribed_source_provider, "enabled", False)
+                else "B0"
+            )
+        )
+        if (
+            c != reference.resolve(self.root, phase, self.h, self.days, backend)
+            or self.configuration_path != reference.CONFIG
+            or not np.array_equal(self.months, reference.MONTHS)
+            or selection["source"] + "/" + selection["support"] != c.circulation
+            or operator["scheme"] != c.operator
+            or operator != self.item["grid"].operator_identity()
+            or self.s.method != c.method
+            or self.s.rtol != c.cg_rtol
+            or self.s.gamma != c.gamma
+            or self.s.rho_cp != RHO_CP
+            or not np.array_equal(
+                self.s.geometry.conductance, self.item["geometry"].conductance * c.kappa
+            )
+            or (self.s.additional_rate is None) != self.control
+            or higher_order_coupling.SCHEMES["c2"] != (c.method, c.splitting)
+            or preview.ADVECTION_CFL != c.cfl
+            or type(self.forcing_provider) is not AnnualForcing
+        ):
+            raise ValueError("Executed B settings differ from resolved case")
+        f = self.forcing_provider
+        if not self.preflight_only and (
+            (f.identity.get("basis_sha256"), f.identity.get("runtime_sha256"))
+            != PAIRS[self.h]
+            or f.identity.get("historical_months") != self.months.astype(str).tolist()
+            or f.pcs.shape != (61, 24)
+            or any(
+                v.shape != (24, *self.data["active"].shape)
+                or not np.array_equal(np.isfinite(v[0]), self.data["active"])
+                for v in (f.turbulent, f.ekman)
+            )
+        ):
+            raise ValueError("Invalid B forcing identity or support")
+        return dict(
+            **asdict(c),
+            geometry=self.identity,
+            advection=operator if not self.control else None,
+            boundary="none" if self.control else "matched control float64 endpoints",
+            forcing_identity=self.forcing_provider.identity,
+            donor="covered prescribed"
+            if phase == "B1"
+            else "disabled"
+            if self.control
+            else "zero anomaly",
+            grid_shape=list(self.data["active"].shape),
+            coordinates={
+                k: reference.fingerprint(self.data[k])
+                for k in ("latitude", "longitude")
+            },
+        )
+
     def month(
         self,
         index,
@@ -290,16 +372,37 @@ class MonthlyRunner:
         detailed=False,
         completed_states=False,
     ):
+        if self.preflight_only:
+            raise RuntimeError("Input qualification cannot integrate")
         if folder.exists():
             raise FileExistsError(
                 "Completed/partial month exists; diagnose, never overwrite: "
                 + str(folder)
             )
-        folder.mkdir(parents=True)
+        if (
+            isinstance(index, (bool, np.bool_))
+            or not isinstance(index, (int, np.integer))
+            or not 1 <= index < len(self.months)
+        ):
+            raise ValueError("Invalid forcing interval index")
         data = self.data
         valid = data["active"]
         volume = data["area"] * data["H"]
         month = self.months[index]
+        effective = {}
+        if self.case:
+            effective["resolved_case"] = self.effective_case()
+            if (
+                initial.shape != valid.shape
+                or initial.dtype != np.float64
+                or (index == 1 and np.any(initial[valid] != 0))
+            ):
+                raise ValueError("Expected float64 B state and zero initialization")
+            if not self.control and any(
+                x is None or x.dtype != np.float64 or x.shape != valid.shape
+                for x in (previous, following)
+            ):
+                raise ValueError("Missing matched B control endpoints")
         self.sink.begin_month(month)
         self.sink.records = []
         monitor = self.monitor
@@ -320,6 +423,10 @@ class MonthlyRunner:
             raise ValueError(
                 "Prescribed source collides with original process increment"
             )
+        ek, _ = supported_heating(
+            ek, valid, data.get("ekman_mean_gradient_support_fraction")
+        )
+        folder.mkdir(parents=True)
         increments = {k: np.where(valid, 0.0, np.nan) for k in [*PROCESSES, *sources]}
         transport = {
             k: np.zeros(valid.shape)
@@ -401,6 +508,7 @@ class MonthlyRunner:
         write_json(
             folder / "execution.json",
             {
+                **effective,
                 "code_sha256": code_records(self.root),
                 "configuration_sha256": checksum(self.root / self.configuration_path),
                 "month": str(month),

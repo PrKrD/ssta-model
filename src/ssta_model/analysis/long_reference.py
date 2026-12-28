@@ -386,12 +386,69 @@ def statistical_record(root, values, observed, area, cells, groups, labels):
     return result
 
 
-def observation_context(root, labels, cells):
+def observation_clock(d, labels):
+    """Processed RG coordinates are derived from monthly source labels, not endpoints."""
+    calendar = np.datetime64("2004-01", "M") + np.arange(180)
+    bounds = np.column_stack((calendar, calendar + 1)).astype("datetime64[ns]")
+    mid = bounds[:, 0] + (bounds[:, 1] - bounds[:, 0]) // 2
+    if (
+        d.time.dims != ("time",)
+        or d.time.attrs.get("bounds") != "time_bounds"
+        or d.time_bounds.dims != ("time", "bounds")
+        or not np.array_equal(d.time.values, mid)
+        or not np.array_equal(d.time_bounds.values, bounds)
+    ):
+        raise ValueError("Argo midpoint or calendar bounds mismatch")
+    idx = np.searchsorted(calendar, labels)
+    if (
+        not len(idx)
+        or np.any(idx >= 180)
+        or not np.array_equal(calendar[idx], labels)
+        or np.any(np.diff(idx) != 1)
+    ):
+        raise ValueError("Invalid Argo month selection")
+    return idx, dict(
+        quantity="fixed-layer potential temperature anomaly (K)",
+        sample_kind="monthly Argo analysis",
+        observation_midpoints=d.time.values[idx]
+        .astype("datetime64[s]")
+        .astype(str)
+        .tolist(),
+        observation_bounds=d.time_bounds.values[idx]
+        .astype("datetime64[s]")
+        .astype(str)
+        .tolist(),
+        clock_origin="Processed RG time and bounds derived from half-integer monthly labels; not instrument timestamps",
+        alignment="Same forcing month as completed model endpoint; no interpolation or model average",
+    )
+
+
+def spectral_clock(months, observation=None):
+    """Keep the original month-index sampling and distinct physical clocks."""
+    return dict(
+        labels=months.astype(str),
+        clock_schema="monthly-comparison/2",
+        sample=observation
+        if observation is not None
+        else dict(
+            quantity="fixed-layer potential temperature anomaly (K)",
+            sample_kind="completed model endpoint",
+        ),
+        model_interval_starts=months.astype("datetime64[s]").astype(str),
+        model_endpoint_times=(months + 1).astype("datetime64[s]").astype(str),
+    )
+
+
+def observation_context(root, labels, cells, *, with_clock=False):
     with xr.open_dataset(root / OBS) as d:
-        months = d.time.values.astype("datetime64[M]")
-        indices = np.searchsorted(months, labels)
-        np.testing.assert_array_equal(months[indices], labels)
-        return d.theta_prime_candidate.values.reshape(180, -1)[indices][:, cells]
+        indices, clock = observation_clock(d, labels)
+        if (
+            d.theta_prime_candidate.dims != ("time", "latitude", "longitude")
+            or d.theta_prime_candidate.attrs.get("units") != "K"
+        ):
+            raise ValueError("Expected time-first latitude/longitude Argo field in K")
+        values = d.theta_prime_candidate.values.reshape(180, -1)[indices][:, cells]
+        return (values, clock) if with_clock else values
 
 
 def observed_windows():
@@ -770,7 +827,9 @@ def _spectra(root, out, geometry, parent, signature):
         indices = chosen_indices(months)
         records = {"L0": full[indices], "L_control": control[indices]}
         if label in observed_windows():
-            records["Argo"] = observation_context(root, months, cells)
+            records["Argo"], clock = observation_context(
+                root, months, cells, with_clock=True
+            )
         # Do not compare full40yr model power against15yr Argo power.
         for detrended in [False, True]:
             mode = "linear_detrended" if detrended else "primary_mean_removed"
@@ -789,10 +848,7 @@ def _spectra(root, out, geometry, parent, signature):
                         row[group] = summary
                     return {
                         "results": row,
-                        "labels": months.astype(str),
-                        "actual_endpoint_times": (months + 1)
-                        .astype("datetime64[s]")
-                        .astype(str),
+                        **spectral_clock(months, clock if name == "Argo" else None),
                         "sampling": "Monthly-index12samples/year despite unequal physical calendar months; actual production budgets use real durations",
                         "no_robust_independent_interdecadal_realizations_claimed": True,
                     }

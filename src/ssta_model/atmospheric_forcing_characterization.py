@@ -111,6 +111,12 @@ def finalize_reductions(acc):
     return results
 
 
+def _historical_root():
+    raise RuntimeError(
+        "Historical V03-A requires retired layout; no current preparation"
+    )
+
+
 def process(root):
     started = perf_counter()
     out = root / DESTINATION
@@ -118,7 +124,7 @@ def process(root):
         raise FileExistsError("Preserve existing V03-A evidence; use verify")
     config = tomllib.loads((root / CONFIG).read_text())
     inputs = config["inputs"]
-    other = Path(inputs["globetest"])
+    other = _historical_root()
     available = os.statvfs(root).f_bavail * os.statvfs(root).f_frsize
     assert (
         available > config["analysis"]["maximum_incremental_output_estimate_bytes"] * 3
@@ -1221,7 +1227,7 @@ def review_saved_alternative_structure(root):
     """Reuse compact upstream regional series/pattern diagnostics, without refits."""
     out = root / DESTINATION
     config = tomllib.loads((root / CONFIG).read_text())
-    other = Path(config["inputs"]["globetest"])
+    other = _historical_root()
     source = other / config["inputs"]["seasonal"]
     series_path = source / "reports/regional_timeseries.csv"
     groups = {}

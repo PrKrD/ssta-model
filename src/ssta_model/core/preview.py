@@ -26,6 +26,9 @@ def diffusion_stepper(geometry, data, gamma, kappa, obduction_rate=None):
     )
 
 
+ADVECTION_CFL = 0.25
+
+
 class MonthlyInflow:
     """One matched monthly control pair, interpolated at physical RK stage times."""
 
@@ -49,7 +52,7 @@ class MonthlyInflow:
             from time import perf_counter
 
             started = perf_counter()
-        new, info = self.grid.step(state, duration, boundary, cfl=0.25)
+        new, info = self.grid.step(state, duration, boundary, cfl=ADVECTION_CFL)
         if self.diagnostics is not None:
             self.diagnostics(
                 {
@@ -162,6 +165,7 @@ def advance_month(
         max_days,
         False,
         ekman_mean_gradient=ekman_mean_gradient,
+        ekman_support_fraction=data.get("ekman_mean_gradient_support_fraction"),
         prescribed_transport=prescribed_transport,
         prescribed_support=prescribed_support,
         historical_advection_weight=historical_advection_weight,

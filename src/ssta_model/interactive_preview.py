@@ -470,7 +470,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         if heating_folder is not None:
             from ssta_model.data.ekman_mean_gradient import load_heating
 
-            heating = load_heating(heating_folder, hemisphere)
+            heating = load_heating(heating_folder, hemisphere, heating_manifest)
             data["ekman_mean_gradient_support_fraction"] = heating["support_fraction"]
         wind = None
         if variable_folder is not None:

@@ -192,9 +192,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 |---|---|---|---|---|
 | [E01](engineering/README.md) | E00b | Independent engineering audit | Outcome C; 23 findings open at closure, no historical invalidation demonstrated | M |
 | [E02a-1](engineering/e02a1_verification_hardening.md) | E01 | Register, CI recovery and verification hardening | Same-commit publication gate; see report and completion receipt | M |
+| [E02a-2](engineering/e02a2_case_and_input_qualification.md) | E02a-1 | B/control admission, forcing, cache and clock checks | Outcome B; six scoped corrections, three partial; no integration | M |
 
 ## Deferred work
 
-**D** · E02a-2 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E02a-3 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.
