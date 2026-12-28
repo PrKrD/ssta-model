@@ -44,8 +44,12 @@
       "confidence": "high",
       "external": "**Identification problem.** S/R. Raw turbulent regressions retain SST dependence. An SST lag coefficient on $T$ cannot establish a second independent response. Appendix 2, V03-G/H.",
       "investigation": "B0, D, F, J, L and V05. Declare the emulation target, test phase averaging and lag recovery, compare raw and adjusted source budgets under folds. H2, 1–3 days.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A07: Outcome B. Historical scalar reproduced. Material prescribed SST overlap and identification uncertainty, not demonstrated double damping. Retain conditional emulation.",
+      "outstanding": "Autonomous heating and causal fixed-layer response remain unidentified. Preserve calendar, lag, state and support qualifications before V05; no replacement authorized.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F05",

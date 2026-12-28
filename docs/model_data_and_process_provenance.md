@@ -5177,3 +5177,36 @@ No further observational work essential for that scoped conclusion.
 A05–A05c closed. Recommend only A07 on F04 feedback identification; no
 subsequent stage authorized or started. V04-R remains planned after the
 audit programme before deferred V05.
+
+## 2026-12-28 — A07: air–sea feedback and pressure overlap
+
+[Report](a07_air_sea_feedback.md) · [declaration](../runs/a07/declaration.json)
+· [receipt](../runs/a07/completion.json). At accepted A06 base
+7f299cf209a29cbbea14d9813cd504cb52530f40, carried forward A06's exact
+document transitions. Append both histories and preserve prior F04 status
+and outstanding work under A01. Historical trajectory versions unchanged.
+No retired repository, archive recovery, integration or production edits.
+
+The M04-retained ERA5 rates, SST and ice reproduce the historical positive
+lag-one γ=16.072239642825945 W m⁻² K⁻¹ to rounding, 303,211 cells,
+76.8634% eligible area; signed 16.0199, pooled ratio 16.2187. Signed
+early/late lag one 17.05/14.95, fixed reliability 15.60/14.29, fixed
+detrended 15.94/15.97. Not a source-break attribution. Persistent synthetic
+10-day weather and 30-day averages at 100 m give 14.34/15.98/16.07 for
+lags 1–3, box atmospheric r=.220 vs instantaneous .050. Corrected an initial
+A07 box-gap indexing error against the independent example and quadrature;
+use only verified synthetic tables. Distinguish V02-R 1979 and B0 2008
+windows, separately verified. No historical defect.
+
+On matched A06 footprints γ(S−Θ) RMS 8.47 W m⁻² (winter 7.07, summer
+10.34). Annual24 γP(S) is prescribed, not prognostic damping. Under the
+assumed separation combined source variance increases 20.8%, 1–4° combined
+contrast only .57%. Five buffered held blocks, training-only calendars,
+pressure EOFs and regressions: observed-S restoration gains 13.26% fixed
+and 13.12% with re-estimated lag-one γ. With identical observed Θ on
+2004–18, gain .95%, Q90 −4.35%. These are diagnostic exchange scores,
+not independent autonomous heating or adjusted ocean trajectories.
+Keep A06 qualifications, V03-H closure and V04-J/J2 decisions. Outcome B:
+conditional historical approximation only; no replacement, tuning or
+stochastic implementation. Recommend only A08 F06 transport scale/phase.
+No follow-on started; V04-R remains planned after audits before deferred V05.

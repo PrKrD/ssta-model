@@ -1532,3 +1532,15 @@ mapping covariance or counts. No attribution to true ocean error, production
 change or reopening of A05. Recommend A07 (F04 identification) only, not
 authorized or begun. V04-R remains planned after the audit series before
 deferred V05.
+
+## 2026-12-28 — A07 air–sea feedback identification (F04)
+
+[Report](docs/a07_air_sea_feedback.md). Outcome B: retain Annual24 as
+conditional historical emulation. ERA5 γ=16.07224 reproduced (signed
+16.01992); lag, epoch, seasonal and support sensitivity remain. Statistical
+SST overlap, not demonstrated double damping. Restoring observed SST lowers
+withheld exchange MSE 13.26% but the matched fixed-layer adjustment gains
+only .95% and reverses in Q90. No autonomous forcing or causal fixed-layer
+coefficient identified. A05–A05c stays closed. Recommend only A08 F06
+transport scale/phase, not authorized or begun. V04-R remains planned after
+the audits and before deferred V05.
