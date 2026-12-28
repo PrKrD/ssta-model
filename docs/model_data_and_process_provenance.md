@@ -5310,3 +5310,27 @@ F14 transitions only against the authenticated predecessor; see
 [transitions](../runs/a11/transitions.json). Recommend A12/F09 only, not
 initiated. Historical and audit γ = 16.072239642825945 W m⁻² K⁻¹ through
 planned V04-R after audits; γ = 16 only for subsequent deferred V05.
+
+## 2026-12-29 — A12 / F09: slower concentration is not validation
+
+[Report](a12_low_frequency.md) · [design](../configs/a12.toml) ·
+[local receipt](../runs/a12/completion.json). Outcome B on A11
+2ae2532e193895b020a529c3be08263c3bfce631. Prospective interpretation
+of V04-K/L, A03 and A11; original calculations retained. The 180-month
+L0/RG fast, interannual and >7-year local ratios are .094/.417/.325;
+deep .051/.269/.195. High normalized slow power coexists with low absolute
+variance. Increasing fast power alone in a spectral diagnostic markedly
+reduces lag-one correlation; not a causal correction. Deep control's .03967
+vs .03872 K² uses 15 and 7.5 years only. Joint trend/calendar fits change
+the ratio from 1.025 to 1.257, and regional averaging gives .569. Matched
+prehistory closes just .852% of the deep five-year gap. No external
+decadal or interdecadal validation; no rejection of fixed-H physics from
+these records alone. Synthetic stationary controls distinguish conditional
+sampling error from observational and structural uncertainty. Four independent
+250-year members are an illustrative precision design, not an authorized
+run or ocean validation; preserve continuous duration for longer features.
+Only the F09 register, state and this record transition against the A11
+receipt ([ledger](../runs/a12/transitions.json)). No restoration or new
+integration. Recommend remaining independent register review and scientific
+synthesis, not initiated. Historical γ = 16.072239642825945 W m⁻² K⁻¹
+through audits and planned V04-R, then 16 for deferred V05 only.

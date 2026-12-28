@@ -127,8 +127,12 @@
       "confidence": "high",
       "external": "**Low-frequency identifiability.** R/P. V04-L lines 251–339. The deep deficit differs sharply by band. The 479-month integration samples few independent slow events.",
       "investigation": "L, Q3, dissertation. Limit claims to finite records, use the same calendar projection and trend treatments and simulate the sampling distribution of proposed summaries. H1/H2, 1–2 days.",
-      "status": "2026-12-28 A03: Confirmed finite-record constraint and band dependence. Only 2/1/0 slow bins in 180/132/60 months. Deep subannual retention 5.07%; detrending shifts slow ratios.",
-      "outstanding": "No robust decadal inference or fitted sampling distribution.",
+      "status": "2026-12-29 A12: Outcome B. Fast and interannual deficits supported. Two matched slow bins do not validate decadal or interdecadal skill. Conditional statistical precision quantified.",
+      "outstanding": "Ocean low-frequency distribution and causal memory remain unidentified. Review remaining register and synthesize; no subsequent stage started.",
+      "A03": {
+        "status": "2026-12-28 A03: Confirmed finite-record constraint and band dependence. Only 2/1/0 slow bins in 180/132/60 months. Deep subannual retention 5.07%; detrending shifts slow ratios.",
+        "outstanding": "No robust decadal inference or fitted sampling distribution."
+      },
       "A01": {
         "status": "External assessment only; not independently investigated",
         "outstanding": "Unallocated; external proposal only, not authorized"

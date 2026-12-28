@@ -483,8 +483,9 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 | V04-I | Complete offline: conditional heating significant, but paired observed-state augmentation increases residual variance; no integration/source recommendation. The proposed snapshot benchmark is now completed as V04-I2; integration/source remain deferred. [Report](docs/v04i_anomalous_geostrophic_transport.md). |
 | V04-I2 | Complete offline. Large heating persists with direct gradients/native MUSCL, substantial local geometry/exchange disagreement. **Defer source/integration pending physical depth/gradient/exchange constraints; no automatic tuning or acquisition.** [Report](docs/v04i2_anomalous_transport_representativeness.md). |
 | V04-J | Scientific replay complete; execution/accounting accepted, multi-metric response rejected as reference. No stochastic promotion. Exact scoped publication outcome/SHAs in completion receipt. One next action: consolidated adequacy/uncertainty synthesis, not started. [Report](docs/v04j_complete_flux_replay.md). |
+| Audit closeout | Remaining independent register review and scientific synthesis recommended after A12. Not authorized or started. |
 | V04-R | Historical Model Visualization and Scientific Replay planned after the audit programme and before V05. Preserve γ = 16.072239642825945 W m⁻² K⁻¹ for historical experiments, audits and replay. Not started. |
-| V05 | Stochastic atmospheric generation deferred. Confirmed future reference γ = 16 W m⁻² K⁻¹ (28 December 2026); not implemented in A09, A10 or A11. No generator fit or synthetic series exists from V04-E. |
+| V05 | Stochastic atmospheric generation deferred. Confirmed future reference γ = 16 W m⁻² K⁻¹ (28 December 2026); not implemented through A12. No generator fit or synthetic series exists from V04-E. |
 | V06 | Long-timescale reference model deferred; no accepted decadal/interdecadal reference trajectory yet. |
 | S06 onward | Later scientific sensitivities, conditional on an established reference and explicit experiment authorization. Earlier N03 recommendation does not override subsequent CNES/E3 configuration decisions. |
 
@@ -1591,3 +1592,14 @@ attribution follows. Fixed-reference positive local A10 margins fail under
 refitting. No new integrations, coefficient or historical evidence changes.
 Recommend A12 (F09 low-frequency identifiability) only; not begun. Section 8
 continues to govern V04-R and deferred V05.
+
+## 2026-12-29 — A12 low-frequency identifiability (F09)
+
+[Outcome B](docs/a12_low_frequency.md). Across 180 matched months L0 retains
+9.4% fast, 41.7% interannual and 32.5% slower local mapped variance.
+The last figure represents only two bins. Deep control slow retention
+1.025 becomes 1.257 after joint calendar and trend fitting. Neither this
+near-match nor 479 model-only months establishes decadal skill. Independent
+statistical members help precision but cannot extend observation. No changed
+operators, generator, coefficient or integration. Recommend remaining-register
+review and synthesis only; section 8 retains the replay and future V05 order.
