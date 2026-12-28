@@ -5119,3 +5119,28 @@ pressure is exhausted or that any fraction of the Argo gap is recoverable.
 Recommend only a nested test constraining selection by local and thermal
 skill on the same grid. Not authorized or started. Broader sufficiency,
 residual physics and feedback unresolved. No A06 or V05 execution.
+
+## 2026-12-28 — A05c: constrain selection, conclude pressure regularization
+
+User authorized one bounded follow-up after A05b's incompatible objectives.
+[Report](a05c_constrained_pressure_regularization.md), [declaration](../runs/a05c/declaration.json)
+and [receipt](../runs/a05c/completion.json) bind base 4f749ec, 7,153
+identities, prior products and three exact live-document transitions.
+Same examined blocks: nested refitting prevents direct tuning leakage,
+not indirect selection or dependence across investigations. No new data,
+ocean run or production changes. Streamed cellwise thermal filtering
+matched direct calculations. Both one-point safeguards applied inside
+selection on the original grid. M4 λ=1 won all five folds, about 28
+turbulent df per hemisphere rather than A05b's 9–10.
+
+Relative to P72, paired pooled held contrast/local/thermal gains were
++7.814/+.465/+.621 points. Contrast improved in every block; the final
+thermal loss exceeded one point. Joint retained 36.11% combined variance,
+below Annual24's 40.96%; Q90 thermal contrast deteriorated. M2 obtained
+nearly the same contrast skill but lost 1.50 local points. Joint's .288
+point contrast edge missed the required one point and no simpler control
+passed. Outcome C: close the regularization sequence, retain results for
+synthesis, recommend only A06 observational uncertainty. No new stage
+started. Predictor information, feedback, stochastic residual meaning
+and historical temperature recovery remain unresolved. V04-R remains
+planned after the audit series, before deferred V05.

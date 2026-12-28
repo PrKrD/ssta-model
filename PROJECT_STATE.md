@@ -1509,3 +1509,14 @@ already reaches 15.93%. Local skill 38.52→29.36%, thermal 16.96→14.88%.
 Decision D: conflicting objectives. Recommend one constrained inner
 selection test with unchanged grid and local/thermal safeguards, not
 authorized or begun. No production change; V05 remains deferred.
+
+## 2026-12-28 — A05c constrained regularization (F05)
+
+[Report](docs/a05c_constrained_pressure_regularization.md). Constrained
+selection chose M4 λ=1 throughout. P72→Joint held contrast 8.84→16.66%,
+local 38.52→38.99%, thermal 16.96→17.58%. Advantage over constrained
+uniform ridge only .288 points (<1); just 36.11% combined variance
+retained. Outcome C closes this regularization investigation without
+production change. Preserve M4 for synthesis; recommend A06 observational
+uncertainty only, not begun. V04-R historical visualization and scientific
+replay remains planned after the audit series and before deferred V05.

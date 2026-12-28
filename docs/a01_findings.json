@@ -49,8 +49,8 @@
       "confidence": "high",
       "external": "**Forcing representation.** P/S. V03-B, V04-E/F and E3 below. Pressure truncation and the choice of spatial norm select different missing structures. Held-out target projection is compression.",
       "investigation": "Annual24, F72 and V05. Report separate source and response metrics by depth, scale and band. Freeze training and evaluation. H2, 1–2 days using retained scores.",
-      "status": "2026-12-28 A05b: Nested M4 improves held contrast by 7.67 points vs P72 but loses 9.16 local and 2.08 thermal points. Outcome D.",
-      "outstanding": "Proposed only: impose local and thermal safeguards inside nested selection. Predictor sufficiency and historical recoverable fraction remain unresolved.",
+      "status": "2026-12-28 A05c: M4 λ=1 protects pooled local and thermal scores but gains only .288 contrast points over uniform ridge. Outcome C closes regularization.",
+      "outstanding": "Keep for synthesis only. Pressure sufficiency, physical feedback, stochastic residual interpretation and historical temperature recovery unresolved. A06 recommended, not started.",
       "A01": {
         "status": "External assessment only; not independently investigated",
         "outstanding": "Unallocated; external proposal only, not authorized"
@@ -58,6 +58,10 @@
       "A05": {
         "status": "2026-12-28 A05: Confirmed source loss. Annual24 retains 41.57% combined tendency power, 22.02% contrast; P72 held gain 4.81 points. Outcome B.",
         "outstanding": "One proposed blocked turbulent-slope shrinkage test at fixed P72, not authorized. Historical recoverable temperature fraction unmeasured."
+      },
+      "A05b": {
+        "status": "2026-12-28 A05b: Nested M4 improves held contrast by 7.67 points vs P72 but loses 9.16 local and 2.08 thermal points. Outcome D.",
+        "outstanding": "Proposed only: impose local and thermal safeguards inside nested selection. Predictor sufficiency and historical recoverable fraction remain unresolved."
       }
     },
     {
