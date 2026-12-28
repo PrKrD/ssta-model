@@ -484,7 +484,7 @@ new layers, radiation retry or growing EOF-rank search is authorized by this sum
 | V04-I2 | Complete offline. Large heating persists with direct gradients/native MUSCL, substantial local geometry/exchange disagreement. **Defer source/integration pending physical depth/gradient/exchange constraints; no automatic tuning or acquisition.** [Report](docs/v04i2_anomalous_transport_representativeness.md). |
 | V04-J | Scientific replay complete; execution/accounting accepted, multi-metric response rejected as reference. No stochastic promotion. Exact scoped publication outcome/SHAs in completion receipt. One next action: consolidated adequacy/uncertainty synthesis, not started. [Report](docs/v04j_complete_flux_replay.md). |
 | V04-R | Historical Model Visualization and Scientific Replay planned after the audit programme and before V05. Preserve γ = 16.072239642825945 W m⁻² K⁻¹ for historical experiments, audits and replay. Not started. |
-| V05 | Stochastic atmospheric generation deferred. Confirmed future reference γ = 16 W m⁻² K⁻¹ (28 December 2026); not implemented in A09. No generator fit or synthetic series exists from V04-E. |
+| V05 | Stochastic atmospheric generation deferred. Confirmed future reference γ = 16 W m⁻² K⁻¹ (28 December 2026); not implemented in A09 or A10. No generator fit or synthetic series exists from V04-E. |
 | V06 | Long-timescale reference model deferred; no accepted decadal/interdecadal reference trajectory yet. |
 | S06 onward | Later scientific sensitivities, conditional on an established reference and explicit experiment authorization. Earlier N03 recommendation does not override subsequent CNES/E3 configuration decisions. |
 
@@ -1567,3 +1567,14 @@ Shared mapped columns preclude independent validation. Keep zero incoming
 anomaly as a named limiting case, not an adequate universal closure.
 No change to production or historical results. Recommend only F13 paired
 heat–volume reference audit (A10); no subsequent stage authorized or begun.
+
+## 2026-12-28 — A10 heat–volume pairing (F13)
+
+[Outcome B](docs/a10_ecco_pairing.md) qualifies V04-Q2b/Q3 component
+attribution, not the reconstructed state. Use native paired temperature
+increments for component work: local horizontal −.00235 → −.01258 K²
+changes ordering against B0. Net ocean +.00272 → +.00275 K²; the stronger
+ECCO surface RMS survives. February dominates correction uncertainty.
+H1 and H2 remain unestablished; H3 descriptive. Recommend only the F14
+inference audit (A11); no next stage begun or authorized. V04-R follows
+audits before deferred V05. No physical change.

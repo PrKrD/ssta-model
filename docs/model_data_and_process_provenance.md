@@ -5259,3 +5259,28 @@ Do not infer missing atmospheric noise from the remaining deficit. Recommend
 only the F13 paired reference audit, not initiated. User confirms V04-R after
 audits before deferred V05, historical γ=16.072239642825945 W m⁻² K⁻¹ through
 replay, 16 for future V05 reference only. No coefficient or production change.
+
+## 2026-12-28 — A10 · F13 prospective qualification to V04-Q2b/Q3
+
+[Report](a10_ecco_pairing.md) · [declaration](../runs/a10/declaration.json)
+· [publication and document transitions](../runs/a10/completion.json).
+From verified A09 222593e, reproduced Q2b and Q3, then transformed the native
+signed transports and boundary contents before fitting and remapping. The
+10 K origin change leaves paired terms invariant (maximum physical component
+difference 3.77e−15 K). Preserve the historical gross heat ledger and state:
+no conservation defect. For temperature attribution pair lateral and lower
+heat with their own volumes, deposited heat plus top ADV with top volume
+once, and the two independent remainders together. No additional freshwater
+term, independent top heat split or second moving-volume correction.
+
+**Outcome B.** The Q3 gross component table is not an invariant temperature
+partition. Horizontal work ranking against B0 reverses locally and regionally.
+Large compensating corrections leave the group picture intact: local ocean
+net +.002725 → +.002753 K², surface net −.002883 → −.002919 K².
+Positive ocean work and B0 normalized removal contrasts fail draw-specific
+correction margins. February supplies 99.997% of paired local ECCO's bound;
+fixed-fit sensitivity cannot replace refits. Surface magnitude and spatial
+structure continue to support descriptive H3 rather than causal H1 or H2.
+No change to the local state deficit, no acquisition or integration. Recommend
+only A11/F14 inference limits, not started. Historical γ=16.072239642825945
+W m⁻² K⁻¹ through V04-R after audits; 16 only for deferred V05, not applied.

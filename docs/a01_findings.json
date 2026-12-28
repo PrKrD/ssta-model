@@ -186,8 +186,12 @@
       "confidence": "high",
       "external": "**Reference-dependent partition.** R/S. Q2b/Q3 conserve total temperature increments. Individual heat-per-thickness terms can depend on the temperature zero if mass corrections are kept separate.",
       "investigation": "Q ocean–surface comparisons. Test paired heat and volume increments with a uniform 10 K reference shift, refit and remap. H4, one day. No challenge to the primary state deficit.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized"
+      "status": "2026-12-28 A10: Outcome B. Native paired terms invariant; historical state valid. Horizontal-work ranking reverses against B0. Grouped H1/H2 remain unestablished and H3 descriptive.",
+      "outstanding": "Use paired work for component comparisons. No unique causal or freshwater partition identified; no further ECCO stage authorized.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      }
     },
     {
       "finding": "F14",
