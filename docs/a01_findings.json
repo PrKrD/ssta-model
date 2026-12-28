@@ -199,8 +199,12 @@
       "confidence": "high",
       "external": "**Inference limit.** R/S. Five seasonal replicates, resampling shrinkage, noisy EOFs and repeated model selection. Sections E and H, Appendix 3.",
       "investigation": "V03–Q3. Keep ranges descriptive. Preserve years jointly, re-estimate all fitted steps inside folds, compare EOF subspaces with split-sample self-similarity. 1–2 days.",
-      "status": "External assessment only; not independently investigated",
-      "outstanding": "Unallocated; external proposal only, not authorized",
+      "status": "2026-12-28 A11: Outcome B. Historical deficits stand; ranges descriptive, EOF and paired margins unstable, no independent winner.",
+      "outstanding": "Freeze future selection and evaluate on unseen evidence. F09 remains separate.",
+      "A01": {
+        "status": "External assessment only; not independently investigated",
+        "outstanding": "Unallocated; external proposal only, not authorized"
+      },
       "A03_context": "2026-12-28: Paired refits and omissions support H1, not a definite skill sign; five seasonal replicates, no selection or EOF stability correction."
     },
     {

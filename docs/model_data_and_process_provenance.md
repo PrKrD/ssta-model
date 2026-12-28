@@ -5284,3 +5284,29 @@ structure continue to support descriptive H3 rather than causal H1 or H2.
 No change to the local state deficit, no acquisition or integration. Recommend
 only A11/F14 inference limits, not started. Historical γ=16.072239642825945
 W m⁻² K⁻¹ through V04-R after audits; 16 only for deferred V05, not applied.
+
+## 2026-12-28 — A11 / F14: limits on inference (prospective amendment)
+
+[Report and claims](a11_finite_record.md) · [design](../configs/a11.toml) ·
+[dependency inventory](../configs/a11_evidence.json) ·
+[local receipt](../runs/a11/completion.json). Outcome B on A10
+d4d6f504b2d05306e5b55dd8f6675867b88bee80. Historical methods and outputs
+stand. This amendment limits interpretation, not the recorded estimands.
+The B0/Argo local variance ratio changes .237→.246 with own calendars;
+Q120 proxy retains .054 of departure but .805 of regional variance.
+The regional ratio spans .283–1.664 across central one-year refits; not a
+confidence interval. Exact conditional shrinkage (4/5 for refitted population
+variances, not nonlinear scores) compounds finite phase fitting. Even iid
+five-year simulations cover unit variance only 24.5% with those refits.
+A10 local net lower margin changes +.00050→−.06156 K² per interval from
+fixed to refit; February boundary ambiguity persists. Preserve H1/H2
+non-identification and descriptive surface contrast. Disjoint RG rank-five
+self-overlap .060–.070 cautions against physical mode labels, not a skill
+ceiling. Reused periods, atmospheric calibration, conditional donors and
+state-estimate constraints preclude independent winner claims. Preserve
+blocked internal evidence; freeze future selection and reserve unseen tests.
+No restoration, retuning or production change. Live state, this record and
+F14 transitions only against the authenticated predecessor; see
+[transitions](../runs/a11/transitions.json). Recommend A12/F09 only, not
+initiated. Historical and audit γ = 16.072239642825945 W m⁻² K⁻¹ through
+planned V04-R after audits; γ = 16 only for subsequent deferred V05.

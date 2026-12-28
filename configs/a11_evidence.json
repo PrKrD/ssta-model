@@ -1,0 +1,43 @@
+{
+  "schema": "Each case inherits the named windows (inclusive labels, months, distinct calendar years, samples per phase), then overrides as stated. Classes A descriptive B conditional C temporal holdout D independent external E methodological. A plus C does not make the entire comparison withheld. No D identified. Selection records known reuse, not an exhaustive decision log.",
+  "windows": {
+    "early": ["1979-02/1984-01",60,6,5],
+    "A": ["2008-02/2013-01",60,6,5],
+    "B": ["2013-02/2018-01",60,6,5],
+    "RG": ["2004-01/2018-12",180,15,15],
+    "basis": ["2008-01/2018-12",132,11,11],
+    "ERA": ["1979-01/2026-10",574,48,"Jan-Oct 48; Nov-Dec 47"],
+    "long": ["1979-02/2018-12",479,40,"Jan 39; others 40"],
+    "lead": ["1979-04/2026-10",571,48,"Apr-Oct 48; others 47"],
+    "gap": ["2004-01/2018-11 left labels",179,15,"Dec 14; others 15"]
+  },
+  "families": {
+    "ocean": {"simulation":"A","evaluation":"A","initial":"zero anomaly; contemporaneous control","calendar":"ERA atmospheric, RG observed","calibration":"ERA Annual24 includes A","training":"full ERA pressure maps","observation":"O01-T mapped RG","input":"no direct RG unless prescribed","support":"O02 common 22052","source":"retained response/compact","reuse":"same dates, forcing lineage and target as B0; not necessarily same run"},
+    "atmosphere": {"simulation":"none","initial":"NA","evaluation":"ERA","calendar":"ERA or outer training only","calibration":"ERA full includes evaluation; blocked fits exclude test","training":"ERA or complement of 120/120/120/108/106 months","observation":"ERA5 pressure and response","input":"same reanalysis; pressure predictor, realized heating only for F coordinates","support":"hemispheric pressure and eligible response grids","source":"published and compact","reuse":"same ERA samples and outer periods"},
+    "mapped": {"simulation":"none","initial":"NA","evaluation":"RG","calendar":"RG full including target","calibration":"diagnostic only","training":"none","observation":"O01-T RG","input":"observed-state diagnostic","support":"matched mapped cells","source":"compact and published","reuse":"same RG as A, B and L"},
+    "regional": {"simulation":"B0 A; ECCO state estimate subset A","evaluation":"A","initial":"B0 zero; actual ECCO boundary","calendar":"separate A fits include target","calibration":"B0 ERA includes A; ECCO constrained estimate","training":"no new predictor","observation":"mapped RG and ECCO","input":"B0 no direct RG; shared Argo observing system with ECCO, exact profile overlap not inferred","support":"Q1 North Atlantic 195 native to Q120/Q90","source":"retained matched product","reuse":"same B0 and A, identical Q comparisons"}
+  },
+  "cases":[
+    {"id":"O02","family":"ocean","class":"AB","simulation":"early V02-R","evaluation":"early vs A,B; basis overlaps both","calendar":"supplied model and RG then temporal means","calibration":"basis; not a contemporaneous prediction","training":"observed basis","selection":"reference comparison; no inferred search","reuse":"early model; A reused later"},
+    {"id":"V03-B2","family":"atmosphere","class":"AB","simulation":"early zero replay","evaluation":"ERA calibration; early response","training":"full ERA","selection":"Annual24 following V03-B","input":"realized pressure; no paired RG target"},
+    {"id":"V04-B","family":"ocean","class":"AB","input":"B1 RG donor includes evaluation; B0 no","selection":"prescribed contrast, not independent winner","reuse":"B0 baseline for subsequent A studies"},
+    {"id":"V04-C","family":"mapped","class":"BC","training":"three complementary 120-month fits","calendar":"10 per phase training only","evaluation":"RG three disjoint 60-month blocks, valid histories only","input":"past RG predicts donor tendency","selection":"after B, no trajectory validation"},
+    {"id":"V04-D","family":"ocean","class":"AB","training":"realized ERA fields not pressure regression","calibration":"ERA climate","input":"D1 also RG donor","selection":"conditional after B"},
+    {"id":"V04-E","family":"atmosphere","class":"ABC","selection":"F72 retained for replay after rank comparisons"},
+    {"id":"V04-F","family":"ocean","class":"AB","training":"ERA F72 realized heat scores","selection":"after E; no promotion","source":"compact; F0 bulk retired"},
+    {"id":"V04-J","family":"ocean","class":"AB","training":"complete realized flux, not Annual24 predictor","calibration":"ERA reference","selection":"diagnostic replay, rejected"},
+    {"id":"V04-J2","family":"ocean","class":"AB","calibration":"ERA incl lead damping diagnostics; A within ERA","selection":"four damping sensitivities vs B0, no promotion"},
+    {"id":"V04-K","family":"ocean","class":"AB","simulation":"synthesis only, inherits B through J2","selection":"retrospective adequacy","source":"published synthesis"},
+    {"id":"V04-L","family":"ocean","class":"AB","simulation":"long","evaluation":"RG, basis and A","initial":"zero Feb 1979","selection":"history test after K","source":"compact endpoints; native bulk unavailable"},
+    {"id":"V04-Q3","family":"regional","class":"AB","selection":"predefined Q1 feasibility domain, not random global sample"},
+    {"id":"A03","family":"regional","class":"ABE","reuse":"Q3 plus V04-B and L as above","evaluation":"A, RG, basis","selection":"predeclared decomposition after deficits"},
+    {"id":"A05","family":"atmosphere","class":"ABCE","selection":"reused ranks, not independent; also B/D A source contrasts"},
+    {"id":"A05b","family":"atmosphere","class":"BCE","training":"nested inner four within outer complement","selection":"regularization evaluated on reused outer periods"},
+    {"id":"A05c","family":"atmosphere","class":"BCE","training":"nested inner four within outer complement","selection":"constraints after A05b; same outer periods"},
+    {"id":"A06","family":"mapped","class":"ABE","evaluation":"RG, A and Q3","reuse":"B0 L0 Q3 and RG; mapping controls","selection":"sensitivity not new observations"},
+    {"id":"A07","family":"atmosphere","class":"ABE","evaluation":"ERA incl lead","observation":"ERA5 SST and flux","input":"SST-dependent exchange","training":"lag diagnostics; pressure sensitivities","selection":"feedback assessment, no independent parameter"},
+    {"id":"A08","family":"mapped","class":"ABE","evaluation":"gap","selection":"observed budget diagnostics after earlier comparisons"},
+    {"id":"A09","family":"ocean","class":"ABE","input":"B1 D1 supplied RG donors","reuse":"B/D ledgers, RG context","selection":"post-comparison attribution"},
+    {"id":"A10","family":"regional","class":"ABE","selection":"paired heat-volume audit of Q3, not new trajectory"}
+  ]
+}
