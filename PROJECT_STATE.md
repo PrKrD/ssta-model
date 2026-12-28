@@ -1,3 +1,5 @@
+> **Current authority, 29 December 2026: [A14](docs/a14_scientific_synthesis.md), Outcome B.** E01 next, not started. Earlier status banners are historical.
+
 > **Current authority: A13, 29 December 2026.** Outcome B; A14 next, not begun. See [closure](docs/a13_audit_register_closure.md) and the dated roadmap below. Earlier “latest” labels are historical.
 
 > **Latest: V04-O offline analysis (26 December 2026).** Fixed-volume pairing passes; absolute rates remain observationally unidentified and the zero incoming anomaly matters thermally. See the [V04-O report](docs/v04o_vertical_exchange_adequacy.md).
@@ -1635,3 +1637,11 @@ User-approved order (only A13 undertaken here):
 11. Subsequent stages — Long integrations, ensembles, scientific analysis and dissertation preparation.
 
 E02–E06 details depend on E01. Prefer direct repository inspection by a second independent fixer, alternatively an independent reviewer coordinated with local Codex. Require measured performance, scientific equivalence and independent acceptance while preserving reference identities, historical reproducibility and experiment traceability. Historical experiments, audit references, engineering equivalence benchmarks and historical V04-R replay retain γ = 16.072239642825945 W m⁻² K⁻¹. Only future V05 intends γ = 16 W m⁻² K⁻¹. Next: A14, not started.
+
+## 29 December 2026 — A14 integrated scientific synthesis and model specification
+
+**Outcome B: ready for independent E01 review with qualifications.** [Synthesis](docs/a14_scientific_synthesis.md) · [Specification](docs/a14_model_specification.md) · [Engineering handoff](docs/a14_engineering_handoff.md) · [Future research](docs/a14_future_research_design.md) · [Index](docs/a14_index.json).
+
+The evaluated target is mapped fixed-winter-layer potential temperature, not global SST. B0 retains 23.69% of Argo A local variance on common extratropical footprints; Q120 departure retention is 5.42% on its separate monthly proxy. Coherence and persistence are excessive. Forcing representation and incoming water matter but do not identify a combined causal share. Two matched slow bins do not validate decadal skill. Keep V02-R numerical recovery, B0 and L0 historical identities separate from prospective wet-pairs-v2; retain fail-closed routing for both. No reference promotion, new run or parameter change. A13 dispositions and roadmap stand; this supersedes only the pending A14 status. Historical/audit/E/replay γ = 16.072239642825945 W m⁻² K⁻¹; intended V05 γ = 16 W m⁻² K⁻¹.
+
+Baseline a5f8800f325dcfa92c7d06794481341ce3f4a556. Local runs/a14/ holds the frozen inventory, before/ copies, evidence.json, two plates, transitions.json (only state and provenance), integrity.json and publication receipt completion.json. No archive restoration; retained summaries need not imply native rerun availability. E01 next, not initiated.

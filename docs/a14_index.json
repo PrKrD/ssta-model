@@ -1,0 +1,1468 @@
+{
+  "contracts": {
+    "M": "V04-K comparison_table and V04-L O02_Feb2008_60, Feb 2008–Jan 2013. Completed endpoints vs monthly RG O01-T A fixed-H pt0 anomalies (2004–18 calendar); supplied model references, local time mean removed. O02 22052 active overlap area or named subsets, population local variance and regional mean variance; paired lag one. Shared mapping and drivers, short record.",
+    "Q": "A03 Q120 primary 1 B_mean-Argo. Same 60 labels; 48–56 N 45–30 W, clipped wet area, product-specific five-year calendar removed. B0 trapezoids vs monthly mapped pt0. Local, regional, departure order. Only two dense months; skill vs zero departure.",
+    "T": "A12 bands matched Global mean box local. L endpoints vs O01-T Jan 2004–Dec 2018; supplied anomalies time centred, active overlap area at named degree aggregation; one-sided monthly bins, only two slow bins.",
+    "S": "A07 layer Global area whole. ERA5 SST and O01-T, 2004–18 own calendar, O02 area means of local correlations and ratio of area-mean variances. Dependence is not equivalence."
+  },
+  "genealogy": [
+    {
+      "id": "surface",
+      "parent": "notes",
+      "question": "What can a motionless layer do?",
+      "change": "Heating, damping and conservative diffusion",
+      "result": "Thermal reference",
+      "limit": "No horizontal transport",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/surface_flux_model.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "sst",
+      "parent": "surface",
+      "question": "Does it track SST?",
+      "change": "ERA5 proxy comparison",
+      "result": "Retrospective association",
+      "limit": "Shared products, not validation",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/era5_comparison.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "flow",
+      "parent": "mean circulation preparation",
+      "question": "Are diagnosed rates physical?",
+      "change": "Inspect shear and gradients",
+      "result": "Extreme rates sensitive to representation",
+      "limit": "Not a calibration",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/circulation_physical_sensitivity_audit.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "pilot",
+      "parent": "flow",
+      "question": "Can advection be included?",
+      "change": "Two-year MUSCL pilot",
+      "result": "Exploratory transport",
+      "limit": "Not paired reference",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/archive/investigations/global_muscl_advection_pilot.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "up",
+      "parent": "surface",
+      "question": "Can replacement act alone?",
+      "change": "Implicit diagonal sink",
+      "result": "Stable isolated option",
+      "limit": "No paired advection",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/obduction_only_implementation.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "step",
+      "parent": "up",
+      "question": "Is seven-day coupling accurate?",
+      "change": "Step sensitivity",
+      "result": "Exploration only",
+      "limit": "Local accuracy inadequate",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/obduction_sensitivity_and_timestep_audit.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "wind",
+      "parent": "pilot",
+      "question": "Can wind vary velocity?",
+      "change": "Monthly reconstructed stress",
+      "result": "Optional preview",
+      "limit": "Not selected mean flow",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/time_varying_ekman_implementation.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "2a",
+      "parent": "surface",
+      "question": "Does wind act on the mean gradient?",
+      "change": "Separate effective heating",
+      "result": "Retained in baseline",
+      "limit": "Surface proxy gradient",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/ekman_mean_gradient_forcing.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "2b",
+      "parent": "2a",
+      "question": "Can heat and water be paired?",
+      "change": "Add joint coarse advection and exchange",
+      "result": "Fixed-volume preview",
+      "limit": "Not native subduction",
+      "held": "Fixed H framework; legacy comparison per report",
+      "status": "Historical development",
+      "report": "docs/combined_preview.md",
+      "reproduction": "record; earlier reset may exclude bulk"
+    },
+    {
+      "id": "baseline",
+      "parent": "Task 2B",
+      "question": "Can prescribed flux and damping drive a slab?",
+      "change": "Five years from Jan 1979 ERA5 anomaly at 1 Feb; mean flow, paired exchange and both heat sources; up to three-day coupling",
+      "result": "Protected initial comparison, not zero-start V02-R",
+      "limit": "Surface proxy initialization, not observed layer or accepted temporal convergence",
+      "status": "Historical",
+      "report": "docs/baseline_sst.md",
+      "held": "Original H and thermal forcing",
+      "reproduction": "record"
+    },
+    {
+      "id": "h",
+      "parent": "surface",
+      "report": "docs/h_sensitivity.md",
+      "question": "Does fixed-H interpolation matter?",
+      "change": "Containing-cell B versus bilinear C; same diffusion and observed Jan1979 initialization,573 intervals",
+      "result": "Small hemispheric ERA5 changes; local redistribution and slightly larger Labrador variability",
+      "limit": "Diffusion-only legacy SST proxy; not present transport/Argo target sensitivity",
+      "status": "Historical diagnostic; bilinear H retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "s01",
+      "parent": "h",
+      "report": "docs/s01_transport_tendencies.md",
+      "question": "What transport terms are represented?",
+      "change": "Offline native transport/tendency diagnosis",
+      "result": "Separates geostrophic/Ekman transport and pumping",
+      "limit": "Native diagnostic exchange differs from coarse paired exchange",
+      "status": "Diagnostic",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "s02",
+      "parent": "s01",
+      "report": "docs/s02_historical_transport.md",
+      "question": "Can historical transport integrate?",
+      "change": "Historical transport candidate versus boundary controls",
+      "result": "Original candidate and numerical limits retained",
+      "limit": "Legacy boundary/numerical policy, not current validation",
+      "status": "Historical evidence only",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "s03",
+      "parent": "s02",
+      "report": "docs/s03_historical_transport_audit.md",
+      "question": "Why did early transport fail?",
+      "change": "Conservative and numerical source audit",
+      "result": "Identified transport/boundary representation limitations",
+      "limit": "Not a calibrated physical circulation",
+      "status": "Diagnostic",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "s04",
+      "parent": "s03",
+      "report": "docs/s04_blended_advection.md",
+      "question": "Do empirical transport blends help?",
+      "change": "Scaled tracer RHS on fixed volume transport",
+      "result": "Empirical changes do not preserve full single-tracer closure",
+      "limit": "Not mass-consistent replacement physics",
+      "status": "Not retained reference",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "s05",
+      "parent": "s04",
+      "report": "docs/s05_boundary_consistency.md",
+      "question": "Can consistent boundaries pass gates?",
+      "change": "Matched boundary preflight",
+      "result": "Local numerical gate rejected full integration",
+      "limit": "A rejected numerical configuration is not absent transport physics",
+      "status": "Rejected candidate, failed evidence preserved",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "n01",
+      "parent": "s05",
+      "report": "docs/n01_numerical_convergence.md",
+      "question": "Are split steps accurate?",
+      "change": "Bounded timestep/solver audit",
+      "result": "Separated physical guards and temporal accuracy",
+      "limit": "Accuracy does not determine physical parameters",
+      "status": "Numerical evidence",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "n02",
+      "parent": "n01",
+      "report": "docs/n02_higher_order_coupling.md",
+      "question": "Does CN/ABA improve accuracy?",
+      "change": "Manufactured/analytic higher-order tests",
+      "result": "Accepted optional CN and symmetric composition",
+      "limit": "Default preservation; no observational validation",
+      "status": "Numerical infrastructure retained",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "n03",
+      "parent": "n02",
+      "report": "docs/n03_refined_baseline.md",
+      "question": "Can refined reference be recovered?",
+      "change": "Bounded refinements",
+      "result": "Saved reference and convergence evidence",
+      "limit": "Problem-specific accuracy",
+      "status": "Numerical reference evidence",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "n04",
+      "parent": "n03",
+      "report": "docs/n04_extended_coupling.md",
+      "question": "Is extended coupling reliable?",
+      "change": "Stage and developed-state checks",
+      "result": "Preserved stage/quadrature/physical accounting",
+      "limit": "Not a parameter-adequacy proof",
+      "status": "Numerical evidence",
+      "held": "Legacy fixed layer; specific numerical controls per report",
+      "reproduction": "record"
+    },
+    {
+      "id": "v01",
+      "parent": "n04",
+      "report": "docs/v01_transport_verification.md",
+      "question": "Is paired transport conservative?",
+      "change": "Uniform tracer/shared-face checks",
+      "result": "Mass/heat identities verified",
+      "limit": "Zero incoming anomaly remains a closure",
+      "status": "Physical consistency retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v01e",
+      "parent": "v01",
+      "report": "docs/v01e_modern_circulation.md",
+      "question": "Does modern mean circulation cover the domain?",
+      "change": "CNES supplied-reference preparation",
+      "result": "Modern source and supported face geometry retained",
+      "limit": "Surface rather than observed layer mean",
+      "status": "Candidate/source evidence",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v01f",
+      "parent": "v01e",
+      "report": "docs/v01f_circulation_consistency.md",
+      "question": "Do coverage choices preserve closure?",
+      "change": "Boundary/face consistency alternatives",
+      "result": "Complete-known-face support distinguishes missing transport",
+      "limit": "Coverage is not velocity accuracy",
+      "status": "E3 support retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v01g",
+      "parent": "v01f",
+      "report": "docs/v01g_expanded_cnes_transport.md",
+      "question": "Can expanded CNES support run?",
+      "change": "E3 complete-known-face transport",
+      "result": "92.630156% transport coverage in accepted lineage",
+      "limit": "Active fringe remains thermally forced without E3 transport",
+      "status": "Mean CNES/E3 retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v01g2",
+      "parent": "v01g",
+      "report": "docs/v01g2_targeted_convergence.md",
+      "question": "Are targeted intervals converged?",
+      "change": "Bounded temporal refinements",
+      "result": "Targeted convergence evidence retained",
+      "limit": "Not all trajectories certified by one check",
+      "status": "Numerical diagnostic",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "archive"
+    },
+    {
+      "id": "v01g3",
+      "parent": "v01g2",
+      "report": "docs/v01g3_zero_initialized_policy.md",
+      "question": "Which zero-start numerical policy?",
+      "change": "One-day schemes at February gate",
+      "result": "One-day CN/ABA provisional only",
+      "limit": "Developed-state V02 subsequently failed",
+      "status": "Superseded by V02-R half-day",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v02",
+      "parent": "v01g3",
+      "report": "docs/v02_fixed_layer_baseline.md",
+      "question": "Does one-day baseline pass developed checks?",
+      "change": "Zero-start five-year intended trajectory",
+      "result": "Failed original developed-state numerical gate",
+      "limit": "Do not splice failed states into recovered run",
+      "status": "Failed, preserved",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "archive"
+    },
+    {
+      "id": "v02r",
+      "parent": "v02",
+      "report": "docs/v02r_fixed_layer_baseline.md",
+      "question": "Can baseline pass unchanged guards?",
+      "change": "Fresh zero-start reference/control with half-day CN/ABA",
+      "result": "60intervals/61states1979–84; bounded checks accepted",
+      "limit": "Noncoeval with Argo; numerical acceptance not physical validation",
+      "status": "Accepted numerical/physical reference",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "o01",
+      "parent": "v02r",
+      "report": "docs/o01_argo_fixed_layer_observations.md",
+      "question": "What is the observed target?",
+      "change": "Native-H physical-volume integration of mapped profiles",
+      "result": "Original overlap operator and support retained",
+      "limit": "Mapped profiles/thermodynamic conventions require qualification",
+      "status": "Observation operator retained",
+      "held": "Original H geometry",
+      "reproduction": "record"
+    },
+    {
+      "id": "o01t",
+      "parent": "o01",
+      "report": "docs/o01t_argo_potential_temperature.md",
+      "question": "Are temperature conventions compatible?",
+      "change": "Mean-plus-anomaly T/SP conversion to potential temperature0dbar",
+      "result": "180months2004–2018;22,052 common footprints retained",
+      "limit": "Historical conventions conditional; mapped subfreezing sample retained",
+      "status": "Qualified observational candidate",
+      "held": "Original H geometry",
+      "reproduction": "record"
+    },
+    {
+      "id": "o02",
+      "parent": "o01t",
+      "report": "docs/o02_statistical_evaluation.md",
+      "question": "Is V02-R statistically adequate?",
+      "change": "1979–84 model versus ArgoA/B and six windows",
+      "result": "Local variance0.031961 versus coeval-window ArgoA0.181189K²",
+      "limit": "Noncoeval; overlapping windows not confidence intervals",
+      "status": "Method accepted, adequacy not established",
+      "held": "Original H geometry",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03a",
+      "parent": "v02r",
+      "report": "docs/v03a_atmospheric_forcing_characterization.md",
+      "question": "What variability is represented?",
+      "change": "Offline original forcing reconstruction audit",
+      "result": "Pressure reconstruction and cross-source covariance diagnosed",
+      "limit": "Conditional reconstruction is not atmosphere-only identification",
+      "status": "Diagnostic",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03b",
+      "parent": "v03a",
+      "report": "docs/v03b_expanded_seasonal_forcing.md",
+      "question": "Do seasonal24 regressions improve forcing?",
+      "change": "Seasonal expanded predictor fits versus original",
+      "result": "Seasonal candidate rejected; no production promotion",
+      "limit": "More modes/seasonality not automatically more skill",
+      "status": "Rejected candidate",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record; related seasonal diagnostics retired"
+    },
+    {
+      "id": "v03b2",
+      "parent": "v03b",
+      "report": "docs/v03b2_expanded_annual_forcing.md",
+      "question": "Does annual24 alter temperature?",
+      "change": "Annual24 versus annual12 with fresh controls",
+      "result": "Local temperature variance+39.67% in original1979–84 contrast",
+      "limit": "Insufficient amplitude; persistence/coherence remain excessive",
+      "status": "Working atmospheric reference, not default validation",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03c",
+      "parent": "v03b2",
+      "report": "docs/v03c_temperature_variability_budget.md",
+      "question": "Where is variability lost?",
+      "change": "Accepted full/control states and actual increments",
+      "result": "Controls already too persistent/coherent; transport further reduces variance",
+      "limit": "Combined circulation/exchange/boundary contrast, not separate ablations",
+      "status": "Diagnostic",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03d",
+      "parent": "v03b2",
+      "report": "docs/v03d_zero_diffusion.md",
+      "question": "Is diffusion the main deficit?",
+      "change": "Kappa0 full/control versus1000",
+      "result": "Variance rises modestly; deep deficit persists; boundary texture grows",
+      "limit": "Operator-removal limiting case, not fitted kappa",
+      "status": "Not promoted;1000 retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "retired"
+    },
+    {
+      "id": "v03e",
+      "parent": "v03d",
+      "report": "docs/v03e_transport_boundary_diagnosis.md",
+      "question": "How much is boundary/support implicated?",
+      "change": "Original interior and interface classifications",
+      "result": "Boundary effects and unsupported fringe distinguished",
+      "limit": "No independent external reservoir validation",
+      "status": "Diagnostic, original masks retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03f",
+      "parent": "v03b2",
+      "report": "docs/v03f_radiative_forcing.md",
+      "question": "Does reconstructed radiation help?",
+      "change": "Radiative forcing sensitivity diagnostics",
+      "result": "Rejected radiative representation retained as negative evidence",
+      "limit": "Rejection does not show real radiation is unimportant",
+      "status": "Rejected representation",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03g",
+      "parent": "v03a",
+      "report": "docs/v03g_surface_feedback.md",
+      "question": "Is SST feedback separable?",
+      "change": "Lag estimator audit and conditional forcing overlap",
+      "result": "Gamma16.072239642825945 reproduced; mean local SST/layer correlation0.5546",
+      "limit": "SST feedback not fixed-layer feedback; spatial spread not mean uncertainty",
+      "status": "Closure unverified, no replacement",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v03h",
+      "parent": "v03g",
+      "report": "docs/v03h_effective_surface_exchange.md",
+      "question": "Can exchange closure be inferred?",
+      "change": "Season/H-aware offline exchange comparisons",
+      "result": "Conditional closure evidence, not prognostic validation",
+      "limit": "Observed SST conditioning and predictor mismatch",
+      "status": "Not promoted",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04a",
+      "parent": "o02",
+      "report": "docs/v04a_subsurface_anomaly_diagnosis.md",
+      "question": "Are incoming anomalies negligible?",
+      "change": "Original base profiles and applied incoming transport",
+      "result": "Nonzero mapped base anomalies on qualified support",
+      "limit": "Incomplete support and transport weighting",
+      "status": "Diagnostic",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04b",
+      "parent": "v04a",
+      "report": "docs/v04b_prescribed_subsurface.md",
+      "question": "Does prescribed base anomaly matter?",
+      "change": "B1 versus contemporary B0 and matched control",
+      "result": "Global variance+24.58%;deep+77.40%",
+      "limit": "Argo-conditioned source/fallback, worse persistence; not independent hindcast",
+      "status": "Sensitivity retained, source not promoted",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04c",
+      "parent": "v04b",
+      "report": "docs/v04c_statistical_subsurface_memory.md",
+      "question": "Can history-only closure replace observations?",
+      "change": "Predefined held-out A/M/AM alternatives",
+      "result": "M improves tendency MSE13.78%, fails joint covariance/structure adequacy",
+      "limit": "History mapping and coupled predictor mismatch",
+      "status": "No closure promoted",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04d",
+      "parent": "v04b",
+      "report": "docs/v04d_unreconstructed_atmospheric_forcing.md",
+      "question": "Is PC reconstruction limiting?",
+      "change": "D0/D1 raw atmosphere versus B0/B1",
+      "result": "D0 variance0.066085;D1 0.073237K²;deep D1−B1 only0.88%",
+      "limit": "Changed matched reservoirs and surface feedback ambiguity",
+      "status": "Diagnostic, annual24 retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04e",
+      "parent": "v04d",
+      "report": "docs/v04e_atmospheric_representation.md",
+      "question": "Can joint representation retain relevant forcing?",
+      "change": "Offline F72 versus pressure reconstruction",
+      "result": "F72 candidate targets joint atmospheric tendency variability",
+      "limit": "Forcing fit not temperature adequacy",
+      "status": "Bounded F experiment authorized historically",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04f",
+      "parent": "v04e",
+      "report": "docs/v04f_f72_historical_forcing.md",
+      "question": "Does F72 improve actual temperatures?",
+      "change": "F0 versus B0,D0 with fresh control",
+      "result": "Local variance about0.06072K²; deep/structural deficits remain",
+      "limit": "Not independent atmosphere/temperature validation",
+      "status": "F72 not promoted",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "retired"
+    },
+    {
+      "id": "v04g",
+      "parent": "v04d",
+      "report": "docs/v04g_observed_heat_budget.md",
+      "question": "What observed budget is unexplained?",
+      "change": "Mapped state operators on179midpoint intervals",
+      "result": "Large intermediate/deep residual and mean-advection contribution",
+      "limit": "Lifted gradients, temporal quadrature and shared observations",
+      "status": "Diagnostic, no residual forcing",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04g2",
+      "parent": "v04g",
+      "report": "docs/v04g2_transport_representativeness.md",
+      "question": "How faithful is residual mapping?",
+      "change": "R+A algebra; perfect-model native/lifted snapshot/increment contrasts",
+      "result": "ResidualB RMS0.028933→0.015960K/day when evaluated A omitted",
+      "limit": "Algebraic omission not physical ablation; smooth models not observed error bound",
+      "status": "Mapping limitations demonstrated",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04h",
+      "parent": "v04g2",
+      "report": "docs/v04h_depth_dependent_circulation.md",
+      "question": "Does relative shear alter surface-through-H?",
+      "change": "Conditional Argo shear correction to CNES reference",
+      "result": "Layer−surface vector RMS5.165mm/s;speed ratio0.96751",
+      "limit": "Absolute reference unverified; shallow support48.28%",
+      "status": "Mean retained, no production correction",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04h2",
+      "parent": "v04h",
+      "report": "docs/v04h2_coeval_surface_reference.md",
+      "question": "Does coeval DUACS reference matter?",
+      "change": "Daily regional DUACS→180monthly means; same H/shear support",
+      "result": "5479unique dates; substantial monthly velocity anomalies",
+      "limit": "Shared MDT, processing/epoch confounding; variance not heat transport",
+      "status": "Mean branch closed; source foundation retained",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "archive"
+    },
+    {
+      "id": "v04i",
+      "parent": "v04h2",
+      "report": "docs/v04i_anomalous_geostrophic_transport.md",
+      "question": "Can observed geostrophic anomalies explain residual?",
+      "change": "Offline variable-H paired source/observed residual contrasts",
+      "result": "Large conditional sources worsen matched residual diagnosis",
+      "limit": "Depth products and observation gradients not identified true heating",
+      "status": "No integration or additive source promotion",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04i2",
+      "parent": "v04i",
+      "report": "docs/v04i2_anomalous_transport_representativeness.md",
+      "question": "Are large source scales numerical artifacts?",
+      "change": "Native/footprint paired benchmarks and direct-gradient examples",
+      "result": "Independent source reproduced1.35e−15K/day; direct gradients do not collapse scale",
+      "limit": "No full observational error bound or absolute 3D transport closure",
+      "status": "Anomalous-geostrophic integration branch deferred/closed",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04j",
+      "parent": "v04d",
+      "report": "docs/v04j_complete_flux_replay.md",
+      "question": "Does complete realized flux repair adequacy?",
+      "change": "J1 links raw radiation addition and explicit gamma0, fresh control",
+      "result": "Variance0.258461 versusArgo0.181189;patternr0.03622;native−39/+35K",
+      "limit": "Not factorial damping contrast; fixed historical realized flux lacks response to modelT",
+      "status": "Negative multi-metric result; branch closed",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "retired + archive"
+    },
+    {
+      "id": "v04j2",
+      "parent": "v04b",
+      "report": "docs/v04j2_damping_sensitivity.md",
+      "question": "Was uniform gamma sensitivity overlooked?",
+      "change": "Gamma8/B0gamma16.07224/gamma24; identical annual24 maps, each matched control",
+      "result": "Variance0.060058/0.042920/0.033841;deep low case only15.80%observed",
+      "limit": "Low gamma worsens persistence/pattern; high gamma increases spatial distance coherence",
+      "status": "No coefficient/map promotion; J3 deferred",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "retired"
+    },
+    {
+      "id": "v04k",
+      "parent": "v04b–j2",
+      "question": "Single winner?",
+      "change": "Joint comparison",
+      "result": "No multi-metric repair",
+      "limit": "Reused A window",
+      "report": "docs/v04k_model_adequacy.md",
+      "status": "Retained evidence only",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04l",
+      "parent": "v04b",
+      "question": "Cold start?",
+      "change": "Develop both runs from 1979",
+      "result": "Small deep recovery",
+      "limit": "Changes reservoir too",
+      "report": "docs/v04l_long_historical_reference.md",
+      "status": "Retained evidence only",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "archive"
+    },
+    {
+      "id": "v04m",
+      "parent": "v04l",
+      "question": "H feasible?",
+      "change": "Rebuild alternative off-line",
+      "result": "Linked test feasible",
+      "limit": "Not physical validation",
+      "report": "docs/v04m_fixed_layer_depth_audit.md",
+      "status": "Retained evidence only",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04n",
+      "parent": "v04b",
+      "question": "Interpolation?",
+      "change": "Containing-cell H and dependencies",
+      "result": "Deep gap wider",
+      "limit": "Not seasonal H",
+      "report": "docs/v04n_fixed_layer_depth_sensitivity.md",
+      "status": "Retained evidence only",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04o",
+      "parent": "v04n",
+      "question": "Exchange realistic?",
+      "change": "Inspect paired rates and donor",
+      "result": "Closure yes; magnitude unverified",
+      "limit": "Net coarse only",
+      "report": "docs/v04o_vertical_exchange_adequacy.md",
+      "status": "Retained evidence only",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04o1",
+      "parent": "v04o",
+      "question": "Independent profiles?",
+      "change": "Frozen Oleander intersection",
+      "result": "No target hits",
+      "limit": "No retargeting",
+      "report": "docs/v04o1_oleander_eligibility.md",
+      "status": "No-go",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04p",
+      "parent": "v04o",
+      "question": "Independent budget feasible?",
+      "change": "ECCO pilot",
+      "result": "Native closure feasible",
+      "limit": "Model assisted",
+      "report": "docs/v04p_ecco_feasibility.md",
+      "status": "Retained evidence only",
+      "held": "Fixed-depth framework; do not assume common forcing or clock",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04q1",
+      "parent": "v04p",
+      "question": "Which hypothesis?",
+      "change": "Freeze region, cuts and signs",
+      "result": "Mixed alternative allowed",
+      "limit": "Design only",
+      "report": "docs/v04q1_ecco_experimental_design.md",
+      "status": "Retained evidence only",
+      "held": "Regional Q definition; not production physics",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04q2a",
+      "parent": "v04q1",
+      "question": "Inputs complete?",
+      "change": "Authenticate 363 objects",
+      "result": "Inventory complete",
+      "limit": "Not a result on physics",
+      "report": "docs/v04q2a_ecco_acquisition.md",
+      "status": "Retained evidence only",
+      "held": "Regional Q definition; not production physics",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04q2b",
+      "parent": "v04q2a",
+      "question": "States recoverable?",
+      "change": "Reconstruct three cuts",
+      "result": "Native ledgers close",
+      "limit": "Cut sensitive",
+      "report": "docs/v04q2b_ecco_reconstruction.md",
+      "status": "Retained evidence only",
+      "held": "Regional Q definition; not production physics",
+      "reproduction": "record"
+    },
+    {
+      "id": "v04q3",
+      "parent": "v04q2b",
+      "question": "Where is mismatch?",
+      "change": "Match B0 and Argo",
+      "result": "Mixed discrepancies",
+      "limit": "Raw work qualified by A10",
+      "report": "docs/v04q3_ecco_comparative_diagnosis.md",
+      "status": "Retained evidence only",
+      "held": "Regional Q definition; not production physics",
+      "reproduction": "record"
+    },
+    {
+      "id": "a01",
+      "parent": "v04l",
+      "question": "Case identity?",
+      "change": "Compare arrays",
+      "result": "Published cases match",
+      "limit": "Not every rebuild",
+      "report": "docs/a01_historical_result_identity.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a01b",
+      "parent": "a01",
+      "question": "Fallback safe?",
+      "change": "Fail closed and hash cache",
+      "result": "Routing corrected",
+      "limit": "Not retroactive",
+      "report": "docs/a01b_case_selection_cache_correction.md",
+      "status": "Prospective protection",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a02",
+      "parent": "v04q3",
+      "question": "Dry leakage?",
+      "change": "Audit connectivity",
+      "result": "Three pathways",
+      "limit": "Not heat flow through land",
+      "report": "docs/a02_dry_face_connectivity.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a02b",
+      "parent": "a02",
+      "question": "Prevent leakage?",
+      "change": "Directional wet masks",
+      "result": "Wall tests pass",
+      "limit": "Prospective",
+      "report": "docs/a02b_muscl_connectivity_correction.md",
+      "status": "Prospective protection",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a02c",
+      "parent": "a02b",
+      "question": "Historical reach?",
+      "change": "B0 paired replay",
+      "result": "Small footprint effect",
+      "limit": "Not all histories",
+      "report": "docs/a02c_connectivity_trajectory_sensitivity.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a03",
+      "parent": "v04q3",
+      "question": "Scale deficit?",
+      "change": "Split local variance",
+      "result": "Departures deficient",
+      "limit": "Proxy clocks",
+      "report": "docs/a03_spatial_temporal_variability.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a04a",
+      "parent": "a03",
+      "question": "Spatial loss?",
+      "change": "Translation controls",
+      "result": "Strong scale dependence",
+      "limit": "Manufactured",
+      "report": "docs/a04a_numerical_attenuation.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a04b",
+      "parent": "v04b",
+      "question": "Work in history?",
+      "change": "Replay retained stages",
+      "result": "Net removal",
+      "limit": "Two dense months",
+      "report": "docs/a04b_historical_numerical_attenuation.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a04c",
+      "parent": "a04b",
+      "question": "Recover contrast?",
+      "change": "Regional refinement",
+      "result": "No material monthly gain",
+      "limit": "One interval",
+      "report": "docs/a04c_regional_spatial_refinement.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a05",
+      "parent": "v04e",
+      "question": "Predictability?",
+      "change": "Separate P72 and F72",
+      "result": "Pressure loss persists",
+      "limit": "Not oracle",
+      "report": "docs/a05_atmospheric_basis_and_truncation.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a05b",
+      "parent": "a05",
+      "question": "Regularize?",
+      "change": "Blocked ridge comparison",
+      "result": "Conditional trade-offs",
+      "limit": "No adoption",
+      "report": "docs/a05b_pressure_regularization.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a05c",
+      "parent": "a05b",
+      "question": "Recover contrasts?",
+      "change": "Constrain scores",
+      "result": "Increment too small",
+      "limit": "Repeated folds",
+      "report": "docs/a05c_constrained_pressure_regularization.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a06",
+      "parent": "a03",
+      "question": "Mapping error?",
+      "change": "Bound required error",
+      "result": "Large discrepancy survives",
+      "limit": "No independent truth",
+      "report": "docs/a06_observational_uncertainty.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a07",
+      "parent": "v03g",
+      "question": "Causal damping?",
+      "change": "Lag and epoch controls",
+      "result": "Conditional only",
+      "limit": "Prescribed SST",
+      "report": "docs/a07_air_sea_feedback.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a08",
+      "parent": "v04i2",
+      "question": "Residual interpretable?",
+      "change": "Scale and wave tests",
+      "result": "Aliasing possible",
+      "limit": "Not real error estimate",
+      "report": "docs/a08_transport_sampling.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a09",
+      "parent": "v04o",
+      "question": "Donor effect?",
+      "change": "Fixed-rate work",
+      "result": "Substantial sensitivity",
+      "limit": "Shared profiles",
+      "report": "docs/a09_donor_work.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a10",
+      "parent": "v04q3",
+      "question": "Invariant work?",
+      "change": "Pair heat and volume",
+      "result": "Rank reversal",
+      "limit": "No unique attribution",
+      "report": "docs/a10_ecco_pairing.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a11",
+      "parent": "a10",
+      "question": "Inference robust?",
+      "change": "Refit, enumerate and split",
+      "result": "Intervals descriptive",
+      "limit": "Few independent years",
+      "report": "docs/a11_finite_record.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a12",
+      "parent": "v04l",
+      "question": "Long skill?",
+      "change": "Matched spectra and precision",
+      "result": "Two slow bins",
+      "limit": "Model years not observations",
+      "report": "docs/a12_low_frequency.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    },
+    {
+      "id": "a13",
+      "parent": "a01–a12",
+      "question": "Audit complete?",
+      "change": "Reconcile all twenty",
+      "result": "Qualified closure",
+      "limit": "No physical promotion",
+      "report": "docs/a13_audit_register_closure.md",
+      "status": "Retained evidence only",
+      "held": "Named parent data and scientific reference; only stated diagnostic or correction differs",
+      "reproduction": "record"
+    }
+  ],
+  "lineage": "Parent is question or comparison lineage, not necessarily reused bytes. V04-K matrix through J2. See each report for exact fixed controls. record=retained documented evidence, not certified full rerun; archive=M03 dependency; retired=M02 selected bulk, not compact results.",
+  "trace": [
+    {
+      "finding": "F01",
+      "disposition": "answered",
+      "owner": "A14",
+      "gate": "specification",
+      "wording": "Name state, H, season, support and sampling on every score. No global SST prediction.",
+      "missing": "Seasonal covariation does not establish interchangeability.",
+      "action": "Carry target labels into E contracts and replay.",
+      "section": "Specification 1"
+    },
+    {
+      "finding": "F02",
+      "disposition": "answered",
+      "owner": "V05",
+      "gate": "V05",
+      "wording": "Report local, regional, departure and connected contrast together; no uniform amplitude fix.",
+      "missing": "Cause and generality outside the mapped domain remain unknown.",
+      "action": "Freeze scales, zero baseline and paired year evaluation before comparing generators.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F03",
+      "disposition": "limitation",
+      "owner": "Research",
+      "gate": "claim",
+      "wording": "Do not assign a noise fraction or call ECCO independent confirmation.",
+      "missing": "No split float IDs, independent maps, density strata or certified mapping-error covariance. ECCO constraints and donors overlap Argo.",
+      "action": "Independent maps or matched split-float analyses with error covariance before ocean-truth attribution.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F04",
+      "disposition": "limitation",
+      "owner": "V05",
+      "gate": "V05",
+      "wording": "Label reconstructed weather conditional; not an independent atmosphere.",
+      "missing": "Prescribed SST overlap is not an extra simulated-state derivative; neither autonomous forcing nor causal feedback identified.",
+      "action": "Declare emulation vs autonomous forcing, review feedback within training folds; require identification for causal branch.",
+      "section": "Future V05"
+    },
+    {
+      "finding": "F05",
+      "disposition": "partial",
+      "owner": "V05",
+      "gate": "claim",
+      "wording": "Fixed maps constrain instantaneous forcing, not state covariance rank. No quantified irreducible fraction.",
+      "missing": "Nested temporal score projections do not establish H2’s held fixed-response-map oracle or its four-of-five threshold. F72 uses realized heating.",
+      "action": "Explicitly restrict to Annual24 emulation or verify held weighted oracle, cross terms and signed residual dependence before span-repair claims.",
+      "section": "Future V05"
+    },
+    {
+      "finding": "F06",
+      "disposition": "limitation",
+      "owner": "Research",
+      "gate": "claim",
+      "wording": "No unique eddy fraction or evidence that mean circulation is physically wrong.",
+      "missing": "Real derivative aliasing, velocity error, shear, eddies and compensating sources are not isolated.",
+      "action": "Constrain depth covariance and matched velocity/temperature sampling independently before process correction.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F07",
+      "disposition": "limitation",
+      "owner": "Research",
+      "gate": "claim",
+      "wording": "Conditional sensitivity, not proof of correct rates or successful prediction.",
+      "missing": "Shared mapped donor and receiver, incomplete coverage and no independent crossing-water temperature or duration validation.",
+      "action": "Test independent profiles, covariance and duration before proposing predictive inflow.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F08",
+      "disposition": "answered",
+      "owner": "E02",
+      "gate": "engineering",
+      "wording": "No percentage of the ocean deficit assigned to numerics.",
+      "missing": "Limited regional interval, not global spatial convergence or exact duplication of both suggested patches.",
+      "action": "Benchmark spatial signals, limiter work and time convergence separately before optimization.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F09",
+      "disposition": "limitation",
+      "owner": "Long runs",
+      "gate": "long",
+      "wording": "Long experiments characterize the assumed model only, not ocean skill.",
+      "missing": "No decadal or interdecadal observational validation; simulation precision conditional on assumed laws.",
+      "action": "Re-estimate precision and spin-up under the chosen law; independent long observations for validation.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F10",
+      "disposition": "corrected",
+      "owner": "E02",
+      "gate": "engineering",
+      "wording": "Localized software effect, not explanation of broad deficit.",
+      "missing": "No analogous accumulated replay for every trajectory; coarse internal topology still unresolved.",
+      "action": "Lock both identities, wet-zero-flow tests, restart and backend parity; replay must identify original operator.",
+      "section": "Handoff"
+    },
+    {
+      "finding": "F11",
+      "disposition": "corrected",
+      "owner": "E05",
+      "gate": "replay",
+      "wording": "Reproduced cases, not certification of every possible rebuild.",
+      "missing": "Not a complete rebuild of archived L or J2 native histories.",
+      "action": "Preserve fail-closed routing, immutable source manifests and negative cache tests through interface changes.",
+      "section": "Handoff"
+    },
+    {
+      "finding": "F12",
+      "disposition": "limitation",
+      "owner": "E05",
+      "gate": "replay",
+      "wording": "State forcing labels, actual boundaries, climatology and pair support.",
+      "missing": "58 B months lack dense histories; mapping kernel and true interval means unknown.",
+      "action": "Expose distinct boundary, endpoint, proxy and observation clocks and calendar references in exported products.",
+      "section": "Synthesis performance and mechanisms"
+    },
+    {
+      "finding": "F13",
+      "disposition": "answered",
+      "owner": "A14",
+      "gate": "specification",
+      "wording": "Use paired work and margins, not causal ocean reinforcement.",
+      "missing": "Work partition not unique; refitted net lower margin −.06156 vs fixed +.00050. Freshwater causality unidentified.",
+      "action": "Carry paired convention, exposure and correction labels into claims and future diagnostics.",
+      "section": "Specification 5"
+    },
+    {
+      "finding": "F14",
+      "disposition": "limitation",
+      "owner": "V05",
+      "gate": "V05",
+      "wording": "Report post-selection dependence and self-similarity; do not identify modes by matching alone.",
+      "missing": "Repeated outer periods, shared products and spatial dependence preclude independent winner claims.",
+      "action": "Freeze blocked training, lag buffers, nested selection, independent evaluation status and uncertainty checks.",
+      "section": "Future V05"
+    },
+    {
+      "finding": "F15",
+      "disposition": "partial",
+      "owner": "A14",
+      "gate": "claim",
+      "wording": "Limit geography to tested masks; zero contribution is not measured zero heating.",
+      "missing": "No complete joint twelve-valid-month H × ice × gradient × wet-interior × profile-density comparison, bathymetry check or universal boundary correction.",
+      "action": "Index mask denominators and boundaries; before broader attribution require full-wet contours, matched strata, gradient alternatives and depth support.",
+      "section": "Specification 4"
+    },
+    {
+      "finding": "F16",
+      "disposition": "partial",
+      "owner": "V05",
+      "gate": "V05",
+      "wording": "State source transition, trend, provisional months and differing timestamps.",
+      "missing": "Epoch feedback and window spectra are not complete joint source covariance and raw/detrended spectra by regime. No established causal breakpoint.",
+      "action": "Check source stationarity, regimes and calendar covariance on identical support and contiguous training blocks.",
+      "section": "Future V05"
+    },
+    {
+      "finding": "F17",
+      "disposition": "answered",
+      "owner": "A14",
+      "gate": "specification",
+      "wording": "Include explicit equation errata, signs and closure assumptions.",
+      "missing": "Depth covariance, basal concentration and fixed-H diffusion are closures, not exact water-column physics.",
+      "action": "Carry dimensional equations and manufactured source and constant-tracer checks into the reference specification.",
+      "section": "Specification 2 and Handoff checks"
+    },
+    {
+      "finding": "F18",
+      "disposition": "deferred engineering",
+      "owner": "E02",
+      "gate": "claim",
+      "wording": "Exclude precise polar convergence or negligible global impact claims.",
+      "missing": "No integrated cap refinement or first-two-row omission result established. Conservation does not prove local consistency.",
+      "action": "Test integrated flux under refinement and polar-row exclusion before polar claims or metric changes; preserve separate equivalence baseline.",
+      "section": "Handoff"
+    },
+    {
+      "finding": "F19",
+      "disposition": "deferred engineering",
+      "owner": "E01",
+      "gate": "engineering",
+      "wording": "Call 0.25° the ERA5 project input grid; do not infer native resolution or universal reproducibility.",
+      "missing": "No end-to-end portable public example or independent environment/path parity certificate.",
+      "action": "Inventory versions, path and sign contracts; E06 verify paired sign flips, axis mappings, portable fixtures and table provenance.",
+      "section": "Handoff"
+    },
+    {
+      "finding": "F20",
+      "disposition": "answered",
+      "owner": "E02",
+      "gate": "engineering",
+      "wording": "Heat closure alone cannot certify structure preservation.",
+      "missing": "Endpoint rates are not integrated multiyear losses; volume half-square is not mapped area variance.",
+      "action": "Retain signed stage and boundary budgets in numerical equivalence tests.",
+      "section": "Handoff"
+    }
+  ],
+  "quantitative": {
+    "units": "variance and MSE K²; SD K; correlations, shares and skill dimensionless. Numerator model, denominator mapped Argo except SST/theta. No detrend.",
+    "sources": {
+      "runs/scientific_analysis/v04k_model_adequacy/comparison_table.json": "ddd0a396889c6305b5c5fb802b3fea0e38e510bcab7e4a057d855554577230e4",
+      "runs/scientific_analysis/v04k_model_adequacy/experiment_matrix.json": "324b7e2e13708943cc2c2a8c4e5aaf4014bd69c1c1198f27a6ec77261185faa4",
+      "runs/a03/primary/Q120.json": "c5e83d72828e3b54856906e93aa46436fff87ccd07e64a1dd49564f67c3f9f02",
+      "runs/a12/bands.csv": "ba834f8e7bc8cd42b06f61f977e88ee4d0ffef9c0eb50f8d6cd586f316a05a27",
+      "runs/a07/layer.csv": "6363bb13990e0d38c50d4e2c705cfdebb2e7e8895573adb7bd14a43b31892272",
+      "runs/scientific_analysis/v04l_long_historical_reference/analysis/windows/O02_Feb2008_60/Argo_A.json": "e4970401ff5467281283807afbbf9c153dfb8948a98022428cd523ab7f5136d2",
+      "runs/scientific_analysis/v04l_long_historical_reference/analysis/windows/O02_Feb2008_60/B0.json": "ffd3e19ccea8a16bf2f104d38dc31ad37ff196adf022b26cb60063b45978c4b3",
+      "runs/scientific_analysis/v04l_long_historical_reference/analysis/windows/O02_Feb2008_60/L0.json": "4b0bd6dfec814b5bacf277bc5d5342ed48f7463f11e7294e720ea1a85c2ff873",
+      "runs/scientific_analysis/v04l_long_historical_reference/analysis/windows/O02_Feb2008_60/L_control.json": "3820a0aa233e92dd3dab8b95ff9085778d94ad56e611def1ccdd5fa5ea84b302",
+      "runs/scientific_analysis/v04l_long_historical_reference/analysis/windows/O02_Feb2008_60/B_control.json": "03fe30379dc6acdd19e6d1c0d4fadfc30c34a6305d0509599c44863d19a766b8"
+    },
+    "M": {
+      "Argo_A": [
+        0.1811891769379092,
+        0.1811891769379092,
+        1,
+        1,
+        0.5759252035698029,
+        0.0010257878385852032
+      ],
+      "B0": [
+        0.04292013014512542,
+        0.1811891769379092,
+        0.23688020924027653,
+        0.48670340993286304,
+        0.7935366054728717,
+        0.0005981859173365408
+      ],
+      "B1": [
+        0.05346914345436614,
+        0.1811891769379092,
+        0.29510119951971087,
+        0.5432321782808074,
+        0.81042164600331,
+        0.0006202869773576915
+      ],
+      "F0": [
+        0.06071951420405028,
+        0.1811891769379092,
+        0.3351166732484134,
+        0.5788926267006804,
+        0.7634877044398682,
+        0.0008649560214405322
+      ],
+      "D0": [
+        0.06608456490508757,
+        0.1811891769379092,
+        0.3647268894418222,
+        0.6039262284764773,
+        0.7397831248241025,
+        0.0008308417705206829
+      ],
+      "D1": [
+        0.07323661497067066,
+        0.1811891769379092,
+        0.40419972212671257,
+        0.6357670344762401,
+        0.7473135656356998,
+        0.0009448495278665795
+      ],
+      "J1": [
+        0.25846083443213486,
+        0.1811891769379092,
+        1.4264694988967552,
+        1.1943489853877531,
+        0.8419276616848852,
+        0.023409057252101982
+      ],
+      "J2-L": [
+        0.06005759927443419,
+        0.1811891769379092,
+        0.3314635028946294,
+        0.575728671245952,
+        0.8274158784936048,
+        0.0008693646966193478
+      ],
+      "J2-H": [
+        0.0338414103669241,
+        0.1811891769379092,
+        0.18677390636042812,
+        0.43217346790429895,
+        0.7622689763027161,
+        0.00045505719530767593
+      ],
+      "B_control": [
+        0.0603418771108038,
+        0.1811891769379092,
+        0.333032458839868,
+        0.5770896454103712,
+        0.8458642484122507,
+        0.0006737036517366804
+      ],
+      "L0": [
+        0.04435206633460271,
+        0.1811891769379092,
+        0.2447831988872133,
+        0.4947556961644942,
+        0.7964574394280843,
+        0.0005893917254323923
+      ],
+      "L_control": [
+        0.06292964067081755,
+        0.1811891769379092,
+        0.3473145677591029,
+        0.589334003565977,
+        0.8487122559297418,
+        0.0006504712534582127
+      ]
+    },
+    "M_order": "local K², reference K², variance ratio, SD ratio, local lag1, regional K²",
+    "Q": {
+      "model": [
+        0.0940828475734077,
+        0.07572962588226592,
+        0.018353221691141768
+      ],
+      "reference": [
+        0.43246867253865595,
+        0.09412518791629042,
+        0.3383434846223654
+      ],
+      "shares": [
+        0.05436268506789164,
+        0.9456373149321079
+      ],
+      "r": 0.0687297264480706,
+      "skill": -0.022229469446822768,
+      "error": 0.34586468077630983,
+      "retention": [
+        0.2175483533203163,
+        0.8045628121307502,
+        0.054244347904693097
+      ],
+      "sd_ratio": [
+        0.46642078997437103,
+        0.8969742538839954,
+        0.232904160342174
+      ]
+    },
+    "T": {
+      "L0": {
+        "total": 0.05123676054719571,
+        "fast": 0.00897298023482048,
+        "inter": 0.029020055898621024,
+        "slow": 0.013243724413754208
+      },
+      "L_control": {
+        "total": 0.0809851285201081,
+        "fast": 0.009385955785385309,
+        "inter": 0.0391650434202193,
+        "slow": 0.032434129314503485
+      },
+      "Argo": {
+        "total": 0.20596181866049643,
+        "fast": 0.09558311988050891,
+        "inter": 0.06966988429669997,
+        "slow": 0.04070881448328756
+      },
+      "L0_vs_Argo": {
+        "total": {
+          "model": 0.05123676054719571,
+          "reference": 0.20596181866049643,
+          "variance_ratio": 0.24876824685478924,
+          "sd_ratio": 0.49876672588975823
+        },
+        "fast": {
+          "model": 0.00897298023482048,
+          "reference": 0.09558311988050891,
+          "variance_ratio": 0.09387620163516161,
+          "sd_ratio": 0.30639223494592943
+        },
+        "inter": {
+          "model": 0.029020055898621024,
+          "reference": 0.06966988429669997,
+          "variance_ratio": 0.41653658810505023,
+          "sd_ratio": 0.645396458082201
+        },
+        "slow": {
+          "model": 0.013243724413754208,
+          "reference": 0.04070881448328756,
+          "variance_ratio": 0.32532817724749113,
+          "sd_ratio": 0.5703754704118079
+        }
+      },
+      "L_control_vs_Argo": {
+        "total": {
+          "model": 0.0809851285201081,
+          "reference": 0.20596181866049643,
+          "variance_ratio": 0.3932045708607888,
+          "sd_ratio": 0.6270602609484903
+        },
+        "fast": {
+          "model": 0.009385955785385309,
+          "reference": 0.09558311988050891,
+          "variance_ratio": 0.09819679245790418,
+          "sd_ratio": 0.31336367443898816
+        },
+        "inter": {
+          "model": 0.0391650434202193,
+          "reference": 0.06966988429669997,
+          "variance_ratio": 0.5621516931681544,
+          "sd_ratio": 0.7497677594883327
+        },
+        "slow": {
+          "model": 0.032434129314503485,
+          "reference": 0.04070881448328756,
+          "variance_ratio": 0.7967348036582806,
+          "sd_ratio": 0.8926000244556801
+        }
+      }
+    },
+    "S": [
+      {
+        "season": "all",
+        "S": "0.35509545706981244",
+        "theta": "0.20596181866049612",
+        "correlation": "0.55451426553942"
+      },
+      {
+        "season": "winter",
+        "S": "0.2932407862113101",
+        "theta": "0.1951959128923384",
+        "correlation": "0.6409324907964942"
+      },
+      {
+        "season": "summer",
+        "S": "0.46713153242566474",
+        "theta": "0.21258266936546616",
+        "correlation": "0.46149295924258726"
+      }
+    ]
+  }
+}
