@@ -5012,3 +5012,30 @@ records exact authorised history and register transitions. A03's fast
 1–4° losses motivate measuring actual exposure, not assigning a mechanism:
 box averages are not wavelengths. A04b recommended, not initiated; no
 A04c, A05, V05 or numerical policy change.
+
+## 2026-12-28 — A04b: exposure is measured, recovery is not
+
+From accepted 110450581afb4fbe742ec5c3c02e2d00c27313b8, preserve
+A01b case/cache integrity and distinguish the historical B0 core-only-v1
+operator from wet-pairs-v2. [Declaration](../runs/a04b/declaration.json),
+[methods and evidence](a04b_historical_numerical_attenuation.md),
+[publication and live-document transitions](../runs/a04b/completion.json).
+The user authorized offline diagnostics and independent retained February
+isolates only. All 228 reproduced exactly, never chained. Including both
+RK stages, finite remainder, open reservoirs, divergence, CN midpoint,
+cap and solver terms, net internal numerical removal was 24.83% and
+19.28% of diffusion in February 2008 (zero start) and 2009 (developed).
+No annual extrapolation. Signed heat conservation does not bound this work.
+
+Across 60 completed endpoints per hemisphere the net MC sink averaged
+1.9053×10⁶ K² m³/s, 21.11% of physical diffusion, smaller than basal
+exchange and surface damping. Positive faces partly offset negative ones.
+Neither the three changed northern stencil paths nor the no-transport,
+no-exchange control isolates the historical variance deficit. Q3 selected
+for matched A03 support: persistent removal (15.21% of attributed diffusion),
+fast donors, and >5% 1°→4° losses under both origins for B0 and complete-cell
+summed forcing overlap the weak subannual contrast. A04a translation
+sensitivity is not a historical correction. F08/F20 remain limited by
+the absent counterfactual. Recommend only a separately authorized February
+2009 matched-input regional refinement test; no A04c, A05 or V05 execution.
+No physical inputs, production implementation or historical seals changed.

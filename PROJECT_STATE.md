@@ -1464,3 +1464,14 @@ flags without diffusion, not with it. Signed heat closes despite substantial
 half-square loss. F08/F20 supported synthetically, historical importance
 unknown. A04b exposure work recommended only. No production changes;
 V05 postponed.
+
+## 2026-12-28 — A04b historical exposure
+
+[Report](docs/a04b_historical_numerical_attenuation.md) · [receipt](runs/a04b/completion.json).
+Legacy B0 MC internal half-square work was negative at 60/60 endpoints
+per hemisphere; net removal 21.11% of prescribed diffusion work overall,
+15.21% on Q3 contributors. All 228 independent half-day replays exact.
+Both Q3 state and applied source passed the spatial screen. F08/F20
+advanced, historical variance attribution still open; F10/F11 unchanged.
+Bounded Q3 refinement justified before A05, not authorized or begun.
+V05 postponed; no production or historical product change.

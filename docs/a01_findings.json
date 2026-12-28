@@ -77,12 +77,16 @@
       "confidence": "high in synthetic system",
       "external": "**Spatial attenuation.** R/S. Appendix 1, Test 1. Converged time stepping still erases short waves. V03-D leaves limiter losses.",
       "investigation": "All MUSCL experiments. Compare measured spatial signal with the attenuation curve and test common-footprint spatial convergence. H3, 1–3 days. Historical share unknown.",
-      "status": "2026-12-28 A04a: confirmed synthetic scale-selective attenuation. External rings reproduced; 320 km ABA common 80 km power rises 45.81% of fine at 40→20 km with <1% time sensitivity.",
-      "outstanding": "Historical signal, actual limiter exposure and spatial convergence remain unmeasured. A04b recommended, not started.",
+      "status": "2026-12-28 A04b: Historical MC sink at all 60 endpoints per hemisphere, 21.11% of diffusion overall, 15.21% on Q3 contributors. Historical signal and synthetic screen pass.",
+      "outstanding": "No causal variance attribution. Matched regional refinement recommended, not started.",
       "A03_context": "2026-12-28: All-cell L subannual gap drops 0.02758 K² from 2° to 4°. Scale target only; attenuation attribution awaits A04.",
       "A01": {
         "status": "External assessment only; not independently investigated",
         "outstanding": "Unallocated; external proposal only, not authorized"
+      },
+      "A04a": {
+        "status": "2026-12-28 A04a: confirmed synthetic scale-selective attenuation. External rings reproduced; 320 km ABA common 80 km power rises 45.81% of fine at 40→20 km with <1% time sensitivity.",
+        "outstanding": "Historical signal, actual limiter exposure and spatial convergence remain unmeasured. A04b recommended, not started."
       }
     },
     {
@@ -215,11 +219,15 @@
       "confidence": "high",
       "external": "**Stronger physical control.** R. The volume-weighted square budget in B separates expected donor losses from transport dissipation.",
       "investigation": "Numerical verification and viva. Compute the face contribution of midpoint versus upwind traces, including boundaries and splitting, in two stored or synthetic intervals. H3, one day.",
-      "status": "2026-12-28 A04a: verified synthetic midpoint and donor face identities, MC signed work, both RK stages and remainder, CN conductance loss and bounded paired exchange.",
-      "outstanding": "Synthetic verification only. No historical split-stage attribution or exposure measurement.",
+      "status": "2026-12-28 A04b: Historical face/RHS and combined basal identities verified; 228 exact isolated replays close split budgets for February 2008 and 2009, not annual histories.",
+      "outstanding": "No causal variance attribution. Other months lack verified dense budgets; endpoint work is not accumulated loss.",
       "A01": {
         "status": "External assessment only; not independently investigated",
         "outstanding": "Unallocated; external proposal only, not authorized"
+      },
+      "A04a": {
+        "status": "2026-12-28 A04a: verified synthetic midpoint and donor face identities, MC signed work, both RK stages and remainder, CN conductance loss and bounded paired exchange.",
+        "outstanding": "Synthetic verification only. No historical split-stage attribution or exposure measurement."
       }
     }
   ]
