@@ -22,8 +22,11 @@ class DiffusionGeometry:
     left: np.ndarray
     right: np.ndarray
     conductance: np.ndarray
+    kernel: object = None
 
     def reduce(self, values, weights):
+        if self.kernel is not None:
+            return self.kernel.reduce(self, np.asarray(values).ravel(), weights)
         return np.bincount(
             self.mapping,
             weights=np.asarray(values).ravel()[self.active] * weights,
@@ -31,12 +34,16 @@ class DiffusionGeometry:
         )
 
     def expand(self, values):
+        if self.kernel is not None:
+            return self.kernel.expand(self, values)
         field = np.full(np.prod(self.shape), np.nan)
         field[self.active] = values[self.mapping]
         return field.reshape(self.shape)
 
     def exchange(self, temperature):
         """L theta evaluated as paired differences, avoiding uniform-field cancellation."""
+        if self.kernel is not None:
+            return self.kernel.exchange(self, temperature)
         flux = self.conductance * (temperature[self.left] - temperature[self.right])
         return np.bincount(
             self.left, weights=flux, minlength=len(self.mass)

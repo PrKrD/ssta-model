@@ -34,6 +34,8 @@ def load_kernel(cache=Path("runs/advection_kernel_cache")):
             "Optional C kernel needs a C compiler; use the NumPy fallback"
         )
     source = Path(__file__).resolve().parents[1] / "physics/muscl_kernel.c"
+    thermal = source.with_name("thermal_kernel.c")
+    sources = source.read_bytes() + b"\0" + thermal.read_bytes()
     version = subprocess.check_output([compiler, "--version"], text=True)
     flags = [
         "-O2",
@@ -43,7 +45,7 @@ def load_kernel(cache=Path("runs/advection_kernel_cache")):
         "-fPIC",
     ]
     identity = hashlib.sha256(
-        source.read_bytes()
+        sources
         + json.dumps([version, flags, platform.platform(), platform.machine()]).encode()
     ).hexdigest()
     cache = Path(cache) / "verified-v2"
@@ -58,7 +60,7 @@ def load_kernel(cache=Path("runs/advection_kernel_cache")):
         # Reserve a fresh identity before compiling. Never repair partial products.
         with receipt.open("x") as f:
             subprocess.run(
-                [compiler, *flags, str(source), "-o", str(target)],
+                [compiler, *flags, str(source), str(thermal), "-o", str(target)],
                 check=True,
                 capture_output=True,
                 text=True,
@@ -120,11 +122,48 @@ def load_kernel(cache=Path("runs/advection_kernel_cache")):
                 else "Invalid native open cell"
             )
 
+    faces_op = library.thermal_faces
+    faces_op.argtypes = [size, size, i, i, f, f, f, f]
+    reduce_op = library.thermal_reduce
+    reduce_op.argtypes = [size, size, size, i, i, f, f, f]
+    expand_op = library.thermal_expand
+    expand_op.argtypes = [size, size, size, i, i, f, f]
+
+    def exchange(g, state):
+        n, count = len(g.mass), len(g.left)
+        out = np.zeros(n)
+        arrays = (g.left, g.right, g.conductance, state, out, np.zeros(n))
+        _buffers(arrays, (count,) * 3 + (n,) * 3, 2)
+        if faces_op(n, count, *arrays):
+            raise ValueError("Invalid thermal face index")
+        return out
+
+    def reduce(g, field, weights):
+        n, wet = len(g.mass), len(g.active)
+        out = np.zeros(n)
+        arrays = (g.active, g.mapping, field, weights, out)
+        _buffers(arrays, (wet, wet, len(field), wet, n), 1)
+        if reduce_op(n, len(field), wet, *arrays):
+            raise ValueError("Invalid thermal projection index")
+        return out
+
+    def expand(g, state):
+        n, wet = len(g.mass), len(g.active)
+        out = np.full(g.shape, np.nan)
+        arrays = (g.active, g.mapping, state, out.ravel())
+        _buffers(arrays, (wet, wet, n, out.size), 1)
+        if expand_op(n, out.size, wet, *arrays):
+            raise ValueError("Invalid thermal expansion index")
+        return out
+
+    function.exchange = exchange
+    function.reduce = reduce
+    function.expand = expand
     function.accumulate = accumulate
     function.library = library
     function.implementation = dict(
         build=identity,
-        source=hashlib.sha256(source.read_bytes()).hexdigest(),
+        source=hashlib.sha256(sources).hexdigest(),
         binary=binary,
         wrapper=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     )

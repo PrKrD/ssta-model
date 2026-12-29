@@ -159,7 +159,6 @@ class DiffusionStepper:
             relaxation = g.area * self.gamma / self.rho_cp
             if self.additional_rate is not None:
                 relaxation = relaxation + self.additional_mass_rate
-            diagonal = g.mass / dt + 0.5 * relaxation
             rhs = (
                 g.mass * old / dt - 0.5 * (g.exchange(old) + relaxation * old) + source
             ) / g.area
@@ -169,6 +168,8 @@ class DiffusionStepper:
         if not reused:
             if self.diagnostics is not None:
                 setup_started = perf_counter()
+            if self.method == "crank_nicolson":
+                diagonal = g.mass / dt + 0.5 * relaxation
             scale = diags(1 / g.area)
             matrix = (scale @ (theta * g.matrix + diags(diagonal)) @ scale).tocsr()
             line = (scale @ (theta * g.line_matrix + diags(diagonal)) @ scale).tocsc()

@@ -735,9 +735,9 @@
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
       "owner": "E04c",
-      "scope": "E04d native and NumPy monthly pair, portable and full E03d grids",
+      "scope": "E04e native and NumPy monthly pair, portable and full E03d grids",
       "status": "Corrected and verified",
-      "disposition": "Reverified synchronous observation with compiled cell accumulation, same reduction order and separate probe timing. Direct NumPy replay retained.",
+      "disposition": "Reverified E04d observation and full thermal records after native projection and paired face changes. Same-backend replay exact.",
       "history": [
         {
           "date": "2026-12-29",
@@ -826,6 +826,19 @@
           "prior_checks": "Six matched pairs per backend, exclusive profiles, direct face and cell replay, matched endpoint serialization, signed work, physical verification and split recovery.",
           "prior_reopen": "Reopen on changed sampling, trace ownership, arithmetic, scope or a timing or equivalence regression.",
           "prior_future_owner": "E06"
+        },
+        {
+          "date": "2026-12-30",
+          "stage": "E04e",
+          "status": "Corrected and verified",
+          "prior_owner": "E04c",
+          "prior_status": "Corrected and verified",
+          "prior_scope": "E04d native and NumPy monthly pair, portable and full E03d grids",
+          "prior_disposition": "Reverified synchronous observation with compiled cell accumulation, same reduction order and separate probe timing. Direct NumPy replay retained.",
+          "prior_outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
+          "prior_checks": "Six calibrated native pairs, both backend restarts, exact signed cell and stage replay, independent budgets, sanitizer and buffer faults.",
+          "prior_reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
+          "prior_future_owner": "E06"
         }
       ],
       "outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
@@ -850,9 +863,12 @@
         "../../tests/test_e04c.py",
         "e04d_advection_optimisation.md",
         "e04d_results.json",
-        "../../tests/test_e04d.py"
+        "../../tests/test_e04d.py",
+        "e04e_thermal_optimisation.md",
+        "e04e_results.json",
+        "../../tests/test_e04e.py"
       ],
-      "checks": "Six calibrated native pairs, both backend restarts, exact signed cell and stage replay, independent budgets, sanitizer and buffer faults.",
+      "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures.",
       "future_owner": "E06"
     },
     "ENG-015": {

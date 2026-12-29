@@ -204,6 +204,7 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04b](engineering/e04b_execution_identity_efficiency.md) | E04a | Execution-scoped identity, static inputs and matched real trials | Outcome B; ENG-008 verified for new headless runs, full boundary checks retained | M |
 | [E04c](engineering/e04c_monitoring_and_diagnostics.md) | E04b | Stage-local face reuse, fixed monitor support and exclusive timing | Outcome A; ENG-014 verified, full monitoring retained | M |
 | [E04d](engineering/e04d_advection_optimisation.md) | E04c | Native face loop, compiled cell bins and calibrated matched trials | Outcome A; same-backend exact, 1.53× combined in repeat block | M |
+| [E04e](engineering/e04e_thermal_optimisation.md) | E04d | Native thermal faces and projection, solver screening | Outcome B; exact same-backend qualification, unchanged CG | M |
 
 ## Deferred work
 

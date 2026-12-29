@@ -355,6 +355,11 @@ def stepper(item, parameters, rtol, sink, *, control=False):
         rate,
     )
     # Explicit opt-in N01 settings. The shared factory/API defaults are untouched.
+    s.geometry.kernel = item["grid"].kernel if "grid" in item else None
+    if s.geometry.kernel is not None:
+        # Wet-pairs-v2 may supply strided columns. Pack once on the owned copy.
+        s.geometry.left = np.ascontiguousarray(s.geometry.left)
+        s.geometry.right = np.ascontiguousarray(s.geometry.right)
     s.rtol = rtol
     s.diagnostics = sink
     return s

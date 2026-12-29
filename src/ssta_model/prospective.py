@@ -296,6 +296,7 @@ class Admission:
             or runner.data is not item["data"]
             or runner.forcing_provider is not f
             or runner.grid.kernel is not self.kernel
+            or s.geometry.kernel is not self.kernel
             or runner.configuration_path != b.CONFIG
             or tuple(map(str, runner.months)) != self.plan.months
             or (s.relative_limit, s.budget_limit, s.maxiter) != (1e-10, 1e-6, 500)
@@ -347,7 +348,7 @@ def runtime_guard(admission, runners):
 
     def geometry(g):
         static(g)
-        bind(g, ("matrix", "line_matrix"))
+        bind(g, ("matrix", "line_matrix", "kernel"))
         for matrix in (g.matrix, g.line_matrix):
             static(matrix)
 

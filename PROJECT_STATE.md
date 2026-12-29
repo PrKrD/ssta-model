@@ -1,10 +1,10 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E04d](docs/engineering/e04d_advection_optimisation.md) · Outcome A.**
-Native face advancement and compiled diagnostic bins achieved 1.53× combined
-and 1.09× complete median paired speedups in the repeat block, with full
-monitoring and exact same-backend comparisons. Host timing varied. New native
-build required; NumPy remains the direct reference. E04e has not started.
+**30 December 2026 · [E04e](docs/engineering/e04e_thermal_optimisation.md) · Outcome B.**
+Compiled paired exchanges, reduction and expansion preserve exact own-backend
+records. Across two blocks, median paired complete gains were 1.09× and
+1.04×; ordinary March gains did not repeat. Unchanged SciPy CG, line LU,
+percentiles and science gates. Use a fresh native build. E04f not started.
 The [headless pair](docs/engineering/command_catalogue.md) now authenticates
 execution assets at admission, fresh restart and completion. Static arrays
 are protected in memory; check active bindings, new reads and accepted
@@ -192,7 +192,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04b** (complete, B) — Execution identity, source and input verification.
 - **E04c** (complete, A) — Monitoring, diagnostics and redundant numerical evaluations.
 - **E04d** (complete, A) — Advection kernels, allocation and data movement.
-- **E04e** — Thermal solver and diffusion efficiency only if profiling warrants it.
+- **E04e** (complete, B) — Thermal graph and projection efficiency, solver screening.
 - **E04f** — Integrated performance and equivalence requalification.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
 - **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.

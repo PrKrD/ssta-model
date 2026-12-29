@@ -19,6 +19,7 @@ completion and verify the full history before analysis. See the catalogue
 for launch and restart. [E04c](docs/engineering/e04c_monitoring_and_diagnostics.md)
 shares same-stage face diagnostics without reducing monitoring coverage.
 [E04d](docs/engineering/e04d_advection_optimisation.md) compiles native cell accounting.
+[E04e](docs/engineering/e04e_thermal_optimisation.md) adds native thermal face and projection loops. Use a fresh build and output root.
 Use a fresh native build directory for the new implementation.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:

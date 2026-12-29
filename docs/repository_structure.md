@@ -113,6 +113,9 @@ and cell accounting in [monthly advancement](../src/ssta_model/monthly.py).
 [E04d](engineering/e04d_advection_optimisation.md) adds the native ledger pass to the
 [existing C kernel](../src/ssta_model/physics/muscl_kernel.c), loaded through
 [the checked interface](../src/ssta_model/core/advection_acceleration.py).
+[E04e](engineering/e04e_thermal_optimisation.md) builds the
+[thermal loops](../src/ssta_model/physics/thermal_kernel.c) into that same
+optional library. Both translation units determine the build identity.
 
 ## Canonical access
 

@@ -66,9 +66,10 @@ performance records. Older records lack this partition. Never add nested
 solver, probe or stage clocks to integration. Run the independent stage
 replay with `python -m pytest tests/test_e04c.py` (native needs cc).
 
-[E04d](e04d_advection_optimisation.md) changes the native ABI. For a new campaign
+[E04e](e04e_thermal_optimisation.md) extends the [E04d](e04d_advection_optimisation.md)
+native library. Run `python -m pytest tests/test_e04e.py` for thermal checks. For a new campaign
 select an unused output root **and** fresh cache path. Do not mix builds,
-reuse an E04c pin, or overwrite its cache. Retain the emitted identity for
+reuse an earlier pin, or overwrite its cache. Retain the emitted identity for
 restart. No new dependency or flag. For direct comparison, buffer checks
 and negative controls run:
 

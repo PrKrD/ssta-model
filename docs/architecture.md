@@ -40,6 +40,10 @@ a stored face trace.
 Python. Two checked native calls per RHS handle advancement and ordered
 accounting separately. A single grid owns its writable scratch; use separate
 runners for independent concurrent work. NumPy requires no native library.
+[E04e](engineering/e04e_thermal_optimisation.md) attaches the admitted kernel only to
+the runner's scaled diffusion geometry. Projection, expansion and ordered
+face bins allocate fresh outputs. The independent graph, CSR residual,
+SciPy iteration, line factor and physical acceptance remain separate.
 
 ```mermaid
 flowchart LR

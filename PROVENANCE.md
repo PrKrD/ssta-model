@@ -37,6 +37,13 @@ closure, independent control imports, thermal residuals and signed physical
 audits remain. Fixed stencil support is runner-local. Same sampling, method,
 inputs and acceptance limits; new source identity, no historical resealing.
 
+**30 December 2026 · [E04e](docs/engineering/e04e_thermal_optimisation.md).**
+The native build now includes ordered physical diffusion and cap transfers.
+The CSR system, CN factors, physical ledger, line solver, area percentiles
+and thresholds are unchanged. Rejected alternative solves are not a change
+to the model. Preserve E04d and older builds for their original evidence;
+do not resume across identities.
+
 **29 December 2026 · [E04d](docs/engineering/e04d_advection_optimisation.md).**
 Implementation amendment only: native reconstruction now accumulates the
 left tendency in the face loop, then the right. Compiled signed cell bins
