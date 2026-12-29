@@ -22,6 +22,8 @@ shares same-stage face diagnostics without reducing monitoring coverage.
 [E04e](docs/engineering/e04e_thermal_optimisation.md) adds native thermal face and projection loops. Use a fresh build and output root.
 [E04f](docs/engineering/e04f_integrated_qualification.md) separately qualifies
 twelve months through January 2009 with a July restart and full audits.
+[E04g-1](docs/engineering/e04g1_numerical_fidelity.md) compares those retained fields and budgets offline.
+It does not change the execution policy.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

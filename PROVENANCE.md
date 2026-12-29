@@ -3,6 +3,13 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-1](docs/engineering/e04g1_numerical_fidelity.md) (30 December 2026) freezes candidate minus
+native E04f, physical-duration endpoint weights, area and fixed-volume
+energies, matched-control contrast and independent budget context.
+February refinement is sensitivity, not truth. Neither the scientific
+method nor the accepted history changed. Preserve the old execution
+inventory: new analysis sources change fresh checkout identity only.
+
 [E03c route and identity boundary](docs/engineering/e03c_repository_restructuring.md)
 (29 December 2026): the maintained pair shares numerical definitions with
 historical callers, not their execution identities. Use the original revision

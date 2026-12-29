@@ -1,0 +1,4824 @@
+{
+  "pins": {
+    "native-annual": "d0355b747565f8ac92442c5202493caf79af95b76938fc1bf9962aeab9d795f8",
+    "native-split": "d0355b747565f8ac92442c5202493caf79af95b76938fc1bf9962aeab9d795f8",
+    "numpy-annual": "cc82827ca2f3776c96901f4fa536ec5846fb8dd8db27fc88332373fd09ed6b15"
+  },
+  "native": {
+    "binary": "a7f42bb8f692e6d6ec5dd91e822c56d69454e4fb7d3627cee91160d60b382220",
+    "build": "33ebd000028e72b87825ea11f6c0253a79895129e841d2c182e7c7e4910d878f",
+    "source": "e4171f40a769bcc14313adb7821771739ef9a59996fb43f9193da2df4b3ee4a7",
+    "wrapper": "6762da06102019cd91d7ec75909cd233bd299cc64fe09a6a46497e3fcddafcda"
+  },
+  "differences": {
+    "self": "none",
+    "restart": "native after July restart",
+    "numpy": "NumPy backend",
+    "quarter": "February 21600 s B0, same half-day control endpoints"
+  },
+  "restart_values": 88815376,
+  "qualification_tree": "a350a9bec89f35a3ca53570aefd3fe013c9f38ab",
+  "synthetic": {
+    "rows": {
+      "A": {
+        "workload": "toy",
+        "scope": "wall",
+        "status": "exact",
+        "memory": 4,
+        "error": 0,
+        "runtime": 100,
+        "mad": 1,
+        "speedup": 1.0,
+        "speed_range": [
+          0.9900990099009901,
+          1.0101010101010102
+        ],
+        "n": 3
+      },
+      "B": {
+        "workload": "toy",
+        "scope": "wall",
+        "status": "evaluable",
+        "memory": 3,
+        "error": 1,
+        "runtime": 80,
+        "mad": 1,
+        "speedup": 1.25,
+        "speed_range": [
+          1.2345679012345678,
+          1.2658227848101267
+        ],
+        "n": 3
+      },
+      "C": {
+        "workload": "toy",
+        "scope": "wall",
+        "status": "evaluable",
+        "memory": 5,
+        "error": 2,
+        "runtime": 85,
+        "mad": 1,
+        "speedup": 1.1764705882352942,
+        "speed_range": [
+          1.1627906976744187,
+          1.1904761904761905
+        ],
+        "n": 3
+      },
+      "D": {
+        "workload": "toy",
+        "scope": "wall",
+        "status": "evaluable",
+        "memory": 6,
+        "error": 4,
+        "runtime": 60,
+        "mad": 1,
+        "speedup": 1.6666666666666667,
+        "speed_range": [
+          1.639344262295082,
+          1.694915254237288
+        ],
+        "n": 3
+      },
+      "E": {
+        "workload": "toy",
+        "scope": "wall",
+        "status": "unstable",
+        "memory": 4,
+        "error": 1,
+        "runtime": 40,
+        "mad": 1,
+        "speedup": 2.5,
+        "speed_range": [
+          2.4390243902439024,
+          2.5641025641025643
+        ],
+        "n": 3
+      },
+      "F": {
+        "workload": "toy",
+        "scope": "wall",
+        "status": "insufficient",
+        "memory": 3,
+        "error": null,
+        "runtime": 50,
+        "mad": 1,
+        "speedup": 2.0,
+        "speed_range": [
+          1.9607843137254901,
+          2.0408163265306123
+        ],
+        "n": 3
+      }
+    },
+    "error": {
+      "A": "frontier",
+      "B": "frontier",
+      "C": "dominated",
+      "D": "frontier",
+      "E": "unstable",
+      "F": "insufficient"
+    },
+    "resources": {
+      "A": "dominated",
+      "B": "frontier",
+      "C": "dominated",
+      "D": "frontier",
+      "E": "unstable",
+      "F": "insufficient"
+    }
+  },
+  "convention": "C-R; kg/m3 1025, J/(kg K) 3990; right endpoints; relative floor 1e-14 K",
+  "unavailable": [
+    "intra-month control and contrast",
+    "fine control",
+    "fine March-January",
+    "paired annual timing replicates"
+  ],
+  "days": 366,
+  "source_revision": "2ccb4fc8c6d9ecd6de91f28583adfd7867995043",
+  "years_per_wall_day": 289.28442106196553,
+  "reference": {
+    "wall": 298.6680018330226,
+    "prefix": 5.217410499986727,
+    "start_utc": "2026-12-29T17:44:15.581695+00:00",
+    "end_utc": "2026-12-29T17:49:13.765900+00:00",
+    "cpu": 292.593343,
+    "peak": 2933997568,
+    "bytes": 361677723,
+    "integration": 231.36676383495796,
+    "output": 21.628506076929625,
+    "parts": {
+      "advection_except_probe": 47.430584266083315,
+      "advection_probe": 25.149874730443116,
+      "implicit_except_record": 50.024810513539705,
+      "solver_record": 23.690604331030045,
+      "cell_diagnostics": 13.60104233562015,
+      "stage_monitor": 17.102279508137144,
+      "coupling_other": 12.17322585702641,
+      "output": 12.42390807782067,
+      "audit": 6.6301295478479005,
+      "accept": 0.6115009594359435,
+      "_validate": 0.10114496044116095,
+      "verify_files": 0.3113083699136041,
+      "dependency": 0.21758891793433577,
+      "endpoint": 4.502328787872102,
+      "guard": 0.020885457925032824,
+      "other": 1.2703527541016228
+    },
+    "counts": {
+      "inventory": 5,
+      "native": 1,
+      "extract": 2,
+      "fingerprint": 904,
+      "input_record": 10,
+      "verify": 4,
+      "guard": 148,
+      "check_manifest": 4,
+      "verified_prefix": 2,
+      "endpoint": 348,
+      "audit": 50,
+      "verify_files": 288,
+      "_validate": 96,
+      "accept": 48,
+      "dependency": 178,
+      "refine": 2
+    },
+    "costs": {
+      "inventory": 0.4811834989814088,
+      "native": 0.05743041599635035,
+      "extract": 1.9791600430035032,
+      "fingerprint": 0.6914190138923004,
+      "input_record": 0.23570493806619197,
+      "verify": 0.8404102519853041,
+      "guard": 0.02377382991835475,
+      "check_manifest": 0.0023792929714545608,
+      "verified_prefix": 0.7894123282167129,
+      "endpoint": 5.277697538898792,
+      "audit": 10.988332048873417,
+      "verify_files": 1.0172238381928764,
+      "_validate": 0.495846537174657,
+      "accept": 0.6745103762950748,
+      "dependency": 0.21908279292983934,
+      "refine": 40.99947866599541
+    },
+    "ordinary": {
+      "wall": {
+        "samples": [
+          21.6946583330282,
+          18.4526857919991,
+          18.982102125009988,
+          18.476669791038148,
+          19.0052087919903,
+          18.91901933401823,
+          18.837414125038777,
+          20.46796241600532,
+          19.95666575001087,
+          20.446042208001018,
+          20.023140709032305
+        ],
+        "median": 19.0052087919903,
+        "mad": 0.5525229999911971,
+        "range": [
+          18.4526857919991,
+          21.6946583330282
+        ]
+      },
+      "integration": {
+        "samples": [
+          17.731823707930744,
+          16.253405958006624,
+          16.798419250932056,
+          16.276229208975565,
+          16.82438720902428,
+          16.742272083996795,
+          16.606908458983526,
+          18.224279500020202,
+          17.691203206952196,
+          18.21564762404887,
+          17.807845333009027
+        ],
+        "median": 16.82438720902428,
+        "mad": 0.5709812510176562,
+        "range": [
+          16.253405958006624,
+          18.224279500020202
+        ]
+      },
+      "output": {
+        "samples": [
+          1.1237788738799281,
+          1.126606166944839,
+          1.1198241239180788,
+          1.125799542060122,
+          1.115703832008876,
+          1.1128133329912089,
+          1.1434997910400853,
+          1.1303063749801368,
+          1.1537594569963403,
+          1.1423013329622336,
+          1.1295152500388213
+        ],
+        "median": 1.126606166944839,
+        "mad": 0.0067820430267602205,
+        "range": [
+          1.1128133329912089,
+          1.1537594569963403
+        ]
+      },
+      "products": {
+        "samples": [
+          16407393,
+          16193812,
+          16388789,
+          16111141,
+          16274285,
+          16337791,
+          16170716,
+          16327496,
+          16102640,
+          16321433,
+          16249525
+        ],
+        "median": 16274285,
+        "mad": 80473,
+        "range": [
+          16102640,
+          16407393
+        ]
+      },
+      "journal": {
+        "samples": [
+          26358,
+          26359,
+          26396,
+          26425,
+          26352,
+          26360,
+          26397,
+          26335,
+          26413,
+          26419,
+          26398
+        ],
+        "median": 26396,
+        "mad": 29,
+        "range": [
+          26335,
+          26425
+        ]
+      },
+      "iterations": {
+        "samples": [
+          1488,
+          1440,
+          1488,
+          1440,
+          1488,
+          1488,
+          1440,
+          1488,
+          1440,
+          1462,
+          1486
+        ],
+        "median": 1486,
+        "mad": 2,
+        "range": [
+          1440,
+          1488
+        ]
+      },
+      "substeps": {
+        "samples": [
+          1488,
+          1440,
+          1488,
+          1440,
+          1488,
+          1488,
+          1440,
+          1488,
+          1440,
+          1488,
+          1488
+        ],
+        "median": 1488,
+        "mad": 0,
+        "range": [
+          1440,
+          1488
+        ]
+      }
+    },
+    "startup": 4.7892818749533035,
+    "completion": 1.718178583018016,
+    "other_files": 1774655,
+    "calibration": [
+      [
+        0.2559992920141667,
+        637493856,
+        [
+          2.66748046875,
+          2.91796875,
+          3.02978515625
+        ],
+        0.0816706659970805,
+        66912.37536685419
+      ],
+      [
+        0.24776383297285065,
+        637493856,
+        [
+          2.970703125,
+          2.95849609375,
+          3.0146484375
+        ],
+        0.0814700829796493,
+        66912.37536685419
+      ]
+    ],
+    "simulated_years_per_day": 289.28442106196553,
+    "simulated_days_per_second": 1.2254409503319375,
+    "primary_steps_per_trajectory": 732,
+    "annual_acceptance": "48 primary + two February fine cases; 366 days, all gates passed",
+    "receipt_bytes": 323306,
+    "source_inventory_sha256": {
+      "old": "4c743034cb0d053caa6cae738cf00b3d7204e4eeb98b70d37377b17ae2cc3f0b",
+      "new": "54c8d347326a22c8ac1f1058da7878dabe20b8d3bd3dda9884b9060c7bdbdb60"
+    }
+  },
+  "numpy_anchor": {
+    "wall": 432.13205904199276,
+    "cpu": 425.934637,
+    "peak": 2406678528,
+    "bytes": 361643497
+  },
+  "comparisons": {
+    "self": {
+      "north": {
+        "control": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.23044552018338657,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.2076867736782152,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "February": {
+          "max_K": 0.0,
+          "time": "2008-02-01T12:00:00",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.10782974532634274,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.08910784392139914,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "B0": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.20387635689205383,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.1824362951605698,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.07066335176773902,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.07037390324002836,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "south": {
+        "control": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.1720939552516258,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.15764783895502352,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "February": {
+          "max_K": 0.0,
+          "time": "2008-02-01T12:00:00",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.05338938403884669,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.0452441503915669,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "B0": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.15297801432981242,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.13922239562821045,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.06593677525110818,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.06605100726927982,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "both": {
+        "control": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.19683449716595963,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.17494602946741497,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.26489889590217364,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.2384447556567158,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "February": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-02-01T12:00:00",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.07912650628821807,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.06246357038378167,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.13108423513044623,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.10394465226757563,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "B0": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.17452887388518895,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.15413448531794174,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.23214265786480406,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.2032428666070511,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "contrast": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.0678126176622848,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.06744136973311524,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.09619255131664133,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.0994278903346293,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        }
+      }
+    },
+    "restart": {
+      "north": {
+        "control": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.23044552018338657,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.2076867736782152,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "February": {
+          "max_K": 0.0,
+          "time": "2008-02-01T12:00:00",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.10782974532634274,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.08910784392139914,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "B0": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.20387635689205383,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.1824362951605698,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.07066335176773902,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.07037390324002836,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "south": {
+        "control": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.1720939552516258,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.15764783895502352,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "February": {
+          "max_K": 0.0,
+          "time": "2008-02-01T12:00:00",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.05338938403884669,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.0452441503915669,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "B0": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.15297801432981242,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.13922239562821045,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.06593677525110818,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.06605100726927982,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "both": {
+        "control": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.19683449716595963,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.17494602946741497,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.26489889590217364,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.2384447556567158,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "February": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-02-01T12:00:00",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.07912650628821807,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.06246357038378167,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.13108423513044623,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.10394465226757563,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "B0": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.17452887388518895,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.15413448531794174,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.23214265786480406,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.2032428666070511,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "contrast": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.0678126176622848,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.06744136973311524,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.09619255131664133,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.0994278903346293,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        }
+      }
+    },
+    "numpy": {
+      "north": {
+        "regions": {
+          "E3_support": {
+            "max_K": 1.7763568394002505e-15,
+            "time": "2008-12-01",
+            "latitude": 44.125,
+            "longitude": 300.625,
+            "area": {
+              "bias_K": 2.6340289889753673e-19,
+              "mae_K": 4.050149405961592e-17,
+              "rms_K": 8.997738694563441e-17,
+              "reference_K": 0.20123768609905343,
+              "nrmse": 4.471199639084781e-16,
+              "percent": 4.4711996390847806e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.645499795700569e-19,
+              "mae_K": 3.6301882789071626e-17,
+              "rms_K": 8.201221800338464e-17,
+              "reference_K": 0.18015080581073412,
+              "nrmse": 4.552420270023461e-16,
+              "percent": 4.552420270023461e-14,
+              "ill_conditioned": false
+            }
+          },
+          "safe_interior": {
+            "max_K": 1.7763568394002505e-15,
+            "time": "2008-12-01",
+            "latitude": 44.125,
+            "longitude": 300.625,
+            "area": {
+              "bias_K": 3.6907408295059976e-19,
+              "mae_K": 4.226261123551614e-17,
+              "rms_K": 9.299911965147861e-17,
+              "reference_K": 0.19942235932022875,
+              "nrmse": 4.663424902226853e-16,
+              "percent": 4.663424902226853e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 3.06845114278931e-19,
+              "mae_K": 3.7033236103026034e-17,
+              "rms_K": 8.345798823891952e-17,
+              "reference_K": 0.17827711926765813,
+              "nrmse": 4.681362845762559e-16,
+              "percent": 4.681362845762559e-14,
+              "ill_conditioned": false
+            }
+          },
+          "artificial_boundary_neighbourhood": {
+            "max_K": 1.3322676295501878e-15,
+            "time": "2009-01-01",
+            "latitude": 41.625,
+            "longitude": 235.125,
+            "area": {
+              "bias_K": -1.7432845190591168e-19,
+              "mae_K": 3.320625830316928e-17,
+              "rms_K": 7.619433699280501e-17,
+              "reference_K": 0.20858927815287764,
+              "nrmse": 3.6528405327219765e-16,
+              "percent": 3.652840532721976e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -8.223041758519527e-19,
+              "mae_K": 3.122975535172673e-17,
+              "rms_K": 7.118193457603184e-17,
+              "reference_K": 0.1926445109193487,
+              "nrmse": 3.6949889844425624e-16,
+              "percent": 3.694988984442563e-14,
+              "ill_conditioned": false
+            }
+          },
+          "strong_current_top_decile": {
+            "max_K": 1.7763568394002505e-15,
+            "time": "2008-12-01",
+            "latitude": 44.125,
+            "longitude": 301.125,
+            "area": {
+              "bias_K": -2.921545191504495e-18,
+              "mae_K": 4.266649503477474e-17,
+              "rms_K": 8.735234739449263e-17,
+              "reference_K": 0.2135992824197692,
+              "nrmse": 4.0895431110496993e-16,
+              "percent": 4.0895431110496994e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.7552843609819983e-18,
+              "mae_K": 3.8895202883960785e-17,
+              "rms_K": 8.149195066344053e-17,
+              "reference_K": 0.1905719834190482,
+              "nrmse": 4.2761768651086605e-16,
+              "percent": 4.27617686510866e-14,
+              "ill_conditioned": false
+            }
+          },
+          "North Atlantic": {
+            "max_K": 1.7763568394002505e-15,
+            "time": "2008-12-01",
+            "latitude": 44.125,
+            "longitude": 300.625,
+            "area": {
+              "bias_K": -6.4371183770151325e-21,
+              "mae_K": 3.823649762157927e-17,
+              "rms_K": 8.186368750563935e-17,
+              "reference_K": 0.1909007365657302,
+              "nrmse": 4.288285575967506e-16,
+              "percent": 4.288285575967506e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 5.585394112102138e-19,
+              "mae_K": 2.9665294335253447e-17,
+              "rms_K": 6.51816834927526e-17,
+              "reference_K": 0.14667245886490388,
+              "nrmse": 4.444030187888902e-16,
+              "percent": 4.444030187888902e-14,
+              "ill_conditioned": false
+            }
+          },
+          "North Pacific": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": 6.71831703863284e-19,
+              "mae_K": 5.0821233779848024e-17,
+              "rms_K": 1.0650835498647407e-16,
+              "reference_K": 0.2340408237569713,
+              "nrmse": 4.550845159264721e-16,
+              "percent": 4.550845159264721e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.675327372888421e-20,
+              "mae_K": 5.055238288775621e-17,
+              "rms_K": 1.0561975261591993e-16,
+              "reference_K": 0.22974037008373197,
+              "nrmse": 4.597352767274876e-16,
+              "percent": 4.5973527672748754e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Gulf Stream": {
+            "max_K": 6.661338147750939e-16,
+            "time": "2008-07-01",
+            "latitude": 37.625,
+            "longitude": 287.125,
+            "area": {
+              "bias_K": -3.800492972187082e-18,
+              "mae_K": 5.512668431418484e-17,
+              "rms_K": 1.0002652613488454e-16,
+              "reference_K": 0.31787759758784795,
+              "nrmse": 3.146699449533918e-16,
+              "percent": 3.146699449533918e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.1324964291002544e-18,
+              "mae_K": 5.312581141175974e-17,
+              "rms_K": 9.568984711462502e-17,
+              "reference_K": 0.28754743615630896,
+              "nrmse": 3.327793437970653e-16,
+              "percent": 3.327793437970653e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Labrador Greenland": {
+            "max_K": 5.551115123125783e-16,
+            "time": "2008-07-01",
+            "latitude": 62.625,
+            "longitude": 305.625,
+            "area": {
+              "bias_K": 5.922250206996504e-19,
+              "mae_K": 2.021441223669487e-17,
+              "rms_K": 4.1924284682918725e-17,
+              "reference_K": 0.10503937019380283,
+              "nrmse": 3.9912924654409437e-16,
+              "percent": 3.9912924654409435e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.3577522049125681e-18,
+              "mae_K": 1.660810366015715e-17,
+              "rms_K": 3.3713935225740157e-17,
+              "reference_K": 0.08153792582258923,
+              "nrmse": 4.134755070799221e-16,
+              "percent": 4.1347550707992206e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Kuroshio": {
+            "max_K": 1.3322676295501878e-15,
+            "time": "2009-02-01",
+            "latitude": 40.625,
+            "longitude": 161.625,
+            "area": {
+              "bias_K": -5.224830101281489e-18,
+              "mae_K": 4.7309249783099876e-17,
+              "rms_K": 9.261485906393126e-17,
+              "reference_K": 0.21496815719732826,
+              "nrmse": 4.3083059496535666e-16,
+              "percent": 4.308305949653567e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.998085662609625e-18,
+              "mae_K": 4.854846454576089e-17,
+              "rms_K": 9.603289222192128e-17,
+              "reference_K": 0.21905312178400935,
+              "nrmse": 4.384000165795929e-16,
+              "percent": 4.3840001657959295e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Nordic Seas": {
+            "max_K": 6.661338147750939e-16,
+            "time": "2009-02-01",
+            "latitude": 60.625,
+            "longitude": 30.625,
+            "area": {
+              "bias_K": -5.889666026784451e-19,
+              "mae_K": 1.4906861938169328e-17,
+              "rms_K": 3.3285336803769936e-17,
+              "reference_K": 0.10088805460752508,
+              "nrmse": 3.2992346748340647e-16,
+              "percent": 3.299234674834065e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.267050676927873e-19,
+              "mae_K": 1.1545507628723555e-17,
+              "rms_K": 2.6635225244035554e-17,
+              "reference_K": 0.07752090397708424,
+              "nrmse": 3.4358765026668326e-16,
+              "percent": 3.4358765026668326e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Arctic edge": {
+            "max_K": 1.0755285551056204e-15,
+            "time": "2008-09-01",
+            "latitude": 89.625,
+            "longitude": 164.125,
+            "area": {
+              "bias_K": 3.7063759517389405e-19,
+              "mae_K": 8.904917740306072e-18,
+              "rms_K": 2.1993632893455002e-17,
+              "reference_K": 0.06781259479193134,
+              "nrmse": 3.243296169529839e-16,
+              "percent": 3.243296169529839e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 2.224309614047911e-19,
+              "mae_K": 9.294297008827594e-18,
+              "rms_K": 2.31335322844955e-17,
+              "reference_K": 0.0747304499862753,
+              "nrmse": 3.095596545818219e-16,
+              "percent": 3.0955965458182186e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Mediterranean": {
+            "max_K": 1.6653345369377348e-15,
+            "time": "2009-01-01",
+            "latitude": 39.625,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 1.3327877085042545e-17,
+              "mae_K": 5.511862025871234e-17,
+              "rms_K": 1.0694335734724688e-16,
+              "reference_K": 0.24157473856882364,
+              "nrmse": 4.426926340925302e-16,
+              "percent": 4.426926340925302e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.1025766219938896e-17,
+              "mae_K": 4.975194421198155e-17,
+              "rms_K": 9.640283726547149e-17,
+              "reference_K": 0.2146283390474333,
+              "nrmse": 4.491617355533197e-16,
+              "percent": 4.4916173555331976e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Black Sea": {
+            "max_K": 7.771561172376096e-16,
+            "time": "2008-12-01",
+            "latitude": 45.625,
+            "longitude": 32.625,
+            "area": {
+              "bias_K": 6.386684388888183e-18,
+              "mae_K": 5.775647078754376e-17,
+              "rms_K": 1.0360015765448818e-16,
+              "reference_K": 0.2845511983454556,
+              "nrmse": 3.6408266159790965e-16,
+              "percent": 3.640826615979097e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.798525438617242e-18,
+              "mae_K": 5.743899133690581e-17,
+              "rms_K": 1.0274212298416353e-16,
+              "reference_K": 0.2818241603849919,
+              "nrmse": 3.645610895950527e-16,
+              "percent": 3.645610895950527e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Canadian rapid obduction": {
+            "max_K": 5.551115123125783e-17,
+            "time": "2008-07-01",
+            "latitude": 76.125,
+            "longitude": 271.125,
+            "area": {
+              "bias_K": 1.754811670487442e-18,
+              "mae_K": 4.6773684886988035e-18,
+              "rms_K": 9.687457508691545e-18,
+              "reference_K": 0.04282630338420519,
+              "nrmse": 2.2620344842241006e-16,
+              "percent": 2.2620344842241006e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.7818124983564962e-18,
+              "mae_K": 4.723043907075612e-18,
+              "rms_K": 9.782936390344079e-18,
+              "reference_K": 0.042947230132512886,
+              "nrmse": 2.2778969354156274e-16,
+              "percent": 2.2778969354156274e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Ordinary supported interior": {
+            "max_K": 6.661338147750939e-16,
+            "time": "2008-12-01",
+            "latitude": 41.125,
+            "longitude": 319.625,
+            "area": {
+              "bias_K": 1.1183080739562278e-17,
+              "mae_K": 5.3664316547821436e-17,
+              "rms_K": 1.0776497741755315e-16,
+              "reference_K": 0.2156394498250401,
+              "nrmse": 4.997461155877956e-16,
+              "percent": 4.9974611558779566e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.164010629000426e-17,
+              "mae_K": 5.3571720102513614e-17,
+              "rms_K": 1.0776888112011173e-16,
+              "reference_K": 0.215048622758104,
+              "nrmse": 5.011372764815836e-16,
+              "percent": 5.011372764815836e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Newly internalized E1 boundary": {
+            "max_K": 1.3877787807814457e-16,
+            "time": "2008-04-01",
+            "latitude": 57.125,
+            "longitude": 300.625,
+            "area": {
+              "bias_K": 3.723859902475195e-18,
+              "mae_K": 1.1398071605515618e-17,
+              "rms_K": 2.044849775192522e-17,
+              "reference_K": 0.05933866990790663,
+              "nrmse": 3.446066078606279e-16,
+              "percent": 3.446066078606279e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 4.8010351496330285e-18,
+              "mae_K": 1.092306826304197e-17,
+              "rms_K": 1.7834286820025562e-17,
+              "reference_K": 0.04501990183791892,
+              "nrmse": 3.961422857880217e-16,
+              "percent": 3.961422857880217e-14,
+              "ill_conditioned": false
+            }
+          },
+          "shallow": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": 1.9004984884401756e-18,
+              "mae_K": 3.200176809808093e-17,
+              "rms_K": 8.346198068900094e-17,
+              "reference_K": 0.21909420438830182,
+              "nrmse": 3.8094107017582643e-16,
+              "percent": 3.809410701758264e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 2.0278432942176488e-18,
+              "mae_K": 3.295842516207052e-17,
+              "rms_K": 8.579675042816803e-17,
+              "reference_K": 0.2215920127073215,
+              "nrmse": 3.8718340692851725e-16,
+              "percent": 3.8718340692851725e-14,
+              "ill_conditioned": false
+            }
+          },
+          "deep": {
+            "max_K": 1.1102230246251565e-15,
+            "time": "2008-12-01",
+            "latitude": 44.125,
+            "longitude": 319.625,
+            "area": {
+              "bias_K": -3.116793359137195e-19,
+              "mae_K": 2.5861684690471027e-17,
+              "rms_K": 5.846842201659877e-17,
+              "reference_K": 0.12744463557781743,
+              "nrmse": 4.587750732034388e-16,
+              "percent": 4.5877507320343883e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 3.759883045945035e-19,
+              "mae_K": 2.17869756346564e-17,
+              "rms_K": 5.045877677832511e-17,
+              "reference_K": 0.11066767646122284,
+              "nrmse": 4.559486418421869e-16,
+              "percent": 4.559486418421869e-14,
+              "ill_conditioned": false
+            }
+          },
+          "polar_row": {
+            "max_K": 1.7520707107365752e-16,
+            "time": "2008-12-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 1.8380485354748797e-17,
+              "mae_K": 6.410893370508825e-17,
+              "rms_K": 8.863319866689936e-17,
+              "reference_K": 0.041136648799817606,
+              "nrmse": 2.154604258071998e-15,
+              "percent": 2.1546042580719978e-13,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.8380485354748794e-17,
+              "mae_K": 6.410893370508824e-17,
+              "rms_K": 8.863319866689933e-17,
+              "reference_K": 0.041136648799817606,
+              "nrmse": 2.1546042580719975e-15,
+              "percent": 2.1546042580719975e-13,
+              "ill_conditioned": false
+            }
+          },
+          "wet_edge": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": -5.22237556454988e-19,
+              "mae_K": 4.208750296077433e-17,
+              "rms_K": 9.458917257484882e-17,
+              "reference_K": 0.22510102518700795,
+              "nrmse": 4.2020764897124147e-16,
+              "percent": 4.2020764897124146e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.5464873304333396e-18,
+              "mae_K": 3.995902635929861e-17,
+              "rms_K": 8.837890012980624e-17,
+              "reference_K": 0.21205758665771124,
+              "nrmse": 4.1676839542865016e-16,
+              "percent": 4.1676839542865013e-14,
+              "ill_conditioned": false
+            }
+          }
+        },
+        "budgets": {
+          "control": {
+            "reference_J": {
+              "atmospheric_forcing_J": -8.397521257151602e+20,
+              "ekman_mean_gradient_J": 2.2365312719829126e+21,
+              "air_sea_damping_J": -7.167984999017888e+20,
+              "horizontal_diffusion_J": -964.8047835980833,
+              "obduction_damping_J": 0.0,
+              "horizontal_advective_flux_J": 0.0,
+              "advection_divergence_correction_J": 0.0,
+              "heat_content_change_J": 6.79980646365949e+20,
+              "heat_budget_residual_J": -14444544.0,
+              "flux_J": 0.0,
+              "divergence_J": 0.0,
+              "up_A_J": 0.0,
+              "down_A_J": 0.0,
+              "import_J": 0.0,
+              "export_J": 0.0,
+              "up_B_J": 0.0,
+              "split_quadrature_mismatch_J": 0.0,
+              "numerical_J": -16933522.630036667
+            },
+            "delta": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": 0.0,
+              "horizontal_diffusion_J": 0.0,
+              "obduction_damping_J": 0.0,
+              "horizontal_advective_flux_J": 0.0,
+              "advection_divergence_correction_J": 0.0,
+              "heat_content_change_J": 0.0,
+              "heat_budget_residual_J": 0.0,
+              "flux_J": 0.0,
+              "divergence_J": 0.0,
+              "up_A_J": 0.0,
+              "down_A_J": 0.0,
+              "import_J": 0.0,
+              "export_J": 0.0,
+              "up_B_J": 0.0,
+              "split_quadrature_mismatch_J": 0.0,
+              "numerical_J": 0.0
+            },
+            "gross_J": 7.011160546439335e+21,
+            "delta_over_gross": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": 0.0,
+              "horizontal_diffusion_J": 0.0,
+              "obduction_damping_J": 0.0,
+              "horizontal_advective_flux_J": 0.0,
+              "advection_divergence_correction_J": 0.0,
+              "heat_content_change_J": 0.0,
+              "heat_budget_residual_J": 0.0,
+              "flux_J": 0.0,
+              "divergence_J": 0.0,
+              "up_A_J": 0.0,
+              "down_A_J": 0.0,
+              "import_J": 0.0,
+              "export_J": 0.0,
+              "up_B_J": 0.0,
+              "split_quadrature_mismatch_J": 0.0,
+              "numerical_J": 0.0
+            },
+            "guard_maxima": [
+              {
+                "maximum_CFL": 0.0,
+                "maximum_advection_relative": 0.0,
+                "maximum_physical_W_m2": 1.1168932445571045e-10,
+                "maximum_physical_relative": 8.818181119602794e-15,
+                "maximum_stage_relative": 4.222320876886451e-15,
+                "closure_K": 8.881784197001252e-16,
+                "algebraic": 8.788128514793525e-15,
+                "iterations": 7
+              },
+              {
+                "maximum_CFL": 0.0,
+                "maximum_advection_relative": 0.0,
+                "maximum_physical_W_m2": 1.1168932445571045e-10,
+                "maximum_physical_relative": 8.818181119602794e-15,
+                "maximum_stage_relative": 4.222320876886451e-15,
+                "closure_K": 8.881784197001252e-16,
+                "algebraic": 8.788128514793525e-15,
+                "iterations": 7
+              }
+            ]
+          },
+          "B0": {
+            "reference_J": {
+              "atmospheric_forcing_J": -8.397521257151602e+20,
+              "ekman_mean_gradient_J": 2.2365312719829126e+21,
+              "air_sea_damping_J": -5.904738287945493e+20,
+              "horizontal_diffusion_J": -488.93030025283224,
+              "obduction_damping_J": -1.012684164918999e+20,
+              "horizontal_advective_flux_J": -1.8008789349766254e+20,
+              "advection_divergence_correction_J": 1.809787972885916e+20,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 7.05927804772217e+20,
+              "heat_budget_residual_J": -14999552.0,
+              "flux_J": -1.8008789349766254e+20,
+              "divergence_J": 1.8097879728859162e+20,
+              "up_A_J": 1.0113842346529686e+20,
+              "down_A_J": -7.984037382329475e+19,
+              "import_J": -7.97115065117956e+20,
+              "export_J": -6.170271716202934e+20,
+              "up_B_J": 1.012684164918999e+20,
+              "split_quadrature_mismatch_J": -1.2999302660304678e+17,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": -1.012684164918999e+20,
+              "numerical_J": -17752569.998519264
+            },
+            "delta": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": -23552.0,
+              "horizontal_diffusion_J": 1414.688148361165,
+              "obduction_damping_J": 33280.0,
+              "horizontal_advective_flux_J": 69120.0,
+              "advection_divergence_correction_J": -11264.0,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 311296.0,
+              "heat_budget_residual_J": 139264.0,
+              "flux_J": 22016.0,
+              "divergence_J": -8192.0,
+              "up_A_J": -38016.0,
+              "down_A_J": -31744.0,
+              "import_J": 0.0,
+              "export_J": -121344.0,
+              "up_B_J": -3456.0,
+              "split_quadrature_mismatch_J": -34560.0,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 3456.0,
+              "numerical_J": 49393.942206403706
+            },
+            "gross_J": 8.290419344411498e+21,
+            "delta_over_gross": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": -2.8408695654069905e-18,
+              "horizontal_diffusion_J": 1.7064132579913395e-19,
+              "obduction_damping_J": 4.014272211988139e-18,
+              "horizontal_advective_flux_J": 8.337334594129212e-18,
+              "advection_divergence_correction_J": -1.3586767486729084e-18,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 3.7548884690596746e-17,
+              "heat_budget_residual_J": 1.6798185256319594e-17,
+              "flux_J": 2.6555954633152302e-18,
+              "divergence_J": -9.88128544489388e-19,
+              "up_A_J": -4.585534026771066e-18,
+              "down_A_J": -3.828998109896379e-18,
+              "import_J": 0.0,
+              "export_J": -1.463665406524906e-17,
+              "up_B_J": -4.1686672970646056e-19,
+              "split_quadrature_mismatch_J": -4.168667297064606e-18,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 4.1686672970646056e-19,
+              "numerical_J": 5.9579546165779594e-18
+            },
+            "guard_maxima": [
+              {
+                "maximum_CFL": 0.21735443705602367,
+                "maximum_advection_relative": 3.0180053887123817e-15,
+                "maximum_physical_W_m2": 9.59639034903148e-11,
+                "maximum_physical_relative": 9.143538036858303e-15,
+                "maximum_stage_relative": 9.429763120638636e-15,
+                "closure_K": 8.881784197001252e-16,
+                "algebraic": 9.115055548071341e-15,
+                "iterations": 7
+              },
+              {
+                "maximum_CFL": 0.21735443705602367,
+                "maximum_advection_relative": 2.9293737448438697e-15,
+                "maximum_physical_W_m2": 1.0295941876847792e-10,
+                "maximum_physical_relative": 9.142720131935371e-15,
+                "maximum_stage_relative": 9.509339180728413e-15,
+                "closure_K": 1.1102230246251565e-15,
+                "algebraic": 9.113383547706212e-15,
+                "iterations": 7
+              }
+            ]
+          }
+        },
+        "control": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": 90.0,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.23044552018338657,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.2076867736782152,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "February": {
+          "max_K": 1.1102230246251565e-15,
+          "time": "2008-02-27T12:00:00",
+          "latitude": 39.625,
+          "longitude": 289.625,
+          "area": {
+            "bias_K": -9.807779423925135e-20,
+            "mae_K": 1.2624620694835099e-17,
+            "rms_K": 3.670566691710158e-17,
+            "reference_K": 0.10782974532634274,
+            "nrmse": 3.4040390994166995e-16,
+            "percent": 3.4040390994166997e-14,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": -1.4172983634577868e-19,
+            "mae_K": 1.0357565787137872e-17,
+            "rms_K": 3.0924247274279314e-17,
+            "reference_K": 0.08910784392139914,
+            "nrmse": 3.4704293037947575e-16,
+            "percent": 3.4704293037947576e-14,
+            "ill_conditioned": false
+          }
+        },
+        "B0": {
+          "max_K": 1.887379141862766e-15,
+          "time": "2009-02-01",
+          "latitude": 58.125,
+          "longitude": 203.625,
+          "area": {
+            "bias_K": 7.206815556296372e-19,
+            "mae_K": 4.059439709101775e-17,
+            "rms_K": 8.980856002118083e-17,
+            "reference_K": 0.20387635689205383,
+            "nrmse": 4.405050266261706e-16,
+            "percent": 4.4050502662617056e-14,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 3.852718805191764e-19,
+            "mae_K": 3.656005760865687e-17,
+            "rms_K": 8.217753663063073e-17,
+            "reference_K": 0.1824362951605698,
+            "nrmse": 4.504451077473529e-16,
+            "percent": 4.504451077473529e-14,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 1.887379141862766e-15,
+          "time": "2009-02-01",
+          "latitude": 58.125,
+          "longitude": 203.625,
+          "area": {
+            "bias_K": 7.22510762661831e-19,
+            "mae_K": 4.059373916799192e-17,
+            "rms_K": 8.98495299489158e-17,
+            "reference_K": 0.07066335176773902,
+            "nrmse": 1.2715152579266149e-15,
+            "percent": 1.271515257926615e-13,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 3.871707174165983e-19,
+            "mae_K": 3.656211922552038e-17,
+            "rms_K": 8.222491882772522e-17,
+            "reference_K": 0.07037390324002836,
+            "nrmse": 1.1684007144988947e-15,
+            "percent": 1.1684007144988947e-13,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "south": {
+        "regions": {
+          "E3_support": {
+            "max_K": 1.3322676295501878e-15,
+            "time": "2008-10-01",
+            "latitude": -41.625,
+            "longitude": 255.625,
+            "area": {
+              "bias_K": -1.6225105016984411e-18,
+              "mae_K": 3.5619839672391155e-17,
+              "rms_K": 7.452423816960835e-17,
+              "reference_K": 0.15320490826029864,
+              "nrmse": 4.864350562645811e-16,
+              "percent": 4.8643505626458106e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.7986527509009202e-18,
+              "mae_K": 3.229335708713608e-17,
+              "rms_K": 6.814546593898144e-17,
+              "reference_K": 0.13976728320626805,
+              "nrmse": 4.875637872878492e-16,
+              "percent": 4.8756378728784913e-14,
+              "ill_conditioned": false
+            }
+          },
+          "safe_interior": {
+            "max_K": 1.3322676295501878e-15,
+            "time": "2008-10-01",
+            "latitude": -41.625,
+            "longitude": 255.625,
+            "area": {
+              "bias_K": -1.7184204731938309e-18,
+              "mae_K": 3.626917737043781e-17,
+              "rms_K": 7.550120907769208e-17,
+              "reference_K": 0.15401321598555368,
+              "nrmse": 4.902255211966617e-16,
+              "percent": 4.9022552119666164e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.917210650229697e-18,
+              "mae_K": 3.2954612484074186e-17,
+              "rms_K": 6.903596374603362e-17,
+              "reference_K": 0.14106958585784854,
+              "nrmse": 4.89375249287249e-16,
+              "percent": 4.8937524928724904e-14,
+              "ill_conditioned": false
+            }
+          },
+          "artificial_boundary_neighbourhood": {
+            "max_K": 1.1102230246251565e-15,
+            "time": "2008-09-01",
+            "latitude": -35.125,
+            "longitude": 114.125,
+            "area": {
+              "bias_K": -4.1160982067785307e-19,
+              "mae_K": 2.7421698764645942e-17,
+              "rms_K": 6.085517690705336e-17,
+              "reference_K": 0.14260617702359715,
+              "nrmse": 4.2673591128513045e-16,
+              "percent": 4.2673591128513046e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.8791830124023455e-19,
+              "mae_K": 2.1213278601716135e-17,
+              "rms_K": 5.095959387112187e-17,
+              "reference_K": 0.11578686701568967,
+              "nrmse": 4.4011549137275303e-16,
+              "percent": 4.40115491372753e-14,
+              "ill_conditioned": false
+            }
+          },
+          "strong_current_top_decile": {
+            "max_K": 1.1102230246251565e-15,
+            "time": "2008-08-01",
+            "latitude": -39.625,
+            "longitude": 34.125,
+            "area": {
+              "bias_K": -1.3160419257403307e-18,
+              "mae_K": 3.714566526923513e-17,
+              "rms_K": 7.1847770294263e-17,
+              "reference_K": 0.1543250720107647,
+              "nrmse": 4.655612296701301e-16,
+              "percent": 4.655612296701301e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.313199076673322e-18,
+              "mae_K": 3.396055501288884e-17,
+              "rms_K": 6.565389911180515e-17,
+              "reference_K": 0.1386553325595078,
+              "nrmse": 4.73504321109525e-16,
+              "percent": 4.73504321109525e-14,
+              "ill_conditioned": false
+            }
+          },
+          "South Atlantic": {
+            "max_K": 9.992007221626409e-16,
+            "time": "2008-07-01",
+            "latitude": -42.125,
+            "longitude": 18.625,
+            "area": {
+              "bias_K": -2.7085185835147317e-19,
+              "mae_K": 3.941976931852852e-17,
+              "rms_K": 7.609155822314497e-17,
+              "reference_K": 0.15528899422245268,
+              "nrmse": 4.899996848079473e-16,
+              "percent": 4.899996848079473e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -3.766978239447099e-19,
+              "mae_K": 3.8042028178927816e-17,
+              "rms_K": 7.324779842249972e-17,
+              "reference_K": 0.148620358234299,
+              "nrmse": 4.928517148843434e-16,
+              "percent": 4.9285171488434345e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Southern Indian Ocean": {
+            "max_K": 1.1102230246251565e-15,
+            "time": "2008-08-01",
+            "latitude": -39.625,
+            "longitude": 26.125,
+            "area": {
+              "bias_K": -2.2536393748621584e-18,
+              "mae_K": 3.81389632560098e-17,
+              "rms_K": 7.583155362344791e-17,
+              "reference_K": 0.15607833849527109,
+              "nrmse": 4.85855720624201e-16,
+              "percent": 4.85855720624201e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.532563066463029e-18,
+              "mae_K": 3.403104593945427e-17,
+              "rms_K": 6.866546783966381e-17,
+              "reference_K": 0.14028908482688907,
+              "nrmse": 4.894569518675966e-16,
+              "percent": 4.894569518675966e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Brazil Malvinas": {
+            "max_K": 7.771561172376096e-16,
+            "time": "2008-06-01",
+            "latitude": -34.625,
+            "longitude": 317.625,
+            "area": {
+              "bias_K": 1.6878135717823867e-18,
+              "mae_K": 4.474908978759834e-17,
+              "rms_K": 8.429972065766969e-17,
+              "reference_K": 0.18167761539627295,
+              "nrmse": 4.640071946882184e-16,
+              "percent": 4.640071946882184e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.901010493985257e-18,
+              "mae_K": 4.238844473355411e-17,
+              "rms_K": 8.003591633872613e-17,
+              "reference_K": 0.17002102463252583,
+              "nrmse": 4.707412892712028e-16,
+              "percent": 4.7074128927120274e-14,
+              "ill_conditioned": false
+            }
+          },
+          "ACC": {
+            "max_K": 9.992007221626409e-16,
+            "time": "2009-01-01",
+            "latitude": -46.625,
+            "longitude": 251.625,
+            "area": {
+              "bias_K": -1.046029362118746e-18,
+              "mae_K": 2.6056755731735552e-17,
+              "rms_K": 5.245152582054903e-17,
+              "reference_K": 0.11574022560442994,
+              "nrmse": 4.531832001072362e-16,
+              "percent": 4.531832001072362e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.5387697393748985e-18,
+              "mae_K": 2.5307332489313907e-17,
+              "rms_K": 5.053013169458507e-17,
+              "reference_K": 0.10935282663918015,
+              "nrmse": 4.620834526876378e-16,
+              "percent": 4.620834526876378e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Antarctic edge": {
+            "max_K": 6.661338147750939e-16,
+            "time": "2008-10-01",
+            "latitude": -66.125,
+            "longitude": 238.125,
+            "area": {
+              "bias_K": -3.087359539059408e-18,
+              "mae_K": 1.1809393136659134e-17,
+              "rms_K": 3.1496433609839183e-17,
+              "reference_K": 0.06746648653608782,
+              "nrmse": 4.668456181276276e-16,
+              "percent": 4.6684561812762755e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.8881864034196745e-18,
+              "mae_K": 1.0706051687588614e-17,
+              "rms_K": 3.025846798127896e-17,
+              "reference_K": 0.06441972323351736,
+              "nrmse": 4.697081338209722e-16,
+              "percent": 4.697081338209722e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Antarctic native-extreme parent": {
+            "max_K": 2.0816681711721685e-17,
+            "time": "2008-06-01",
+            "latitude": -75.625,
+            "longitude": 306.125,
+            "area": {
+              "bias_K": -4.7634533047133355e-19,
+              "mae_K": 1.949549247076511e-18,
+              "rms_K": 3.8821481145312535e-18,
+              "reference_K": 0.01189309861557551,
+              "nrmse": 3.2642024084851126e-16,
+              "percent": 3.2642024084851124e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.892330366032343e-19,
+              "mae_K": 1.9584177887801233e-18,
+              "rms_K": 3.897229082156845e-18,
+              "reference_K": 0.011982436268954184,
+              "nrmse": 3.2524513335024745e-16,
+              "percent": 3.2524513335024744e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Ordinary supported interior": {
+            "max_K": 6.661338147750939e-16,
+            "time": "2008-09-01",
+            "latitude": -43.125,
+            "longitude": 58.625,
+            "area": {
+              "bias_K": 2.4400427566304014e-18,
+              "mae_K": 6.919643339361497e-17,
+              "rms_K": 1.1583203367501892e-16,
+              "reference_K": 0.23727517718692276,
+              "nrmse": 4.881759442698371e-16,
+              "percent": 4.8817594426983705e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 2.9359648881187026e-18,
+              "mae_K": 6.999861605787138e-17,
+              "rms_K": 1.183962742032669e-16,
+              "reference_K": 0.237841763018115,
+              "nrmse": 4.97794301138986e-16,
+              "percent": 4.97794301138986e-14,
+              "ill_conditioned": false
+            }
+          },
+          "Newly internalized E1 boundary": {
+            "max_K": 5.551115123125783e-16,
+            "time": "2008-11-01",
+            "latitude": -54.625,
+            "longitude": 294.625,
+            "area": {
+              "bias_K": 6.439361102443687e-18,
+              "mae_K": 2.560661313070406e-17,
+              "rms_K": 5.72858790651738e-17,
+              "reference_K": 0.1561089273090441,
+              "nrmse": 3.669609422897813e-16,
+              "percent": 3.669609422897813e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 5.729755884530029e-18,
+              "mae_K": 2.418967126998246e-17,
+              "rms_K": 5.3176766578508094e-17,
+              "reference_K": 0.14441326571431887,
+              "nrmse": 3.6822632820798757e-16,
+              "percent": 3.6822632820798754e-14,
+              "ill_conditioned": false
+            }
+          },
+          "shallow": {
+            "max_K": 8.881784197001252e-16,
+            "time": "2008-06-01",
+            "latitude": -26.625,
+            "longitude": 13.125,
+            "area": {
+              "bias_K": -1.4012157757315901e-18,
+              "mae_K": 4.576674075212294e-17,
+              "rms_K": 8.958545462414963e-17,
+              "reference_K": 0.21268204161339954,
+              "nrmse": 4.2121776688128947e-16,
+              "percent": 4.2121776688128944e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.162705470399442e-18,
+              "mae_K": 4.571044613314348e-17,
+              "rms_K": 8.908096468514056e-17,
+              "reference_K": 0.20900349544744168,
+              "nrmse": 4.262175830812449e-16,
+              "percent": 4.2621758308124486e-14,
+              "ill_conditioned": false
+            }
+          },
+          "deep": {
+            "max_K": 1.1102230246251565e-15,
+            "time": "2008-08-01",
+            "latitude": -44.625,
+            "longitude": 23.625,
+            "area": {
+              "bias_K": -2.7501628876346105e-18,
+              "mae_K": 2.6904879672417817e-17,
+              "rms_K": 5.555848048771423e-17,
+              "reference_K": 0.11500064524749741,
+              "nrmse": 4.83114510950305e-16,
+              "percent": 4.83114510950305e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.7205807300050548e-18,
+              "mae_K": 2.583504077704967e-17,
+              "rms_K": 5.329995450634873e-17,
+              "reference_K": 0.11005906756318445,
+              "nrmse": 4.842849906551266e-16,
+              "percent": 4.8428499065512665e-14,
+              "ill_conditioned": false
+            }
+          },
+          "wet_edge": {
+            "max_K": 7.771561172376096e-16,
+            "time": "2008-10-01",
+            "latitude": -36.625,
+            "longitude": 287.125,
+            "area": {
+              "bias_K": 1.3636447610432865e-18,
+              "mae_K": 2.6841594144469928e-17,
+              "rms_K": 6.459208193554479e-17,
+              "reference_K": 0.13592306462072334,
+              "nrmse": 4.752106062041868e-16,
+              "percent": 4.752106062041868e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 4.208187764385922e-19,
+              "mae_K": 1.5373956344733274e-17,
+              "rms_K": 4.2943565166605587e-17,
+              "reference_K": 0.09164038199122583,
+              "nrmse": 4.686096263841114e-16,
+              "percent": 4.686096263841114e-14,
+              "ill_conditioned": false
+            }
+          }
+        },
+        "budgets": {
+          "control": {
+            "reference_J": {
+              "atmospheric_forcing_J": -1.8198996141552939e+21,
+              "ekman_mean_gradient_J": 2.7809002542497745e+21,
+              "air_sea_damping_J": -9.298978464414149e+20,
+              "horizontal_diffusion_J": 909.8799661614976,
+              "obduction_damping_J": 0.0,
+              "horizontal_advective_flux_J": 0.0,
+              "advection_divergence_correction_J": 0.0,
+              "heat_content_change_J": 3.110279365304248e+19,
+              "heat_budget_residual_J": -23756800.0,
+              "flux_J": 0.0,
+              "divergence_J": 0.0,
+              "up_A_J": 0.0,
+              "down_A_J": 0.0,
+              "import_J": 0.0,
+              "export_J": 0.0,
+              "up_B_J": 0.0,
+              "split_quadrature_mismatch_J": 0.0,
+              "numerical_J": -25913517.356717154
+            },
+            "delta": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": 0.0,
+              "horizontal_diffusion_J": 0.0,
+              "obduction_damping_J": 0.0,
+              "horizontal_advective_flux_J": 0.0,
+              "advection_divergence_correction_J": 0.0,
+              "heat_content_change_J": 0.0,
+              "heat_budget_residual_J": 0.0,
+              "flux_J": 0.0,
+              "divergence_J": 0.0,
+              "up_A_J": 0.0,
+              "down_A_J": 0.0,
+              "import_J": 0.0,
+              "export_J": 0.0,
+              "up_B_J": 0.0,
+              "split_quadrature_mismatch_J": 0.0,
+              "numerical_J": 0.0
+            },
+            "gross_J": 1.0591574855158235e+22,
+            "delta_over_gross": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": 0.0,
+              "horizontal_diffusion_J": 0.0,
+              "obduction_damping_J": 0.0,
+              "horizontal_advective_flux_J": 0.0,
+              "advection_divergence_correction_J": 0.0,
+              "heat_content_change_J": 0.0,
+              "heat_budget_residual_J": 0.0,
+              "flux_J": 0.0,
+              "divergence_J": 0.0,
+              "up_A_J": 0.0,
+              "down_A_J": 0.0,
+              "import_J": 0.0,
+              "export_J": 0.0,
+              "up_B_J": 0.0,
+              "split_quadrature_mismatch_J": 0.0,
+              "numerical_J": 0.0
+            },
+            "guard_maxima": [
+              {
+                "maximum_CFL": 0.0,
+                "maximum_advection_relative": 0.0,
+                "maximum_physical_W_m2": 9.596605732298258e-10,
+                "maximum_physical_relative": 9.991274511294129e-15,
+                "maximum_stage_relative": 5.150954850190283e-14,
+                "closure_K": 4.440892098500626e-16,
+                "algebraic": 9.987488772878805e-15,
+                "iterations": 7
+              },
+              {
+                "maximum_CFL": 0.0,
+                "maximum_advection_relative": 0.0,
+                "maximum_physical_W_m2": 9.596605732298258e-10,
+                "maximum_physical_relative": 9.991274511294129e-15,
+                "maximum_stage_relative": 5.150954850190283e-14,
+                "closure_K": 4.440892098500626e-16,
+                "algebraic": 9.987488772878805e-15,
+                "iterations": 7
+              }
+            ]
+          },
+          "B0": {
+            "reference_J": {
+              "atmospheric_forcing_J": -1.8198996141552939e+21,
+              "ekman_mean_gradient_J": 2.7809002542497745e+21,
+              "air_sea_damping_J": -6.787146217805822e+20,
+              "horizontal_diffusion_J": -799.337368698616,
+              "obduction_damping_J": -6.484480091232303e+20,
+              "horizontal_advective_flux_J": 1.490854784082528e+20,
+              "advection_divergence_correction_J": -3.8841400844540976e+20,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": -6.054905208464899e+20,
+              "heat_budget_residual_J": -1179648.0,
+              "flux_J": 1.4908547840825282e+20,
+              "divergence_J": -3.884140084454097e+20,
+              "up_A_J": 6.484164554377223e+20,
+              "down_A_J": 1.0368304638831319e+21,
+              "import_J": 1.3592353467828085e+20,
+              "export_J": -1.3161943729971909e+19,
+              "up_B_J": 6.484480091232303e+20,
+              "split_quadrature_mismatch_J": -3.1553685507989504e+16,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": -6.484480091232303e+20,
+              "numerical_J": -4081878.183696499
+            },
+            "delta": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": 61440.0,
+              "horizontal_diffusion_J": 199.01082141586812,
+              "obduction_damping_J": 133120.0,
+              "horizontal_advective_flux_J": -7168.0,
+              "advection_divergence_correction_J": 19456.0,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 65536.0,
+              "heat_budget_residual_J": -163840.0,
+              "flux_J": 2816.0,
+              "divergence_J": -21504.0,
+              "up_A_J": -81920.0,
+              "down_A_J": -106496.0,
+              "import_J": 0.0,
+              "export_J": -20496.0,
+              "up_B_J": -90112.0,
+              "split_quadrature_mismatch_J": 8192.0,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 90112.0,
+              "numerical_J": -282712.3572245308
+            },
+            "gross_J": 1.2166638927109188e+22,
+            "delta_over_gross": {
+              "atmospheric_forcing_J": 0.0,
+              "ekman_mean_gradient_J": 0.0,
+              "air_sea_damping_J": 5.04987452722888e-18,
+              "horizontal_diffusion_J": 1.6357091108575654e-20,
+              "obduction_damping_J": 1.0941394808995907e-17,
+              "horizontal_advective_flux_J": -5.891520281767027e-19,
+              "advection_divergence_correction_J": 1.5991269336224787e-18,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 5.386532829044139e-18,
+              "heat_budget_residual_J": -1.3466332072610346e-17,
+              "flux_J": 2.3145258249799034e-19,
+              "divergence_J": -1.767456084530108e-18,
+              "up_A_J": -6.733166036305173e-18,
+              "down_A_J": -8.753115847196726e-18,
+              "import_J": 0.0,
+              "export_J": -1.6846065805677592e-18,
+              "up_B_J": -7.40648263993569e-18,
+              "split_quadrature_mismatch_J": 6.733166036305174e-19,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 7.40648263993569e-18,
+              "numerical_J": -2.323668507944319e-17
+            },
+            "guard_maxima": [
+              {
+                "maximum_CFL": 0.24116662326664354,
+                "maximum_advection_relative": 2.129770870124259e-15,
+                "maximum_physical_W_m2": 7.048583938740194e-11,
+                "maximum_physical_relative": 8.692019484015398e-15,
+                "maximum_stage_relative": 4.853773076245225e-15,
+                "closure_K": 6.106226635438361e-16,
+                "algebraic": 8.690888957445233e-15,
+                "iterations": 7
+              },
+              {
+                "maximum_CFL": 0.24116662326664354,
+                "maximum_advection_relative": 2.0902475530975614e-15,
+                "maximum_physical_W_m2": 7.23829884918814e-11,
+                "maximum_physical_relative": 8.691993600448972e-15,
+                "maximum_stage_relative": 4.799236300107638e-15,
+                "closure_K": 6.661338147750939e-16,
+                "algebraic": 8.690927553154477e-15,
+                "iterations": 7
+              }
+            ]
+          }
+        },
+        "control": {
+          "max_K": 0.0,
+          "time": "2008-03-01",
+          "latitude": -20.125,
+          "longitude": 0.125,
+          "area": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.1720939552516258,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 0.0,
+            "mae_K": 0.0,
+            "rms_K": 0.0,
+            "reference_K": 0.15764783895502352,
+            "nrmse": 0.0,
+            "percent": 0.0,
+            "ill_conditioned": false
+          }
+        },
+        "February": {
+          "max_K": 5.551115123125783e-16,
+          "time": "2008-02-26T12:00:00",
+          "latitude": -45.625,
+          "longitude": 60.125,
+          "area": {
+            "bias_K": 9.808704962396533e-21,
+            "mae_K": 7.222642786922774e-18,
+            "rms_K": 1.9497724043651866e-17,
+            "reference_K": 0.05338938403884669,
+            "nrmse": 3.651985201677006e-16,
+            "percent": 3.651985201677006e-14,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 3.933694077947421e-21,
+            "mae_K": 5.9927483283846265e-18,
+            "rms_K": 1.64884940677271e-17,
+            "reference_K": 0.0452441503915669,
+            "nrmse": 3.6443372071365954e-16,
+            "percent": 3.6443372071365954e-14,
+            "ill_conditioned": false
+          }
+        },
+        "B0": {
+          "max_K": 1.3322676295501878e-15,
+          "time": "2008-10-01",
+          "latitude": -41.625,
+          "longitude": 255.625,
+          "area": {
+            "bias_K": -1.5214962500296513e-18,
+            "mae_K": 3.545886921487049e-17,
+            "rms_K": 7.425586108717376e-17,
+            "reference_K": 0.15297801432981242,
+            "nrmse": 4.854021763354968e-16,
+            "percent": 4.854021763354968e-14,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": -1.7174047278393262e-18,
+            "mae_K": 3.2034397282657065e-17,
+            "rms_K": 6.779007026339219e-17,
+            "reference_K": 0.13922239562821045,
+            "nrmse": 4.869192916664334e-16,
+            "percent": 4.8691929166643343e-14,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 1.3322676295501878e-15,
+          "time": "2008-10-01",
+          "latitude": -41.625,
+          "longitude": 255.625,
+          "area": {
+            "bias_K": -1.5239445669215378e-18,
+            "mae_K": 3.5458576572067014e-17,
+            "rms_K": 7.432134667899556e-17,
+            "reference_K": 0.06593677525110818,
+            "nrmse": 1.1271607747870026e-15,
+            "percent": 1.1271607747870026e-13,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": -1.717444186876022e-18,
+            "mae_K": 3.203090883111098e-17,
+            "rms_K": 6.786283308364954e-17,
+            "reference_K": 0.06605100726927982,
+            "nrmse": 1.0274307068018387e-15,
+            "percent": 1.0274307068018387e-13,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "both": {
+        "control": {
+          "pooled": {
+            "max_K": 0.0,
+            "time": "2008-03-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.19683449716595963,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.17494602946741497,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0,
+            "time": "2009-02-01",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.26489889590217364,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 0.0,
+              "mae_K": 0.0,
+              "rms_K": 0.0,
+              "reference_K": 0.2384447556567158,
+              "nrmse": 0.0,
+              "percent": 0.0,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bias_K": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "terminal_heat_J": 0.0,
+          "terminal_absolute_heat_J": 0.0
+        },
+        "February": {
+          "pooled": {
+            "max_K": 1.1102230246251565e-15,
+            "time": "2008-02-27T12:00:00",
+            "latitude": 39.625,
+            "longitude": 289.625,
+            "area": {
+              "bias_K": -3.2114789460718754e-20,
+              "mae_K": 9.321791358542152e-18,
+              "rms_K": 2.7495143922645077e-17,
+              "reference_K": 0.07912650628821807,
+              "nrmse": 3.4748335560898007e-16,
+              "percent": 3.474833556089801e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.1908655683649154e-20,
+              "mae_K": 7.366417413622572e-18,
+              "rms_K": 2.2074257508035905e-17,
+              "reference_K": 0.06246357038378167,
+              "nrmse": 3.533941043140782e-16,
+              "percent": 3.533941043140782e-14,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 9.992007221626409e-16,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 32.125,
+            "longitude": 130.125,
+            "area": {
+              "bias_K": -2.389278771786148e-19,
+              "mae_K": 2.0469394677176754e-17,
+              "rms_K": 4.9498078126387666e-17,
+              "reference_K": 0.13108423513044623,
+              "nrmse": 3.776051183968118e-16,
+              "percent": 3.7760511839681184e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.5463358861509015e-19,
+              "mae_K": 1.6047615905723103e-17,
+              "rms_K": 3.966898619734059e-17,
+              "reference_K": 0.10394465226757563,
+              "nrmse": 3.8163566217167374e-16,
+              "percent": 3.8163566217167374e-14,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            1.4619020050086086e-20,
+            3.666465700235885e-20,
+            5.469963444858823e-20,
+            8.788334993748377e-20,
+            1.5372071613913124e-19,
+            2.228276221750946e-19,
+            3.064397399244021e-19,
+            1.1807858598324218e-18,
+            1.7981522360941163e-18,
+            2.0713093756825312e-18,
+            2.8613362186414636e-18,
+            4.350526256815561e-18,
+            4.978551097609006e-18,
+            6.1226260359516914e-18,
+            6.8692774689777124e-18,
+            7.82462511715891e-18,
+            8.516324856906628e-18,
+            9.452855198462388e-18,
+            1.0515970367236702e-17,
+            1.1805866199094439e-17,
+            1.2737897836842424e-17,
+            1.3593403330415203e-17,
+            1.4163552386566704e-17,
+            1.4645301180106585e-17,
+            1.509701301352521e-17,
+            1.580142200721333e-17,
+            1.675592317155619e-17,
+            1.736149503062765e-17,
+            1.8174777868509334e-17,
+            1.9275652233343286e-17,
+            2.016711295150733e-17,
+            2.0759546506630574e-17,
+            2.154486025936978e-17,
+            2.2102102287291165e-17,
+            2.286672683562868e-17,
+            2.330201085166342e-17,
+            2.3892859627225882e-17,
+            2.4568579763863663e-17,
+            2.561082640675251e-17,
+            2.6072983752433087e-17,
+            2.6912903586457394e-17,
+            2.7528842281781244e-17,
+            2.8195718487179583e-17,
+            2.907845831018229e-17,
+            2.960786694205708e-17,
+            3.0038870971385733e-17,
+            3.1010964029521216e-17,
+            3.200731520307126e-17,
+            3.227928460846084e-17,
+            3.2777169709409235e-17,
+            3.355509866031184e-17,
+            3.458449792889704e-17,
+            3.5209902298105216e-17,
+            3.601620104590379e-17,
+            3.673551016276976e-17,
+            3.8239605398525045e-17,
+            3.8787115570952316e-17,
+            3.966898619734059e-17
+          ],
+          "bias_K": [
+            -2.739972706773205e-23,
+            -1.123565021507742e-22,
+            1.0672940356188499e-22,
+            1.2005831922942535e-22,
+            -3.8994157044602973e-22,
+            -8.304594405284214e-22,
+            -1.2603656427740668e-21,
+            3.690706990204058e-21,
+            5.600440493938412e-21,
+            5.960289658283147e-21,
+            4.485172626002913e-22,
+            -1.2670055005803335e-20,
+            -6.928184373795516e-21,
+            1.46429479007572e-21,
+            1.1804859495804998e-21,
+            2.974030685657644e-21,
+            3.1469220063760524e-20,
+            3.9411409485681203e-20,
+            5.462678295015528e-20,
+            1.4143185481433356e-20,
+            1.8744640755085883e-20,
+            2.2507301904086284e-20,
+            3.7588851454679e-20,
+            3.878010982684503e-20,
+            5.0914276313682714e-20,
+            4.187916583525958e-20,
+            6.473851309783297e-20,
+            4.7250570368680125e-20,
+            3.480037949799025e-20,
+            4.031785116604921e-20,
+            4.771311864636461e-20,
+            5.690287294617951e-20,
+            3.3169930219703255e-20,
+            2.945092212066002e-21,
+            -1.4439615582602048e-20,
+            3.753177650830504e-21,
+            -3.448240358244785e-20,
+            -1.0936779751760314e-20,
+            -3.518106833177093e-20,
+            -4.018925511879061e-20,
+            -4.8714312338585077e-20,
+            -6.571050874049138e-20,
+            -3.725586156418457e-20,
+            -8.046129829089604e-20,
+            -6.502908120859505e-20,
+            -7.737217293344863e-20,
+            -4.913844631932691e-20,
+            -1.0862161489581217e-19,
+            -1.6793574841032516e-19,
+            -2.2451994303795496e-19,
+            -2.4240272139332265e-19,
+            -2.0876409659578062e-19,
+            -2.62248220911542e-19,
+            -2.793010500240024e-19,
+            -2.8446516629216906e-19,
+            -2.450328109731905e-19,
+            -2.748495059064918e-19,
+            -2.5463358861509015e-19
+          ],
+          "terminal_heat_J": -30031.68358938618,
+          "terminal_absolute_heat_J": 1892668.3076881256
+        },
+        "B0": {
+          "pooled": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": -6.502108767273143e-19,
+              "mae_K": 3.7454478265758335e-17,
+              "rms_K": 8.065651625967719e-17,
+              "reference_K": 0.17452887388518895,
+              "nrmse": 4.621385244984495e-16,
+              "percent": 4.6213852449844946e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.055662998557461e-18,
+              "mae_K": 3.345868586719951e-17,
+              "rms_K": 7.262601102986562e-17,
+              "reference_K": 0.15413448531794174,
+              "nrmse": 4.711859963074189e-16,
+              "percent": 4.711859963074189e-14,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": -4.489388330943864e-19,
+              "mae_K": 5.0999822393401156e-17,
+              "rms_K": 1.062559045416293e-16,
+              "reference_K": 0.23214265786480406,
+              "nrmse": 4.577181355591738e-16,
+              "percent": 4.577181355591738e-14,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.2722332522782756e-18,
+              "mae_K": 4.662085643647109e-17,
+              "rms_K": 9.707985413503453e-17,
+              "reference_K": 0.2032428666070511,
+              "nrmse": 4.776544227883202e-16,
+              "percent": 4.7765442278832014e-14,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            3.96689861973406e-17,
+            5.401403126319331e-17,
+            5.952563687349418e-17,
+            6.413315709191974e-17,
+            6.905968539742506e-17,
+            7.095558675027773e-17,
+            7.077227616345014e-17,
+            7.695132048608423e-17,
+            7.571594132303341e-17,
+            8.460907648215438e-17,
+            8.869849598302205e-17,
+            9.707985413503453e-17
+          ],
+          "bias_K": [
+            -2.5463358861509015e-19,
+            -5.373848226050362e-19,
+            -6.407403343861138e-19,
+            -1.025440993275207e-18,
+            -9.390709515751168e-19,
+            -1.0124594025498414e-18,
+            -1.0982089465449076e-18,
+            -1.3803737630013613e-18,
+            -1.3589059183345548e-18,
+            -2.12003207135251e-18,
+            -1.0044560125650805e-18,
+            -1.2722332522782756e-18
+          ],
+          "terminal_heat_J": -150048.179786964,
+          "terminal_absolute_heat_J": 5498500.087051455
+        },
+        "contrast": {
+          "pooled": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": -6.509969953673071e-19,
+              "mae_K": 3.745404367912057e-17,
+              "rms_K": 8.071110630198947e-17,
+              "reference_K": 0.0678126176622848,
+              "nrmse": 1.1902077973739448e-15,
+              "percent": 1.1902077973739448e-13,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.0550924487615079e-18,
+              "mae_K": 3.3456944099785635e-17,
+              "rms_K": 7.268942927623221e-17,
+              "reference_K": 0.06744136973311524,
+              "nrmse": 1.077816621517105e-15,
+              "percent": 1.077816621517105e-13,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 1.887379141862766e-15,
+            "time": "2009-02-01",
+            "latitude": 58.125,
+            "longitude": 203.625,
+            "area": {
+              "bias_K": -4.621364906347305e-19,
+              "mae_K": 5.0998081470453827e-17,
+              "rms_K": 1.0633155521338877e-16,
+              "reference_K": 0.09619255131664133,
+              "nrmse": 1.1054032121819123e-15,
+              "percent": 1.1054032121819124e-13,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.2825218851389159e-18,
+              "mae_K": 4.6618943931796113e-17,
+              "rms_K": 9.718207010588117e-17,
+              "reference_K": 0.0994278903346293,
+              "nrmse": 9.774125728586848e-16,
+              "percent": 9.774125728586848e-14,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            3.96718943465065e-17,
+            5.4024721229471634e-17,
+            5.954702704884412e-17,
+            6.416377946764395e-17,
+            6.909917422928745e-17,
+            7.100314213785702e-17,
+            7.087234311237257e-17,
+            7.701946479603591e-17,
+            7.579613167118668e-17,
+            8.469994078197649e-17,
+            8.879870628491662e-17,
+            9.718207010588117e-17
+          ],
+          "bias_K": [
+            -2.555547260250614e-19,
+            -5.331928604207503e-19,
+            -6.431111777820168e-19,
+            -1.0380308693953526e-18,
+            -9.49382587415239e-19,
+            -1.010473561678791e-18,
+            -1.0984005939238875e-18,
+            -1.3765839660042862e-18,
+            -1.3445443146200938e-18,
+            -2.1225529083816918e-18,
+            -9.832820439992437e-19,
+            -1.2825218851389159e-18
+          ],
+          "terminal_heat_J": -151261.6291528495,
+          "terminal_absolute_heat_J": 5498274.524761836
+        }
+      }
+    },
+    "quarter": {
+      "north": {
+        "regions": {
+          "E3_support": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 8.885536464123884e-08,
+              "mae_K": 2.0791566096498208e-06,
+              "rms_K": 1.2968741812909841e-05,
+              "reference_K": 0.09992382927411343,
+              "nrmse": 0.00012978627727860267,
+              "percent": 0.012978627727860268,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.51349097709394e-08,
+              "mae_K": 1.5719585205797149e-06,
+              "rms_K": 1.0319095054248212e-05,
+              "reference_K": 0.08357422890187677,
+              "nrmse": 0.00012347221374143583,
+              "percent": 0.012347221374143583,
+              "ill_conditioned": false
+            }
+          },
+          "safe_interior": {
+            "max_K": 0.0006105493814736462,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 137.625,
+            "area": {
+              "bias_K": 9.691838486856231e-08,
+              "mae_K": 1.3004737745385315e-06,
+              "rms_K": 8.225674497413797e-06,
+              "reference_K": 0.09315252898172263,
+              "nrmse": 8.830328695668314e-05,
+              "percent": 0.008830328695668315,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 7.459222987787857e-08,
+              "mae_K": 1.0618274356537775e-06,
+              "rms_K": 6.707349930264333e-06,
+              "reference_K": 0.07883287962963888,
+              "nrmse": 8.508315263600449e-05,
+              "percent": 0.00850831526360045,
+              "ill_conditioned": false
+            }
+          },
+          "artificial_boundary_neighbourhood": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 5.545518305635631e-08,
+              "mae_K": 5.304765296778401e-06,
+              "rms_K": 2.4178678662826313e-05,
+              "reference_K": 0.1240985188726753,
+              "nrmse": 0.0001948345466365603,
+              "percent": 0.01948345466365603,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.540906244971172e-10,
+              "mae_K": 5.109851660770852e-06,
+              "rms_K": 2.308612039757585e-05,
+              "reference_K": 0.11101803462969831,
+              "nrmse": 0.00020794928026405637,
+              "percent": 0.02079492802640564,
+              "ill_conditioned": false
+            }
+          },
+          "strong_current_top_decile": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 5.538532465772552e-07,
+              "mae_K": 1.3839906405664283e-05,
+              "rms_K": 3.997632631836933e-05,
+              "reference_K": 0.13353537611855962,
+              "nrmse": 0.00029936880758006987,
+              "percent": 0.029936880758006986,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 3.323494549600739e-07,
+              "mae_K": 9.746240582686744e-06,
+              "rms_K": 3.0557566352534266e-05,
+              "reference_K": 0.11034074188226169,
+              "nrmse": 0.0002769381991752466,
+              "percent": 0.027693819917524662,
+              "ill_conditioned": false
+            }
+          },
+          "North Atlantic": {
+            "max_K": 0.000596448718849174,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 39.125,
+            "longitude": 299.125,
+            "area": {
+              "bias_K": 1.6189074471153896e-07,
+              "mae_K": 2.615521602150836e-06,
+              "rms_K": 1.3208953777992576e-05,
+              "reference_K": 0.10697183170607943,
+              "nrmse": 0.00012348067306434545,
+              "percent": 0.012348067306434545,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.0762830265339298e-07,
+              "mae_K": 1.6407967176152084e-06,
+              "rms_K": 9.27901410954278e-06,
+              "reference_K": 0.07467923945007152,
+              "nrmse": 0.00012425158823084256,
+              "percent": 0.012425158823084256,
+              "ill_conditioned": false
+            }
+          },
+          "North Pacific": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 1.3441404268448353e-07,
+              "mae_K": 1.947072533788516e-06,
+              "rms_K": 1.3609741177057626e-05,
+              "reference_K": 0.11019440944941988,
+              "nrmse": 0.00012350663926652836,
+              "percent": 0.012350663926652836,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.2366228161354876e-07,
+              "mae_K": 1.6869979007700128e-06,
+              "rms_K": 1.194972859008842e-05,
+              "reference_K": 0.10306098700067093,
+              "nrmse": 0.00011594812875225644,
+              "percent": 0.011594812875225643,
+              "ill_conditioned": false
+            }
+          },
+          "Gulf Stream": {
+            "max_K": 0.0005879153833529549,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 35.125,
+            "longitude": 285.625,
+            "area": {
+              "bias_K": 9.753852086292708e-06,
+              "mae_K": 5.587958199306812e-05,
+              "rms_K": 0.00010153167646375743,
+              "reference_K": 0.21091375343349925,
+              "nrmse": 0.0004813895481489793,
+              "percent": 0.04813895481489793,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.3313163744688938e-05,
+              "mae_K": 5.107645902070681e-05,
+              "rms_K": 9.62768631631515e-05,
+              "reference_K": 0.2176145187706232,
+              "nrmse": 0.0004424193004540851,
+              "percent": 0.04424193004540851,
+              "ill_conditioned": false
+            }
+          },
+          "Labrador Greenland": {
+            "max_K": 0.0002910757037742351,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 59.625,
+            "longitude": 314.625,
+            "area": {
+              "bias_K": 2.2195358549338066e-07,
+              "mae_K": 1.7497981902728e-06,
+              "rms_K": 6.913670018423787e-06,
+              "reference_K": 0.042509553166805776,
+              "nrmse": 0.00016263803082791354,
+              "percent": 0.016263803082791354,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.404342657087001e-07,
+              "mae_K": 1.2918271408918764e-06,
+              "rms_K": 6.346645583325263e-06,
+              "reference_K": 0.03487947736652948,
+              "nrmse": 0.00018195930852494757,
+              "percent": 0.018195930852494758,
+              "ill_conditioned": false
+            }
+          },
+          "Kuroshio": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 7.680684309914693e-07,
+              "mae_K": 5.7522895514441086e-06,
+              "rms_K": 2.777709486680869e-05,
+              "reference_K": 0.13138177214710461,
+              "nrmse": 0.00021142274466892885,
+              "percent": 0.021142274466892885,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 5.880429459741807e-07,
+              "mae_K": 4.5652517097489645e-06,
+              "rms_K": 2.275221771761098e-05,
+              "reference_K": 0.11843891115153,
+              "nrmse": 0.0001921008686790605,
+              "percent": 0.01921008686790605,
+              "ill_conditioned": false
+            }
+          },
+          "Nordic Seas": {
+            "max_K": 7.1170470514869e-05,
+            "time": "2008-02-05T00:00:00",
+            "latitude": 64.125,
+            "longitude": 9.125,
+            "area": {
+              "bias_K": -1.1889544713734142e-07,
+              "mae_K": 1.2062721827808626e-06,
+              "rms_K": 3.2601287101701576e-06,
+              "reference_K": 0.03214048523390365,
+              "nrmse": 0.00010143371160841047,
+              "percent": 0.010143371160841047,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.2423874090573924e-08,
+              "mae_K": 7.484387871215784e-07,
+              "rms_K": 2.1849411994413047e-06,
+              "reference_K": 0.02183490584667872,
+              "nrmse": 0.00010006643558637802,
+              "percent": 0.010006643558637802,
+              "ill_conditioned": false
+            }
+          },
+          "Arctic edge": {
+            "max_K": 0.00026729609732539794,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 77.125,
+            "longitude": 66.625,
+            "area": {
+              "bias_K": 9.531694678075064e-09,
+              "mae_K": 6.958228068786064e-07,
+              "rms_K": 2.7548122008504385e-06,
+              "reference_K": 0.025997108125459786,
+              "nrmse": 0.00010596610159699126,
+              "percent": 0.010596610159699127,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 8.889720411402642e-09,
+              "mae_K": 6.777853158316483e-07,
+              "rms_K": 2.6545432389735052e-06,
+              "reference_K": 0.023635266306157268,
+              "nrmse": 0.00011231281275142498,
+              "percent": 0.011231281275142498,
+              "ill_conditioned": false
+            }
+          },
+          "Mediterranean": {
+            "max_K": 1.99871595618073e-05,
+            "time": "2008-02-06T12:00:00",
+            "latitude": 36.125,
+            "longitude": 355.125,
+            "area": {
+              "bias_K": -7.700574989765554e-08,
+              "mae_K": 7.034141328249838e-07,
+              "rms_K": 1.236312746473526e-06,
+              "reference_K": 0.20377917412108162,
+              "nrmse": 6.066923922946772e-06,
+              "percent": 0.0006066923922946773,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -5.3396079217373575e-08,
+              "mae_K": 6.212270577985515e-07,
+              "rms_K": 1.0695269411119016e-06,
+              "reference_K": 0.18660924224003675,
+              "nrmse": 5.731371759905449e-06,
+              "percent": 0.0005731371759905449,
+              "ill_conditioned": false
+            }
+          },
+          "Black Sea": {
+            "max_K": 8.61632498274506e-06,
+            "time": "2008-02-05T00:00:00",
+            "latitude": 45.625,
+            "longitude": 37.625,
+            "area": {
+              "bias_K": 1.1453072073433272e-07,
+              "mae_K": 6.01186374330719e-07,
+              "rms_K": 9.998967754128144e-07,
+              "reference_K": 0.10766588332499885,
+              "nrmse": 9.287034523225327e-06,
+              "percent": 0.0009287034523225327,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.1221583957413478e-07,
+              "mae_K": 5.592614183362831e-07,
+              "rms_K": 9.353064086799065e-07,
+              "reference_K": 0.10596768988370872,
+              "nrmse": 8.826335741642876e-06,
+              "percent": 0.0008826335741642877,
+              "ill_conditioned": false
+            }
+          },
+          "Canadian rapid obduction": {
+            "max_K": 4.3456630175110755e-05,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 78.125,
+            "longitude": 269.625,
+            "area": {
+              "bias_K": 5.918790222673972e-07,
+              "mae_K": 1.7543726248147458e-06,
+              "rms_K": 3.844222691775064e-06,
+              "reference_K": 0.016201455305109153,
+              "nrmse": 0.0002372763816200377,
+              "percent": 0.02372763816200377,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 5.869786071704505e-07,
+              "mae_K": 1.723839176639762e-06,
+              "rms_K": 3.7906906771443437e-06,
+              "reference_K": 0.0163947858810116,
+              "nrmse": 0.0002312131859882789,
+              "percent": 0.02312131859882789,
+              "ill_conditioned": false
+            }
+          },
+          "Ordinary supported interior": {
+            "max_K": 6.189086362844154e-06,
+            "time": "2008-02-22T12:00:00",
+            "latitude": 42.125,
+            "longitude": 319.625,
+            "area": {
+              "bias_K": 2.0470565489248777e-07,
+              "mae_K": 6.097620742638533e-07,
+              "rms_K": 1.016968786394091e-06,
+              "reference_K": 0.06659317181329341,
+              "nrmse": 1.5271367299418565e-05,
+              "percent": 0.0015271367299418564,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 2.2401823383942237e-07,
+              "mae_K": 6.471771987388537e-07,
+              "rms_K": 1.0637585972066262e-06,
+              "reference_K": 0.06552735482655558,
+              "nrmse": 1.6233809529200285e-05,
+              "percent": 0.0016233809529200285,
+              "ill_conditioned": false
+            }
+          },
+          "Newly internalized E1 boundary": {
+            "max_K": 8.850297022933162e-05,
+            "time": "2008-02-15T12:00:00",
+            "latitude": 56.625,
+            "longitude": 301.625,
+            "area": {
+              "bias_K": 1.4656741534680437e-06,
+              "mae_K": 4.833565747838485e-06,
+              "rms_K": 8.937399230981508e-06,
+              "reference_K": 0.027137313833119903,
+              "nrmse": 0.00032933986340511726,
+              "percent": 0.03293398634051173,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 5.865878360814333e-07,
+              "mae_K": 3.249083037373338e-06,
+              "rms_K": 6.832910965620099e-06,
+              "reference_K": 0.023820148834441605,
+              "nrmse": 0.00028685425154608514,
+              "percent": 0.028685425154608514,
+              "ill_conditioned": false
+            }
+          },
+          "shallow": {
+            "max_K": 0.0003797151829462164,
+            "time": "2008-02-15T12:00:00",
+            "latitude": 24.625,
+            "longitude": 278.125,
+            "area": {
+              "bias_K": -1.3877585434001093e-07,
+              "mae_K": 2.543604266882012e-06,
+              "rms_K": 1.0265887379855499e-05,
+              "reference_K": 0.1305857323146239,
+              "nrmse": 7.861415790142836e-05,
+              "percent": 0.007861415790142837,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.6976354051698742e-07,
+              "mae_K": 2.6579028549505196e-06,
+              "rms_K": 1.1033740409081642e-05,
+              "reference_K": 0.13317829256576288,
+              "nrmse": 8.284939081669955e-05,
+              "percent": 0.008284939081669955,
+              "ill_conditioned": false
+            }
+          },
+          "deep": {
+            "max_K": 0.0002910757037742351,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 59.625,
+            "longitude": 314.625,
+            "area": {
+              "bias_K": 6.202342650770371e-08,
+              "mae_K": 9.957536244140591e-07,
+              "rms_K": 4.845542395260576e-06,
+              "reference_K": 0.04556595248035471,
+              "nrmse": 0.00010634129501297449,
+              "percent": 0.010634129501297449,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.330118006778427e-08,
+              "mae_K": 9.03762160283328e-07,
+              "rms_K": 4.725400577155296e-06,
+              "reference_K": 0.03967269966712987,
+              "nrmse": 0.00011910962996729071,
+              "percent": 0.011910962996729071,
+              "ill_conditioned": false
+            }
+          },
+          "polar_row": {
+            "max_K": 1.8947864682296311e-07,
+            "time": "2008-02-04T12:00:00",
+            "latitude": 90.0,
+            "longitude": 0.125,
+            "area": {
+              "bias_K": -9.56511243847683e-08,
+              "mae_K": 9.56511243847683e-08,
+              "rms_K": 1.0458788548227813e-07,
+              "reference_K": 0.015417955487707859,
+              "nrmse": 6.783511962118584e-06,
+              "percent": 0.0006783511962118584,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -9.565112438476829e-08,
+              "mae_K": 9.565112438476829e-08,
+              "rms_K": 1.0458788548227813e-07,
+              "reference_K": 0.01541795548770786,
+              "nrmse": 6.783511962118583e-06,
+              "percent": 0.0006783511962118583,
+              "ill_conditioned": false
+            }
+          },
+          "wet_edge": {
+            "max_K": 0.00026729609732539794,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 77.125,
+            "longitude": 66.625,
+            "area": {
+              "bias_K": 3.218009401997049e-07,
+              "mae_K": 2.4496692032092466e-06,
+              "rms_K": 7.42781431767311e-06,
+              "reference_K": 0.12779728860519052,
+              "nrmse": 5.812184592288312e-05,
+              "percent": 0.005812184592288312,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.291874979838862e-07,
+              "mae_K": 2.3414071323975767e-06,
+              "rms_K": 7.477132930582244e-06,
+              "reference_K": 0.11268864300075768,
+              "nrmse": 6.635214278453926e-05,
+              "percent": 0.006635214278453925,
+              "ill_conditioned": false
+            }
+          }
+        },
+        "budgets": {
+          "B0": {
+            "reference_J": {
+              "atmospheric_forcing_J": 2.398984785700324e+20,
+              "ekman_mean_gradient_J": -3.1441879796634026e+20,
+              "air_sea_damping_J": -2.1566208800087245e+19,
+              "horizontal_diffusion_J": 9.842077361099655,
+              "obduction_damping_J": 4.2361270997283635e+19,
+              "horizontal_advective_flux_J": -2.203900243863891e+19,
+              "advection_divergence_correction_J": -6.073026888382691e+18,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": -8.183728652612888e+19,
+              "heat_budget_residual_J": 4194304.0,
+              "flux_J": -2.2039002438638916e+19,
+              "divergence_J": -6.073026888382688e+18,
+              "up_A_J": -4.237261940507656e+19,
+              "down_A_J": -3.6299592516693873e+19,
+              "import_J": -1.2533621337882783e+20,
+              "export_J": -1.032972109401889e+20,
+              "up_B_J": -4.236127099728365e+19,
+              "split_quadrature_mismatch_J": -1.1348407792910336e+16,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 4.236127099728365e+19,
+              "numerical_J": 4235885.93976862
+            },
+            "delta": {
+              "atmospheric_forcing_J": -720896.0,
+              "ekman_mean_gradient_J": 196608.0,
+              "air_sea_damping_J": -631500028715008.0,
+              "horizontal_diffusion_J": 60.98070789448684,
+              "obduction_damping_J": 3812442314481664.0,
+              "horizontal_advective_flux_J": 1098296810688512.0,
+              "advection_divergence_correction_J": 2937900009088000.0,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 7217139119226880.0,
+              "heat_budget_residual_J": 14188544.0,
+              "flux_J": 1098296810704896.0,
+              "divergence_J": 2937900009089024.0,
+              "up_A_J": 4744621728235520.0,
+              "down_A_J": 1806721719152640.0,
+              "import_J": -16384.0,
+              "export_J": -1098296810733568.0,
+              "up_B_J": -3812442314465280.0,
+              "split_quadrature_mismatch_J": 8557064042700800.0,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 3812442314465280.0,
+              "numerical_J": 13659645.131354127
+            },
+            "gross_J": 6.463567856607651e+20,
+            "delta_over_gross": {
+              "atmospheric_forcing_J": -1.115322088346352e-15,
+              "ekman_mean_gradient_J": 3.041787513671869e-16,
+              "air_sea_damping_J": -9.770146190535167e-07,
+              "horizontal_diffusion_J": 9.434527376725344e-20,
+              "obduction_damping_J": 5.898355829256493e-06,
+              "horizontal_advective_flux_J": 1.6992113876637535e-06,
+              "advection_divergence_correction_J": 4.545322450795669e-06,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 1.1165875069832924e-05,
+              "heat_budget_residual_J": 2.1951566556998655e-14,
+              "flux_J": 1.6992113876891016e-06,
+              "divergence_J": 4.545322450797253e-06,
+              "up_A_J": 7.340561487855554e-06,
+              "down_A_J": 2.7952390370678067e-06,
+              "import_J": -2.534822928059891e-17,
+              "export_J": -1.6992113877334612e-06,
+              "up_B_J": -5.898355829231145e-06,
+              "split_quadrature_mismatch_J": 1.32389173170867e-05,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 5.898355829231145e-06,
+              "numerical_J": 2.113328959235724e-14
+            },
+            "guard_maxima": [
+              {
+                "maximum_CFL": 0.21735443705602367,
+                "maximum_advection_relative": 1.3836616020393044e-15,
+                "maximum_physical_W_m2": 4.887518167961957e-11,
+                "maximum_physical_relative": 9.143538036858303e-15,
+                "maximum_stage_relative": 1.784062626612157e-15,
+                "closure_K": 4.440892098500626e-16,
+                "algebraic": 9.115055548071341e-15,
+                "iterations": 7
+              },
+              {
+                "maximum_CFL": 0.21735443705602367,
+                "maximum_advection_relative": 2.3764847244896818e-15,
+                "maximum_physical_W_m2": 2.372018137464238e-10,
+                "maximum_physical_relative": 9.945413605950034e-15,
+                "maximum_stage_relative": 7.653290936058584e-15,
+                "closure_K": 4.440892098500626e-16,
+                "algebraic": 9.934043983009253e-15,
+                "iterations": 6
+              }
+            ]
+          }
+        },
+        "February": {
+          "max_K": 0.0010974346883076969,
+          "time": "2008-03-01T00:00:00",
+          "latitude": 33.125,
+          "longitude": 135.125,
+          "area": {
+            "bias_K": 1.086912058195241e-07,
+            "mae_K": 2.094480395303949e-06,
+            "rms_K": 1.244208701185874e-05,
+            "reference_K": 0.10782974532634274,
+            "nrmse": 0.00011538640821420122,
+            "percent": 0.011538640821420122,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 9.495683197348298e-08,
+            "mae_K": 1.6158289601949282e-06,
+            "rms_K": 1.017720037446048e-05,
+            "reference_K": 0.08910784392139914,
+            "nrmse": 0.00011421217175266473,
+            "percent": 0.011421217175266472,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 0.0010974346883076969,
+          "time": "2008-03-01",
+          "latitude": 33.125,
+          "longitude": 135.125,
+          "area": {
+            "bias_K": 1.993484228502482e-07,
+            "mae_K": 2.896576569057941e-06,
+            "rms_K": 1.762181713113953e-05,
+            "reference_K": 0.02555318136051769,
+            "nrmse": 0.0006896134333538235,
+            "percent": 0.06896134333538234,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 1.9443974791087284e-07,
+            "mae_K": 2.3547784205351757e-06,
+            "rms_K": 1.4746743956166578e-05,
+            "reference_K": 0.02168457509279938,
+            "nrmse": 0.0006800568557630354,
+            "percent": 0.06800568557630354,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "south": {
+        "regions": {
+          "E3_support": {
+            "max_K": 0.00033601544601813416,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -40.125,
+            "longitude": 19.625,
+            "area": {
+              "bias_K": -3.2358128413247195e-09,
+              "mae_K": 7.226495369379078e-07,
+              "rms_K": 4.0597458411412334e-06,
+              "reference_K": 0.05308096163387505,
+              "nrmse": 7.648214569176902e-05,
+              "percent": 0.007648214569176902,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 4.015456938506842e-09,
+              "mae_K": 5.979386606634446e-07,
+              "rms_K": 3.1107230173325863e-06,
+              "reference_K": 0.045297990995703225,
+              "nrmse": 6.867242782638322e-05,
+              "percent": 0.006867242782638321,
+              "ill_conditioned": false
+            }
+          },
+          "safe_interior": {
+            "max_K": 0.00033601544601813416,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -40.125,
+            "longitude": 19.625,
+            "area": {
+              "bias_K": -3.6014767087802336e-09,
+              "mae_K": 6.025593929819183e-07,
+              "rms_K": 3.239613377390082e-06,
+              "reference_K": 0.052439290639119326,
+              "nrmse": 6.177836004084606e-05,
+              "percent": 0.006177836004084606,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 3.66850270812533e-09,
+              "mae_K": 5.530616859102911e-07,
+              "rms_K": 2.7502937666299407e-06,
+              "reference_K": 0.045353165257474015,
+              "nrmse": 6.0641715986442726e-05,
+              "percent": 0.006064171598644272,
+              "ill_conditioned": false
+            }
+          },
+          "artificial_boundary_neighbourhood": {
+            "max_K": 0.0003254148057272218,
+            "time": "2008-02-02T12:00:00",
+            "latitude": -34.625,
+            "longitude": 26.125,
+            "area": {
+              "bias_K": 1.3808356595852023e-09,
+              "mae_K": 2.2388342968005295e-06,
+              "rms_K": 9.594930292613287e-06,
+              "reference_K": 0.06060069752330476,
+              "nrmse": 0.0001583303606187608,
+              "percent": 0.01583303606187608,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 9.829065600570302e-09,
+              "mae_K": 1.3499028862192224e-06,
+              "rms_K": 6.71368822126252e-06,
+              "reference_K": 0.044363277295620916,
+              "nrmse": 0.0001513343609969326,
+              "percent": 0.01513343609969326,
+              "ill_conditioned": false
+            }
+          },
+          "strong_current_top_decile": {
+            "max_K": 0.00033601544601813416,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -40.125,
+            "longitude": 19.625,
+            "area": {
+              "bias_K": -5.0637129525492124e-08,
+              "mae_K": 4.301947392112196e-06,
+              "rms_K": 1.245167489557045e-05,
+              "reference_K": 0.05692600512859571,
+              "nrmse": 0.00021873438804360405,
+              "percent": 0.021873438804360407,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 4.343447717633579e-08,
+              "mae_K": 3.00369810213165e-06,
+              "rms_K": 8.796153161306671e-06,
+              "reference_K": 0.048610844631630304,
+              "nrmse": 0.00018095042840673363,
+              "percent": 0.018095042840673363,
+              "ill_conditioned": false
+            }
+          },
+          "South Atlantic": {
+            "max_K": 0.00033601544601813416,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -40.125,
+            "longitude": 19.625,
+            "area": {
+              "bias_K": -6.02195221579897e-08,
+              "mae_K": 7.859493704470634e-07,
+              "rms_K": 3.1035932483812265e-06,
+              "reference_K": 0.04775586283713175,
+              "nrmse": 6.498873780096547e-05,
+              "percent": 0.006498873780096547,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -4.502066466767203e-08,
+              "mae_K": 6.676021540673724e-07,
+              "rms_K": 2.5814359009493475e-06,
+              "reference_K": 0.04236091624346343,
+              "nrmse": 6.0939095040175864e-05,
+              "percent": 0.006093909504017586,
+              "ill_conditioned": false
+            }
+          },
+          "Southern Indian Ocean": {
+            "max_K": 0.0003254148057272218,
+            "time": "2008-02-02T12:00:00",
+            "latitude": -34.625,
+            "longitude": 26.125,
+            "area": {
+              "bias_K": 3.8872619056131306e-08,
+              "mae_K": 1.3544683797918795e-06,
+              "rms_K": 6.8287581561534426e-06,
+              "reference_K": 0.053626446473812615,
+              "nrmse": 0.000127339374602942,
+              "percent": 0.012733937460294201,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 3.166910705931917e-08,
+              "mae_K": 9.97307513858875e-07,
+              "rms_K": 4.9750221396533484e-06,
+              "reference_K": 0.04583708127182645,
+              "nrmse": 0.00010853706216916613,
+              "percent": 0.010853706216916613,
+              "ill_conditioned": false
+            }
+          },
+          "Brazil Malvinas": {
+            "max_K": 0.00013552185436864483,
+            "time": "2008-02-24T00:00:00",
+            "latitude": -37.125,
+            "longitude": 306.125,
+            "area": {
+              "bias_K": -1.25728566997666e-07,
+              "mae_K": 1.434250140916884e-06,
+              "rms_K": 4.2291164448751636e-06,
+              "reference_K": 0.045092765713769835,
+              "nrmse": 9.37870272078639e-05,
+              "percent": 0.00937870272078639,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -9.361008081379011e-08,
+              "mae_K": 1.1301855216043354e-06,
+              "rms_K": 3.3071661692883976e-06,
+              "reference_K": 0.0408863906307383,
+              "nrmse": 8.088672338815051e-05,
+              "percent": 0.00808867233881505,
+              "ill_conditioned": false
+            }
+          },
+          "ACC": {
+            "max_K": 0.0002020098121072178,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -45.125,
+            "longitude": 67.625,
+            "area": {
+              "bias_K": 5.161172782049901e-09,
+              "mae_K": 6.675521504076363e-07,
+              "rms_K": 2.1522158766110304e-06,
+              "reference_K": 0.03349939470667772,
+              "nrmse": 6.42464108816274e-05,
+              "percent": 0.006424641088162739,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 5.35727638719702e-09,
+              "mae_K": 6.227244502959389e-07,
+              "rms_K": 1.9850787114328065e-06,
+              "reference_K": 0.030744169655272456,
+              "nrmse": 6.456764757972172e-05,
+              "percent": 0.006456764757972172,
+              "ill_conditioned": false
+            }
+          },
+          "Antarctic edge": {
+            "max_K": 9.745788490233848e-06,
+            "time": "2008-02-28T00:00:00",
+            "latitude": -75.625,
+            "longitude": 314.125,
+            "area": {
+              "bias_K": 1.5205999704088108e-09,
+              "mae_K": 1.2205222360511936e-07,
+              "rms_K": 2.562393159695796e-07,
+              "reference_K": 0.01142379286458722,
+              "nrmse": 2.2430318809779852e-05,
+              "percent": 0.0022430318809779854,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 1.4572671654555256e-09,
+              "mae_K": 1.2099335313437065e-07,
+              "rms_K": 2.565681915718249e-07,
+              "reference_K": 0.010689534007783665,
+              "nrmse": 2.40018125565626e-05,
+              "percent": 0.00240018125565626,
+              "ill_conditioned": false
+            }
+          },
+          "Antarctic native-extreme parent": {
+            "max_K": 3.3321517513154944e-06,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -76.625,
+            "longitude": 309.125,
+            "area": {
+              "bias_K": -1.0765231186095148e-07,
+              "mae_K": 2.5753472977320694e-07,
+              "rms_K": 4.7196711689111543e-07,
+              "reference_K": 0.0013275141103339016,
+              "nrmse": 0.00035552700586542497,
+              "percent": 0.035552700586542495,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.0996724696387233e-07,
+              "mae_K": 2.6345416209277033e-07,
+              "rms_K": 4.812578784077043e-07,
+              "reference_K": 0.0013336961070149961,
+              "nrmse": 0.000360845229941346,
+              "percent": 0.0360845229941346,
+              "ill_conditioned": false
+            }
+          },
+          "Ordinary supported interior": {
+            "max_K": 0.0002110512742762305,
+            "time": "2008-02-16T12:00:00",
+            "latitude": -44.625,
+            "longitude": 62.125,
+            "area": {
+              "bias_K": 8.543409473988708e-07,
+              "mae_K": 7.4889667436845305e-06,
+              "rms_K": 1.3298105435959929e-05,
+              "reference_K": 0.14494101446596722,
+              "nrmse": 9.174839492435306e-05,
+              "percent": 0.009174839492435305,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 7.594508852726875e-07,
+              "mae_K": 7.585876662890788e-06,
+              "rms_K": 1.3501278156395598e-05,
+              "reference_K": 0.1411452064246895,
+              "nrmse": 9.565523688967391e-05,
+              "percent": 0.009565523688967391,
+              "ill_conditioned": false
+            }
+          },
+          "Newly internalized E1 boundary": {
+            "max_K": 6.23534000164308e-05,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -55.125,
+            "longitude": 297.625,
+            "area": {
+              "bias_K": -1.981709976716607e-06,
+              "mae_K": 5.885222395609619e-06,
+              "rms_K": 1.082356407316079e-05,
+              "reference_K": 0.030634739271616085,
+              "nrmse": 0.0003533101417053389,
+              "percent": 0.035331014170533886,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -1.6120533644884011e-06,
+              "mae_K": 5.301516763319306e-06,
+              "rms_K": 1.0123862128494531e-05,
+              "reference_K": 0.02845887548294783,
+              "nrmse": 0.0003557365481485947,
+              "percent": 0.03557365481485947,
+              "ill_conditioned": false
+            }
+          },
+          "shallow": {
+            "max_K": 0.0003254148057272218,
+            "time": "2008-02-02T12:00:00",
+            "latitude": -34.625,
+            "longitude": 26.125,
+            "area": {
+              "bias_K": -2.354441659567089e-07,
+              "mae_K": 3.6470135028068248e-06,
+              "rms_K": 1.267953134696776e-05,
+              "reference_K": 0.0979424551692182,
+              "nrmse": 0.00012945899023116117,
+              "percent": 0.012945899023116117,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": -2.546835039049501e-07,
+              "mae_K": 3.577369144902668e-06,
+              "rms_K": 1.2883000338877601e-05,
+              "reference_K": 0.09656208579540033,
+              "nrmse": 0.00013341675703002756,
+              "percent": 0.013341675703002756,
+              "ill_conditioned": false
+            }
+          },
+          "deep": {
+            "max_K": 0.0002812586274389406,
+            "time": "2008-03-01T00:00:00",
+            "latitude": -41.625,
+            "longitude": 54.125,
+            "area": {
+              "bias_K": 7.326975834691583e-09,
+              "mae_K": 5.539985763678644e-07,
+              "rms_K": 2.3385370577321827e-06,
+              "reference_K": 0.03152972905620426,
+              "nrmse": 7.416927223077475e-05,
+              "percent": 0.007416927223077475,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.900013554383117e-09,
+              "mae_K": 5.158058965900883e-07,
+              "rms_K": 2.1255812800657635e-06,
+              "reference_K": 0.02928431347421887,
+              "nrmse": 7.258429609207226e-05,
+              "percent": 0.007258429609207226,
+              "ill_conditioned": false
+            }
+          },
+          "wet_edge": {
+            "max_K": 7.37570306937052e-05,
+            "time": "2008-02-19T12:00:00",
+            "latitude": -30.625,
+            "longitude": 153.125,
+            "area": {
+              "bias_K": 1.2777259991791787e-07,
+              "mae_K": 1.7842460356941124e-06,
+              "rms_K": 5.5310903740073915e-06,
+              "reference_K": 0.06223222439085915,
+              "nrmse": 8.887823676795673e-05,
+              "percent": 0.008887823676795673,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 8.048913639235776e-08,
+              "mae_K": 8.757626728298594e-07,
+              "rms_K": 3.6213345705792212e-06,
+              "reference_K": 0.03792467962224982,
+              "nrmse": 9.54875454888389e-05,
+              "percent": 0.009548754548883891,
+              "ill_conditioned": false
+            }
+          }
+        },
+        "budgets": {
+          "B0": {
+            "reference_J": {
+              "atmospheric_forcing_J": -5.660958115064042e+20,
+              "ekman_mean_gradient_J": -3.824743200531622e+19,
+              "air_sea_damping_J": 2.712322360378031e+19,
+              "horizontal_diffusion_J": -18.720032858254854,
+              "obduction_damping_J": 2.318710549009668e+19,
+              "horizontal_advective_flux_J": -1.4415624006695462e+18,
+              "advection_divergence_correction_J": -8.384091071121325e+18,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": -5.6385856788963164e+20,
+              "heat_budget_residual_J": 2686976.0,
+              "flux_J": -1.4415624006695455e+18,
+              "divergence_J": -8.384091071121327e+18,
+              "up_A_J": -2.3187265662715507e+19,
+              "down_A_J": -1.4803174591594174e+19,
+              "import_J": -1.5332557369062912e+18,
+              "export_J": -9.169333623674702e+16,
+              "up_B_J": -2.3187105490096677e+19,
+              "split_quadrature_mismatch_J": -160172618829824.0,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 2.3187105490096677e+19,
+              "numerical_J": 3027395.473777154
+            },
+            "delta": {
+              "atmospheric_forcing_J": -1703936.0,
+              "ekman_mean_gradient_J": -106496.0,
+              "air_sea_damping_J": 80140267708416.0,
+              "horizontal_diffusion_J": -16.972561979855527,
+              "obduction_damping_J": 671526348570624.0,
+              "horizontal_advective_flux_J": 603976216302592.0,
+              "advection_divergence_correction_J": -640522983907328.0,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 715119859662848.0,
+              "heat_budget_residual_J": 12779520.0,
+              "flux_J": 603976216297472.0,
+              "divergence_J": -640522983901184.0,
+              "up_A_J": -538708126425088.0,
+              "down_A_J": 101814857469952.0,
+              "import_J": 0.0,
+              "export_J": -603976216301792.0,
+              "up_B_J": -671526348578816.0,
+              "split_quadrature_mismatch_J": 132818222153728.0,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 671526348578816.0,
+              "numerical_J": 11157572.806656135
+            },
+            "gross_J": 6.644792260773883e+20,
+            "delta_over_gross": {
+              "atmospheric_forcing_J": -2.5643179397177296e-15,
+              "ekman_mean_gradient_J": -1.602698712323581e-16,
+              "air_sea_damping_J": 1.206061296776831e-07,
+              "horizontal_diffusion_J": -2.5542652522110336e-20,
+              "obduction_damping_J": 1.010605482032654e-06,
+              "horizontal_advective_flux_J": 9.089467248931724e-07,
+              "advection_divergence_correction_J": -9.639473421742906e-07,
+              "incoming_subsurface_heating_J": 0.0,
+              "heat_content_change_J": 1.076211010966296e-06,
+              "heat_budget_residual_J": 1.9232384547882974e-14,
+              "flux_J": 9.089467248854671e-07,
+              "divergence_J": -9.639473421650442e-07,
+              "up_A_J": -8.107222999359013e-07,
+              "down_A_J": 1.5322504221989652e-07,
+              "import_J": 0.0,
+              "export_J": -9.089467248919684e-07,
+              "up_B_J": -1.0106054820449826e-06,
+              "split_quadrature_mismatch_J": 1.9988318210908126e-07,
+              "prescribed_subsurface_incoming_J": 0.0,
+              "generalized_vertical_exchange_J": 1.0106054820449826e-06,
+              "numerical_J": 1.679145467424541e-14
+            },
+            "guard_maxima": [
+              {
+                "maximum_CFL": 0.24116662326664354,
+                "maximum_advection_relative": 9.430106120468988e-16,
+                "maximum_physical_W_m2": 1.6061818541857065e-11,
+                "maximum_physical_relative": 8.692019484015398e-15,
+                "maximum_stage_relative": 9.47330980288185e-16,
+                "closure_K": 2.220446049250313e-16,
+                "algebraic": 8.690888957445233e-15,
+                "iterations": 7
+              },
+              {
+                "maximum_CFL": 0.24116662326664354,
+                "maximum_advection_relative": 1.6364224591992003e-15,
+                "maximum_physical_W_m2": 6.996003776293946e-11,
+                "maximum_physical_relative": 9.249816692802603e-15,
+                "maximum_stage_relative": 4.204517455650297e-15,
+                "closure_K": 1.6653345369377348e-16,
+                "algebraic": 9.246086801363358e-15,
+                "iterations": 6
+              }
+            ]
+          }
+        },
+        "February": {
+          "max_K": 0.00033601544601813416,
+          "time": "2008-03-01T00:00:00",
+          "latitude": -40.125,
+          "longitude": 19.625,
+          "area": {
+            "bias_K": 3.380831929827809e-09,
+            "mae_K": 7.436347416978121e-07,
+            "rms_K": 4.096669533742017e-06,
+            "reference_K": 0.05338938403884669,
+            "nrmse": 7.673191229854303e-05,
+            "percent": 0.007673191229854303,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 6.102995192813444e-09,
+            "mae_K": 6.028651719580725e-07,
+            "rms_K": 3.1224544295456742e-06,
+            "reference_K": 0.0452441503915669,
+            "nrmse": 6.901343936226663e-05,
+            "percent": 0.006901343936226663,
+            "ill_conditioned": false
+          }
+        },
+        "contrast": {
+          "max_K": 0.00033601544601813416,
+          "time": "2008-03-01",
+          "latitude": -40.125,
+          "longitude": 19.625,
+          "area": {
+            "bias_K": 9.364111422980826e-09,
+            "mae_K": 1.036907421233264e-06,
+            "rms_K": 5.501779598657287e-06,
+            "reference_K": 0.013745113535448007,
+            "nrmse": 0.0004002716736001091,
+            "percent": 0.04002716736001091,
+            "ill_conditioned": false
+          },
+          "volume": {
+            "bias_K": 8.847956517224142e-09,
+            "mae_K": 8.532830364339356e-07,
+            "rms_K": 4.427865830827589e-06,
+            "reference_K": 0.012047229250793377,
+            "nrmse": 0.00036754225711575875,
+            "percent": 0.036754225711575876,
+            "ill_conditioned": false
+          }
+        }
+      },
+      "both": {
+        "February": {
+          "pooled": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 4.4303272690547505e-08,
+              "mae_K": 1.2685583479369641e-06,
+              "rms_K": 8.391474129895755e-06,
+              "reference_K": 0.07912650628821807,
+              "nrmse": 0.0001060513666473512,
+              "percent": 0.01060513666473512,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 3.4066540024593796e-08,
+              "mae_K": 9.216590398610713e-07,
+              "rms_K": 6.267214445085377e-06,
+              "reference_K": 0.06246357038378167,
+              "nrmse": 0.000100333913136554,
+              "percent": 0.010033391313655401,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01T00:00:00",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 8.31899031535468e-08,
+              "mae_K": 1.7595541817138999e-06,
+              "rms_K": 1.1797247846308803e-05,
+              "reference_K": 0.13108423513044623,
+              "nrmse": 8.999745724242869e-05,
+              "percent": 0.008999745724242869,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.725628830212601e-08,
+              "mae_K": 1.3258246284382195e-06,
+              "rms_K": 9.048505380855712e-06,
+              "reference_K": 0.10394465226757563,
+              "nrmse": 8.705118717952835e-05,
+              "percent": 0.008705118717952836,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            2.147881768424673e-06,
+            2.846296514150086e-06,
+            3.1797295486413685e-06,
+            3.34749366669532e-06,
+            3.4602764127402303e-06,
+            3.5564776260667404e-06,
+            3.6332322869587886e-06,
+            3.6812597844809136e-06,
+            3.8125830055115696e-06,
+            3.955221158840526e-06,
+            4.0937434833036035e-06,
+            4.186104493629318e-06,
+            4.207795743818474e-06,
+            4.286674097847096e-06,
+            4.421772082790196e-06,
+            4.5905189326032035e-06,
+            4.682742237555793e-06,
+            4.835591738331184e-06,
+            5.030585817610197e-06,
+            5.2418265547455575e-06,
+            5.435246460898156e-06,
+            5.61804099574444e-06,
+            5.692747436276046e-06,
+            5.782756579415091e-06,
+            5.840394593718e-06,
+            5.859898233088015e-06,
+            5.855212470695667e-06,
+            5.927985539776658e-06,
+            6.059281173051108e-06,
+            6.227089438162763e-06,
+            6.405794543276836e-06,
+            6.5486867364526254e-06,
+            6.655312677847535e-06,
+            6.738995688808015e-06,
+            6.832633876452202e-06,
+            6.9314612018959785e-06,
+            7.050224552197324e-06,
+            7.135200896418544e-06,
+            7.202449915980811e-06,
+            7.2906362395125455e-06,
+            7.391319202266397e-06,
+            7.474427075414276e-06,
+            7.529443563253434e-06,
+            7.5606240949317435e-06,
+            7.570433867337538e-06,
+            7.566627271544389e-06,
+            7.5790270155539825e-06,
+            7.596775073159833e-06,
+            7.644641541819946e-06,
+            7.710738068457285e-06,
+            7.797001423345149e-06,
+            7.942982627307948e-06,
+            8.136432154628404e-06,
+            8.325640424338514e-06,
+            8.500468921996317e-06,
+            8.672675043896445e-06,
+            8.855350321373123e-06,
+            9.048505380855712e-06
+          ],
+          "bias_K": [
+            -2.0128888410186624e-09,
+            -2.5234970741589733e-09,
+            -2.2214321767028354e-09,
+            -1.4940596216285256e-09,
+            -5.113264301430946e-10,
+            6.897508227287877e-10,
+            2.1607899757384208e-09,
+            3.5566754381015648e-09,
+            4.709855844545957e-09,
+            5.99614137759581e-09,
+            7.470171334108578e-09,
+            8.987257963149346e-09,
+            1.0445445354258504e-08,
+            1.178687262548815e-08,
+            1.3070372468665882e-08,
+            1.4442447277800995e-08,
+            1.590693213113773e-08,
+            1.7451203574221575e-08,
+            1.9206936246146177e-08,
+            2.1215933850785953e-08,
+            2.3317564806871817e-08,
+            2.538031282102876e-08,
+            2.724981938403024e-08,
+            2.8844668894522966e-08,
+            3.036715147126497e-08,
+            3.189082828530633e-08,
+            3.341846519579419e-08,
+            3.50004047928598e-08,
+            3.660891512997215e-08,
+            3.8167095863665704e-08,
+            3.9679940111776006e-08,
+            4.118526737941996e-08,
+            4.275894454219956e-08,
+            4.444050293216025e-08,
+            4.6241531686382016e-08,
+            4.810489364907307e-08,
+            4.9910982847080815e-08,
+            5.154716037340728e-08,
+            5.28014991753207e-08,
+            5.353271718286313e-08,
+            5.375803018434343e-08,
+            5.3631167243923396e-08,
+            5.336607087440605e-08,
+            5.317611602514334e-08,
+            5.32239304171313e-08,
+            5.356402306707753e-08,
+            5.4155093149327214e-08,
+            5.494111112418573e-08,
+            5.592046134764311e-08,
+            5.7074501813197286e-08,
+            5.837123225823421e-08,
+            5.976532597031008e-08,
+            6.121526631765884e-08,
+            6.259555473632256e-08,
+            6.386172506679085e-08,
+            6.504221791957838e-08,
+            6.61589569432197e-08,
+            6.725628830212601e-08
+          ],
+          "terminal_heat_J": 7932258979152933.0,
+          "terminal_absolute_heat_J": 1.5636878839444858e+17
+        },
+        "contrast": {
+          "pooled": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 8.318990315354415e-08,
+              "mae_K": 1.7595541817138986e-06,
+              "rms_K": 1.1797247846308791e-05,
+              "reference_K": 0.01921582004218026,
+              "nrmse": 0.0006139341345002654,
+              "percent": 0.061393413450026545,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.725628830212443e-08,
+              "mae_K": 1.3258246284382183e-06,
+              "rms_K": 9.048505380855702e-06,
+              "reference_K": 0.015730370239195938,
+              "nrmse": 0.0005752252008861947,
+              "percent": 0.057522520088619467,
+              "ill_conditioned": false
+            }
+          },
+          "terminal": {
+            "max_K": 0.0010974346883076969,
+            "time": "2008-03-01",
+            "latitude": 33.125,
+            "longitude": 135.125,
+            "area": {
+              "bias_K": 8.318990315354415e-08,
+              "mae_K": 1.7595541817138986e-06,
+              "rms_K": 1.1797247846308791e-05,
+              "reference_K": 0.01921582004218026,
+              "nrmse": 0.0006139341345002654,
+              "percent": 0.061393413450026545,
+              "ill_conditioned": false
+            },
+            "volume": {
+              "bias_K": 6.725628830212443e-08,
+              "mae_K": 1.3258246284382183e-06,
+              "rms_K": 9.048505380855702e-06,
+              "reference_K": 0.015730370239195938,
+              "nrmse": 0.0005752252008861947,
+              "percent": 0.057522520088619467,
+              "ill_conditioned": false
+            }
+          },
+          "evolution_K": [
+            9.048505380855702e-06
+          ],
+          "bias_K": [
+            6.725628830212443e-08
+          ],
+          "terminal_heat_J": 7932258979152745.0,
+          "terminal_absolute_heat_J": 1.5636878839444842e+17
+        }
+      }
+    }
+  },
+  "reference_point": {
+    "workload": "E04f annual with prefix",
+    "scope": "wall",
+    "status": "exact",
+    "runtime": 298.6680018330226,
+    "speedup": 1.0,
+    "memory": 2933997568,
+    "storage": 361677723,
+    "area": 0.0,
+    "volume": 0.0,
+    "maximum": 0.0,
+    "contrast": 0.0
+  }
+}

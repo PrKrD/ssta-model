@@ -206,6 +206,7 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04d](engineering/e04d_advection_optimisation.md) | E04c | Native face loop, compiled cell bins and calibrated matched trials | Outcome A; same-backend exact, 1.53× combined in repeat block | M |
 | [E04e](engineering/e04e_thermal_optimisation.md) | E04d | Native thermal faces and projection, solver screening | Outcome B; exact same-backend qualification, unchanged CG | M |
 | [E04f](engineering/e04f_integrated_qualification.md) | E03d / E04e | Direct equivalence, annual full-precision baseline and July restart | Outcome A; 48 primary transactions, 1.52× direct native wall speedup | M |
+| [E04g-1](engineering/e04g1_numerical_fidelity.md) | E04f | Offline numerical fidelity and Pareto calibration | Exact restart; February contrast NRMSE 0.0575% at endpoint; no production change | M |
 
 ## Deferred work
 

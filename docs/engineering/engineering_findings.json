@@ -898,7 +898,10 @@
         "../../tests/test_e04e.py",
         "e04f_integrated_qualification.md",
         "e04f_results.json",
-        "../../tests/test_e04f.py"
+        "../../tests/test_e04f.py",
+        "e04g1_numerical_fidelity.md",
+        "e04g1_results.json",
+        "../../tests/test_e04g1.py"
       ],
       "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring.",
       "future_owner": "E06"

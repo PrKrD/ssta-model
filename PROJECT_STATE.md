@@ -1,6 +1,11 @@
 # Fixed winter layer · current project state
 
-**30 December 2026 · [E04f](docs/engineering/e04f_integrated_qualification.md) · Outcome A.**
+**30 December 2026 · [E04g-1](docs/engineering/e04g1_numerical_fidelity.md) complete.** The offline comparator
+reproduced the exact restart and measured 7.26e−17 K pooled backend
+volume RMS at monthly B0 endpoints versus 6.27e−6 K for February
+refinement on its separate clock. No approximate mode qualified.
+
+**[E04f](docs/engineering/e04f_integrated_qualification.md) · Outcome A.**
 Direct E03d → E04e native speedup 1.52× end to end. Both backends
 completed February 2008–January 2009, with exact native July restart.
 The native full-precision reference took 298.67 s including prefix comparison;
@@ -194,8 +199,9 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04d** (complete, A) — Advection kernels, allocation and data movement.
 - **E04e** (complete, B) — Thermal graph and projection efficiency, solver screening.
 - **E04f** (complete, A) — Integrated qualification and full-precision annual reference.
-- **E04g** (proposed only) — Bounded accuracy–performance investigation.
-- **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
+- **E04g-1** (complete) — Numerical fidelity calibration and Pareto selection.
+- **E04g-2** (proposed only) — Diagnostic overhead, reporting cadence and weighted statistics.
+- **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — encoding, retention, restart and analysis trade-offs; no policy change.
 - **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
 - **V04-R** — Interactive restoration and historical replay.
 - **U01–U12** — Personal scientific understanding and consolidation in a separate interactive ChatGPT conversation.
