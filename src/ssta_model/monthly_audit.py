@@ -271,6 +271,7 @@ def audit_case(
     months,
     configuration_path,
     frozen,
+    code=None,
     completed_states=False,
 ):
     """Independent actual-calendar source/heat/paired/damping/boundary audit."""
@@ -309,11 +310,15 @@ def audit_case(
         raise ValueError("Different circulation or donor")
     if execution["forcing_identity"] != forcing.identity:
         raise ValueError(f"{folder}: forcing identity mismatch")
-    sources = {
-        k: v
-        for k, v in frozen.items()
-        if k.startswith("src/ssta_model/") and k.endswith(".py")
-    }
+    sources = (
+        code
+        if code is not None
+        else {
+            k: v
+            for k, v in frozen.items()
+            if k.startswith("src/ssta_model/") and k.endswith(".py")
+        }
+    )
     if not sources or execution["code_sha256"] != sources:
         raise ValueError("Incomplete or changed execution source inventory")
     count = int(duration / days)

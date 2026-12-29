@@ -7,6 +7,7 @@ import numpy as np
 
 from ssta_model.core.preview import diffusion_stepper
 from ssta_model.file_identity import digest as checksum
+from ssta_model.physics.ekman_mean_gradient import spherical_gradient
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 RHO_CP = 1025.0 * 3990.0
@@ -114,7 +115,6 @@ def code_records(root):
 
 def gradient_magnitude(field, data):
     """Use the existing S01/S04 strict stencil, excluding reduced polar caps."""
-    from ssta_model.physics.ekman_mean_gradient import spherical_gradient
 
     ordinary = abs(data["latitude"]) != 90
     dx, dy = spherical_gradient(

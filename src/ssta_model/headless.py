@@ -1,12 +1,14 @@
 """Headless portable, non-integrating preflight and bounded E03d routes."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
 import xarray as xr
 
 from ssta_model import b_case as b
+from ssta_model import portable_audit, representative
 from ssta_model.accepted_history import (
     CompactHistory,
     atomic_json,
@@ -25,7 +27,14 @@ from ssta_model.monthly_audit import (
     monthly_contract,
     read,
 )
-from ssta_model.prospective import HEMISPHERES, PHASES, admit, encode, schedule
+from ssta_model.prospective import (
+    HEMISPHERES,
+    PHASES,
+    admit,
+    encode,
+    runtime_guard,
+    schedule,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 LABELS = {"control": "L_control", "B0": "L0"}  # only the inherited fixture file layout
@@ -183,10 +192,11 @@ class GuardedHistory(CompactHistory):
                 sites={h: rs["L0", h].locations for h in HEMISPHERES},
             )
         self.seal = encode(identity)
+        self.guard_runtime = runtime_guard(admission, rs)
         super().__init__(
             root,
             out,
-            identity,
+            json.loads(self.seal),
             self.layout,
             history_contract(root, out, months, self.real),
         )
@@ -208,25 +218,36 @@ class GuardedHistory(CompactHistory):
         return cases
 
     def guard(self):
+        self.guard_runtime()
+        if self.order is not self.layout:
+            raise ValueError("Changed transaction order")
+
+    def provenance(self, phase, h):
+        return dict(
+            resolved_case=self.identity["cases"][phase + "/" + h],
+            code_sha256=self.identity["code"],
+            configuration_sha256=self.identity["execution"]["source"]["files"][
+                b.CONFIG
+            ],
+            masked_advection=self.identity["execution"]["inputs"][h]["operator"],
+        )
+
+    def verified_prefix(self):
+        self.guard()
         if (
             any(
                 checksum(self.out / f"initial_{h}.nc") != value
                 for h, value in self.initials.items()
             )
-            or self.order != self.layout
             or self.identity["execution"] != self.admission.verify()
             or self.seal != encode(self.identity)
             or self.effective() != self.identity["cases"]
         ):
             raise ValueError("Execution identity changed")
 
-    def verified_prefix(self):
-        self.guard()
         count = super().verified_prefix()
         if count == len(self.order):
-            from ssta_model.representative import verify_membership
-
-            verify_membership(self)
+            representative.verify_membership(self)
         return count
 
     def accept(self, position, *args):
@@ -234,11 +255,7 @@ class GuardedHistory(CompactHistory):
         if self.count != position:
             raise ValueError("Wrong accepted prefix")
 
-        def precommit():
-            self.guard()
-            self.check_manifest()
-
-        return super().accept(position, *args, before_commit=precommit)
+        return super().accept(position, *args, before_commit=self.guard)
 
 
 def run(root, admission, hook=lambda *args: None):
@@ -250,18 +267,13 @@ def run(root, admission, hook=lambda *args: None):
 
 def qualify(root, admission, hook=lambda *args: None):
     """Explicit, non-extensible E03d execution; never a general B launcher."""
-    from ssta_model.representative import check_plan
-
-    check_plan(admission)
+    representative.check_plan(admission)
     return _execute(root, admission, hook)
 
 
 def _execute(root, admission, hook):
     real = not admission.plan.portable
-    if real:
-        from ssta_model.representative import real_runners, refine, verify
-    else:
-        from ssta_model.portable_audit import verify
+    verify = representative.verify if real else portable_audit.verify
 
     root = absolute(root)
     member = admission.plan.member
@@ -274,7 +286,9 @@ def _execute(root, admission, hook):
             and any(p.name != "writer.lock" for p in out.iterdir())
         ):
             raise ValueError("Expected fresh output or matching E03d history")
-        rs, frozen = real_runners(admission) if real else runners(admission)
+        rs, frozen = (
+            representative.real_runners(admission) if real else runners(admission)
+        )
         history = GuardedHistory(root, admission, rs, frozen)
         manifest = out / "inputs.json"
         if manifest.is_symlink():
@@ -316,7 +330,9 @@ def _execute(root, admission, hook):
         prefix = history.verified_prefix()
         for position, key in enumerate(history.order[prefix:], prefix):
             phase, h, label = key.split("/")
-            i = admission.plan.months.index(label)
+            i = position // (len(PHASES) * len(HEMISPHERES)) + 1
+            if label != admission.plan.months[i]:
+                raise ValueError("Wrong transaction month")
             r = rs[phase, h]
             folder = out / key
 
@@ -378,6 +394,7 @@ def _execute(root, admission, hook):
                     cb,
                     ca,
                     path,
+                    provenance=history.provenance(phase, h),
                     completed_states=not real or (i == 1 and not r.control),
                 )
                 np.testing.assert_array_equal(endpoint(path / "states.nc"), result)
@@ -400,7 +417,7 @@ def _execute(root, admission, hook):
             if real and i == 1 and not r.control:
                 history.guard()
                 check_bracket()
-                verification = refine(history, key, r, previous, cb, ca)
+                verification = representative.refine(history, key, r, previous, cb, ca)
                 check_bracket()
             records = file_records(root, folder)
             hook("validated", position)

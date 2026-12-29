@@ -393,6 +393,7 @@ class MonthlyRunner:
         *,
         detailed=False,
         completed_states=False,
+        provenance=None,
     ):
         if self.preflight_only:
             raise RuntimeError("Input qualification cannot integrate")
@@ -411,9 +412,10 @@ class MonthlyRunner:
         valid = data["active"]
         volume = data["area"] * data["H"]
         month = self.months[index]
-        effective = {}
+        effective = {} if provenance is None else provenance
         if self.case:
-            effective["resolved_case"] = self.effective_case()
+            if provenance is None:
+                effective["resolved_case"] = self.effective_case()
             if (
                 initial.shape != valid.shape
                 or initial.dtype != np.float64
@@ -528,18 +530,21 @@ class MonthlyRunner:
                     times.append(physical)
                 return new, info
 
+        if provenance is None:
+            effective.update(
+                code_sha256=code_records(self.root),
+                configuration_sha256=checksum(self.root / self.configuration_path),
+                masked_advection=self.grid.operator_identity(),
+            )
         write_json(
             folder / "execution.json",
             {
                 **effective,
-                "code_sha256": code_records(self.root),
-                "configuration_sha256": checksum(self.root / self.configuration_path),
                 "month": str(month),
                 "index": index,
                 "days": self.days,
                 "control": self.control,
                 "geometry_identity": self.identity,
-                "masked_advection": self.grid.operator_identity(),
                 "source_selection": self.item["circulation_selection"],
                 "boundary": "no advection"
                 if self.control

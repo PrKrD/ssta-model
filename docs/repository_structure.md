@@ -105,7 +105,9 @@ subdirectory with v3 journals. Real preflight writes only a manifest and
 lock, not states. Bounded [E03d](engineering/e03d_representative_scale_qualification.md)
 adds real histories with separate numerical_verification products.
 [E04a](engineering/e04a_history_verification.md) reads earlier headless v2 histories without migration.
-Use distinct absolute roots under runs for each identity.
+[E04b](engineering/e04b_execution_identity_efficiency.md) keeps runtime bindings
+in the headless process, not in a persistent cache. Use distinct absolute
+roots under runs for each identity.
 
 ## Canonical access
 

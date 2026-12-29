@@ -23,6 +23,13 @@ without rescanning inactive history. Full checks at restart and completion
 bound delayed detection. Use the [read-only verifier](../src/ssta_model/verify_history.py)
 before later consumption. Historical v2 is not a v3 restart source.
 
+[E04b](engineering/e04b_execution_identity_efficiency.md) separates
+execution-scoped object and settings checks from full authentication.
+Prepared fields and operator arrays are read-only during execution; solver
+caches, native scratch and advancing state remain writable. Monthly provenance
+comes from the original admission, not a rescan of potentially edited files.
+Authenticate new external reads at use. No identity cache crosses processes.
+
 ```mermaid
 flowchart LR
   A[Signed inputs and B cases] --> B[Ordered paired plan]

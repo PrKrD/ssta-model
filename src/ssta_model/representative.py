@@ -125,10 +125,13 @@ def real_runners(a):
 def verify(folder, r, i, previous, cb, ca, frozen):
     phase = "L_control" if r.control else "L0"
     execution = read(folder / "execution.json")
-    if encode(execution["resolved_case"]) != encode(
-        r.effective_case()
-    ) or execution.get("prescribed_source_identity") != (
-        None if r.control else ZeroIncoming.identity
+    label = "refinement" if r.days == 0.25 else phase
+    if (
+        execution["resolved_case"] != frozen["cases"][label + "/" + r.h]
+        or execution["masked_advection"]
+        != frozen["execution"]["inputs"][r.h]["operator"]
+        or execution.get("prescribed_source_identity")
+        != (None if r.control else ZeroIncoming.identity)
     ):
         raise ValueError("Wrong executed case")
     audit = audit_case(
@@ -146,6 +149,7 @@ def verify(folder, r, i, previous, cb, ca, frozen):
         months=r.months,
         configuration_path=b.CONFIG,
         frozen=frozen["execution"]["source"]["files"],
+        code=frozen["code"],
         completed_states=not r.control and i == 1,
     )
     m = r.data["active"]
@@ -215,7 +219,7 @@ def verify(folder, r, i, previous, cb, ca, frozen):
 
 def masks_for(r):
     # Same native velocity reduction as circulation_selection; no viewer cache.
-    path = next(iter(verified_products(r.root, r.h).values()))
+    path = next(iter(verified_products(r.root, r.h, native_only=True).values()))
     core = r.data["core"]
     with xr.open_dataset(path) as ds:
         mapping = block_layout(ds.latitude, ds.longitude, 2)[0]
@@ -298,7 +302,15 @@ def refine(history, key, r, previous, cb, ca):
     path = out / "numerical_verification" / key
 
     def compute(folder):
-        fine.month(1, previous, cb, ca, folder, completed_states=True)
+        fine.month(
+            1,
+            previous,
+            cb,
+            ca,
+            folder,
+            completed_states=True,
+            provenance=history.provenance("refinement", r.h),
+        )
 
     def validate(folder):
         return verify(folder, fine, 1, previous, cb, ca, history.identity)

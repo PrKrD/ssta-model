@@ -8,6 +8,8 @@ from scipy.sparse.linalg import LinearOperator, cg, splu
 
 from ssta_model.physics.advection import require_state
 
+from .solver_diagnostics import solver_record
+
 
 def _signature(*arrays):
     digest = hashlib.sha256()
@@ -230,8 +232,6 @@ class DiffusionStepper:
             or maximum > self.budget_limit
         )
         if self.diagnostics is not None:
-            from .solver_diagnostics import solver_record
-
             solve_seconds = perf_counter() - started
             record = solver_record(self, matrix, rhs, x, old, new, source, residual, dt)
             record.update(

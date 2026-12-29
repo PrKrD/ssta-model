@@ -313,6 +313,140 @@ class Admission:
         return effective
 
 
+def runtime_guard(admission, runners):
+    """Pin the validated objects for this execution, not another process or run."""
+    # Static arrays only: native reconstruction scratch and mutable solver
+    # systems, diagnostics and evolving states must remain writable.
+    bindings = []
+    arrays = {}
+
+    def protect(array):
+        # Protect the exposed view and ndarray bases, not just the last slice.
+        while isinstance(array, np.ndarray) and id(array) not in arrays:
+            array.setflags(write=False)
+            arrays[id(array)] = array
+            array = array.base
+
+    def bind(owner, names):
+        fields = owner if isinstance(owner, dict) else vars(owner)
+        for key in names:
+            value = fields[key]
+            bindings.append((fields, key, value))
+            protect(value)
+
+    def static(owner):
+        fields = owner if isinstance(owner, dict) else vars(owner)
+        bind(
+            fields,
+            [
+                k
+                for k, v in fields.items()
+                if isinstance(v, np.ndarray) and k not in ("_sx", "_sy", "_q")
+            ],
+        )
+
+    def geometry(g):
+        static(g)
+        bind(g, ("matrix", "line_matrix"))
+        for matrix in (g.matrix, g.line_matrix):
+            static(matrix)
+
+    def transport(grid):
+        static(grid)
+        bind(grid, ("kernel", "connectivity", "slope_neighbours"))
+        static(grid.connectivity)
+        for array in grid.slope_neighbours:
+            protect(array)
+
+    for h, (item, forcing) in admission.prepared.items():
+        bind(admission.prepared, (h,))
+        bind(item, ("data", "geometry", "grid", "exchange"))
+        static(item["data"])
+        static(item["exchange"])
+        static(forcing)
+        geometry(item["geometry"])
+        transport(item["grid"])
+
+    settings = {}
+    for key, r in runners.items():
+        bind(runners, (key,))
+        bind(
+            r,
+            (
+                "case",
+                "s",
+                "grid",
+                "months",
+                "item",
+                "data",
+                "forcing_provider",
+                "prescribed_source_provider",
+                "context",
+            ),
+        )
+        bind(r.s, ("geometry", "additional_rate"))
+        static(r.s)
+        geometry(r.s.geometry)
+        transport(r.grid)
+        if r.prescribed_source_provider is not None:
+            bind(r.prescribed_source_provider, ("active",))
+        settings[key] = runtime_settings(r)
+
+    kernel = admission.kernel
+    if kernel is not None:
+        library = kernel.library
+        implementation = kernel.implementation.copy()
+        path = Path(library._name)
+        stamp = binary_stamp(path)
+
+    def check():
+        if any(
+            key not in fields or fields[key] is not value
+            for fields, key, value in bindings
+        ) or any(array.flags.writeable for array in arrays.values()):
+            raise ValueError("Changed admitted object or writable scientific array")
+        if kernel is not None and (
+            kernel.library is not library
+            or kernel.implementation != implementation
+            or binary_stamp(path) != stamp
+        ):
+            raise ValueError("Changed active native implementation")
+        for key, expected in settings.items():
+            if runtime_settings(runners[key]) != expected:
+                raise ValueError("Changed effective execution settings")
+
+    return check
+
+
+def binary_stamp(path):
+    stat = path.lstat()
+    return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
+
+
+def runtime_settings(r):
+    s = r.s
+    return (
+        r.root,
+        r.h,
+        r.control,
+        r.days,
+        r.preflight_only,
+        r.configuration_path,
+        r.context.get("member"),
+        getattr(r.prescribed_source_provider, "enabled", None),
+        s.method,
+        s.gamma,
+        s.rho_cp,
+        s.rtol,
+        s.relative_limit,
+        s.budget_limit,
+        s.maxiter,
+        higher_order_coupling.SCHEMES["c2"],
+        preview.ADVECTION_CFL,
+        tuple(tuple(site.items()) for site in r.locations),
+    )
+
+
 def admit(
     root,
     backend,

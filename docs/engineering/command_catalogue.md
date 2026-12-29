@@ -53,6 +53,13 @@ For native restart use the trusted pin procedure above. Do not infer a pin
 from an untrusted cache. Neither backend accepts a calendar override.
 The Git revision is part of the identity: a new commit needs new outputs.
 
+[E04b](e04b_execution_identity_efficiency.md) assumes one trusted local
+writer. Start a fresh process for a new identity. Do not edit the checkout,
+inputs, manifest or native cache during execution. Some edits are detected
+only at completion. Even eight heads are not a successful release: require
+the writer's successful exit, then inspect the history. If a final check
+fails, retain the evidence and diagnose it; do not reseal or skip the check.
+
 ## Full verification before reuse outside the writer
 
 Run [the verifier](../../src/ssta_model/verify_history.py) on a **completed**

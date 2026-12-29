@@ -13,12 +13,16 @@ def verify(folder, r, i, previous, cb, ca, frozen):
     m = r.months[i]
     phase = "L_control" if r.control else "L0"
     execution = read(folder / "execution.json")
-    r.grid.require_compatible(execution)
-    assert (
-        execution["resolved_case"]
-        == r.effective_case()
-        == frozen["cases"][phase + "/" + r.h]
-    )
+    if frozen["experiment"] == "E02a4-synthetic-v1":
+        # The independent pre-admission adapter has no execution subrecord.
+        r.grid.require_compatible(execution)
+        assert execution["resolved_case"] == r.effective_case()
+    else:
+        assert (
+            execution["masked_advection"]
+            == frozen["execution"]["inputs"][r.h]["operator"]
+        )
+    assert execution["resolved_case"] == frozen["cases"][phase + "/" + r.h]
     assert execution["code_sha256"] == frozen["code"]
     assert execution["source_selection"] == r.item["circulation_selection"]
     assert execution.get("prescribed_source_identity") == (
@@ -38,7 +42,8 @@ def verify(folder, r, i, previous, cb, ca, frozen):
         completed_states=True,
         months=r.months,
         configuration_path=b.CONFIG,
-        frozen={**frozen["code"], b.CONFIG: b.CONFIG_SHA},
+        frozen={b.CONFIG: b.CONFIG_SHA},
+        code=frozen["code"],
     )
     d = r.data
     mask = d["active"]

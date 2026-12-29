@@ -176,7 +176,7 @@ def test_before_acceptance(prefix, tmp_path, monkeypatch, admission, change):
         if event == "validated":
             if change == "candidate":
                 (folder / "monitor.json").write_text("[]")
-            if change in ("configuration", "source"):
+            if i == 1 and change in ("configuration", "source"):
                 inventory = p.inventory
                 key = x.b.CONFIG if change == "configuration" else "new.py"
                 monkeypatch.setattr(
@@ -185,8 +185,13 @@ def test_before_acceptance(prefix, tmp_path, monkeypatch, admission, change):
 
     with pytest.raises(ValueError):
         x.run(tmp_path, admission, mutate)
-    assert heads(tmp_path) == before
-    assert not (tmp_path / "output/accepted/L0").exists()
+    if change in ("configuration", "source"):
+        # E04b: inactive external edits block completion, not intermediate heads.
+        assert before.items() <= heads(tmp_path).items()
+        assert len(heads(tmp_path)) == 8
+    else:
+        assert heads(tmp_path) == before
+        assert not (tmp_path / "output/accepted/L0").exists()
 
 
 def test_last_boundary(prefix, tmp_path, monkeypatch, admission):
@@ -225,7 +230,7 @@ def test_native_drift(tmp_path):
         if event == "validated":
             a.kernel.implementation = dict(a.kernel.implementation, binary="0" * 64)
 
-    with pytest.raises(ValueError, match="Native build"):
+    with pytest.raises(ValueError, match="Changed active native implementation"):
         x.run(tmp_path, a, change)
     assert not heads(tmp_path)
 

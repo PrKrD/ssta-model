@@ -13,8 +13,10 @@ transport with paired exchange, zero initial and incoming anomalies, and
 half-day CN/ABA steps. [E03d](docs/engineering/e03d_representative_scale_qualification.md)
 qualifies the separate real February–March 2008 command, not the full
 five-year admission. [E04a](docs/engineering/e04a_history_verification.md) uses compact v3 receipts for
-new runs. Before later analysis, verify the full history; inactive damage
-can go undetected between full checks. Use the catalogue for its explicit launch and restart.
+new runs. [E04b](docs/engineering/e04b_execution_identity_efficiency.md) binds execution inputs at admission.
+Inactive damage can go undetected between full checks. Require successful
+completion and verify the full history before analysis. See the catalogue
+for launch and restart.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

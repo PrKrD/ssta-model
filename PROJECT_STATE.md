@@ -1,13 +1,15 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E04a](docs/engineering/e04a_history_verification.md) · Outcome B.**
-New [headless runs](docs/engineering/command_catalogue.md) use compact v3
-receipts. Verify active state/control bytes before use and the full history
-at restart, completion and before later analysis. Inactive corruption may
-survive interim commits. Never resume v2 as v3. Scope remains the E03d
-February–March 2008 pair, not a five-year run. Both backends reproduce
-their own references, not each other bitwise. Preserve the [E02b contract](docs/engineering/e02b_equivalence.json).
-Seventeen verified, one partial (008), five open. E04b is proposed, not started.
+**29 December 2026 · [E04b](docs/engineering/e04b_execution_identity_efficiency.md) · Outcome B.**
+The [headless pair](docs/engineering/command_catalogue.md) now authenticates
+execution assets at admission, fresh restart and completion. Static arrays
+are protected in memory; check active bindings, new reads and accepted
+state/control commitments before use. Inactive file damage can survive
+interim commits. Require successful completion and independent v3 inspection
+before analysis. No cross-identity resume. Both backends reproduce their
+own February–March 2008 references; no five-year execution.
+Preserve [E02b](docs/engineering/e02b_equivalence.json) and historical seals.
+Eighteen verified within scope, five open. E04c remains proposed.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -183,7 +185,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E03c** (complete, B) — Selective restructuring, consolidation and historical isolation.
 - **E03d** (complete, B) — Numerical equivalence, portability and representative-scale qualification.
 - **E04a** (complete, B) — Incremental acceptance and compact history.
-- **E04b** — Execution identity, source and input verification.
+- **E04b** (complete, B) — Execution identity, source and input verification.
 - **E04c** — Monitoring, diagnostics and redundant numerical evaluations.
 - **E04d** — Advection kernels, allocation and data movement.
 - **E04e** — Thermal solver and diffusion efficiency only if profiling warrants it.

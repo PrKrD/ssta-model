@@ -37,6 +37,10 @@ def absolute(root):
     return root
 
 
+def native_name(h):
+    return f"data/processed/cnes_cls22_candidate/supplied_{h}_native.nc"
+
+
 def products(h):
     if h not in CNES:
         raise ValueError("Invalid hemisphere")
@@ -44,7 +48,7 @@ def products(h):
     branch = "verified_offline" if h == "north" else "verified_analysis"
     analysis = "runs/scientific_analysis"
     return {
-        f"{folder}/supplied_{h}_native.nc": CNES[h][0],
+        native_name(h): CNES[h][0],
         f"{folder}/E3_{h}_coarse.nc": CNES[h][1],
         f"{analysis}/v03b_expanded_seasonal_forcing/{branch}/{h}_24_eofs.nc": PAIRS[h][
             0
@@ -55,12 +59,14 @@ def products(h):
     }
 
 
-def verified_products(root, h):
+def verified_products(root, h, *, native_only=False):
     root = absolute(root)
     if "globetest" in Path(os.environ.get("SSTA_DATA_ROOT", "")).parts:
         raise ValueError("Retired sibling is not a data root")
     paths = {}
     for name, expected in products(h).items():
+        if native_only and name != native_name(h):
+            continue
         path = (
             required_data_file(root, name)
             if name.startswith("data/")

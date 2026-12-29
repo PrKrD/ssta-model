@@ -434,9 +434,9 @@
       "original": "e01_original_findings.json#/records/7",
       "severity": "Medium",
       "owner": "E04b",
-      "scope": "Trusted local headless v3 acceptance and full verification boundaries",
-      "status": "Partially mitigated",
-      "disposition": "Linear journal validation visits; owner accepts delayed detection of inactive damage. No source or input optimization.",
+      "scope": "New trusted local headless executions only; portable and bounded E03d pair, not historical L replay.",
+      "status": "Corrected and verified",
+      "disposition": "Admitted source, plan and native identity reused. Direct month lookup, protected static operands, active dependency and lazy-read checks, full entry and final verification. Inactive file detection deferred by owner decision.",
       "history": [
         {
           "date": "2026-12-29",
@@ -512,10 +512,23 @@
           "prior_checks": "Compare matched histories, stale build, prefix, altered refinement, helper and source mutations.",
           "prior_reopen": "Reopen on failed original checks, regression or extension beyond Representative source, prepared input and v2 receipt validation.",
           "prior_future_owner": "E04"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E04b",
+          "status": "Corrected and verified",
+          "prior_owner": "E04b",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "Trusted local headless v3 acceptance and full verification boundaries",
+          "prior_disposition": "Linear journal validation visits; owner accepts delayed detection of inactive damage. No source or input optimization.",
+          "prior_outstanding": "Repeated source, schedule and prepared input checks remain for E04b. Independent E06 verification reserved.",
+          "prior_checks": "Compare frozen v2 and v3, incremental use, inactive faults, restart, full inspection and scaling.",
+          "prior_reopen": "Revisit on missed corruption, changed trust, membership, launch scope or scaling regression.",
+          "prior_future_owner": "E04b"
         }
       ],
-      "outstanding": "Repeated source, schedule and prepared input checks remain for E04b. Independent E06 verification reserved.",
-      "reopen": "Revisit on missed corruption, changed trust, membership, launch scope or scaling regression.",
+      "outstanding": "No change to historical drivers. Independent E06 verification and broader launch qualification remain separate.",
+      "reopen": "Reopen for new lazy dependencies or writable inputs, drift, failed completion checks, repeated hot-loop inventory or expanded trust or execution scope.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
         "e02b_baseline.json",
@@ -532,10 +545,13 @@
         "../../tests/test_e03d.py",
         "e04a_history_verification.md",
         "e04a_results.json",
-        "../../tests/test_e04a.py"
+        "../../tests/test_e04a.py",
+        "e04b_execution_identity_efficiency.md",
+        "e04b_results.json",
+        "../../tests/test_e04b.py"
       ],
-      "checks": "Compare frozen v2 and v3, incremental use, inactive faults, restart, full inspection and scaling.",
-      "future_owner": "E04b"
+      "checks": "Matched native trials, package open and byte counts, cold/warm costs, exact both-backend science and restarts, changed helper and isolated binary rejection, schedule probes.",
+      "future_owner": "E06"
     },
     "ENG-009": {
       "original": "e01_original_findings.json#/records/8",

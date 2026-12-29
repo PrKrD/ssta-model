@@ -23,6 +23,13 @@ inactive damage can surface only at reuse or full verification. Verify
 before later scientific use. Preserve original v2 bytes, source identities
 and seals. No scientific method, input, threshold or sampling change.
 
+**29 December 2026 · [E04b](docs/engineering/e04b_execution_identity_efficiency.md).**
+Owner-authorized timing amendment: on new local headless runs, already
+loaded source, resident inputs and the shared manifest need not be
+reauthenticated at every commit. Full restart and final checks remain.
+February refinement still authenticates the native velocity product on
+reopen. No change to physical or numerical criteria, data or sampling.
+
 ## Purpose
 
 This is the sole current scientific methods and data-lineage reference.
