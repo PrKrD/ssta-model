@@ -3,6 +3,11 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E03c route and identity boundary](docs/engineering/e03c_repository_restructuring.md)
+(29 December 2026): the maintained pair shares numerical definitions with
+historical callers, not their execution identities. Use the original revision
+and seals for reproduction. No method, parameter or input was superseded.
+
 ## Purpose
 
 This is the sole current scientific methods and data-lineage reference.

@@ -9,11 +9,11 @@ from pathlib import Path
 import numpy as np
 
 from ssta_model import b_case as b
-from ssta_model.artifact_retirement import bounded_path, digest
 from ssta_model.core import higher_order_coupling, preview
 from ssta_model.core.advection_acceleration import load_kernel
 from ssta_model.data.annual24 import AnnualForcing
 from ssta_model.data.scientific import absolute, extract, products, verified_products
+from ssta_model.file_identity import bounded_path, digest
 from ssta_model.physics.masked_advection import OPERATOR
 from ssta_model.physics.paired_exchange import paired_exchange
 

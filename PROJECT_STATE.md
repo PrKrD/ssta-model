@@ -1,11 +1,13 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E03b](docs/engineering/e03b_shared_scientific_runner.md) · Outcome B.**
+**29 December 2026 · [E03c](docs/engineering/e03c_repository_restructuring.md) · Outcome B.**
+The [current route catalogue](docs/engineering/command_catalogue.md) separates
+scientific execution, historical reproduction and application commands.
 The shared headless runner passed portable execution and fresh-process restart
 on NumPy and native. Both retained grids passed construction only. Rechecking
 every accepted prefix costs quadratic work; retain those checks pending E04. Preserve the
 [E02b contract](docs/engineering/e02b_equivalence.json), v2 journals and
-historical identities. Thirteen verified, five partial (005–009), five open.
+historical identities. Fourteen verified, four partial (005–008), five open.
 No new global throughput or historical command claim.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
@@ -179,7 +181,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E02b** (complete, B) — Profiling, resource measurements and numerical equivalence benchmarks.
 - **E03a** (complete, B) — Scientific cases, input resolution and execution identities.
 - **E03b** (complete, B) — Shared headless scientific runner and orchestration.
-- **E03c** — Selective restructuring, consolidation and historical isolation.
+- **E03c** (complete, B) — Selective restructuring, consolidation and historical isolation.
 - **E03d** — Numerical equivalence, portability and representative-scale qualification.
 - **E04** — Optimization only on measured need and benefit.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.

@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "predecessor": "7b025f89a4072f7bc484eb98c984fc3203a95ffc",
+  "digest": "SHA-256 over exact bytes; repeated endpoints describe shared or split responsibilities.",
+  "scope": "All changed Python sources and tests; no numerical or acceptance change. Documentation-only and self hashes are recorded separately in runs/e03c/transitions.json and the publication receipt.",
+  "transitions": [
+    {
+      "kind": "extraction and compatibility re-export",
+      "previous": [
+        {
+          "path": "src/ssta_model/artifact_retirement.py",
+          "sha256": "a84edaf37a358dc41d6cfdb9c2dabe17317530d9aa0f37333c5759163ccb885d"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/artifact_retirement.py",
+          "sha256": "fa5e6023e1f21834801aad24c62926a513bcdc519413c0ef7151bf2e4a64bf7c"
+        },
+        {
+          "path": "src/ssta_model/file_identity.py",
+          "sha256": "6b757581e6e9c2ddc84d91ac188834b256328f0e14ddc9e2ccace71cc03fe514"
+        }
+      ],
+      "previous_owner": "retirement verification",
+      "current_owner": "file_identity owns byte checks and exact paths; retirement retains policy",
+      "compatibility": "Old digest and bounded_path imports re-export the same functions, including errors.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03c, test_artifact_retirement, test_original_sources"
+    },
+    {
+      "kind": "consolidation of maintained consumers",
+      "previous": [
+        {
+          "path": "src/ssta_model/data/prepare.py",
+          "sha256": "fe9e13b9e094defd05f923e908544d1ec46e953ac7590d810011ef34a5564c1d"
+        },
+        {
+          "path": "src/ssta_model/artifact_retirement.py",
+          "sha256": "a84edaf37a358dc41d6cfdb9c2dabe17317530d9aa0f37333c5759163ccb885d"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/file_identity.py",
+          "sha256": "6b757581e6e9c2ddc84d91ac188834b256328f0e14ddc9e2ccace71cc03fe514"
+        },
+        {
+          "path": "src/ssta_model/data/prepare.py",
+          "sha256": "fe9e13b9e094defd05f923e908544d1ec46e953ac7590d810011ef34a5564c1d"
+        }
+      ],
+      "previous_owner": "preparation and retirement",
+      "current_owner": "shared digest for current callers; preparation pipeline self-hash retained",
+      "compatibility": "The original checksum is unchanged in the pipeline. Both readers use SHA-256, identical block size and error handling.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03c file identity and historical comparison rejection"
+    },
+    {
+      "kind": "lazy legacy extraction",
+      "previous": [
+        {
+          "path": "src/ssta_model/monthly.py",
+          "sha256": "e0bf359220bc709dfaf391551ba555586db34396a11ead5215f996688b874c88"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/monthly.py",
+          "sha256": "54137211d5de680a979f584d321b7bcd0dce4442977f4ca9c134e733458bf765"
+        },
+        {
+          "path": "src/ssta_model/historical/__init__.py",
+          "sha256": "d576dba98494f2020e596edfd91c59db05faca186c4cd2967a1f5e300aec5aa3"
+        },
+        {
+          "path": "src/ssta_model/historical/monthly_defaults.py",
+          "sha256": "1f18912ff9dcc0fc4ba20bf5629c5e90f891e1d957afb46ba6fda297d264f1be"
+        }
+      ],
+      "previous_owner": "MonthlyRunner with embedded historical imports",
+      "current_owner": "shared month plus omitted-argument historical adapters",
+      "compatibility": "Unchanged constructor and methods; pass through original calendar, parameters, locations and indexed heating.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03c historical defaults and forcing, test_portable_history, E03b matched runs"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/b_case.py",
+          "sha256": "10e022997a58baa17080dca6998c2884a7fa036b2575251d632aa4660592e779"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/b_case.py",
+          "sha256": "6c81d3aad1093b11a550af31468621c3943de2bce0817ada10e6766f1fdb33dd"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged. Use canonical AnnualForcing and MonthlyRunner rather than driver aliases.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/prospective.py",
+          "sha256": "584a53c7fcfb3a06df92911900fc157ebe3d692b18163f199581c337dd732aff"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/prospective.py",
+          "sha256": "446fd722358d065f01f818e1e7b9577bf4905973815879016c1e75bd8ecff524"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/headless.py",
+          "sha256": "046ead2578c3bdd24591f0f1d5bbc059a4e76a69f8c255b64e3e3ff5761577c2"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/headless.py",
+          "sha256": "c8bd5921f5e732f5640d79f6650434878f6f4498f106c451bc38fb154b2cacc3"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged. Load portable checks only for the portable run.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/accepted_history.py",
+          "sha256": "fb3a9dc9de0b2fa62029954496dc62dc86a3a9a31ab6d44a52596e34891d4262"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/accepted_history.py",
+          "sha256": "57ac17ed68bc0836fb3b37ee810c06c2300791099e8589d3492f8b053d2d8cfd"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/monthly_audit.py",
+          "sha256": "e90f90f597420911b4b2b48abe2f767fed88e0bf7e87e9127eb6ebe4b2d23233"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/monthly_audit.py",
+          "sha256": "e8facbd06fa6835de89cb050fcc2d3cf5cac9f26cd07dcf010fbcb46a673a48f"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/monthly_diagnostics.py",
+          "sha256": "85a643c247c9f6b14b4488c058fc105e208644115ff541139e102d8cbc402ed4"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/monthly_diagnostics.py",
+          "sha256": "f3e5522abb9f745bd036cd272f0be91d58522dfe9ef4e7e237ee7c95445f5412"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/data/original_sources.py",
+          "sha256": "c70e1c129e7091a0bea8bfe6c02979a58c5d739665afb70dd5ff8b71067a1aee"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/data/original_sources.py",
+          "sha256": "4b7e51fafd195e27bcc504537bd64c53a329b20dcfa0754eddb8a079a3d8b76a"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/data/scientific.py",
+          "sha256": "6984b05641025f0ad383018a1ce96dcd61af4bb1f7de7039ca8662b5538105cd"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/data/scientific.py",
+          "sha256": "da05f4ff5658ed1b05c84a297fce5a8151960afa41217a4dd0bca608873e0971"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "import consolidation",
+      "previous": [
+        {
+          "path": "src/ssta_model/data/annual24.py",
+          "sha256": "9dabd4cc92a6239bbcb94740709cda92b52a8a6b2fd844f3da47454ec1307c6f"
+        }
+      ],
+      "current": [
+        {
+          "path": "src/ssta_model/data/annual24.py",
+          "sha256": "3d3fec2eb6a97bf378b949a542a85255ed3011f8066c2f23e0cde4fea8728416"
+        }
+      ],
+      "previous_owner": "existing caller via preparation or retirement",
+      "current_owner": "same caller via file_identity",
+      "compatibility": "Public interface unchanged.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "test_e03a, test_e03b, test_e03c, E03b paired comparisons and real preflight"
+    },
+    {
+      "kind": "new regression coverage",
+      "previous": [],
+      "current": [
+        {
+          "path": "tests/test_e03c.py",
+          "sha256": "2d539d700340217d9370a3bbc16d46bac5a953454490f3cc6d1e89f2e7450025"
+        }
+      ],
+      "previous_owner": "none",
+      "current_owner": "repository qualification",
+      "compatibility": "No runtime dependency.",
+      "historical_reproduction": "Use original revision and its verified dependencies. No receipt translation or cross-resume.",
+      "verification": "pytest tests/test_e03c.py"
+    }
+  ]
+}

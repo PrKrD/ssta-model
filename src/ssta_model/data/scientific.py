@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
-from ssta_model.artifact_retirement import bounded_path, digest
 from ssta_model.data.annual24 import PAIRS, AnnualForcing, load_pair
 from ssta_model.data.original_sources import required_data_file
 from ssta_model.data.preview import block_layout, projected_diffusion
+from ssta_model.file_identity import bounded_path, digest
 from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
 from ssta_model.physics.paired_exchange import paired_exchange
 

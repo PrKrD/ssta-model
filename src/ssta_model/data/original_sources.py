@@ -5,7 +5,7 @@ import os
 import shutil
 from pathlib import Path
 
-from ssta_model.artifact_retirement import bounded_path, digest
+from ssta_model.file_identity import bounded_path, digest
 
 REGISTRY = "configs/m04_scientific_sources.json"
 

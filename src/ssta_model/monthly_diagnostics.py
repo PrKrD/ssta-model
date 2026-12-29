@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from ssta_model.core.preview import diffusion_stepper
-from ssta_model.data.prepare import checksum
+from ssta_model.file_identity import digest as checksum
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 RHO_CP = 1025.0 * 3990.0

@@ -1,7 +1,11 @@
-# Scientific commands
+# Historical, analysis and qualification commands
 
-Reusable calculations live in `ssta_model`; scripts are thin. Existing processed
-scientific inputs and all tracked experiment configurations remain available.
+For maintained execution see the [command catalogue](../docs/engineering/command_catalogue.md).
+These scripts include reproduction-only commands, not a sequence to run.
+Setup, verification and analysis can write files; original paths and seals may
+be required. A retained definition does not imply that retired outputs exist.
+
+Reusable scientific calculations live in `ssta_model`. Check the owning report before selecting inputs.
 
 ## Current Static viewer and retired experiments
 

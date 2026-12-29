@@ -3,10 +3,32 @@
 [Current state](PROJECT_STATE.md) · [Scientific provenance](PROVENANCE.md) ·
 [Experiment index](docs/experiment_index.md) · [Development guidance](AGENTS.md)
 
-The description below covers the legacy workflow. For the fixed-layer
-research references and their limitations, start with the current state.
+## Current scientific route
 
-A fixed, geographically varying mixed-layer SST anomaly model driven by
+Start with the [command and ownership catalogue](docs/engineering/command_catalogue.md).
+The prospective B0/control pair models **potential-temperature anomalies of
+a geographically varying, fixed late-winter layer**, not skin SST. It uses
+Annual24 heating, a transport-free thermal control and full wet-pairs-v2
+transport with paired exchange, zero initial and incoming anomalies, and
+half-day CN/ABA steps. [E03c](docs/engineering/e03c_repository_restructuring.md)
+qualifies portable histories and real input preflight only.
+
+From an unoptimized Python 3.11 or 3.12 environment in the checkout:
+
+```sh
+python -m pip install -e .
+python -m ssta_model.headless portable --backend numpy --output "$(pwd -P)/runs/portable-numpy"
+python -m ssta_model.headless preflight --backend numpy --output "$(pwd -P)/runs/preflight-numpy"
+```
+
+Portable advances only a synthetic pair. Repeat to verify or resume that
+identity. Preflight needs authenticated CNES/E3 and Annual24 products and a
+fresh destination. Neither needs the viewer, Node, observations or an API.
+See [architecture](docs/architecture.md) for the numerical sequence.
+
+## Earlier models and the separate visual application
+
+The original thermal model was a fixed, geographically varying mixed-layer SST anomaly model driven by
 historical 12-mode atmospheric forcing and raw turbulent heat-flux regressions.
 The primary historical simulation uses ERA5-targeted bilinear H, conservative
 horizontal diffusion (kappa=1000 m²/s), damping gamma=16.072239642825945 W/m²/K,
@@ -45,8 +67,9 @@ retention. It is a fixed-layer anomaly proxy, not exact native mean subduction o
 validated surface SST. Verify with `python experiments/run_baseline_sst.py --verify`.
 The interactive Run button still produces the existing two-year previews.
 
-The permanent Cesium catalogue contains only Static, the four regional Paint
-Drops cases within their collection, and Baseline SST. S02–S04 are archived
+Alongside Static the [visible registry](configs/pinned_experiments.toml)
+lists four regional Paint Drops in one collection, Baseline SST, N03 Refined
+Baseline and V02 backed by **recovered V02-R**, not the rejected attempt. S02–S04 are archived
 scientific experiments: all sealed states, figures, tables, provenance and display
 assets remain protected, but their viewer entries are retired. The
 [S05 boundary-consistency report](docs/s05_boundary_consistency.md) documents the
@@ -66,15 +89,9 @@ from the checkout, run `python -m pytest -ra tests/test_portable_history.py`.
 This uses temporary synthetic inputs, real solvers and NetCDF, not viewer
 assets or retained observations. A C compiler enables the native comparison.
 
-For the [headless scientific command](docs/engineering/e03b_shared_scientific_runner.md)
-after editable installation, run
-`python -m ssta_model.headless portable --backend numpy --output "$PWD/runs/portable-numpy"`.
-Repeat to verify or resume that identity. Real data support is preflight only.
-Neither command needs Node, viewer exports or a server.
-
 The [engineering register](docs/engineering/README.md) explains scope and exclusions.
 
-Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in
+For the separate legacy application use Python 3.11+ and Node.js 22+, with retained inputs in
 `data/processed/`:
 
 ```sh
@@ -98,13 +115,13 @@ disposable completed runs; Static is outside retention.
 
 ## Science and reproducibility
 
-The [primary configuration](configs/historical_surface_flux_bilinear_h.toml) is
+The [historical thermal configuration](configs/historical_surface_flux_bilinear_h.toml) is
 also the historical runner's default. Generated historical and pilot results were retired in the explicit history reset.
 Their [metrics, figures, hashes and definitions](docs/archive/experiment_evidence/README.md)
 remain available. Rebuild the historical baseline before invoking legacy
 baseline-conditioned pilots; Static and current previews do not require it.
 
-The backward-Euler finite-volume solver uses harmonic face depths, spherical
+That historical backward-Euler finite-volume solver uses harmonic face depths, spherical
 geometry, periodic longitude, no-flux inactive boundaries and the existing
 conservative polar cap. H remains geographically varying and temporally fixed:
 maximum valid monthly de Boyer Montégut (2023) climatology
@@ -130,8 +147,8 @@ synthetic anomaly experiments (262 snapshots,
 `south_atlantic`, `southern_indian`). Add `--verify` for hash checks. The original
 Atlantic evidence remains unchanged. `python experiments/audit_regional_paint_drops.py`
 produces ignored per-frame diagnostics, comparison figures and bounded accuracy
-checks. Source gaps and spatial coarsening limit physical interpretation; this
-does not integrate advection/obduction into the production model.
+checks. Source gaps and spatial coarsening limit physical interpretation; these
+experiments are not the prospective B0 transport or exchange calculation.
 Disposable previews occupy persistent reusable slots **1–5**. Confirmed
 **Clear Experiments** removes eligible previews and releases their slots; after
 clearing all, numbering restarts at 1. Pinned results and scientific inputs stay.

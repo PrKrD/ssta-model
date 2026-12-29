@@ -1,5 +1,7 @@
 # Architecture
 
+[Current command catalogue](engineering/command_catalogue.md) · [Ownership and migrations](engineering/e03c_repository_restructuring.md)
+
 **Current scientific admission:** [E03a](engineering/e03a_case_and_input_architecture.md)
 binds the [paired plan](../src/ssta_model/prospective.py) to
 [prepared arrays](../src/ssta_model/data/scientific.py), not to API startup,
@@ -7,8 +9,34 @@ display caches or a historical runner. [E03b](engineering/e03b_shared_scientific
 connects [orchestration](../src/ssta_model/headless.py) to the shared
 [month](../src/ssta_model/monthly.py), [monitors](../src/ssta_model/monthly_diagnostics.py),
 [audit](../src/ssta_model/monthly_audit.py) and [journal](../src/ssta_model/accepted_history.py).
-Only synthetic qualification advances; real runners are preflight-only. Descriptions below record
-individual historical or application workflows, not prospective defaults.
+Only synthetic qualification advances; real runners are preflight-only.
+
+```mermaid
+flowchart LR
+  A[Signed inputs and B cases] --> B[Ordered paired plan]
+  B --> C[Control CN]
+  C --> D[Both control endpoints]
+  D --> E[Full ABA]
+  C --> F[Independent monthly audit]
+  E --> F
+  F --> G[Verified v2 publication]
+  G --> H[Next transaction or restart]
+```
+
+For each calendar month process north then south, control before B0. The
+control advances thermal diffusion, surface damping and paired atmospheric
+and Ekman heating. Full dynamics bracket a 43,200 s CN step with two
+21,600 s MUSCL stages using time-interpolated control inflow. Net upward
+exchange adds a nonnegative implicit diagonal sink with zero incoming
+anomaly. The control omits it. H, masks and support stay fixed. Sampling
+and monitoring do not select physics. [File identity](../src/ssta_model/file_identity.py)
+handles exact paths and byte hashes, not retirement exceptions.
+[Historical defaults](../src/ssta_model/historical/monthly_defaults.py)
+are loaded only for old omitted-argument calls.
+
+## Historical and application workflows
+
+The descriptions below are not prospective defaults.
 
 The [N02 higher-order study](n02_higher_order_coupling.md) adds an explicit
 Crank–Nicolson option to the existing sparse implicit stepper and a separate
@@ -58,8 +86,9 @@ existing runner in a child process and reuses the display aggregation. Active st
 lives in memory; completed runs have local timestamp records and unique ignored
 directories, with five-completion retention confined to interactive outputs. Scientific core
 modules never import FastAPI or the adapter. Native damping remains available
-through the research/API path; the viewer exposes only the [half-degree preview](interactive_sst_preview.md)
-also exposes kappa and an advection switch, on a fixed two-year/seven-day policy.
+through the research/API path; the viewer exposes the [half-degree preview](interactive_sst_preview.md)
+with kappa and advection controls. It requests a three-day maximum over
+two years. Seven days is the omitted preview API interval, not the UI policy.
 The preview now supports independent temperature-tendency switches and a
 [combined shared-face closure](combined_preview.md). `physics/paired_exchange.py`
 derives monthly net upward/downward exchange from the same packed MUSCL face
@@ -67,7 +96,7 @@ divergence, including opens. Its nonnegative upward-volume/volume coefficient
 enters the unchanged implicit diffusion step; a verified paired record is
 required to use it with advection. `obduction_scheme=legacy` remains available
 for old mean obduction-only requests and their source evidence. The optional nonnegative s⁻¹ diagonal in `DiffusionStepper` defaults
-to None; research configurations never supply it. `data/obduction.py` caches
+to None; full paired research cases supply the sink, unlike their controls. `data/obduction.py` caches
 strict-complete-child, volume-weighted exchange separately from base inputs.
 The coupled budget separates atmospheric forcing, surface damping, diffusion and
 implicit obduction, including signed warm/cold contributions.
@@ -231,11 +260,11 @@ fixed input values were changed by the reset.
 The optional native MUSCL `engine = "c"` uses the same reconstruction and RK2
 driver as NumPy; compilation and its source/compiler-keyed cache live in
 [core/advection_acceleration.py](../src/ssta_model/core/advection_acceleration.py),
-outside the numerical kernel. NumPy remains the default. Experimental
+outside the numerical kernel. The headless command requires an explicit backend. Experimental
 [preview preprocessing](../src/ssta_model/data/preview.py) aggregates volumes,
 forcing and supported native face transports. The bounded
 [performance benchmark](../experiments/benchmark_sst_performance.py) and opt-in
-preview share it; the native research runner remains independent. Its 0.5° specialization supplies the
+preview share it. The prospective route also uses its array-only block layout and projected diffusion, not a display cache. Its 0.5° specialization supplies the
 opt-in interactive preview API; see [implementation](interactive_sst_preview.md).
 See the measured
 [performance review](sst_performance_and_fast_preview.md) for approximation,
@@ -289,7 +318,7 @@ deleted selection to Static. This is deliberate local deletion, not hiding rows.
 Display slots are reconciled under the same API lock into an atomic ignored
 UUID-to-1–5 mapping. Surviving slots persist across restart; completion reuses the
 vacated number, and clearing all eligibles frees slot 1. Scientific state names
-and UUIDs remain intact. The viewer presents the permanent collections and baseline before disposable entries.
+and UUIDs remain intact. The visible catalogue includes Paint Drops, Baseline SST, N03 and recovered V02-R alongside Static and disposable entries.
 The frontend's midpoint-colour adapter reads one saved model frame, independently
 of ERA5 support, and reuses its finite population through playback and reset.
 Signed symmetry and deterministic degenerate fallback are display policies;

@@ -3,8 +3,8 @@
 import numpy as np
 import xarray as xr
 
-from ssta_model.artifact_retirement import bounded_path
-from ssta_model.data.prepare import checksum
+from ssta_model.file_identity import bounded_path
+from ssta_model.file_identity import digest as checksum
 from ssta_model.forcing.historical import reconstruct_month
 
 # Published V04-L source_identity_preflight.json. Runtime maps have no

@@ -14,8 +14,8 @@ from ssta_model.accepted_history import (
     file_records,
     recover_or_compute,
 )
-from ssta_model.data.prepare import checksum
 from ssta_model.data.scientific import absolute
+from ssta_model.file_identity import digest as checksum
 from ssta_model.monthly import MonthlyRunner
 from ssta_model.monthly_audit import (
     REQUIRED,
@@ -24,7 +24,6 @@ from ssta_model.monthly_audit import (
     monthly_contract,
     read,
 )
-from ssta_model.portable_audit import verify
 from ssta_model.prospective import HEMISPHERES, PHASES, admit, encode, schedule
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -208,6 +207,8 @@ def run(root, admission, hook=lambda *args: None):
     """Resume only a pinned portable history. A real plan never reaches a writer."""
     if not admission.plan.portable:
         raise ValueError("Real scientific admissions are preflight only")
+    from ssta_model.portable_audit import verify
+
     root = absolute(root)
     member = admission.plan.member
     months = np.asarray(admission.plan.months, dtype="datetime64[M]")

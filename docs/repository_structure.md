@@ -1,5 +1,9 @@
 # Repository structure and current local paths
 
+See the [current route table](engineering/command_catalogue.md) before using
+legacy scripts. [E03c](engineering/e03c_repository_restructuring.md) records
+the tested boundaries and retained path exceptions.
+
 Scientific data have exactly **two** top-level directories. Original imports and
 partner-provided evidence live under raw; validated derived model inputs remain
 under processed. [The data relocation report](data_directory_reorganisation.md)
@@ -15,7 +19,7 @@ data/
   processed/                     H, mask, SSTA, atmospheric PCs, heat regressions
     pc_ekman/                    verified derived PC face transports
 runs/                            ignored results and validation; existing paths retained
-  pinned_experiments/            protected baseline_sst and four paint drops
+  pinned_experiments/            protected Paint Drops, baseline, N03, V02-R and archived S cases
   interactive_damping/           disposable UUID previews; existing five-run policy
   application_cache/             source-bound preview/heating/exchange caches
   advection_kernel_cache/        source/compiler-keyed acceleration
@@ -24,11 +28,15 @@ runs/                            ignored results and validation; existing paths 
   repository_architecture_cleanup/  preceding architectural audit
   data_directory_reorganisation/    actual data moves and current verification
 src/ssta_model/
-  paths.py                       canonical locations and historical access mapping
+  headless.py, prospective.py    maintained orchestration and admission
+  monthly*.py, accepted_history.py  advancement, diagnostics, audits, restart
+  file_identity.py               exact file hashes and bounded paths
+  historical/                    omitted-argument adapters, not all past research
+  paths.py                       application locations and historical access mapping
   physics/, forcing/, core/      scientific kernels and integration
   data/, analysis/               preparation/validation and offline diagnostics
   api.py, interactive*.py         optional local execution/retention adapters
-experiments/                     thin scientific commands with stable entry points
+experiments/                     historical, analysis and qualification commands
 tests/                           numerical, input, API, integrity and path tests
 frontend/                        Cesium/Vite; Static assets and API URLs unchanged
 PROVENANCE.md                    current scientific lineage and limitations
@@ -118,7 +126,7 @@ Relative overrides are rejected. No copy/download/fitting occurs during path
 resolution. Configurations, results, Static assets, pinned packages and retention
 boundaries stay in the checkout. Other explicit absolute input paths retain their
 meaning. Standalone historical commands with explicit source arguments keep their
-CLI conventions; pass current paths or use the documented resolver.
+CLI conventions; not all accept relocated inputs. Never redirect a sealed path.
 
 ## Audit records and verification
 
@@ -145,10 +153,10 @@ npm test
 npm run build
 ```
 
-The bounded actual-data check validates relocated original regression/PC files
-against their original hashes and existing face/heating caches, then advances
+The earlier relocation study (not a preflight command) validated relocated original regression/PC files
+against their original hashes and existing face/heating caches, then advanced
 February 1979 in both hemispheres with mean and PC-variable circulation, heating,
-diffusion, advection and paired exchange. It compares mean-flow states with the
+diffusion, advection and paired exchange. It compared mean-flow states with the
 protected float64 baseline, without publishing experiments or rerunning five years.
 The [data verification report](data_directory_reorganisation.md) points to current
 ignored numerical, integrity, browser and test evidence.

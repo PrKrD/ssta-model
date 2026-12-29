@@ -7,8 +7,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ssta_model.artifact_retirement import bounded_path
-from ssta_model.data.prepare import checksum
+from ssta_model.file_identity import bounded_path
+from ssta_model.file_identity import digest as checksum
 from ssta_model.physics.masked_advection import OPERATOR
 
 CONFIG = "configs/v04b_prescribed_subsurface.toml"
@@ -127,8 +127,8 @@ def input_manifest(item, forcing, h):
 
 def qualify_pair(root, item, forcing, h, expected_sha256):
     """Build the actual pair's solvers and records, without advancing or publishing."""
-    from ssta_model.expanded_annual_forcing import AnnualForcing
-    from ssta_model.fixed_layer_baseline import MonthlyRunner
+    from ssta_model.data.annual24 import AnnualForcing
+    from ssta_model.monthly import MonthlyRunner
     from ssta_model.physics.paired_exchange import paired_exchange
 
     manifest = input_manifest(item, forcing, h)

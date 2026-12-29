@@ -1,0 +1,93 @@
+# Which route should I use?
+
+For prospective science start with the **headless pair**, not the viewer or
+a historical baseline. The [scientific reference](../a14_scientific_synthesis.md)
+defines the interpretation; [the index](../experiment_index.md) records why
+each earlier route exists. A retained command is not permission to rerun it.
+
+## Install and run
+
+From a clean Git checkout in an unoptimized Python 3.11 or 3.12 environment:
+
+```sh
+python -m pip install -e .
+root="$(pwd -P)"
+python -m ssta_model.headless portable --backend numpy --output "$root/runs/portable-numpy"
+python -m ssta_model.headless preflight --backend numpy --output "$root/runs/preflight-numpy"
+```
+
+The first command after installation advances **synthetic states only**.
+The second needs retained science inputs and never steps. Use absolute,
+non-symlink destinations. Repeat portable unchanged to resume or recheck.
+Use a fresh destination for each preflight. For native choose
+`--backend native`, a different output and `--cache` pointing to a new
+private directory. Preserve the printed implementation JSON independently;
+for reuse pass that file via `--pin` and the same cache. A working C compiler
+is required. See [the build and restart contract](e03b_shared_scientific_runner.md).
+The module and C source ship in the wheel, but the verified command requires
+the matching checkout, configuration and Git source identity, not a wheel alone.
+
+For all tests install `python -m pip install -e ".[dev,api,visualization,observations]"`
+in a clean environment. Run `python -m pytest -ra`, `ruff check .` and
+`ruff format --check .`. Dev supplies pytest, Ruff and HTTP client; API adds
+FastAPI/Uvicorn, visualization adds matplotlib, observations adds gsw for
+thermodynamics. None is needed for base portable execution. Tests can create
+temporary outputs, compile native code and skip explicitly unavailable
+retained evidence. Frontend build/test needs Node 22 and `npm ci` in
+[frontend](../../frontend/), then `npm run build` and `npm test`.
+
+## Commands and side effects
+
+| Route and owner | Advances? | Inputs, defaults and outputs |
+|---|---|---|
+| [Headless](../../src/ssta_model/headless.py) portable | Synthetic only | [B settings](../../configs/v04b_prescribed_subsurface.toml), authenticated 6×12 fixture, February–March 2008. Float64 fixed-layer potential-temperature anomaly (K), zero initial state, half-day CN/ABA, γ 16.072239642825945, κ 1000. Writes initial and completed states, tendencies, physical proofs and v2 journal under output/. |
+| Headless preflight | No | North/south B0 and matched control; 60 months, February 2008–January 2013. Requires CNES/E3 and Annual24 below. Writes preflight.json and lock; native compilation can write cache. No real launch option. |
+| [M04 retained sources](../../experiments/verify_retained_research.py) `m04-sources` | No | Checks 20 original mappings by size and SHA-256; prints count. Not the historical two-repository `required` action. |
+| [Pinned baseline](../../experiments/run_baseline_sst.py) `--verify`; [Paint Drop](../../experiments/run_atlantic_paint_drop.py) `--verify` | No | Read existing protected packages. Baseline checks 61 float64 scientific states and display identity. Paint verifies hashes and reads diagnostics. Omit no flags: Paint without verify generates results. |
+| [Historical L](../../experiments/run_v04l_long_reference.py) `status` | No | Reads progress and counts v2 heads; can create output directory and writer lock. Not proof of a historical prefix. Never use `production --resume` across revisions. |
+| [Mean-stress verification](../../experiments/verify_mean_stress.py) | No | Two explicit supplied sources; **writes** verification JSON and compressed diagnostics. A verify name alone does not mean read-only. |
+| [E-series fixtures](../../tests/test_e03b.py) and [benchmarks](../../experiments/e02b/) | Depends | Qualification runs synthetic trajectories, compiles and writes disposable evidence. Some benchmark tools execute real kernels. Not a general launcher. |
+| [Static export](../../experiments/export_static_viewer.py) and [API](../../src/ssta_model/api.py) | Export no; simulation requests yes | Export writes display assets from retained fields. Server entry `python -m uvicorn ssta_model.api:app --reload`. Damping is the omitted mode; gamma required. Preview API: 7-day maximum, advection and atmospheric heating on, obduction and Ekman heating off, mean circulation. |
+| [Viewer controls](../../frontend/src/ui/DampingControls.ts) | Run button yes | UI: 3-day maximum, four tendencies on, paired exchange, mean circulation; PC variability off. Two-year 0.5° proxy, ordinary float32 monthly storage, separate float64 matched boundaries. Requires prepared fields, caches and API for simulation. Not the half-day B pair. |
+
+[Visible registry](../../configs/pinned_experiments.toml): `atlantic_paint`,
+`north_pacific_paint`, `south_atlantic_paint`, `southern_indian_paint` (one
+collection), `baseline_sst`, `n03_refined_baseline`, `v02_fixed_layer_baseline`.
+The last points to **v02r_fixed_layer_baseline**, not rejected V02. Static
+is separate. Seven archived S02–S04 entries remain protected, not displayed.
+Registration alone does not establish local availability or a current seal.
+Disposable preview slots 1–5 are not scientific storage.
+
+## Ownership and eligibility
+
+- **Maintained preparation and execution:** [scientific extraction](../../src/ssta_model/data/scientific.py)
+  reads supplied native and E3 coarse files under data/processed/cnes_cls22_candidate.
+  [M04](../m04_globetest_retirement.md) uses exact logical paths under checkout
+  data or an already populated absolute SSTA_DATA_ROOT; no rival copy, symlink,
+  missing-file fallback or retired sibling. The pinned V03-B EOFs and B2 runtime
+  maps stay under checkout runs/scientific_analysis, not the override. No USB,
+  raw acquisition, observation products, viewer or baseline is required for the pair.
+  [Application path translation](../../src/ssta_model/paths.py) is not scientific admission.
+- **Operators and verification:** [architecture](../architecture.md) maps the
+  shared month, core, physics, diagnostics and journal. Reusable analysis includes
+  [quadratic allocation](../../src/ssta_model/analysis/quadratic_temperature.py)
+  and [forcing checks](../../src/ssta_model/analysis/forcing_characterization.py).
+  [Independent case readers](../../src/ssta_model/analysis/reference_cases.py)
+  need original evidence. Observation/comparison preparation, A-series audits
+  and most analysis drivers are report-specific; check original dependencies,
+  including gsw, masks, dates and seals. Analysis can write caches and figures.
+- **Historical only:** [original thermal runner](../../experiments/run_historical_surface_flux.py),
+  [pilot](../../experiments/run_global_muscl_pilot.py), Paint generation,
+  S-series boundary studies and [V02](../v02_fixed_layer_baseline.md) retain
+  distinct inputs, negative results and dispatch. [V02-R](../v02r_fixed_layer_baseline.md)
+  is separate recovery. Historical B/L and sensitivity production advance
+  states; their preparation, donor and display stages are not replacements
+  for admission. Old B verification explicitly checks the retired sibling;
+  original-layout checks must fail if those identities are unavailable.
+  Do not restore aliases. Use [compact evidence](../archive/experiment_evidence/README.md)
+  or the exact original revision and dependencies. Read the [legacy scripts](../../experiments/README.md)
+  as reproduction notes, not as current setup.
+- **Unclassified or mixed scripts:** retained pending route-specific evidence,
+  not presumed unused or safe to run. Check the owning report and entry point
+  for writes, authorization and [retention rules](../scientific_data_retention_policy.md).
+  The [E03c report](e03c_repository_restructuring.md) records the verified boundary.

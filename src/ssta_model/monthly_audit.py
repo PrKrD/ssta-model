@@ -8,7 +8,7 @@ import xarray as xr
 
 from ssta_model.accepted_history import checked_path, pending
 from ssta_model.analysis.forcing_characterization import shared_polar_tendency
-from ssta_model.data.prepare import checksum
+from ssta_model.file_identity import digest as checksum
 from ssta_model.monthly import PROCESSES, RHO_CP, geometry_identity
 
 

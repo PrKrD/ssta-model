@@ -11,7 +11,7 @@ import xarray as xr
 from ssta_model import b_case as reference
 from ssta_model.core.coupling import supported_heating
 from ssta_model.core.higher_order_coupling import advance_month
-from ssta_model.data.prepare import checksum
+from ssta_model.file_identity import digest as checksum
 from ssta_model.monthly_diagnostics import RHO_CP as RHO_CP
 from ssta_model.monthly_diagnostics import (
     ProbeGrid,
@@ -243,12 +243,11 @@ class MonthlyRunner:
         self.forcing_provider = forcing_provider
         self.baseline_calendar = months is None
         if months is None:
-            from ssta_model.data.preview_history import BASELINE_MONTHS
-        self.months = (
-            BASELINE_MONTHS
-            if months is None
-            else np.asarray(months).astype("datetime64[M]")
-        )
+            from ssta_model.historical.monthly_defaults import calendar
+
+            self.months = calendar()
+        else:
+            self.months = np.asarray(months).astype("datetime64[M]")
         if (
             self.months.ndim != 1
             or len(self.months) < 2
@@ -264,9 +263,12 @@ class MonthlyRunner:
             raise ValueError("Missing resolved B case")
         self.case = b_case
         self.preflight_only = preflight_only
-        if not b_case:
-            from ssta_model.baseline_sst import configuration
-        params = b_case.parameters() if b_case else configuration(root)[1]
+        if b_case:
+            params = b_case.parameters()
+        else:
+            from ssta_model.historical.monthly_defaults import parameters
+
+            params = parameters(root)
         rtol = b_case.cg_rtol if b_case else 1e-14
         self.s = stepper(item, params, rtol, self.sink, control=control)
         self.s.method = "crank_nicolson"
@@ -296,9 +298,9 @@ class MonthlyRunner:
         }
 
     def _locations(self):
-        from ssta_model.targeted_convergence import OLD, read
+        from ssta_model.historical.monthly_defaults import locations
 
-        return read(self.root / OLD / f"{self.h}_locations.json")
+        return locations(self.root, self.h)
 
     def _resolved(self, phase, backend):
         if self.configuration_path != reference.CONFIG or not np.array_equal(
@@ -430,10 +432,9 @@ class MonthlyRunner:
         monitor.records = []
         monitor.seconds = {"A": 0.0, "B": 0.0, "initial": 0.0}
         if self.forcing_provider is None:
-            from ssta_model.numerical_convergence import forcing
+            from ssta_model.historical.monthly_defaults import heating
 
-            atm = forcing(self.context, self.h, index)
-            ek = self.item["baseline"].ekman_mean_gradient_forcing.values[index]
+            atm, ek = heating(self.context, self.item, self.h, index)
         else:
             atm, ek = self.forcing_provider(index)
         sources = (

@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ssta_model.data.prepare import checksum
+from ssta_model.file_identity import digest as checksum
 
 
 class ActiveWriter(RuntimeError):
