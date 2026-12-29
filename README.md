@@ -16,7 +16,8 @@ five-year admission. [E04a](docs/engineering/e04a_history_verification.md) uses 
 new runs. [E04b](docs/engineering/e04b_execution_identity_efficiency.md) binds execution inputs at admission.
 Inactive damage can go undetected between full checks. Require successful
 completion and verify the full history before analysis. See the catalogue
-for launch and restart.
+for launch and restart. [E04c](docs/engineering/e04c_monitoring_and_diagnostics.md)
+shares same-stage face diagnostics without reducing monitoring coverage.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

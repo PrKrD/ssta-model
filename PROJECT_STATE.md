@@ -1,6 +1,8 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E04b](docs/engineering/e04b_execution_identity_efficiency.md) · Outcome B.**
+**29 December 2026 · [E04c](docs/engineering/e04c_monitoring_and_diagnostics.md) · Outcome A.**
+Full monitoring retained: one reconstruction per RHS, fixed contrast
+support and additive integration timings. E04d is proposed, not started.
 The [headless pair](docs/engineering/command_catalogue.md) now authenticates
 execution assets at admission, fresh restart and completion. Static arrays
 are protected in memory; check active bindings, new reads and accepted
@@ -9,7 +11,7 @@ interim commits. Require successful completion and independent v3 inspection
 before analysis. No cross-identity resume. Both backends reproduce their
 own February–March 2008 references; no five-year execution.
 Preserve [E02b](docs/engineering/e02b_equivalence.json) and historical seals.
-Eighteen verified within scope, five open. E04c remains proposed.
+Nineteen verified within scope, four open.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -186,7 +188,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E03d** (complete, B) — Numerical equivalence, portability and representative-scale qualification.
 - **E04a** (complete, B) — Incremental acceptance and compact history.
 - **E04b** (complete, B) — Execution identity, source and input verification.
-- **E04c** — Monitoring, diagnostics and redundant numerical evaluations.
+- **E04c** (complete, A) — Monitoring, diagnostics and redundant numerical evaluations.
 - **E04d** — Advection kernels, allocation and data movement.
 - **E04e** — Thermal solver and diffusion efficiency only if profiling warrants it.
 - **E04f** — Integrated performance and equivalence requalification.

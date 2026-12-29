@@ -735,9 +735,9 @@
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
       "owner": "E04c",
-      "scope": "Full-resolution cold history and interrupted exclusive profile",
-      "status": "Open",
-      "disposition": "Measured all ten monthly products and isolated verification, monitoring and writing. No kernel changes.",
+      "scope": "Maintained monthly pair, portable and full E03d grids, both backends",
+      "status": "Corrected and verified",
+      "disposition": "One synchronous trace per RHS, shared signed partitions, fixed contrast support and additive integration timings. Same-backend replay exact.",
       "history": [
         {
           "date": "2026-12-29",
@@ -800,10 +800,23 @@
           "prior_checks": "Matched repeats, real restarts, face/order probes, signed budgets and quadratic checks.",
           "prior_reopen": "Reopen on failed original checks, regression or extension beyond Full-resolution cold history and interrupted exclusive profile.",
           "prior_future_owner": "E04"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E04c",
+          "status": "Corrected and verified",
+          "prior_owner": "E04c",
+          "prior_status": "Open",
+          "prior_scope": "Full-resolution cold history and interrupted exclusive profile",
+          "prior_disposition": "Measured all ten monthly products and isolated verification, monitoring and writing. No kernel changes.",
+          "prior_outstanding": "E04c must bound observer and trace costs with matched instrumentation and diagnostic replay before any change.",
+          "prior_checks": "Matched repeats, real restarts, face/order probes, signed budgets and quadratic checks.",
+          "prior_reopen": "Reopen on failed original checks, regression or extension beyond Full-resolution cold history and interrupted exclusive profile.",
+          "prior_future_owner": "E04c"
         }
       ],
-      "outstanding": "E04c must bound observer and trace costs with matched instrumentation and diagnostic replay before any change.",
-      "reopen": "Reopen on failed original checks, regression or extension beyond Full-resolution cold history and interrupted exclusive profile.",
+      "outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
+      "reopen": "Reopen on changed sampling, trace ownership, arithmetic, scope or a timing or equivalence regression.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
         "e02b_baseline.json",
@@ -818,10 +831,13 @@
         "../../tests/test_e03d.py",
         "e04a_history_verification.md",
         "e04a_results.json",
-        "../../tests/test_e04a.py"
+        "../../tests/test_e04a.py",
+        "e04c_monitoring_and_diagnostics.md",
+        "e04c_results.json",
+        "../../tests/test_e04c.py"
       ],
-      "checks": "Matched repeats, real restarts, face/order probes, signed budgets and quadratic checks.",
-      "future_owner": "E04c"
+      "checks": "Six matched pairs per backend, exclusive profiles, direct face and cell replay, matched endpoint serialization, signed work, physical verification and split recovery.",
+      "future_owner": "E06"
     },
     "ENG-015": {
       "original": "e01_original_findings.json#/records/14",

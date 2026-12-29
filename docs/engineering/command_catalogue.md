@@ -60,6 +60,12 @@ only at completion. Even eight heads are not a successful release: require
 the writer's successful exit, then inspect the history. If a final check
 fails, retain the evidence and diagnose it; do not reseal or skip the check.
 
+[E04c](e04c_monitoring_and_diagnostics.md) changes no launch flags.
+Sum only the values within `exclusive_integration_seconds` in new monthly
+performance records. Older records lack this partition. Never add nested
+solver, probe or stage clocks to integration. Run the independent stage
+replay with `python -m pytest tests/test_e04c.py` (native needs cc).
+
 ## Full verification before reuse outside the writer
 
 Run [the verifier](../../src/ssta_model/verify_history.py) on a **completed**

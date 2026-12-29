@@ -107,7 +107,9 @@ adds real histories with separate numerical_verification products.
 [E04a](engineering/e04a_history_verification.md) reads earlier headless v2 histories without migration.
 [E04b](engineering/e04b_execution_identity_efficiency.md) keeps runtime bindings
 in the headless process, not in a persistent cache. Use distinct absolute
-roots under runs for each identity.
+roots under runs for each identity. [E04c](engineering/e04c_monitoring_and_diagnostics.md)
+keeps observation in [monthly diagnostics](../src/ssta_model/monthly_diagnostics.py)
+and cell accounting in [monthly advancement](../src/ssta_model/monthly.py).
 
 ## Canonical access
 

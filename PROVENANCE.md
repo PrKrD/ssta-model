@@ -30,6 +30,13 @@ reauthenticated at every commit. Full restart and final checks remain.
 February refinement still authenticates the native velocity product on
 reopen. No change to physical or numerical criteria, data or sampling.
 
+**29 December 2026 · [E04c](docs/engineering/e04c_monitoring_and_diagnostics.md).**
+The two transport observers now consume the advancement trace before the
+next RHS. They are not independent reconstructions. Direct replay, cell
+closure, independent control imports, thermal residuals and signed physical
+audits remain. Fixed stencil support is runner-local. Same sampling, method,
+inputs and acceptance limits; new source identity, no historical resealing.
+
 ## Purpose
 
 This is the sole current scientific methods and data-lineage reference.

@@ -157,21 +157,27 @@ class ProbeGrid(MaskedMUSCL):
     """Observe actual SSP-RK2 RHS quadrature, returning original kernel results."""
 
     def rhs(self, t, boundary, order=2):
-        result = super().rhs(t, boundary, order)
-        q = (
-            self._q[self.open]
-            if self.kernel is not None
-            else self.reconstructed_faces(t, boundary, order)[self.open]
-        )
-        self.samples.append(
-            (
-                float(np.sum(np.maximum(self.divergence, 0) * t)),
-                float(np.sum(np.maximum(-self.divergence, 0) * t)),
-                float(np.sum(np.maximum(self.outward, 0) * q)),
-                float(np.sum(np.maximum(-self.outward, 0) * q)),
-            )
-        )
+        if self.kernel is None:
+            # reconstructed_faces validates both the packed state and boundary.
+            faces = self.reconstructed_faces(t, boundary, order)
+            result = self._rhs_from_faces(t, faces)
+        else:
+            result = super().rhs(t, boundary, order)
+            faces = self._q
+        # Borrow synchronously: the native kernel overwrites _q at the next RHS.
+        self._observe_faces(t, faces, result[1])
         return result
+
+    def _observe_faces(self, t, faces, info):
+        q = faces[self.open]
+        up = np.maximum(self.divergence, 0) * t
+        down = np.maximum(-self.divergence, 0) * t
+        export = np.maximum(self.outward, 0) * q
+        incoming = np.maximum(-self.outward, 0) * q
+        self.samples.append(
+            tuple(float(np.sum(v)) for v in (up, down, export, incoming))
+        )
+        return up, down, export, incoming
 
     def step(self, *args, **kwargs):
         self.samples = []
@@ -193,8 +199,8 @@ class ProbeGrid(MaskedMUSCL):
         return result
 
 
-def roughness(state, item):
-    """Four-neighbour temperature contrast, K; diagnostic, not the flux operator."""
+def _contrast_support(item):
+    """Fixed four-neighbour stencil and corresponding native area weights."""
     data = item["data"]
     active = data["active"]
     use = active.copy()
@@ -205,15 +211,21 @@ def roughness(state, item):
     for i in range(1, len(lat) - 1):
         if not np.isclose(lat[i - 1] - lat[i], lat[i] - lat[i + 1]):
             use[i] = False
+    return use, data["area"][use]
+
+
+def roughness(state, item, *, support=None):
+    """Four-neighbour temperature contrast, K; diagnostic, not the flux operator."""
+    use, w = _contrast_support(item) if support is None else support
     values = state - 0.25 * (
         np.roll(state, 1, 0)
         + np.roll(state, -1, 0)
         + np.roll(state, 1, 1)
         + np.roll(state, -1, 1)
     )
-    w = data["area"][use]
-    return float(np.sqrt(np.average(values[use] ** 2, weights=w))), float(
-        abs(values[use]).max()
+    contrast = values[use]
+    return float(np.sqrt(np.average(contrast**2, weights=w))), float(
+        abs(contrast).max()
     )
 
 
@@ -242,6 +254,7 @@ class StageMonitor:
     def __init__(self, item, s):
         self.item = item
         self.s = s
+        self.contrast_support = _contrast_support(item)
         self.mode = high_mode(s)
         self.normal = float(np.sum(s.geometry.mass * self.mode**2))
         self.records = []
@@ -256,7 +269,8 @@ class StageMonitor:
         data = self.item["data"]
         g = s.geometry
         reduced = g.reduce(state, s.native_mass) / g.mass
-        r, m = roughness(state, self.item)
+        r, m = roughness(state, self.item, support=self.contrast_support)
+        active = state[data["active"]]
         gradient = gradient_magnitude(state, data)
         use = np.isfinite(gradient) & data["active"]
         self.records.append(
@@ -275,8 +289,8 @@ class StageMonitor:
                     np.sqrt(np.average(gradient[use] ** 2, weights=data["area"][use]))
                     * 1e5
                 ),
-                "minimum_K": float(state[data["active"]].min()),
-                "maximum_K": float(state[data["active"]].max()),
+                "minimum_K": float(active.min()),
+                "maximum_K": float(active.max()),
             }
         )
         self.seconds[kind] += perf_counter() - started

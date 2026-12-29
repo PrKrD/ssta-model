@@ -30,6 +30,12 @@ caches, native scratch and advancing state remain writable. Monthly provenance
 comes from the original admission, not a rescan of potentially edited files.
 Authenticate new external reads at use. No identity cache crosses processes.
 
+[E04c](engineering/e04c_monitoring_and_diagnostics.md): the monthly observer consumes
+the current packed MUSCL faces synchronously, never caching a native buffer
+between RHS calls. Only the fixed contrast mask and weights persist with
+the stage monitor. Independent replay and post-write audits do not consume
+a stored face trace.
+
 ```mermaid
 flowchart LR
   A[Signed inputs and B cases] --> B[Ordered paired plan]

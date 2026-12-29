@@ -133,14 +133,10 @@ def checked_quadrature(
 class CellProbe(ProbeGrid):
     """Read-only cell/face SSP-RK2 quadrature; original kernel values returned."""
 
-    def rhs(self, t, boundary, order=2):
-        result = super().rhs(t, boundary, order)
-        self.signed_samples.append(result[1]["divergence_correction_K_m3_s"])
-        q = (
-            self._q
-            if self.kernel is not None
-            else self.reconstructed_faces(t, boundary, order)
-        )
+    def _observe_faces(self, t, q, info):
+        start = perf_counter()
+        up, down, export, incoming = super()._observe_faces(t, q, info)
+        self.signed_samples.append(info["divergence_correction_K_m3_s"])
         n = len(t)
         flux = np.bincount(
             self.left_cell, weights=self.left_flux * q[self.left_edge], minlength=n
@@ -151,25 +147,19 @@ class CellProbe(ProbeGrid):
         values = {
             "flux": flux,
             "divergence": self.divergence * t,
-            "up_A": np.maximum(self.divergence, 0) * t,
-            "down_A": np.maximum(-self.divergence, 0) * t,
-            "import": np.bincount(
-                self.open_cell,
-                weights=np.maximum(-self.outward, 0) * q[self.open],
-                minlength=n,
-            ),
-            "export": np.bincount(
-                self.open_cell,
-                weights=np.maximum(self.outward, 0) * q[self.open],
-                minlength=n,
-            ),
+            "up_A": up,
+            "down_A": down,
+            "import": np.bincount(self.open_cell, weights=incoming, minlength=n),
+            "export": np.bincount(self.open_cell, weights=export, minlength=n),
         }
         self.native_absolute_samples.append(float(np.sum(np.abs(values["divergence"]))))
         for k, v in values.items():
             self.cell_sums[k] += v
-        return result
+        self.observer_seconds += perf_counter() - start
 
     def step(self, *args, **kwargs):
+        start = perf_counter()
+        self.observer_seconds = 0.0
         self.cell_sums = {
             k: np.zeros(len(self.active))
             for k in ["flux", "divergence", "up_A", "down_A", "import", "export"]
@@ -177,7 +167,9 @@ class CellProbe(ProbeGrid):
         self.samples = []
         self.signed_samples = []
         self.native_absolute_samples = []
+        self.observer_seconds += perf_counter() - start
         new, info = MaskedMUSCL.step(self, *args, **kwargs)
+        start = perf_counter()
         self.last_quadrature, roundoff = checked_quadrature(
             self.samples,
             self.signed_samples,
@@ -206,6 +198,7 @@ class CellProbe(ProbeGrid):
             raise RuntimeError(
                 "Cellwise SSP-RK2 quadrature differs beyond floating-point roundoff"
             )
+        self.observer_seconds += perf_counter() - start
         return new, info
 
 
@@ -468,7 +461,7 @@ class MonthlyRunner:
         local = []
         stages = []
         adv = []
-        wall = {"A": 0.0, "B": 0.0, "cell_diagnostics": 0.0}
+        wall = {"probe": 0.0, "A": 0.0, "B": 0.0, "cell_diagnostics": 0.0}
         physical = 0.0
         a_count = 0
         max_cell_projection = 0.0
@@ -502,6 +495,7 @@ class MonthlyRunner:
                     if parent.control:
                         physical += dt
                 else:
+                    wall["probe"] += parent.grid.observer_seconds
                     increments["horizontal_advection"][:] += new - old
                     for k, v in parent.grid.cell_quadrature.items():
                         transport[k].ravel()[parent.grid.active] += v
@@ -781,15 +775,25 @@ class MonthlyRunner:
             ("heat_content", content(state, data)),
         ]:
             write_json(folder / f"{name}.json", obj)
+        solver = sum(r["diagnostics_seconds"] for r in self.sink.records)
+        # Keep legacy inclusive fields for readers; only this partition is additive.
+        exclusive = {
+            "advection_except_probe": wall["A"] - wall["probe"],
+            "advection_probe": wall["probe"],
+            "implicit_except_record": wall["B"] - solver,
+            "solver_record": solver,
+            "cell_diagnostics": wall["cell_diagnostics"],
+            "stage_monitor": sum(monitor.seconds.values()),
+        }
+        exclusive["coupling_other"] = elapsed - sum(exclusive.values())
         perf = {
+            "exclusive_integration_seconds": exclusive,
             "integration_seconds": elapsed,
             "implicit_seconds": wall["B"],
             "advection_seconds": wall["A"],
             "cell_diagnostic_seconds": wall["cell_diagnostics"],
             "monitor_seconds": monitor.seconds,
-            "solver_diagnostic_seconds": sum(
-                r["diagnostics_seconds"] for r in self.sink.records
-            ),
+            "solver_diagnostic_seconds": solver,
             "coupling_intervals": budget["coupling_pieces"],
             "advection_substeps": sum(r["substeps"] for r in adv),
             "CG_mean": float(np.mean([r["iterations"] for r in self.sink.records])),

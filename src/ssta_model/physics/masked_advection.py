@@ -449,7 +449,10 @@ class MaskedMUSCL(TransportGrid):
         return q
 
     def rhs_numpy(self, t, boundary, order=2):
-        q = self.reconstructed_faces(t, boundary, order)
+        return self._rhs_from_faces(t, self.reconstructed_faces(t, boundary, order))
+
+    def _rhs_from_faces(self, t, q):
+        """Apply the NumPy tendency to the current stage's reconstructed faces."""
         n = len(t)
         rate = np.bincount(
             self.left_cell,
