@@ -7,7 +7,7 @@ import numpy as np
 
 from ssta_model.core.preview import diffusion_stepper
 from ssta_model.file_identity import digest as checksum
-from ssta_model.physics.ekman_mean_gradient import spherical_gradient
+from ssta_model.physics.ekman_mean_gradient import RADIUS, spherical_gradient
 from ssta_model.physics.masked_advection import MaskedMUSCL
 
 RHO_CP = 1025.0 * 3990.0
@@ -248,12 +248,44 @@ def high_mode(s):
     return mode / abs(mode).max()
 
 
+class GradientStencil:
+    """Strict wet centres in row-major order, without dry or cap temporaries."""
+
+    def __init__(self, data):
+        # Reuse the authoritative stencil and its coordinate checks once.
+        support = np.isfinite(
+            gradient_magnitude(np.zeros_like(data["area"], dtype=float), data)
+        )
+        lat = np.deg2rad(data["latitude"][abs(data["latitude"]) != 90])
+        lon = np.deg2rad(data["longitude"])
+        self.weights = data["area"][support]
+        self.dy = 2 * RADIUS * (lat[1] - lat[0])
+        y, x = np.nonzero(support)
+        width = support.shape[1]
+        self.dx = (
+            2 * RADIUS * (lon[1] - lon[0]) * np.cos(np.deg2rad(data["latitude"]))[y]
+        )
+        self.left = y * width + (x - 1) % width
+        self.right = y * width + (x + 1) % width
+        self.up = (y - 1) * width + x
+        self.down = (y + 1) * width + x
+
+    def rms(self, state):
+        t = state.ravel()
+        east = (t[self.right] - t[self.left]) / self.dx
+        north = (t[self.down] - t[self.up]) / self.dy
+        return float(
+            np.sqrt(np.average(np.hypot(east, north) ** 2, weights=self.weights)) * 1e5
+        )
+
+
 class StageMonitor:
     """Read-only N02/N03 scalar diagnostics after each actual A/B split stage."""
 
     def __init__(self, item, s):
         self.item = item
         self.s = s
+        self.gradient = None
         self.contrast_support = _contrast_support(item)
         self.mode = high_mode(s)
         self.normal = float(np.sum(s.geometry.mass * self.mode**2))
@@ -261,7 +293,7 @@ class StageMonitor:
         self.month = None
         self.seconds = {"A": 0.0, "B": 0.0, "initial": 0.0}
 
-    def sample(self, state, kind, dt):
+    def sample(self, state, kind, dt, *, detail=True):
         from time import perf_counter
 
         started = perf_counter()
@@ -269,26 +301,25 @@ class StageMonitor:
         data = self.item["data"]
         g = s.geometry
         reduced = g.reduce(state, s.native_mass) / g.mass
-        r, m = roughness(state, self.item, support=self.contrast_support)
         active = state[data["active"]]
-        gradient = gradient_magnitude(state, data)
-        use = np.isfinite(gradient) & data["active"]
+        r = m = gradient = projection = None
+        if detail:
+            if self.gradient is None:
+                self.gradient = GradientStencil(data)
+            gradient = self.gradient.rms(state)
+            r, m = roughness(state, self.item, support=self.contrast_support)
+            projection = float(np.sum(g.mass * reduced * self.mode) / self.normal)
         self.records.append(
             {
                 "month": self.month,
                 "stage_index": len(self.records),
                 "operator": kind,
                 "dt_seconds": float(dt),
-                "high_mode_projection_K": float(
-                    np.sum(g.mass * reduced * self.mode) / self.normal
-                ),
+                "high_mode_projection_K": projection,
                 "volume_weighted_square_norm_K2_m3": float(np.sum(g.mass * reduced**2)),
                 "neighbour_contrast_rms_K": r,
                 "neighbour_contrast_maximum_K": m,
-                "gradient_rms_K_100km": float(
-                    np.sqrt(np.average(gradient[use] ** 2, weights=data["area"][use]))
-                    * 1e5
-                ),
+                "gradient_rms_K_100km": gradient,
                 "minimum_K": float(active.min()),
                 "maximum_K": float(active.max()),
             }
@@ -319,6 +350,12 @@ class SolverSink:
         self.records = []
         self.month = None
         self.month_step = 0
+
+    percentile_stride = 1
+
+    @property
+    def report_percentiles(self):
+        return (self.month_step + 1) % self.percentile_stride == 0
 
     def begin_month(self, month):
         self.month = str(month)

@@ -1,9 +1,12 @@
 # Fixed winter layer · current project state
 
-**30 December 2026 · [E04g-1](docs/engineering/e04g1_numerical_fidelity.md) complete.** The offline comparator
-reproduced the exact restart and measured 7.26e−17 K pooled backend
-volume RMS at monthly B0 endpoints versus 6.27e−6 K for February
-refinement on its separate clock. No approximate mode qualified.
+**30 December 2026 · [E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) complete.**
+Matched native year 188.20 → 175.68 s with full evidence (default);
+162.27 s with experimental daily detail. Both reproduced the original
+E04f decoded states and tendencies exactly. Daily monitoring misses
+transient features and is not full-service evidence. No approximate mode
+qualified. [E04g-1](docs/engineering/e04g1_numerical_fidelity.md) remains
+the comparison contract.
 
 **[E04f](docs/engineering/e04f_integrated_qualification.md) · Outcome A.**
 Direct E03d → E04e native speedup 1.52× end to end. Both backends
@@ -200,7 +203,9 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04e** (complete, B) — Thermal graph and projection efficiency, solver screening.
 - **E04f** (complete, A) — Integrated qualification and full-precision annual reference.
 - **E04g-1** (complete) — Numerical fidelity calibration and Pareto selection.
-- **E04g-2** (proposed only) — Diagnostic overhead, reporting cadence and weighted statistics.
+- **E04g-2** (complete) — Diagnostic overhead, reporting cadence and weighted statistics.
+- **E04g-3** (proposed only) — Solver algorithms, preconditioning and convergence tolerances.
+- **E04g-4–6** (deferred) — Precision and kernels, time integration, then combined qualification.
 - **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — encoding, retention, restart and analysis trade-offs; no policy change.
 - **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
 - **V04-R** — Interactive restoration and historical replay.

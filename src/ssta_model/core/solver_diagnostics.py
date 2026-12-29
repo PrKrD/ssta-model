@@ -19,9 +19,12 @@ def solver_record(stepper, matrix, rhs, x, old, new, source, physical, dt):
     r = rhs - matrix @ x
     rhs_norm = float(np.linalg.norm(rhs))
     absolute = float(np.linalg.norm(r))
-    j = int(np.argmax(abs(physical)))
+    magnitude = abs(physical)
+    j = int(np.argmax(magnitude))
     members = g.active[g.mapping == j]
-    p95, p99 = weighted_percentiles(abs(physical), g.area)
+    p95 = p99 = None
+    if getattr(getattr(stepper, "diagnostics", None), "report_percentiles", True):
+        p95, p99 = map(float, weighted_percentiles(magnitude, g.area))
     diagonal = matrix.diagonal()
     rate = (
         0.0
@@ -35,12 +38,12 @@ def solver_record(stepper, matrix, rhs, x, old, new, source, physical, dt):
         "true_algebraic_relative_residual": absolute / rhs_norm
         if rhs_norm
         else absolute,
-        "physical_maximum_W_m2": float(abs(physical).max()),
+        "physical_maximum_W_m2": float(magnitude[j]),
         "physical_area_rms_W_m2": float(
             np.sqrt(np.average(physical**2, weights=g.area))
         ),
-        "physical_p95_W_m2": float(p95),
-        "physical_p99_W_m2": float(p99),
+        "physical_p95_W_m2": p95,
+        "physical_p99_W_m2": p99,
         "conversion_roundoff_maximum_W_m2": float(
             abs(physical + stepper.rho_cp * r).max()
         ),

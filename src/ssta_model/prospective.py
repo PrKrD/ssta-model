@@ -432,6 +432,7 @@ def runtime_settings(r):
         r.control,
         r.days,
         r.preflight_only,
+        getattr(r, "reporting", "full"),
         r.configuration_path,
         r.context.get("member"),
         getattr(r.prescribed_source_provider, "enabled", None),

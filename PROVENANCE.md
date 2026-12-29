@@ -3,6 +3,14 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) (30 December 2026):
+same per-stage extrema and reduced-volume norms; shared exact refinement
+sort, invariant gradient stencil and within-month forcing increments.
+Daily detail is a distinct optional observation contract. Unsampled values
+are null, not zero; a B-step residual is not a completed B0 observation.
+No change to the physical model, tolerances, scientific thresholds or
+retention. Use each original tree and pins for historical reproduction.
+
 [E04g-1](docs/engineering/e04g1_numerical_fidelity.md) (30 December 2026) freezes candidate minus
 native E04f, physical-duration endpoint weights, area and fixed-volume
 energies, matched-control contrast and independent budget context.

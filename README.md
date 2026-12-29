@@ -23,7 +23,9 @@ shares same-stage face diagnostics without reducing monitoring coverage.
 [E04f](docs/engineering/e04f_integrated_qualification.md) separately qualifies
 twelve months through January 2009 with a July restart and full audits.
 [E04g-1](docs/engineering/e04g1_numerical_fidelity.md) compares those retained fields and budgets offline.
-It does not change the execution policy.
+[E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) reuses invariant
+diagnostic work and keeps full reporting by default. Daily detail is
+experimental and omits observations, not physical checks.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

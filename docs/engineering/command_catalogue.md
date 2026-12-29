@@ -160,3 +160,13 @@ Disposable preview slots 1–5 are not scientific storage.
   not presumed unused or safe to run. Check the owning report and entry point
   for writes, authorization and [retention rules](../scientific_data_retention_policy.md).
   The [E03c report](e03c_repository_restructuring.md) records the verified boundary.
+
+## Diagnostic cadence (E04g-2)
+
+The default remains full. For a **new** bounded e03d or e04f directory
+only, add `--reporting daily` to the corresponding command above for
+experimental daily gradient, high-mode and roughness detail and daily
+solver residual percentiles. Use the same option on restart; no change
+within a history. Null fields mean unsampled. This is not a switch for
+portable, preflight or interactive execution. Do not feed reduced evidence
+to full-record historical analyses. See [policy and replay](e04g2_diagnostic_overhead.md).

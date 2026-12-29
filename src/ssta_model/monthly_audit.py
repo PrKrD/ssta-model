@@ -19,7 +19,34 @@ def read(path):
 SOURCE_NAME = "incoming_subsurface_heating"
 
 
-def case_summary(folder):
+def reporting_rows(monitors, solves, reporting, days, control):
+    """Check exact null pattern: only expensive observations may be absent."""
+    if reporting not in ("daily", "full"):
+        raise ValueError("Unknown reporting policy")
+    stride = 1 if reporting == "full" else round(1 / days)
+    stages = 1 if reporting == "full" or control else 3
+    keys = (
+        "gradient_rms_K_100km",
+        "neighbour_contrast_rms_K",
+        "neighbour_contrast_maximum_K",
+        "high_mode_projection_K",
+    )
+    for rows, step, fields in (
+        (monitors, stride * stages, keys),
+        (solves, stride, ("physical_p95_W_m2", "physical_p99_W_m2")),
+    ):
+        for i, row in enumerate(rows, 1):
+            for key in fields:
+                if (
+                    row[key] is not None
+                    if i % step
+                    else row[key] is None or not isfinite(row[key])
+                ):
+                    raise ValueError("Incorrect diagnostic coverage")
+    return monitors[stride * stages - 1 :: stride * stages]
+
+
+def case_summary(folder, *, reporting=None, days=None, control=None):
     def checked(value, field, limit):
         if not isfinite(value) or value > limit:
             raise ValueError(
@@ -37,6 +64,7 @@ def case_summary(folder):
     st = read(folder / "stages.json")
     a = read(folder / "advection.json")
     m = read(folder / "monitor.json")
+    detail = m if reporting is None else reporting_rows(m, s, reporting, days, control)
     for i, solve in enumerate(s):
         if solve["rejected"] or solve["cg_status"] != 0:
             raise ValueError(
@@ -58,10 +86,10 @@ def case_summary(folder):
         "minimum_K": min(x["minimum_K"] for x in m),
         "maximum_K": max(x["maximum_K"] for x in m),
         "maximum_neighbour_contrast_K": max(
-            x["neighbour_contrast_maximum_K"] for x in m
+            x["neighbour_contrast_maximum_K"] for x in detail
         ),
-        "maximum_gradient_K_100km": max(x["gradient_rms_K_100km"] for x in m),
-        "maximum_high_mode_K": max(abs(x["high_mode_projection_K"]) for x in m),
+        "maximum_gradient_K_100km": max(x["gradient_rms_K_100km"] for x in detail),
+        "maximum_high_mode_K": max(abs(x["high_mode_projection_K"]) for x in detail),
     }
     checked(b["whole_step_relative_budget"], "whole_step_relative_budget", 1e-8)
     checked(
@@ -273,9 +301,12 @@ def audit_case(
     frozen,
     code=None,
     completed_states=False,
+    reporting=None,
 ):
     """Independent actual-calendar source/heat/paired/damping/boundary audit."""
-    summary = case_summary(folder)
+    summary = case_summary(
+        folder, reporting=reporting, days=days, control=phase == "L_control"
+    )
     data = item["data"]
     active = data["active"]
     A = data["area"]

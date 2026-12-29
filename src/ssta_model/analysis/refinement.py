@@ -117,9 +117,10 @@ def difference_statistics(difference, area, mask):
     if not use.any():
         return None
     d, w = np.abs(difference[use]), area[use]
+    p95, p99 = percentile(d, w, [95, 99])
     return {
         "rms_K": float(np.sqrt(np.average(d * d, weights=w))),
-        "p95_K": float(percentile(d, w, [95])[0]),
-        "p99_K": float(percentile(d, w, [99])[0]),
+        "p95_K": float(p95),
+        "p99_K": float(p99),
         "maximum_K": float(d.max()),
     }

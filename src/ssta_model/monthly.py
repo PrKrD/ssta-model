@@ -39,27 +39,39 @@ PROCESSES = [
 ]
 
 
-def implicit_increments(s, old, new, atm, ek, dt, prescribed_sources=None):
+def _forcing_increments(s, atm, ek, dt, sources):
+    g = s.geometry
+    active = np.zeros_like(ek, dtype=bool)
+    active.ravel()[g.active] = True
+    fields = {
+        "atmospheric_heating": atm,
+        "ekman_heating": supported_heating(ek, active)[0],
+        **(sources or {}),
+    }
+    return {
+        name: g.expand(dt * g.reduce(field, s.native_area) / (s.rho_cp * g.mass))
+        for name, field in fields.items()
+    }
+
+
+def implicit_increments(
+    s, old, new, atm, ek, dt, prescribed_sources=None, *, forcing=None
+):
     """Actual CN increments on shared thermal DOFs, expanded to native cells.
 
     A cap is one physical thermal DOF. Any existing projection of its native
     representation is recorded separately and included in geometry redistribution.
     """
     g = s.geometry
-    active = np.zeros_like(ek, dtype=bool)
-    active.ravel()[g.active] = True
     before = g.reduce(old, s.native_mass) / g.mass
     after = g.reduce(new, s.native_mass) / g.mass
     avg = 0.5 * (before + after)
     projection = g.expand(before) - old
     values = {
-        "atmospheric_heating": g.expand(
-            dt * g.reduce(atm, s.native_area) / (s.rho_cp * g.mass)
-        ),
-        "ekman_heating": g.expand(
-            dt
-            * g.reduce(supported_heating(ek, active)[0], s.native_area)
-            / (s.rho_cp * g.mass)
+        **(
+            _forcing_increments(s, atm, ek, dt, prescribed_sources)
+            if forcing is None
+            else forcing
         ),
         "surface_damping": g.expand(-dt * g.area * s.gamma * avg / (s.rho_cp * g.mass)),
         "vertical_exchange": g.expand(
@@ -69,10 +81,6 @@ def implicit_increments(s, old, new, atm, ek, dt, prescribed_sources=None):
         ),
         "horizontal_diffusion": g.expand(-dt * g.exchange(avg) / g.mass) + projection,
     }
-    for name, field in (prescribed_sources or {}).items():
-        values[name] = g.expand(
-            dt * g.reduce(field, s.native_area) / (s.rho_cp * g.mass)
-        )
     return values, projection
 
 
@@ -453,6 +461,9 @@ class MonthlyRunner:
             ):
                 raise ValueError("Missing matched B control endpoints")
         self.sink.begin_month(month)
+        daily_reporting = getattr(self, "reporting", "full") == "daily"
+        self.sink.percentile_stride = round(1 / self.days) if daily_reporting else 1
+        forcing_by_dt = {}
         self.sink.records = []
         monitor = self.monitor
         monitor.month = str(month)
@@ -515,8 +526,19 @@ class MonthlyRunner:
                 wall[self.kind] += perf_counter() - start
                 start = perf_counter()
                 if self.kind == "B":
+                    if dt not in forcing_by_dt:
+                        forcing_by_dt[dt] = _forcing_increments(
+                            parent.s, atm, ek, dt, sources
+                        )
                     fields, proj = implicit_increments(
-                        parent.s, old, new, atm, ek, dt, sources
+                        parent.s,
+                        old,
+                        new,
+                        atm,
+                        ek,
+                        dt,
+                        sources,
+                        forcing=forcing_by_dt[dt],
                     )
                     for k, v in fields.items():
                         increments[k] += v
@@ -535,7 +557,13 @@ class MonthlyRunner:
                     if a_count % 2 == 0:
                         physical += 2 * dt
                 wall["cell_diagnostics"] += perf_counter() - start
-                monitor.sample(new, self.kind, dt)
+                completed = parent.control or (self.kind == "A" and a_count % 2 == 0)
+                monitor.sample(
+                    new,
+                    self.kind,
+                    dt,
+                    detail=not daily_reporting or (completed and physical % 86400 == 0),
+                )
                 local.append(
                     {
                         "operator": self.kind,

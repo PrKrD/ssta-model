@@ -193,6 +193,7 @@ class GuardedHistory(CompactHistory):
                 bounds=["2008-02-01", "2009-02-01" if annual else "2008-04-01"],
                 order=list(schedule(months)),
                 verification=["B0/" + h + "/2008-02" for h in HEMISPHERES],
+                reporting=getattr(rs["L0", "north"], "reporting", "full"),
                 sampling="February B0 completed steps; otherwise monthly endpoints",
                 controls="common half-day endpoints",
                 sites={h: rs["L0", h].locations for h in HEMISPHERES},
@@ -271,20 +272,22 @@ def run(root, admission, hook=lambda *args: None):
     return _execute(root, admission, hook)
 
 
-def qualify(root, admission, hook=lambda *args: None):
+def qualify(root, admission, hook=lambda *args: None, *, reporting="full"):
     """Explicit, non-extensible E03d execution; never a general B launcher."""
     representative.check_plan(admission)
-    return _execute(root, admission, hook)
+    return _execute(root, admission, hook, reporting=reporting)
 
 
-def qualify_annual(root, admission, hook=lambda *args: None):
+def qualify_annual(root, admission, hook=lambda *args: None, *, reporting="full"):
     """Only February 2008 through January 2009, with February refinement."""
     representative.check_plan(admission)
-    return _execute(root, admission, hook, annual=True)
+    return _execute(root, admission, hook, annual=True, reporting=reporting)
 
 
-def _execute(root, admission, hook, *, annual=False):
+def _execute(root, admission, hook, *, annual=False, reporting="full"):
     real = not admission.plan.portable
+    if reporting not in ("full", "daily") or (not real and reporting != "full"):
+        raise ValueError("Unsupported reporting cadence")
     verify = representative.verify if real else portable_audit.verify
 
     root = absolute(root)
@@ -303,6 +306,9 @@ def _execute(root, admission, hook, *, annual=False):
             if real
             else runners(admission)
         )
+        if real:
+            for runner in rs.values():
+                runner.reporting = reporting
         history = GuardedHistory(root, admission, rs, frozen, annual=annual)
         manifest = out / "inputs.json"
         if manifest.is_symlink():
@@ -459,7 +465,15 @@ def main():
         type=Path,
         help="trusted implementation JSON for an existing native build",
     )
+    parser.add_argument(
+        "--reporting",
+        choices=("full", "daily"),
+        default="full",
+        help="Experimental daily detail only for real bounded runs",
+    )
     args = parser.parse_args()
+    if args.reporting != "full" and args.mode not in ("e03d", "e04f"):
+        parser.error("Daily reporting requires e03d or e04f")
     root = absolute(args.output)
     fixture = None
     if args.mode == "portable":
@@ -477,7 +491,11 @@ def main():
         print(encode(admission.kernel.implementation), flush=True)
     if args.mode != "preflight":
         execute = {"portable": run, "e03d": qualify, "e04f": qualify_annual}
-        history = execute[args.mode](root, admission)
+        history = execute[args.mode](
+            root,
+            admission,
+            **({"reporting": args.reporting} if args.reporting != "full" else {}),
+        )
         print(f"Verified {history.count} accepted transactions")
     else:
         rs, frozen = runners(admission)

@@ -11,6 +11,9 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-2](e04g2_diagnostic_overhead.md) measures exact diagnostic reuse
+and an optional reduced service. ENG-014 retains its full-service scope.
+
 [E04g-1](e04g1_numerical_fidelity.md) adds read-only comparison evidence
 to ENG-014, without changing its verification boundary or authorizing
 reduced coverage. E05 storage options remain proposals.

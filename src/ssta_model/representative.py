@@ -164,6 +164,7 @@ def verify(folder, r, i, previous, cb, ca, frozen):
         frozen=frozen["execution"]["source"]["files"],
         code=frozen["code"],
         completed_states=not r.control and i == 1,
+        reporting=frozen["qualification"]["reporting"],
     )
     m = r.data["active"]
     v = (r.data["area"] * r.data["H"])[m]
