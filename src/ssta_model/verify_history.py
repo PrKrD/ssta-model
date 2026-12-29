@@ -12,7 +12,7 @@ from ssta_model.file_identity import digest
 from ssta_model.headless import LABELS, history_contract
 from ssta_model.monthly_audit import read
 from ssta_model.prospective import schedule
-from ssta_model.representative import verify_membership
+from ssta_model.representative import calendar, verify_membership
 
 
 def inspect(root, expected=None):
@@ -26,13 +26,21 @@ def inspect(root, expected=None):
         if expected is not None and pin != expected:
             raise ValueError("Unexpected execution manifest")
         identity = read(manifest)
-        real = identity["experiment"] == "E03d"
+        annual = identity["experiment"] == "E04f"
+        real = annual or identity["experiment"] == "E03d"
         version = identity.get("journal_version", 2)
         if version not in (2, 3) or (
             not real and identity["experiment"] != "headless-portable-v1"
         ):
             raise ValueError("Unsupported headless history")
-        months = ("2008-01", "2008-02", "2008-03")
+        months = calendar(annual)
+        if annual and (
+            version != 3
+            or identity["qualification"]["bounds"] != ["2008-02-01", "2009-02-01"]
+            or identity["qualification"]["verification"]
+            != ["B0/north/2008-02", "B0/south/2008-02"]
+        ):
+            raise ValueError("Incorrect annual qualification")
         order = schedule(months)
         request = identity["execution"]["request"]
         if (

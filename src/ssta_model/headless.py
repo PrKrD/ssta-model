@@ -1,4 +1,4 @@
-"""Headless portable, non-integrating preflight and bounded E03d routes."""
+"""Headless portable, non-integrating preflight and bounded E03d/E04f routes."""
 
 import argparse
 import json
@@ -158,12 +158,14 @@ def history_contract(root, out, months, real):
 
 
 class GuardedHistory(CompactHistory):
-    def __init__(self, root, admission, rs, frozen):
+    def __init__(self, root, admission, rs, frozen, *, annual=False):
         self.admission = admission
         self.rs = rs
         self.initials = {}
         self.real = not admission.plan.portable
-        months = admission.plan.months[:3] if self.real else admission.plan.months
+        months = representative.calendar(annual)
+        if (annual and not self.real) or admission.plan.months[: len(months)] != months:
+            raise ValueError("Wrong bounded execution calendar")
         self.layout = tuple(
             LABELS[k.split("/")[0]] + "/" + k.split("/", 1)[1] for k in schedule(months)
         )
@@ -172,7 +174,11 @@ class GuardedHistory(CompactHistory):
         out = root / "output"
         identity = dict(
             journal_version=3,
-            experiment="E03d" if self.real else "headless-portable-v1",
+            experiment="E04f"
+            if annual
+            else "E03d"
+            if self.real
+            else "headless-portable-v1",
             member=admission.plan.member,
             execution=frozen,
             code={
@@ -184,7 +190,7 @@ class GuardedHistory(CompactHistory):
         )
         if self.real:
             identity["qualification"] = dict(
-                bounds=["2008-02-01", "2008-04-01"],
+                bounds=["2008-02-01", "2009-02-01" if annual else "2008-04-01"],
                 order=list(schedule(months)),
                 verification=["B0/" + h + "/2008-02" for h in HEMISPHERES],
                 sampling="February B0 completed steps; otherwise monthly endpoints",
@@ -271,7 +277,13 @@ def qualify(root, admission, hook=lambda *args: None):
     return _execute(root, admission, hook)
 
 
-def _execute(root, admission, hook):
+def qualify_annual(root, admission, hook=lambda *args: None):
+    """Only February 2008 through January 2009, with February refinement."""
+    representative.check_plan(admission)
+    return _execute(root, admission, hook, annual=True)
+
+
+def _execute(root, admission, hook, *, annual=False):
     real = not admission.plan.portable
     verify = representative.verify if real else portable_audit.verify
 
@@ -285,11 +297,13 @@ def _execute(root, admission, hook):
             and not (out / "inputs.json").exists()
             and any(p.name != "writer.lock" for p in out.iterdir())
         ):
-            raise ValueError("Expected fresh output or matching E03d history")
+            raise ValueError("Expected fresh output or matching qualification history")
         rs, frozen = (
-            representative.real_runners(admission) if real else runners(admission)
+            representative.real_runners(admission, annual=annual)
+            if real
+            else runners(admission)
         )
-        history = GuardedHistory(root, admission, rs, frozen)
+        history = GuardedHistory(root, admission, rs, frozen, annual=annual)
         manifest = out / "inputs.json"
         if manifest.is_symlink():
             raise ValueError("Unsafe manifest")
@@ -436,7 +450,7 @@ def _execute(root, admission, hook):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("portable", "preflight", "e03d"))
+    parser.add_argument("mode", choices=("portable", "preflight", "e03d", "e04f"))
     parser.add_argument("--backend", required=True, choices=("numpy", "native"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path)
@@ -461,8 +475,9 @@ def main():
     )
     if admission.kernel is not None:
         print(encode(admission.kernel.implementation), flush=True)
-    if args.mode in ("portable", "e03d"):
-        history = (qualify if args.mode == "e03d" else run)(root, admission)
+    if args.mode != "preflight":
+        execute = {"portable": run, "e03d": qualify, "e04f": qualify_annual}
+        history = execute[args.mode](root, admission)
         print(f"Verified {history.count} accepted transactions")
     else:
         rs, frozen = runners(admission)

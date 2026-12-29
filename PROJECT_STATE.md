@@ -1,10 +1,10 @@
 # Fixed winter layer · current project state
 
-**30 December 2026 · [E04e](docs/engineering/e04e_thermal_optimisation.md) · Outcome B.**
-Compiled paired exchanges, reduction and expansion preserve exact own-backend
-records. Across two blocks, median paired complete gains were 1.09× and
-1.04×; ordinary March gains did not repeat. Unchanged SciPy CG, line LU,
-percentiles and science gates. Use a fresh native build. E04f not started.
+**30 December 2026 · [E04f](docs/engineering/e04f_integrated_qualification.md) · Outcome A.**
+Direct E03d → E04e native speedup 1.52× end to end. Both backends
+completed February 2008–January 2009, with exact native July restart.
+The native full-precision reference took 298.67 s including prefix comparison;
+it starts from zero and establishes no climate skill.
 The [headless pair](docs/engineering/command_catalogue.md) now authenticates
 execution assets at admission, fresh restart and completion. Static arrays
 are protected in memory; check active bindings, new reads and accepted
@@ -193,7 +193,8 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04c** (complete, A) — Monitoring, diagnostics and redundant numerical evaluations.
 - **E04d** (complete, A) — Advection kernels, allocation and data movement.
 - **E04e** (complete, B) — Thermal graph and projection efficiency, solver screening.
-- **E04f** — Integrated performance and equivalence requalification.
+- **E04f** (complete, A) — Integrated qualification and full-precision annual reference.
+- **E04g** (proposed only) — Bounded accuracy–performance investigation.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
 - **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
 - **V04-R** — Interactive restoration and historical replay.

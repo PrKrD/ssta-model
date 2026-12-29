@@ -11,7 +11,7 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
-**30 December 2026 · [E04e](e04e_thermal_optimisation.md), Outcome B.**
+**30 December 2026 · [E04f](e04f_integrated_qualification.md), Outcome A.**
 Nineteen corrected and verified (001–015, 031–034), four open. The bounded pair is not historical replay.
 See the [command catalogue](command_catalogue.md) and [migration ledger](e03c_source_transitions.json).
 The table shows current ownership; the E01 records preserve original ownership.

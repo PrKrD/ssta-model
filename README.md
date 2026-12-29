@@ -20,7 +20,8 @@ for launch and restart. [E04c](docs/engineering/e04c_monitoring_and_diagnostics.
 shares same-stage face diagnostics without reducing monitoring coverage.
 [E04d](docs/engineering/e04d_advection_optimisation.md) compiles native cell accounting.
 [E04e](docs/engineering/e04e_thermal_optimisation.md) adds native thermal face and projection loops. Use a fresh build and output root.
-Use a fresh native build directory for the new implementation.
+[E04f](docs/engineering/e04f_integrated_qualification.md) separately qualifies
+twelve months through January 2009 with a July restart and full audits.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

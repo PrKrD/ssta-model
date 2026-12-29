@@ -1,4 +1,4 @@
-"""E03d-only policy and audits for the shared headless monthly loop."""
+"""E03d and E04f policies and audits for the shared headless monthly loop."""
 
 import numpy as np
 import xarray as xr
@@ -55,20 +55,28 @@ def check_plan(a):
         raise ValueError("E03d requires the full authenticated real admission")
 
 
+def calendar(annual):
+    """January bracket followed by exactly two or twelve integrated months."""
+    return tuple(map(str, np.datetime64("2008-01") + np.arange(13 if annual else 3)))
+
+
 class ZeroIncoming:
     enabled = False
     identity = {"enabled": False, "policy": "B0 zero incoming anomaly"}
 
-    def __init__(self, active):
+    def __init__(self, active, *, annual=False):
+        self.annual = annual
         self.active = active
 
     def __call__(self, index):
-        if index not in (1, 2):
+        if index not in range(1, 13 if self.annual else 3):
             raise ValueError("Outside qualification")
         return {SOURCE_NAME: np.where(self.active, 0.0, np.nan)}
 
 
 class BoundedMonth(MonthlyRunner):
+    annual = False
+
     def _resolved(self, phase, backend):
         donor = self.prescribed_source_provider
         if (
@@ -80,18 +88,20 @@ class BoundedMonth(MonthlyRunner):
                 else type(donor) is not ZeroIncoming
                 or donor.active is not self.data["active"]
                 or donor.enabled is not False
+                or donor.annual != self.annual
             )
         ):
             raise ValueError("Changed real execution policy")
         return super()._resolved(phase, backend)
 
     def month(self, index, *args, **kwargs):
-        if index not in ((1,) if self.days == 0.25 else (1, 2)):
+        stop = 2 if self.days == 0.25 else 13 if getattr(self, "annual", False) else 3
+        if index not in range(1, stop):
             raise ValueError("Outside qualification")
         return super().month(index, *args, **kwargs)
 
 
-def real_runners(a):
+def real_runners(a, *, annual=False):
     check_plan(a)
     frozen = a.verify()
     rs = {}
@@ -115,10 +125,13 @@ def real_runners(a):
                 months=b.MONTHS,
                 prescribed_source_provider=None
                 if control
-                else ZeroIncoming(item["data"]["active"]),
+                else ZeroIncoming(
+                    item["data"]["active"], annual=annual and label != "fine"
+                ),
                 b_case=case,
                 sites=sites(item["data"], h),
             )
+            rs[label, h].annual = annual and label != "fine"
     return rs, frozen
 
 
@@ -331,7 +344,7 @@ def refine(history, key, r, previous, cb, ca):
 
 
 def verify_membership(history):
-    """Reject additional scientific products outside the eight transaction folders."""
+    """Reject additional scientific products outside the bounded transaction folders."""
     out = history.out
     expected = {
         out / name
@@ -363,4 +376,4 @@ def verify_membership(history):
         and not p.is_relative_to(out / "interrupted")
     }
     if actual != expected:
-        raise ValueError("Unexpected E03d output membership")
+        raise ValueError("Unexpected E03d/E04f output membership")

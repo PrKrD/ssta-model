@@ -205,9 +205,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04c](engineering/e04c_monitoring_and_diagnostics.md) | E04b | Stage-local face reuse, fixed monitor support and exclusive timing | Outcome A; ENG-014 verified, full monitoring retained | M |
 | [E04d](engineering/e04d_advection_optimisation.md) | E04c | Native face loop, compiled cell bins and calibrated matched trials | Outcome A; same-backend exact, 1.53× combined in repeat block | M |
 | [E04e](engineering/e04e_thermal_optimisation.md) | E04d | Native thermal faces and projection, solver screening | Outcome B; exact same-backend qualification, unchanged CG | M |
+| [E04f](engineering/e04f_integrated_qualification.md) | E03d / E04e | Direct equivalence, annual full-precision baseline and July restart | Outcome A; 48 primary transactions, 1.52× direct native wall speedup | M |
 
 ## Deferred work
 
-**D** · E04e and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04g and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

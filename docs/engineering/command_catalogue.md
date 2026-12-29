@@ -49,6 +49,17 @@ python -m ssta_model.headless e03d --backend numpy --output "$root/runs/qualific
 python -m ssta_model.headless e03d --backend native --output "$root/runs/qualification-native" --cache "$root/runs/qualification-build"
 ```
 
+The separate [E04f qualification](e04f_integrated_qualification.md) uses
+the same thread limits and admission, but a distinct 48-transaction v3
+identity. Choose one backend and a fresh destination. The initial forcing
+bracket is January 2008; only February 2008 through January 2009 advance.
+
+```sh
+python -m ssta_model.headless e04f --backend native --output "$root/runs/annual-native" --cache "$root/runs/annual-build"
+python -m ssta_model.headless e04f --backend numpy --output "$root/runs/annual-numpy"
+python -m ssta_model.verify_history --output "$root/runs/annual-native"
+```
+
 For native restart use the trusted pin procedure above. Do not infer a pin
 from an untrusted cache. Neither backend accepts a calendar override.
 The Git revision is part of the identity: a new commit needs new outputs.
@@ -56,7 +67,7 @@ The Git revision is part of the identity: a new commit needs new outputs.
 [E04b](e04b_execution_identity_efficiency.md) assumes one trusted local
 writer. Start a fresh process for a new identity. Do not edit the checkout,
 inputs, manifest or native cache during execution. Some edits are detected
-only at completion. Even eight heads are not a successful release: require
+only at completion. Even all scheduled heads are not a successful release: require
 the writer's successful exit, then inspect the history. If a final check
 fails, retain the evidence and diagnose it; do not reseal or skip the check.
 
@@ -80,7 +91,7 @@ python -m pytest tests/test_e04d.py tests/test_e04c.py tests/test_numerical_inte
 ## Full verification before reuse outside the writer
 
 Run [the verifier](../../src/ssta_model/verify_history.py) on a **completed**
-portable or E03d root (not its output subdirectory) before scientific use:
+portable, E03d or E04f root (not its output subdirectory) before scientific use:
 
 ```sh
 python -m ssta_model.verify_history --output "$root/runs/qualification-numpy"
@@ -99,6 +110,7 @@ Use the original verification routes for other historical formats.
 | [Headless](../../src/ssta_model/headless.py) portable | Synthetic only | [B settings](../../configs/v04b_prescribed_subsurface.toml), authenticated 6×12 fixture, February–March 2008. Float64 fixed-layer potential-temperature anomaly (K), zero initial state, half-day CN/ABA, γ 16.072239642825945, κ 1000. Writes initial and completed states, tendencies, physical proofs and v3 journal under output/. |
 | Headless preflight | No | North/south B0 and matched control; 60 months, February 2008–January 2013. Requires CNES/E3 and Annual24 below. Writes preflight.json and lock; native compilation can write cache. No real launch option. |
 | Headless e03d | Real, bounded | Same full admission; only February and March 2008, B0 and matched controls on both grids. February half/quarter-day B0 states, otherwise endpoints, tendencies, proofs and eight v3 commits. |
+| Headless e04f | Real, annual only | February 2008 B0 refinement, then ordinary endpoints through January 2009. Both hemispheres and phases; no calendar override. |
 | [M04 retained sources](../../experiments/verify_retained_research.py) `m04-sources` | No | Checks 20 original mappings by size and SHA-256; prints count. Not the historical two-repository `required` action. |
 | [Pinned baseline](../../experiments/run_baseline_sst.py) `--verify`; [Paint Drop](../../experiments/run_atlantic_paint_drop.py) `--verify` | No | Read existing protected packages. Baseline checks 61 float64 scientific states and display identity. Paint verifies hashes and reads diagnostics. Omit no flags: Paint without verify generates results. |
 | [Historical L](../../experiments/run_v04l_long_reference.py) `status` | No | Reads progress and counts v2 heads; can create output directory and writer lock. Not proof of a historical prefix. Never use `production --resume` across revisions. |

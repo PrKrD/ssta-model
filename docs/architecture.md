@@ -15,6 +15,10 @@ restricts the separate real command to eight transactions within the full
 probes. Each February B0 receipt additionally binds its quarter-day history,
 audit and [comparison](../src/ssta_model/analysis/refinement.py) on the same
 control endpoints. Only accepted primary endpoints feed March.
+[E04f](engineering/e04f_integrated_qualification.md) selects 48 transactions
+through January 2009 in the same loop. Both policies bind the actual order
+and bounds separately from the 240-entry admission. The annual command is
+v3 only, with the same February-only refinement; histories cannot mix.
 
 [E04a](engineering/e04a_history_verification.md) pins a canonical manifest
 and keeps committed state digests inside the exclusive writer. Verify active

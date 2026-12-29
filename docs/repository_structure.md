@@ -104,6 +104,9 @@ original layout. Scratch, evidence, display and restart products are distinct.
 subdirectory with v3 journals. Real preflight writes only a manifest and
 lock, not states. Bounded [E03d](engineering/e03d_representative_scale_qualification.md)
 adds real histories with separate numerical_verification products.
+[E04f](engineering/e04f_integrated_qualification.md) uses the same layout
+for a distinct annual identity. [Plots](../experiments/e04f_figures.py)
+consume retained summaries and maps, never launch the model.
 [E04a](engineering/e04a_history_verification.md) reads earlier headless v2 histories without migration.
 [E04b](engineering/e04b_execution_identity_efficiency.md) keeps runtime bindings
 in the headless process, not in a persistent cache. Use distinct absolute

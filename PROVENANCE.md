@@ -37,6 +37,14 @@ closure, independent control imports, thermal residuals and signed physical
 audits remain. Fixed stencil support is runner-local. Same sampling, method,
 inputs and acceptance limits; new source identity, no historical resealing.
 
+**30 December 2026 · [E04f](docs/engineering/e04f_integrated_qualification.md).**
+The fixed February 2008–January 2009 qualification is now the engineering
+reference for full-precision comparisons. No change to parameters, physics,
+forcing, monitoring or acceptance. The January bracket precedes zero
+initialization; 1 February 2009 is an endpoint, not another integration.
+This is not spun up or a replacement for A14. Preserve both Git references,
+original histories, builds and the separate annual execution identity.
+
 **30 December 2026 · [E04e](docs/engineering/e04e_thermal_optimisation.md).**
 The native build now includes ordered physical diffusion and cap transfers.
 The CSR system, CN factors, physical ledger, line solver, area percentiles

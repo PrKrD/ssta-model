@@ -434,7 +434,7 @@
       "original": "e01_original_findings.json#/records/7",
       "severity": "Medium",
       "owner": "E04b",
-      "scope": "New trusted local headless executions only; portable and bounded E03d pair, not historical L replay.",
+      "scope": "New trusted local headless executions only; portable and bounded E03d pair, not historical L replay. Also E04f annual B0/control qualification.",
       "status": "Corrected and verified",
       "disposition": "Admitted source, plan and native identity reused. Direct month lookup, protected static operands, active dependency and lazy-read checks, full entry and final verification. Inactive file detection deferred by owner decision.",
       "history": [
@@ -525,6 +525,19 @@
           "prior_checks": "Compare frozen v2 and v3, incremental use, inactive faults, restart, full inspection and scaling.",
           "prior_reopen": "Revisit on missed corruption, changed trust, membership, launch scope or scaling regression.",
           "prior_future_owner": "E04b"
+        },
+        {
+          "date": "2026-12-30",
+          "stage": "E04f",
+          "status": "Corrected and verified",
+          "prior_owner": "E04b",
+          "prior_status": "Corrected and verified",
+          "prior_scope": "New trusted local headless executions only; portable and bounded E03d pair, not historical L replay.",
+          "prior_disposition": "Admitted source, plan and native identity reused. Direct month lookup, protected static operands, active dependency and lazy-read checks, full entry and final verification. Inactive file detection deferred by owner decision.",
+          "prior_outstanding": "No change to historical drivers. Independent E06 verification and broader launch qualification remain separate.",
+          "prior_checks": "Matched native trials, package open and byte counts, cold/warm costs, exact both-backend science and restarts, changed helper and isolated binary rejection, schedule probes.",
+          "prior_reopen": "Reopen for new lazy dependencies or writable inputs, drift, failed completion checks, repeated hot-loop inventory or expanded trust or execution scope.",
+          "prior_future_owner": "E06"
         }
       ],
       "outstanding": "No change to historical drivers. Independent E06 verification and broader launch qualification remain separate.",
@@ -548,9 +561,12 @@
         "../../tests/test_e04a.py",
         "e04b_execution_identity_efficiency.md",
         "e04b_results.json",
-        "../../tests/test_e04b.py"
+        "../../tests/test_e04b.py",
+        "e04f_integrated_qualification.md",
+        "e04f_results.json",
+        "../../tests/test_e04f.py"
       ],
-      "checks": "Matched native trials, package open and byte counts, cold/warm costs, exact both-backend science and restarts, changed helper and isolated binary rejection, schedule probes.",
+      "checks": "Matched native trials, package open and byte counts, cold/warm costs, exact both-backend science and restarts, changed helper and isolated binary rejection, schedule probes. Annual 96 validations, five inventories, July restart and negative controls.",
       "future_owner": "E06"
     },
     "ENG-009": {
@@ -735,7 +751,7 @@
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
       "owner": "E04c",
-      "scope": "E04e native and NumPy monthly pair, portable and full E03d grids",
+      "scope": "E04e native and NumPy monthly pair, portable and full E03d grids. Also E04f annual B0/control qualification.",
       "status": "Corrected and verified",
       "disposition": "Reverified E04d observation and full thermal records after native projection and paired face changes. Same-backend replay exact.",
       "history": [
@@ -839,6 +855,19 @@
           "prior_checks": "Six calibrated native pairs, both backend restarts, exact signed cell and stage replay, independent budgets, sanitizer and buffer faults.",
           "prior_reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
           "prior_future_owner": "E06"
+        },
+        {
+          "date": "2026-12-30",
+          "stage": "E04f",
+          "status": "Corrected and verified",
+          "prior_owner": "E04c",
+          "prior_status": "Corrected and verified",
+          "prior_scope": "E04e native and NumPy monthly pair, portable and full E03d grids",
+          "prior_disposition": "Reverified E04d observation and full thermal records after native projection and paired face changes. Same-backend replay exact.",
+          "prior_outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
+          "prior_checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures.",
+          "prior_reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
+          "prior_future_owner": "E06"
         }
       ],
       "outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
@@ -866,9 +895,12 @@
         "../../tests/test_e04d.py",
         "e04e_thermal_optimisation.md",
         "e04e_results.json",
-        "../../tests/test_e04e.py"
+        "../../tests/test_e04e.py",
+        "e04f_integrated_qualification.md",
+        "e04f_results.json",
+        "../../tests/test_e04f.py"
       ],
-      "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures.",
+      "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring.",
       "future_owner": "E06"
     },
     "ENG-015": {
