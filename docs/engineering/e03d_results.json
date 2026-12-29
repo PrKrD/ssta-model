@@ -1,0 +1,6769 @@
+{
+ "base": "4e38afa2d208baf8416d09a95b62aa53de6ff7f8",
+ "reference": "39e67514d143d26e722392f435816130c00617ed0c67e4b05de356fba2fe136c",
+ "pin": {
+  "build": "265024e9e7eec506f4d2012d4b2e012bcc9e7e38f9ed889f1169fcdbd7a3e37f",
+  "source": "92f26c7d891a7881a17b601fad6ba424808d1da49f3efbd80702be5cf4ae4226",
+  "binary": "61755f6a591a7580169e227dc7ce063067c44ff5fec9df0db8224787b0aaaffa",
+  "wrapper": "3ccef7e94c51a83db011a87e844677e21db0c6870d9ffec2cf9bb0ed54e04e10"
+ },
+ "build_s": 0.8366979169950355,
+ "versions": {
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "xarray": "2026.9.0",
+  "netCDF4": "1.6.5"
+ },
+ "cross": {
+  "L0/north/2008-02": {
+   "max_K": 1.1102230246251565e-15,
+   "lat": 39.625,
+   "lon": 289.625,
+   "elapsed": 2289600.0,
+   "count": 1328312,
+   "samples": 116,
+   "maxima": [
+    1.0587911840678754e-22,
+    5.551115123125783e-17,
+    4.381847856693084e-15
+   ]
+  },
+  "numerical_verification/L0/north/2008-02": {
+   "max_K": 1.7763568394002505e-15,
+   "lat": 43.125,
+   "lon": 293.125,
+   "elapsed": 2397600.0,
+   "count": 3324610,
+   "samples": 232,
+   "maxima": [
+    1.5881867761018131e-22,
+    1.1102230246251565e-16,
+    3.617251883767132e-15
+   ]
+  },
+  "L0/north/2008-03": {
+   "max_K": 1.3322676295501878e-15,
+   "lat": 39.125,
+   "lon": 236.125,
+   "elapsed": 2678400.0,
+   "count": 35058,
+   "samples": 2,
+   "maxima": [
+    1.0587911840678754e-22,
+    1.3877787807814457e-17,
+    6.106183977171717e-16
+   ]
+  },
+  "L0/south/2008-02": {
+   "max_K": 5.551115123125783e-16,
+   "lat": -45.625,
+   "lon": 60.125,
+   "elapsed": 2203200.0,
+   "count": 1544911,
+   "samples": 116,
+   "maxima": [
+    1.0587911840678754e-22,
+    5.551115123125783e-17,
+    2.05009822653594e-15
+   ]
+  },
+  "numerical_verification/L0/south/2008-02": {
+   "max_K": 7.771561172376096e-16,
+   "lat": -41.625,
+   "lon": 49.125,
+   "elapsed": 1879200.0,
+   "count": 3562424,
+   "samples": 232,
+   "maxima": [
+    1.3234889800848443e-22,
+    2.7755575615628914e-17,
+    2.7266386184879847e-15
+   ]
+  },
+  "L0/south/2008-03": {
+   "max_K": 6.661338147750939e-16,
+   "lat": -39.625,
+   "lon": 242.625,
+   "elapsed": 2678400.0,
+   "count": 38351,
+   "samples": 2,
+   "maxima": [
+    1.3234889800848443e-22,
+    1.3877787807814457e-17,
+    1.3297346452326483e-15
+   ]
+  }
+ },
+ "backends": {
+  "numpy": {
+   "tree": "f90d2a2b258d3f7dcefd2dcb2622f003fa8ebf36",
+   "refinement": {
+    "north": {
+     "rows": 1102,
+     "scopes": [
+      "Arctic edge",
+      "Black Sea",
+      "Canadian rapid obduction",
+      "E3_support",
+      "Global",
+      "Gulf Stream",
+      "Kuroshio",
+      "Labrador Greenland",
+      "Mediterranean",
+      "Newly internalized E1 boundary",
+      "Nordic Seas",
+      "North",
+      "North Atlantic",
+      "North Pacific",
+      "Ordinary supported interior",
+      "artificial_boundary_neighbourhood",
+      "full_active",
+      "safe_interior",
+      "strong_current_top_decile"
+     ],
+     "maxima": {
+      "rms_K": {
+       "column": 571,
+       "latitude": 35.125,
+       "longitude": -74.375,
+       "maximum_K": 0.000587915383353399,
+       "mean_absolute_K": 6.766966947718202e-05,
+       "p95_K": 0.0002623140534863518,
+       "p99_K": 0.0005524308118516442,
+       "passed": true,
+       "rms_K": 0.00012425705458677018,
+       "row": 110,
+       "scope": "Gulf Stream",
+       "signed_local_difference_K": 0.000587915383353399,
+       "signed_mean_K": -6.533178950335728e-06,
+       "time_seconds": 2505600.0
+      },
+      "p99_K": {
+       "column": 571,
+       "latitude": 35.125,
+       "longitude": -74.375,
+       "maximum_K": 0.000587915383353399,
+       "mean_absolute_K": 6.766966947718202e-05,
+       "p95_K": 0.0002623140534863518,
+       "p99_K": 0.0005524308118516442,
+       "passed": true,
+       "rms_K": 0.00012425705458677018,
+       "row": 110,
+       "scope": "Gulf Stream",
+       "signed_local_difference_K": 0.000587915383353399,
+       "signed_mean_K": -6.533178950335728e-06,
+       "time_seconds": 2505600.0
+      },
+      "maximum_K": {
+       "column": 270,
+       "latitude": 33.125,
+       "longitude": 135.125,
+       "maximum_K": 0.0010974346883076969,
+       "mean_absolute_K": 2.8965765690576545e-06,
+       "p95_K": 8.998789211080154e-06,
+       "p99_K": 5.0874230000513346e-05,
+       "passed": true,
+       "rms_K": 1.762181713114001e-05,
+       "row": 114,
+       "scope": "full_active",
+       "signed_local_difference_K": -0.0010974346883076969,
+       "signed_mean_K": -1.9934842285070345e-07,
+       "time_seconds": 2505600.0
+      }
+     }
+    },
+    "south": {
+     "rows": 870,
+     "scopes": [
+      "ACC",
+      "Antarctic edge",
+      "Antarctic native-extreme parent",
+      "Brazil Malvinas",
+      "E3_support",
+      "Global",
+      "Newly internalized E1 boundary",
+      "Ordinary supported interior",
+      "South",
+      "South Atlantic",
+      "Southern Indian Ocean",
+      "artificial_boundary_neighbourhood",
+      "full_active",
+      "safe_interior",
+      "strong_current_top_decile"
+     ],
+     "maxima": {
+      "rms_K": {
+       "column": 124,
+       "latitude": -44.625,
+       "longitude": 62.125,
+       "maximum_K": 0.00021105127427636927,
+       "mean_absolute_K": 1.1560660641381169e-05,
+       "p95_K": 3.936394326156639e-05,
+       "p99_K": 0.00016028125405721067,
+       "passed": true,
+       "rms_K": 2.736493623126836e-05,
+       "row": 49,
+       "scope": "Ordinary supported interior",
+       "signed_local_difference_K": 0.00021105127427636927,
+       "signed_mean_K": 1.7173293782132862e-06,
+       "time_seconds": 1339200.0
+      },
+      "p99_K": {
+       "column": 124,
+       "latitude": -44.625,
+       "longitude": 62.125,
+       "maximum_K": 0.00021105127427636927,
+       "mean_absolute_K": 1.1560660641381169e-05,
+       "p95_K": 3.936394326156639e-05,
+       "p99_K": 0.00016028125405721067,
+       "passed": true,
+       "rms_K": 2.736493623126836e-05,
+       "row": 49,
+       "scope": "Ordinary supported interior",
+       "signed_local_difference_K": 0.00021105127427636927,
+       "signed_mean_K": 1.7173293782132862e-06,
+       "time_seconds": 1339200.0
+      },
+      "maximum_K": {
+       "column": 39,
+       "latitude": -40.125,
+       "longitude": 19.625,
+       "maximum_K": 0.0003360154460179676,
+       "mean_absolute_K": 1.0369074212333052e-06,
+       "p95_K": 3.5106437690864716e-06,
+       "p99_K": 1.5742198115572883e-05,
+       "passed": true,
+       "rms_K": 5.501779598656707e-06,
+       "row": 40,
+       "scope": "full_active",
+       "signed_local_difference_K": 0.0003360154460179676,
+       "signed_mean_K": -9.364111423299479e-09,
+       "time_seconds": 2505600.0
+      }
+     }
+    }
+   },
+   "physical": {
+    "L0/north/2008-02": {
+     "steps": 58,
+     "stages": 174,
+     "substeps": 696,
+     "max_iterations": 7,
+     "iterations": 354,
+     "max_solver_relative": 9.113383547706212e-15,
+     "heat_residual_J": 4194304.0,
+     "original_relative": 1.0882211216470325e-15,
+     "gross_relative": 6.489146695833321e-15,
+     "closure_ratio": 2.7875289329905832e-05,
+     "max_raw_cell_residual_K": 2.973801760397521e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": 2.398984785700324e+20,
+      "ekman_mean_gradient_J": -3.1441879796634026e+20,
+      "air_sea_damping_J": -2.1566208800087245e+19,
+      "horizontal_diffusion_J": 216.80690415450954,
+      "obduction_damping_J": 4.236127099728364e+19,
+      "horizontal_advective_flux_J": -2.203900243863892e+19,
+      "advection_divergence_correction_J": -6.073026888382693e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -2.203900243863892e+19,
+      "divergence_J": -6.073026888382693e+18,
+      "up_A_J": -4.237261940507657e+19,
+      "down_A_J": -3.6299592516693864e+19,
+      "import_J": -1.2533621337882783e+20,
+      "export_J": -1.032972109401889e+20,
+      "up_B_J": -4.236127099728366e+19,
+      "split_quadrature_mismatch_J": -1.1348407792910336e+16,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 4.236127099728366e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.032972109401889e+20,
+      "actual_import_J": -1.2533621337882783e+20,
+      "area_mean_K": 0.011335097271853821,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 4.440892098500626e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -2.1566208800087245e+19,
+        "relative_error": 0.0
+       },
+       "obduction_damping_J": {
+        "independent_J": 4.236127099728366e+19,
+        "relative_error": 9.288668356514263e-17
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04754195704784879,
+        0.048154041366927476
+       ],
+       "ekman_heating": [
+        -0.0810411860348851,
+        0.08524196318577426
+       ],
+       "horizontal_advection": [
+        -0.036030833560052725,
+        0.04034032595517897
+       ],
+       "horizontal_diffusion": [
+        -0.018273314517079964,
+        0.027055661229637984
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -1.8065051370517094e-17,
+        6.620736645705448e-17
+       ],
+       "net_tendency": [
+        -0.030073745488241842,
+        0.04029197378654694
+       ],
+       "numerical_residual": [
+        -1.0254488828956968e-14,
+        6.443121898083236e-15
+       ],
+       "surface_damping": [
+        -0.012203359667887749,
+        0.005085122196072187
+       ],
+       "vertical_exchange": [
+        -0.03318889123821872,
+        0.04323730194529701
+       ]
+      },
+      "heat_content_change_J": -8.183728652612888e+19,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": 2.398984785700324e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.144187979663404e+20,
+        "relative_error": 9.928466212998602e-17
+       }
+      },
+      "index": 1,
+      "maximum_K": 1.1684672398098612,
+      "minimum_K": -0.8721386191590134,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.21735443705602367,
+       "maximum_advection_relative": 1.5459464205864322e-15,
+       "maximum_physical_W_m2": 4.883521365073307e-11,
+       "maximum_physical_relative": 9.142720131935371e-15,
+       "maximum_stage_relative": 1.755438516085525e-15
+      },
+      "predicted_control_import_J": -1.2533621337882783e+20,
+      "quadratic_K2_m3": {
+       "change": 99302715558453.7,
+       "error": -0.00021811250617935574,
+       "processes": {
+        "atmospheric_heating": 102686853019252.16,
+        "ekman_heating": 9699943333567.41,
+        "horizontal_advection": 958358401327.7942,
+        "horizontal_diffusion": -1942429527690.2764,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": 0.010309821513485785,
+        "surface_damping": -7253695561009.1,
+        "vertical_exchange": -4846314106994.365
+       }
+      },
+      "signed_heat_J": -8.183728652612888e+19,
+      "volume_mean_K": -0.002204810119207366
+     }
+    },
+    "L0/north/2008-03": {
+     "steps": 62,
+     "stages": 186,
+     "substeps": 744,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 2.2110902564578222e-15,
+     "heat_residual_J": -10813440.0,
+     "original_relative": 3.5163931577562036e-15,
+     "gross_relative": 1.5562847120574995e-14,
+     "closure_ratio": 4.816836519652927e-05,
+     "max_raw_cell_residual_K": 5.993400220560829e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -4.6892858946936275e+19,
+      "ekman_mean_gradient_J": 4.1999136902989906e+20,
+      "air_sea_damping_J": -5.878078180036618e+19,
+      "horizontal_diffusion_J": 35.35113501129672,
+      "obduction_damping_J": 9.020577004880164e+19,
+      "horizontal_advective_flux_J": -5.927159534863225e+19,
+      "advection_divergence_correction_J": -1.968164489197563e+19,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -5.927159534863224e+19,
+      "divergence_J": -1.9681644891975635e+19,
+      "up_A_J": -9.023168032070492e+19,
+      "down_A_J": -7.055003542872929e+19,
+      "import_J": -2.54607055421307e+20,
+      "export_J": -1.9533546007267482e+20,
+      "up_B_J": -9.020577004880164e+19,
+      "split_quadrature_mismatch_J": -2.591027190328525e+16,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 9.020577004880164e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.9533546007267482e+20,
+      "actual_import_J": -2.54607055421307e+20,
+      "area_mean_K": 0.019598400259891173,
+      "boundary_import_relative_error": 5.811107185027699e-17,
+      "cellwise_closure_K": 4.440892098500626e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -5.878078180036616e+19,
+        "relative_error": 3.345759355690366e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 9.020577004880164e+19,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04641399053186656,
+        0.06238565041655289
+       ],
+       "ekman_heating": [
+        -0.08030026769717587,
+        0.02623339885614145
+       ],
+       "horizontal_advection": [
+        -0.06733270900106156,
+        0.02167107968342452
+       ],
+       "horizontal_diffusion": [
+        -0.026602484583039977,
+        0.03785163342395618
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -2.865091676452017e-17,
+        2.0122792321330962e-16
+       ],
+       "net_tendency": [
+        -0.03538296365200409,
+        0.049587243995708394
+       ],
+       "numerical_residual": [
+        -1.9333549098583322e-14,
+        9.759218522914683e-15
+       ],
+       "surface_damping": [
+        -0.012353242488744191,
+        0.014307242033147219
+       ],
+       "vertical_exchange": [
+        -0.02300826383008747,
+        0.06907081104838037
+       ]
+      },
+      "heat_content_change_J": 3.255702580907795e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -4.689285894693629e+19,
+        "relative_error": 5.409800211744749e-18
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": 4.199913690298996e+20,
+        "relative_error": 4.35279252725539e-16
+       }
+      },
+      "index": 2,
+      "maximum_K": 1.4583352530654667,
+      "minimum_K": -1.5172080250893754,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.21735443705602367,
+       "maximum_advection_relative": 1.8366214980490196e-15,
+       "maximum_physical_W_m2": 8.70798988472643e-11,
+       "maximum_physical_relative": 2.3304414400336258e-15,
+       "maximum_stage_relative": 4.312785752691435e-15
+      },
+      "predicted_control_import_J": -2.5460705542130703e+20,
+      "quadratic_K2_m3": {
+       "change": 37793148884544.93,
+       "error": 0.00010676464675530801,
+       "processes": {
+        "atmospheric_heating": 73322127619222.53,
+        "ekman_heating": 8831802881389.482,
+        "horizontal_advection": 5656273585797.374,
+        "horizontal_diffusion": -4998371214923.109,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": -0.5622011433476686,
+        "surface_damping": -28994954533596.43,
+        "vertical_exchange": -16023729453344.475
+       }
+      },
+      "signed_heat_J": 2.437329715646507e+20,
+      "volume_mean_K": 0.006566504644782518
+     }
+    },
+    "L0/south/2008-02": {
+     "steps": 58,
+     "stages": 174,
+     "substeps": 696,
+     "max_iterations": 7,
+     "iterations": 350,
+     "max_solver_relative": 8.690927553154477e-15,
+     "heat_residual_J": 2621440.0,
+     "original_relative": 5.835227059611623e-16,
+     "gross_relative": 3.945104522642662e-15,
+     "closure_ratio": 8.189497496829749e-06,
+     "max_raw_cell_residual_K": 8.931744233109384e-14,
+     "energy_J": {
+      "atmospheric_forcing_J": -5.660958115064042e+20,
+      "ekman_mean_gradient_J": -3.824743200531622e+19,
+      "air_sea_damping_J": 2.712322360378031e+19,
+      "horizontal_diffusion_J": -56.2404420634266,
+      "obduction_damping_J": 2.318710549009668e+19,
+      "horizontal_advective_flux_J": -1.441562400669546e+18,
+      "advection_divergence_correction_J": -8.384091071121328e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -1.441562400669546e+18,
+      "divergence_J": -8.384091071121329e+18,
+      "up_A_J": -2.3187265662715507e+19,
+      "down_A_J": -1.4803174591594174e+19,
+      "import_J": -1.5332557369062912e+18,
+      "export_J": -9.169333623674704e+16,
+      "up_B_J": -2.3187105490096677e+19,
+      "split_quadrature_mismatch_J": -160172618829824.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 2.3187105490096677e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -9.169333623674704e+16,
+      "actual_import_J": -1.5332557369062912e+18,
+      "area_mean_K": -0.00943948655353835,
+      "boundary_import_relative_error": 2.7341060819926825e-17,
+      "cellwise_closure_K": 2.220446049250313e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 2.712322360378032e+19,
+        "relative_error": 6.33957546640359e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 2.3187105490096677e+19,
+        "relative_error": 2.6175039823995472e-17
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.01541047675157661,
+        0.018096582271300628
+       ],
+       "ekman_heating": [
+        -0.029935466231433346,
+        0.02874528696850025
+       ],
+       "horizontal_advection": [
+        -0.013036709304663305,
+        0.015657671010283824
+       ],
+       "horizontal_diffusion": [
+        -0.00948728353921714,
+        0.011914618489862088
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -8.853071532571292e-18,
+        8.613799328988284e-18
+       ],
+       "net_tendency": [
+        -0.011720976986686095,
+        0.017084734561323155
+       ],
+       "numerical_residual": [
+        -3.0799118045204775e-15,
+        2.762876134772992e-15
+       ],
+       "surface_damping": [
+        -0.002925055855905629,
+        0.0012908126006433754
+       ],
+       "vertical_exchange": [
+        -0.01252727579424262,
+        0.01960581550090409
+       ]
+      },
+      "heat_content_change_J": -5.638585678896317e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -5.6609581150640466e+20,
+        "relative_error": 1.1309509410318138e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.824743200531624e+19,
+        "relative_error": 9.110133568946433e-18
+       }
+      },
+      "index": 1,
+      "maximum_K": 0.49545730227837154,
+      "minimum_K": -0.33990833261389675,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.24116662326664354,
+       "maximum_advection_relative": 1.0209609073697592e-15,
+       "maximum_physical_W_m2": 1.5718093493433116e-11,
+       "maximum_physical_relative": 8.691993600448972e-15,
+       "maximum_stage_relative": 1.0123763861153635e-15
+      },
+      "predicted_control_import_J": -1.5332557369062932e+18,
+      "quadratic_K2_m3": {
+       "change": 56487986197831.98,
+       "error": 7.019899451755394e-05,
+       "processes": {
+        "atmospheric_heating": 46088746733800.87,
+        "ekman_heating": 15387280970900.918,
+        "horizontal_advection": 308748575506.50116,
+        "horizontal_diffusion": -607019356769.9108,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": 0.0011452799708436146,
+        "surface_damping": -2812174225870.538,
+        "vertical_exchange": -1877596499735.8704
+       }
+      },
+      "signed_heat_J": -5.638585678896317e+20,
+      "volume_mean_K": -0.0069764474045403094
+     }
+    },
+    "L0/south/2008-03": {
+     "steps": 62,
+     "stages": 186,
+     "substeps": 744,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 7.269502229861621e-16,
+     "heat_residual_J": 5570560.0,
+     "original_relative": 1.8125246721678774e-15,
+     "gross_relative": 6.452429621900746e-15,
+     "closure_ratio": 1.7995398211658556e-05,
+     "max_raw_cell_residual_K": 1.3481576965901354e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -6.683607837479463e+20,
+      "ekman_mean_gradient_J": -1.2969810975539251e+19,
+      "air_sea_damping_J": 8.159928556919454e+19,
+      "horizontal_diffusion_J": -22.81755078001879,
+      "obduction_damping_J": 7.801962726311885e+19,
+      "horizontal_advective_flux_J": -3.551803983096289e+18,
+      "advection_divergence_correction_J": -1.8826198627582886e+19,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -3.5518039830962785e+18,
+      "divergence_J": -1.8826198627582902e+19,
+      "up_A_J": -7.80205053259503e+19,
+      "down_A_J": -5.919430669836739e+19,
+      "import_J": -1.866081489557527e+19,
+      "export_J": -1.5109010912478988e+19,
+      "up_B_J": -7.801962726311885e+19,
+      "split_quadrature_mismatch_J": -878062831452160.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 7.801962726311885e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.5109010912478988e+19,
+      "actual_import_J": -1.866081489557527e+19,
+      "area_mean_K": -0.01745112363746784,
+      "boundary_import_relative_error": 9.638703489513644e-17,
+      "cellwise_closure_K": 1.3877787807814457e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 8.159928556919452e+19,
+        "relative_error": 3.909761846354411e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 7.801962726311885e+19,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.010216322159475278,
+        0.010586109669449659
+       ],
+       "ekman_heating": [
+        -0.042945529777091054,
+        0.012153410449796344
+       ],
+       "horizontal_advection": [
+        -0.022953422418506855,
+        0.019738207366479715
+       ],
+       "horizontal_diffusion": [
+        -0.0167942672952597,
+        0.02068990481674474
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -1.6116140680042596e-17,
+        1.6116140680042596e-17
+       ],
+       "net_tendency": [
+        -0.01140626008015794,
+        0.007378238278533586
+       ],
+       "numerical_residual": [
+        -4.34889579545205e-15,
+        4.1490108839620766e-15
+       ],
+       "surface_damping": [
+        -0.0046061212143355314,
+        0.0028123697046988265
+       ],
+       "vertical_exchange": [
+        -0.016118681862013526,
+        0.029791553373989452
+       ]
+      },
+      "heat_content_change_J": -5.4408968450184564e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -6.683607837479463e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -1.2969810975539253e+19,
+        "relative_error": 1.315742679210344e-18
+       }
+      },
+      "index": 2,
+      "maximum_K": 0.4660196582395382,
+      "minimum_K": -0.493849321923848,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.24116662326664354,
+       "maximum_advection_relative": 1.5988411996530033e-15,
+       "maximum_physical_W_m2": 2.0618173834918707e-11,
+       "maximum_physical_relative": 7.454872327693305e-16,
+       "maximum_stage_relative": 2.004014681833171e-15
+      },
+      "predicted_control_import_J": -1.8660814895575286e+19,
+      "quadratic_K2_m3": {
+       "change": 28258143684593.223,
+       "error": 7.433592326382761e-05,
+       "processes": {
+        "atmospheric_heating": 38307176550786.67,
+        "ekman_heating": 13021266034210.852,
+        "horizontal_advection": -331711381044.66675,
+        "horizontal_diffusion": -1939682725924.3445,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": -0.13095595453854764,
+        "surface_damping": -13733044467459.307,
+        "vertical_exchange": -7065860325975.74
+       }
+      },
+      "signed_heat_J": -1.1079482523914775e+21,
+      "volume_mean_K": -0.013708300538362054
+     }
+    },
+    "L_control/north/2008-02": {
+     "steps": 58,
+     "stages": 58,
+     "substeps": 0,
+     "max_iterations": 7,
+     "iterations": 354,
+     "max_solver_relative": 8.788128514793525e-15,
+     "heat_residual_J": 3227648.0,
+     "original_relative": 8.050127556670198e-16,
+     "gross_relative": 5.596793344793896e-15,
+     "closure_ratio": 1.822567534635153e-05,
+     "max_raw_cell_residual_K": 2.7700758353788046e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": 2.398984785700324e+20,
+      "ekman_mean_gradient_J": -3.1441879796634026e+20,
+      "air_sea_damping_J": -2.237866364915142e+19,
+      "horizontal_diffusion_J": -44.06840353112784,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": 0.012013070050833874,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 3.3306690738754696e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -2.2378663649151406e+19,
+        "relative_error": 5.0119756515032134e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04754195704784879,
+        0.048154041366927476
+       ],
+       "ekman_heating": [
+        -0.0810411860348851,
+        0.08524196318577426
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.022736491155942486,
+        0.029057582492953232
+       ],
+       "native_cap_projection": [
+        -1.914177628664063e-17,
+        7.602874268850076e-17
+       ],
+       "net_tendency": [
+        -0.031044292455344187,
+        0.042159980731577555
+       ],
+       "numerical_residual": [
+        -9.551985639237257e-15,
+        5.937779004115924e-15
+       ],
+       "surface_damping": [
+        -0.012603839666446008,
+        0.00521530913063704
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": -9.689898304545605e+19,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": 2.398984785700324e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.144187979663404e+20,
+        "relative_error": 9.928466212998602e-17
+       }
+      },
+      "index": 1,
+      "maximum_K": 1.222639441215749,
+      "minimum_K": -0.9002844812049814,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 4.5992987196541435e-11,
+       "maximum_physical_relative": 8.818181119602794e-15,
+       "maximum_stage_relative": 1.1074401709689157e-15
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 108981398997449.81,
+       "error": -0.0001724555305081424,
+       "processes": {
+        "atmospheric_heating": 108272494578891.69,
+        "ekman_heating": 11006601541981.66,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -2404191299848.925,
+        "numerical_residual": 0.007121804561747823,
+        "surface_damping": -7893505823574.725,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": -9.689898304545605e+19,
+      "volume_mean_K": -0.0026105931346014585
+     }
+    },
+    "L_control/north/2008-03": {
+     "steps": 62,
+     "stages": 62,
+     "substeps": 0,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 1.8870190687165184e-15,
+     "heat_residual_J": -5177344.0,
+     "original_relative": 1.6718567632848838e-15,
+     "gross_relative": 9.763233809452539e-15,
+     "closure_ratio": 3.667750810879716e-05,
+     "max_raw_cell_residual_K": 6.180403411271129e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -4.6892858946936275e+19,
+      "ekman_mean_gradient_J": 4.1999136902989906e+20,
+      "air_sea_damping_J": -6.340564329383053e+19,
+      "horizontal_diffusion_J": 50.13433692511171,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": 0.021237950384996346,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 3.3306690738754696e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -6.340564329383053e+19,
+        "relative_error": 0.0
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04641399053186656,
+        0.06238565041655289
+       ],
+       "ekman_heating": [
+        -0.08030026769717587,
+        0.02623339885614145
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.02772473749801471,
+        0.03593111439228742
+       ],
+       "native_cap_projection": [
+        -2.865091676452017e-17,
+        2.2092542848891725e-16
+       ],
+       "net_tendency": [
+        -0.03908612816194847,
+        0.049587243995709455
+       ],
+       "numerical_residual": [
+        -1.9936785197648803e-14,
+        8.861191350576753e-15
+       ],
+       "surface_damping": [
+        -0.012353242488743558,
+        0.01485487221551354
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": 3.09692866789127e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -4.689285894693629e+19,
+        "relative_error": 5.409800211744749e-18
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": 4.199913690298996e+20,
+        "relative_error": 4.35279252725539e-16
+       }
+      },
+      "index": 2,
+      "maximum_K": 1.4583352530652958,
+      "minimum_K": -1.584480221617048,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 9.302447701031724e-11,
+       "maximum_physical_relative": 2.010975828904447e-15,
+       "maximum_stage_relative": 3.439828226733351e-15
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 45259489843069.66,
+       "error": 0.000420954853710934,
+       "processes": {
+        "atmospheric_heating": 74884809056939.44,
+        "ekman_heating": 8848228272117.297,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -5805022996399.445,
+        "numerical_residual": -0.19012991191079026,
+        "surface_damping": -32668524489587.74,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": 2.1279388374367106e+20,
+      "volume_mean_K": 0.005732962664074717
+     }
+    },
+    "L_control/south/2008-02": {
+     "steps": 58,
+     "stages": 58,
+     "substeps": 0,
+     "max_iterations": 7,
+     "iterations": 350,
+     "max_solver_relative": 8.709973565386427e-15,
+     "heat_residual_J": 1572864.0,
+     "original_relative": 3.3766587680799245e-16,
+     "gross_relative": 2.4892922683858165e-15,
+     "closure_ratio": 5.510162711714588e-06,
+     "max_raw_cell_residual_K": 5.312417172831374e-14,
+     "energy_J": {
+      "atmospheric_forcing_J": -5.660958115064042e+20,
+      "ekman_mean_gradient_J": -3.824743200531622e+19,
+      "air_sea_damping_J": 2.7508636629266383e+19,
+      "horizontal_diffusion_J": -13.909466474615328,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": -0.009654622021177853,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 1.6653345369377348e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 2.7508636629266387e+19,
+        "relative_error": 2.060270546484707e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.01541047675157661,
+        0.018096582271300628
+       ],
+       "ekman_heating": [
+        -0.029935466231433346,
+        0.02874528696850025
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.011261425849943048,
+        0.011778685707765815
+       ],
+       "native_cap_projection": [
+        -7.89598271823926e-18,
+        6.4603494967412124e-18
+       ],
+       "net_tendency": [
+        -0.013638189196009724,
+        0.01748855261133073
+       ],
+       "numerical_residual": [
+        -1.8021982373872153e-15,
+        1.8318679906315083e-15
+       ],
+       "surface_damping": [
+        -0.0029744700556151894,
+        0.0016317321105008662
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": -5.768346068824525e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -5.6609581150640466e+20,
+        "relative_error": 1.1309509410318138e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.824743200531624e+19,
+        "relative_error": 9.110133568946433e-18
+       }
+      },
+      "index": 1,
+      "maximum_K": 0.5071680257285912,
+      "minimum_K": -0.395507486684282,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 1.4089035493825008e-11,
+       "maximum_physical_relative": 8.712425889266999e-15,
+       "maximum_stage_relative": 8.277988781616857e-16
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 61063809860949.84,
+       "error": -1.2949451616198728e-05,
+       "processes": {
+        "atmospheric_heating": 48073372886119.62,
+        "ekman_heating": 16817995259701.176,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -815305110886.0361,
+        "numerical_residual": 0.009316496347143622,
+        "surface_damping": -3012253173984.405,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": -5.768346068824525e+20,
+      "volume_mean_K": -0.007136995915652759
+     }
+    },
+    "L_control/south/2008-03": {
+     "steps": 62,
+     "stages": 62,
+     "substeps": 0,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 5.253291533916758e-16,
+     "heat_residual_J": 2228224.0,
+     "original_relative": 6.921688702728723e-16,
+     "gross_relative": 2.906762256545428e-15,
+     "closure_ratio": 5.557921441839401e-06,
+     "max_raw_cell_residual_K": 3.823330541052883e-14,
+     "energy_J": {
+      "atmospheric_forcing_J": -6.683607837479463e+20,
+      "ekman_mean_gradient_J": -1.2969810975539251e+19,
+      "air_sea_damping_J": 8.523502136104292e+19,
+      "horizontal_diffusion_J": 87.7350896189455,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": -0.018537239752931513,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 1.6653345369377348e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 8.523502136104293e+19,
+        "relative_error": 3.656963228291198e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.010216322159475278,
+        0.010586109669449659
+       ],
+       "ekman_heating": [
+        -0.042945529777091054,
+        0.012153410449796344
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.017595426886325264,
+        0.019679109274048093
+       ],
+       "native_cap_projection": [
+        -1.6116140680042596e-17,
+        1.9697505275607617e-17
+       ],
+       "net_tendency": [
+        -0.012265078014907328,
+        0.008235791072237066
+       ],
+       "numerical_residual": [
+        -1.2333324325977042e-15,
+        1.2212453270876722e-15
+       ],
+       "surface_damping": [
+        -0.004790300882180214,
+        0.003682413632692523
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": -5.960955733624403e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -6.683607837479463e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -1.2969810975539253e+19,
+        "relative_error": 1.315742679210344e-18
+       }
+      },
+      "index": 2,
+      "maximum_K": 0.5172400043649489,
+      "minimum_K": -0.5037923497366511,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 1.4030998585212728e-11,
+       "maximum_physical_relative": 5.484469988967642e-16,
+       "maximum_stage_relative": 1.4389156056222514e-15
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 39128499452122.31,
+       "error": -2.4526258331704524e-05,
+       "processes": {
+        "atmospheric_heating": 42788188987621.73,
+        "ekman_heating": 14515077809394.266,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -2599893489036.9023,
+        "numerical_residual": 0.00816717134421957,
+        "surface_damping": -15574873855856.701,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": -1.1729301802448924e+21,
+      "volume_mean_K": -0.014512301803451845
+     }
+    },
+    "numerical_verification/L0/north/2008-02": {
+     "steps": 116,
+     "stages": 348,
+     "substeps": 696,
+     "max_iterations": 6,
+     "iterations": 600,
+     "max_solver_relative": 9.935667579844305e-15,
+     "heat_residual_J": 18399232.0,
+     "original_relative": 4.773733187657762e-15,
+     "gross_relative": 2.846604352469022e-14,
+     "closure_ratio": 0.0001263982135330552,
+     "max_raw_cell_residual_K": 1.1388875953421973e-12,
+     "energy_J": {
+      "atmospheric_forcing_J": 2.3989847857003168e+20,
+      "ekman_mean_gradient_J": -3.1441879796634006e+20,
+      "air_sea_damping_J": -2.156684030011596e+19,
+      "horizontal_diffusion_J": 0.642747909296304,
+      "obduction_damping_J": 4.236508343959812e+19,
+      "horizontal_advective_flux_J": -2.203790414182822e+19,
+      "advection_divergence_correction_J": -6.070088988373603e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -2.2037904141828215e+19,
+      "divergence_J": -6.070088988373607e+18,
+      "up_A_J": -4.236787478334833e+19,
+      "down_A_J": -3.629778579497471e+19,
+      "import_J": -1.2533621337882785e+20,
+      "export_J": -1.0329830923699963e+20,
+      "up_B_J": -4.236508343959812e+19,
+      "split_quadrature_mismatch_J": -2791343750209536.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 4.236508343959812e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.0329830923699963e+20,
+      "actual_import_J": -1.2533621337882785e+20,
+      "area_mean_K": 0.011335296620276668,
+      "boundary_import_relative_error": 5.947256404073388e-17,
+      "cellwise_closure_K": 4.440892098500626e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -2.1566840300115956e+19,
+        "relative_error": 1.7189549521836307e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 4.236508343959812e+19,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.0475419570478488,
+        0.0481540413669276
+       ],
+       "ekman_heating": [
+        -0.08104118603488501,
+        0.08524196318577443
+       ],
+       "horizontal_advection": [
+        -0.03612875778733646,
+        0.040395104786864776
+       ],
+       "horizontal_diffusion": [
+        -0.01826837045005567,
+        0.027054648198027983
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -2.3448675951134772e-17,
+        1.3943961526617883e-16
+       ],
+       "net_tendency": [
+        -0.03007345172884661,
+        0.04029264758129912
+       ],
+       "numerical_residual": [
+        -3.9271986046282667e-14,
+        2.5500674369062646e-14
+       ],
+       "surface_damping": [
+        -0.012202491978594396,
+        0.005085079038611848
+       ],
+       "vertical_exchange": [
+        -0.03316123311830481,
+        0.04331314459020654
+       ]
+      },
+      "heat_content_change_J": -8.183006938700964e+19,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": 2.398984785700324e+20,
+        "relative_error": 1.793572249720459e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.144187979663404e+20,
+        "relative_error": 2.4821165532496503e-16
+       }
+      },
+      "index": 1,
+      "maximum_K": 1.1684867798576746,
+      "minimum_K": -0.8721301001365517,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.21735443705602367,
+       "maximum_advection_relative": 2.6998641411687354e-15,
+       "maximum_physical_W_m2": 2.3721075104177203e-10,
+       "maximum_physical_relative": 9.946282357636861e-15,
+       "maximum_stage_relative": 7.647016032312158e-15
+      },
+      "predicted_control_import_J": -1.2533621337882783e+20,
+      "quadratic_K2_m3": {
+       "change": 99301986457314.97,
+       "error": -7.405824606144222e-05,
+       "processes": {
+        "atmospheric_heating": 102686624357835.6,
+        "ekman_heating": 9699962118550.71,
+        "horizontal_advection": 957512840306.295,
+        "horizontal_diffusion": -1942430942277.9067,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": 0.0692088196563756,
+        "surface_damping": -7253658822921.96,
+        "vertical_exchange": -4846023094177.754
+       }
+      },
+      "signed_heat_J": -8.183006938700964e+19,
+      "volume_mean_K": -0.0022046156794594553
+     }
+    },
+    "numerical_verification/L0/south/2008-02": {
+     "steps": 116,
+     "stages": 348,
+     "substeps": 696,
+     "max_iterations": 6,
+     "iterations": 591,
+     "max_solver_relative": 9.245928465461132e-15,
+     "heat_residual_J": 15728640.0,
+     "original_relative": 3.501143667120831e-15,
+     "gross_relative": 2.367059905750183e-14,
+     "closure_ratio": 5.0838567635471576e-05,
+     "max_raw_cell_residual_K": 6.450222300724562e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -5.660958115064059e+20,
+      "ekman_mean_gradient_J": -3.824743200531633e+19,
+      "air_sea_damping_J": 2.7123303744048017e+19,
+      "horizontal_diffusion_J": -57.16941365108141,
+      "obduction_damping_J": 2.318777701644525e+19,
+      "horizontal_advective_flux_J": -1.4409584244532434e+18,
+      "advection_divergence_correction_J": -8.384731594105232e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -1.4409584244532467e+18,
+      "divergence_J": -8.38473159410523e+18,
+      "up_A_J": -2.318780437084193e+19,
+      "down_A_J": -1.4803072776736705e+19,
+      "import_J": -1.5332557369062912e+18,
+      "export_J": -9.229731245304683e+16,
+      "up_B_J": -2.3187777016445256e+19,
+      "split_quadrature_mismatch_J": -27354396676096.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 2.3187777016445256e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -9.229731245304683e+16,
+      "actual_import_J": -1.5332557369062912e+18,
+      "area_mean_K": -0.009439477189426929,
+      "boundary_import_relative_error": 2.7341060819926825e-17,
+      "cellwise_closure_K": 1.6653345369377348e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 2.7123303744048026e+19,
+        "relative_error": 4.226374368156234e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 2.3187777016445256e+19,
+        "relative_error": 2.6174193389573725e-17
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.015410476751576599,
+        0.018096582271300635
+       ],
+       "ekman_heating": [
+        -0.029935466231433408,
+        0.028745286968500282
+       ],
+       "horizontal_advection": [
+        -0.01304077006428441,
+        0.015650510365568922
+       ],
+       "horizontal_diffusion": [
+        -0.009487219113763438,
+        0.011918665402661916
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -9.45125204152881e-18,
+        1.244215458631641e-17
+       ],
+       "net_tendency": [
+        -0.01172095398929722,
+        0.01708456317521765
+       ],
+       "numerical_residual": [
+        -1.1931338340692135e-14,
+        2.2242145864567454e-14
+       ],
+       "surface_damping": [
+        -0.0029250411652430226,
+        0.0012908075872642944
+       ],
+       "vertical_exchange": [
+        -0.012525083934367054,
+        0.019607054278692308
+       ]
+      },
+      "heat_content_change_J": -5.638578527697717e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -5.6609581150640466e+20,
+        "relative_error": 3.069723982800637e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.824743200531624e+19,
+        "relative_error": 5.0105734629205385e-17
+       }
+      },
+      "index": 1,
+      "maximum_K": 0.4954523320813119,
+      "minimum_K": -0.3399076656896194,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.24116662326664354,
+       "maximum_advection_relative": 1.4663825416246891e-15,
+       "maximum_physical_W_m2": 6.984635092521785e-11,
+       "maximum_physical_relative": 9.249569295852414e-15,
+       "maximum_stage_relative": 4.199019285324898e-15
+      },
+      "predicted_control_import_J": -1.5332557369062932e+18,
+      "quadratic_K2_m3": {
+       "change": 56487707385269.65,
+       "error": -4.033516996500334e-05,
+       "processes": {
+        "atmospheric_heating": 46088677188868.21,
+        "ekman_heating": 15387247533414.23,
+        "horizontal_advection": 308580283725.6705,
+        "horizontal_diffusion": -607033907799.0938,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": -0.050010378316566656,
+        "surface_damping": -2812176675355.827,
+        "vertical_exchange": -1877587037583.6548
+       }
+      },
+      "signed_heat_J": -5.638578527697717e+20,
+      "volume_mean_K": -0.006976438556583791
+     }
+    }
+   },
+   "benchmark": {
+    "wall": {
+     "samples": [
+      335.41781420802,
+      340.852277833008,
+      325.9472874579951
+     ],
+     "median": 335.41781420802,
+     "mad": 5.434463624987984
+    },
+    "cpu": {
+     "samples": [
+      306.50588,
+      310.901722,
+      305.40498199999996
+     ],
+     "median": 306.50588,
+     "mad": 1.1008980000000292
+    },
+    "rss": {
+     "samples": [
+      1064321024,
+      1284931584,
+      1275133952
+     ],
+     "median": 1275133952,
+     "mad": 9797632
+    },
+    "bytes": {
+     "samples": [
+      199881666,
+      199881730,
+      199881731
+     ],
+     "median": 199881730,
+     "mad": 1
+    },
+    "startup": {
+     "samples": [
+      0.9533744160144124,
+      0.7933183329878375,
+      1.1294128749868833
+     ],
+     "median": 0.9533744160144124,
+     "mad": 0.16005608302657492
+    },
+    "admission": {
+     "samples": [
+      3.8256236249872018,
+      4.40999979202752,
+      3.4253694170038216
+     ],
+     "median": 3.8256236249872018,
+     "mad": 0.4002542079833802
+    },
+    "final": {
+     "samples": [
+      1.151061833021231,
+      1.1492393749940675,
+      1.140819291002117
+     ],
+     "median": 1.1492393749940675,
+     "mad": 0.0018224580271635205
+    },
+    "products": {
+     "L0/north/2008-02": {
+      "integration": {
+       "samples": [
+        38.05861125001684,
+        28.271585333015537,
+        27.06728029201622
+       ],
+       "median": 28.271585333015537,
+       "mad": 1.2043050409993157
+      },
+      "advection": {
+       "samples": [
+        28.898186628037365,
+        21.569082829839317,
+        20.680757161899237
+       ],
+       "median": 21.569082829839317,
+       "mad": 0.8883256679400802
+      },
+      "thermal": {
+       "samples": [
+        4.1259693350002635,
+        3.1452643351221923,
+        2.9532039189361967
+       ],
+       "median": 3.1452643351221923,
+       "mad": 0.19206041618599556
+      },
+      "cell": {
+       "samples": [
+        1.079564335028408,
+        0.8794218331458978,
+        0.8427810810972005
+       ],
+       "median": 0.8794218331458978,
+       "mad": 0.03664075204869732
+      },
+      "monitor": {
+       "samples": [
+        2.782524915819522,
+        1.9390060079458635,
+        1.9000325030065142
+       ],
+       "median": 1.9390060079458635,
+       "mad": 0.03897350493934937
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.861963292962173,
+        0.8708501219807658,
+        0.8205975798773579
+       ],
+       "median": 0.861963292962173,
+       "mad": 0.008886829018592834
+      },
+      "matrix": {
+       "samples": [
+        0.5756791250023525,
+        0.06307770797866397,
+        0.030294291995232925
+       ],
+       "median": 0.06307770797866397,
+       "mad": 0.03278341598343104
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        2.748290499992436,
+        1.9560644590237644,
+        2.7111247909779195
+       ],
+       "median": 2.7111247909779195,
+       "mad": 0.037165709014516324
+      },
+      "bytes": {
+       "samples": [
+        28356070,
+        28356125,
+        28356114
+       ],
+       "median": 28356114,
+       "mad": 11
+      }
+     },
+     "L0/north/2008-03": {
+      "integration": {
+       "samples": [
+        28.851078875013627,
+        33.27772116599954,
+        29.66490866598906
+       ],
+       "median": 29.66490866598906,
+       "mad": 0.8138297909754328
+      },
+      "advection": {
+       "samples": [
+        22.043392286024755,
+        25.451933785079746,
+        22.770618129026843
+       ],
+       "median": 22.770618129026843,
+       "mad": 0.7272258430020884
+      },
+      "thermal": {
+       "samples": [
+        3.167772129061632,
+        3.4342914171575103,
+        3.1870040420617443
+       ],
+       "median": 3.1870040420617443,
+       "mad": 0.0192319130001124
+      },
+      "cell": {
+       "samples": [
+        0.8934339558472857,
+        1.0535621677117888,
+        0.9128644660813734
+       ],
+       "median": 0.9128644660813734,
+       "mad": 0.019430510234087706
+      },
+      "monitor": {
+       "samples": [
+        2.0142465069366153,
+        2.5098337498202454,
+        2.0316534650919493
+       ],
+       "median": 2.0316534650919493,
+       "mad": 0.017406958155333996
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.9114507090125699,
+        0.9617075807473157,
+        0.9146071641298477
+       ],
+       "median": 0.9146071641298477,
+       "mad": 0.003156455117277801
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.5991250830120407,
+        0.629099915997358,
+        0.450390541984234
+       ],
+       "median": 0.5991250830120407,
+       "mad": 0.029974832985317335
+      },
+      "bytes": {
+       "samples": [
+        4270793,
+        4270781,
+        4270804
+       ],
+       "median": 4270793,
+       "mad": 11
+      }
+     },
+     "L0/south/2008-02": {
+      "integration": {
+       "samples": [
+        40.76782087498577,
+        40.372091875004116,
+        38.730034541978966
+       ],
+       "median": 40.372091875004116,
+       "mad": 0.39572899998165667
+      },
+      "advection": {
+       "samples": [
+        33.163217745139264,
+        32.50034383387538,
+        31.182256374886492
+       ],
+       "median": 32.50034383387538,
+       "mad": 0.6628739112638868
+      },
+      "thermal": {
+       "samples": [
+        3.5371206260460895,
+        3.580629836040316,
+        3.7855487989727408
+       ],
+       "median": 3.580629836040316,
+       "mad": 0.043509209994226694
+      },
+      "cell": {
+       "samples": [
+        1.1370361279987264,
+        1.1366001240094192,
+        1.0771194650151301
+       ],
+       "median": 1.1366001240094192,
+       "mad": 0.00043600398930720985
+      },
+      "monitor": {
+       "samples": [
+        2.158390201861039,
+        2.3234647439676337,
+        1.9113684531475883
+       ],
+       "median": 2.158390201861039,
+       "mad": 0.1650745421065949
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.0074973741720896,
+        0.9972159189928789,
+        1.0187315820658114
+       ],
+       "median": 1.0074973741720896,
+       "mad": 0.010281455179210752
+      },
+      "matrix": {
+       "samples": [
+        0.05555074999574572,
+        0.037117958010639995,
+        0.049174292013049126
+       ],
+       "median": 0.049174292013049126,
+       "mad": 0.006376457982696593
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        2.533834832982393,
+        2.9259900000179186,
+        2.740337791008642
+       ],
+       "median": 2.740337791008642,
+       "mad": 0.1856522090092767
+      },
+      "bytes": {
+       "samples": [
+        31852950,
+        31852959,
+        31852947
+       ],
+       "median": 31852950,
+       "mad": 3
+      }
+     },
+     "L0/south/2008-03": {
+      "integration": {
+       "samples": [
+        39.598797666985774,
+        42.298162874998525,
+        46.27591279099579
+       ],
+       "median": 42.298162874998525,
+       "mad": 2.6993652080127504
+      },
+      "advection": {
+       "samples": [
+        31.89617454103427,
+        34.00372596416855,
+        37.809207711106865
+       ],
+       "median": 34.00372596416855,
+       "mad": 2.1075514231342822
+      },
+      "thermal": {
+       "samples": [
+        3.68932658090489,
+        3.7694733779353555,
+        3.828150039043976
+       ],
+       "median": 3.7694733779353555,
+       "mad": 0.058676661108620465
+      },
+      "cell": {
+       "samples": [
+        1.129308960196795,
+        1.187671115010744,
+        1.2387386268528644
+       ],
+       "median": 1.187671115010744,
+       "mad": 0.05106751184212044
+      },
+      "monitor": {
+       "samples": [
+        2.0702421240566764,
+        2.224188418185804,
+        2.461821575969225
+       ],
+       "median": 2.224188418185804,
+       "mad": 0.15394629412912764
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.0936293751001358,
+        1.0807757879956625,
+        1.084421042149188
+       ],
+       "median": 1.084421042149188,
+       "mad": 0.003645254153525457
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.47598575000301935,
+        0.5135509159881622,
+        0.5316887079970911
+       ],
+       "median": 0.5135509159881622,
+       "mad": 0.018137792008928955
+      },
+      "bytes": {
+       "samples": [
+        4912303,
+        4912308,
+        4912281
+       ],
+       "median": 4912303,
+       "mad": 5
+      }
+     },
+     "L_control/north/2008-02": {
+      "integration": {
+       "samples": [
+        4.687133833009284,
+        4.64173570802086,
+        4.4286135000002105
+       ],
+       "median": 4.64173570802086,
+       "mad": 0.04539812498842366
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        2.78815538296476,
+        3.075406662042951,
+        2.8689385809993837
+       ],
+       "median": 2.8689385809993837,
+       "mad": 0.08078319803462364
+      },
+      "cell": {
+       "samples": [
+        0.6144245389441494,
+        0.5324750419240445,
+        0.5356396290007979
+       ],
+       "median": 0.5356396290007979,
+       "mad": 0.003164587076753378
+      },
+      "monitor": {
+       "samples": [
+        0.7838028730184305,
+        0.5882657880720217,
+        0.5850367530074436
+       ],
+       "median": 0.5882657880720217,
+       "mad": 0.0032290350645780563
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.6980047450342681,
+        0.819178789970465,
+        0.8114262040471658
+       ],
+       "median": 0.8114262040471658,
+       "mad": 0.007752585923299193
+      },
+      "matrix": {
+       "samples": [
+        0.03115241599152796,
+        0.22592875000555068,
+        0.040821249975124374
+       ],
+       "median": 0.040821249975124374,
+       "mad": 0.009668833983596414
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.47981591700227,
+        0.35772920900490135,
+        0.517663167003775
+       ],
+       "median": 0.47981591700227,
+       "mad": 0.03784725000150502
+      },
+      "bytes": {
+       "samples": [
+        3463033,
+        3463027,
+        3463035
+       ],
+       "median": 3463033,
+       "mad": 2
+      }
+     },
+     "L_control/north/2008-03": {
+      "integration": {
+       "samples": [
+        4.152150083013112,
+        6.808288832980907,
+        4.605230082990602
+       ],
+       "median": 4.605230082990602,
+       "mad": 0.45307999997748993
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        2.673340667010052,
+        3.943736671091756,
+        2.8867980029899627
+       ],
+       "median": 2.8867980029899627,
+       "mad": 0.21345733597991057
+      },
+      "cell": {
+       "samples": [
+        0.5007173361373134,
+        0.7734412939171307,
+        0.5674870410875883
+       ],
+       "median": 0.5674870410875883,
+       "mad": 0.0667697049502749
+      },
+      "monitor": {
+       "samples": [
+        0.5568975831265561,
+        1.1301154161046725,
+        0.6691848319023848
+       ],
+       "median": 0.6691848319023848,
+       "mad": 0.11228724877582863
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.7747078331594821,
+        0.8711616271175444,
+        0.8120657930558082
+       ],
+       "median": 0.8120657930558082,
+       "mad": 0.037357959896326065
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.3001338340109214,
+        0.41709783297847025,
+        0.4206692920124624
+       ],
+       "median": 0.41709783297847025,
+       "mad": 0.0035714590339921415
+      },
+      "bytes": {
+       "samples": [
+        3407425,
+        3407407,
+        3407419
+       ],
+       "median": 3407419,
+       "mad": 6
+      }
+     },
+     "L_control/south/2008-02": {
+      "integration": {
+       "samples": [
+        4.336448124988237,
+        5.730243917001644,
+        5.414499832986621
+       ],
+       "median": 5.414499832986621,
+       "mad": 0.31574408401502296
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        2.8802781679842155,
+        3.8029252519772854,
+        3.4097577111097053
+       ],
+       "median": 3.4097577111097053,
+       "mad": 0.3931675408675801
+      },
+      "cell": {
+       "samples": [
+        0.5254872059158515,
+        0.7303914979856927,
+        0.7035896710876841
+       ],
+       "median": 0.7035896710876841,
+       "mad": 0.026801826898008585
+      },
+      "monitor": {
+       "samples": [
+        0.5003877929993905,
+        0.6609372050734237,
+        0.7323468769900501
+       ],
+       "median": 0.6609372050734237,
+       "mad": 0.0714096719166264
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.8523132089758292,
+        1.0357004159886856,
+        0.9211624950694386
+       ],
+       "median": 0.9211624950694386,
+       "mad": 0.06884928609360941
+      },
+      "matrix": {
+       "samples": [
+        0.03838041701237671,
+        0.036854000005405396,
+        0.03291862501646392
+       ],
+       "median": 0.036854000005405396,
+       "mad": 0.0015264170069713145
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.43039516601129435,
+        0.457905417017173,
+        0.4632087079808116
+       ],
+       "median": 0.457905417017173,
+       "mad": 0.005303290963638574
+      },
+      "bytes": {
+       "samples": [
+        3867807,
+        3867797,
+        3867795
+       ],
+       "median": 3867797,
+       "mad": 2
+      }
+     },
+     "L_control/south/2008-03": {
+      "integration": {
+       "samples": [
+        4.7272415419865865,
+        4.258486583014019,
+        4.992857667006319
+       ],
+       "median": 4.7272415419865865,
+       "mad": 0.26561612501973286
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        3.0981282900902443,
+        2.822102287056623,
+        3.23667721109814
+       ],
+       "median": 3.0981282900902443,
+       "mad": 0.13854892100789584
+      },
+      "cell": {
+       "samples": [
+        0.5884347969549708,
+        0.5216793779400177,
+        0.6230627940676641
+       ],
+       "median": 0.5884347969549708,
+       "mad": 0.034627997112693265
+      },
+      "monitor": {
+       "samples": [
+        0.5552135430043563,
+        0.48664396099047735,
+        0.617496830993332
+       ],
+       "median": 0.5552135430043563,
+       "mad": 0.062283287988975644
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.9253970058343839,
+        0.8604162899137009,
+        0.9502295040292665
+       ],
+       "median": 0.9253970058343839,
+       "mad": 0.024832498194882646
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.3303479170135688,
+        0.46983816698775627,
+        0.5478677499922924
+       ],
+       "median": 0.46983816698775627,
+       "mad": 0.07802958300453611
+      },
+      "bytes": {
+       "samples": [
+        3811856,
+        3811866,
+        3811863
+       ],
+       "median": 3811863,
+       "mad": 3
+      }
+     },
+     "numerical_verification/L0/north/2008-02": {
+      "integration": {
+       "samples": [
+        38.736848416010616,
+        36.750351750000846,
+        33.302947375021176
+       ],
+       "median": 36.750351750000846,
+       "mad": 1.9864966660097707
+      },
+      "advection": {
+       "samples": [
+        24.456013168994104,
+        23.057010125223314,
+        21.112614038866013
+       ],
+       "median": 23.057010125223314,
+       "mad": 1.39900304377079
+      },
+      "thermal": {
+       "samples": [
+        6.074728997074999,
+        6.012241175048985,
+        5.490193457168061
+       ],
+       "median": 6.012241175048985,
+       "mad": 0.06248782202601433
+      },
+      "cell": {
+       "samples": [
+        2.01529282311094,
+        1.9330902968358714,
+        1.6493683263252024
+       ],
+       "median": 1.9330902968358714,
+       "mad": 0.08220252627506852
+      },
+      "monitor": {
+       "samples": [
+        4.588914457708597,
+        4.265473243780434,
+        3.70265276930877
+       ],
+       "median": 4.265473243780434,
+       "mad": 0.32344121392816305
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.7469243290834129,
+        1.770385212788824,
+        1.673429205751745
+       ],
+       "median": 1.7469243290834129,
+       "mad": 0.023460883705411106
+      },
+      "matrix": {
+       "samples": [
+        0.0689034579845611,
+        0.0609970829973463,
+        0.029397457983577624
+       ],
+       "median": 0.0609970829973463,
+       "mad": 0.007906374987214804
+      },
+      "reuse": {
+       "samples": [
+        115,
+        115,
+        115
+       ],
+       "median": 115,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        3.802732374984771,
+        3.2897574579983484,
+        3.220353333017556
+       ],
+       "median": 3.2897574579983484,
+       "mad": 0.0694041249807924
+      },
+      "bytes": {
+       "samples": [
+        52816641,
+        52816663,
+        52816678
+       ],
+       "median": 52816663,
+       "mad": 15
+      }
+     },
+     "numerical_verification/L0/south/2008-02": {
+      "integration": {
+       "samples": [
+        45.22691720901639,
+        43.77601508400403,
+        47.8575295000046
+       ],
+       "median": 45.22691720901639,
+       "mad": 1.4509021250123624
+      },
+      "advection": {
+       "samples": [
+        31.363137334992643,
+        29.887673884193646,
+        33.250544749957044
+       ],
+       "median": 31.363137334992643,
+       "mad": 1.4754634507989977
+      },
+      "thermal": {
+       "samples": [
+        6.332976834179135,
+        6.413423583959229,
+        6.538512461032951
+       ],
+       "median": 6.413423583959229,
+       "mad": 0.08044674978009425
+      },
+      "cell": {
+       "samples": [
+        2.148033877805574,
+        2.1449402910948265,
+        2.2292972076684237
+       ],
+       "median": 2.148033877805574,
+       "mad": 0.0030935867107473314
+      },
+      "monitor": {
+       "samples": [
+        3.9054336978297215,
+        3.787935620988719,
+        4.23207178057055
+       ],
+       "median": 3.9054336978297215,
+       "mad": 0.11749807684100233
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.9642019591410644,
+        2.095605211943621,
+        2.0022011660039425
+       ],
+       "median": 2.0022011660039425,
+       "mad": 0.037999206862878054
+      },
+      "matrix": {
+       "samples": [
+        0.0805947499757167,
+        0.03601062501547858,
+        0.03413933300180361
+       ],
+       "median": 0.03601062501547858,
+       "mad": 0.0018712920136749744
+      },
+      "reuse": {
+       "samples": [
+        115,
+        115,
+        115
+       ],
+       "median": 115,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        4.993538583017653,
+        3.7215398339903913,
+        3.758924666995881
+       ],
+       "median": 3.758924666995881,
+       "mad": 0.03738483300548978
+      },
+      "bytes": {
+       "samples": [
+        59232044,
+        59232053,
+        59232051
+       ],
+       "median": 59232051,
+       "mad": 2
+      }
+     }
+    },
+    "ordinary": {
+     "integration": {
+      "samples": [
+       77.3292681669991,
+       86.64265945699299,
+       85.53890920698177
+      ],
+      "median": 85.53890920698177,
+      "mad": 1.1037502500112168
+     },
+     "advection": {
+      "samples": [
+       53.939566827059025,
+       59.4556597492483,
+       60.57982584013371
+      ],
+      "median": 59.4556597492483,
+      "mad": 1.12416609088541
+     },
+     "thermal": {
+      "samples": [
+       12.628567667066818,
+       13.969603753241245,
+       13.138629295193823
+      ],
+      "median": 13.138629295193823,
+      "mad": 0.510061628127005
+     },
+     "cell": {
+      "samples": [
+       3.111895049136365,
+       3.536353954579681,
+       3.34215292808949
+      ],
+      "median": 3.34215292808949,
+      "mad": 0.194201026490191
+     },
+     "monitor": {
+      "samples": [
+       5.196599757124204,
+       6.350781545101199,
+       5.780156703956891
+      ],
+      "median": 5.780156703956891,
+      "mad": 0.5706248411443084
+     },
+     "solver_diagnostic": {
+      "samples": [
+       3.7051849231065717,
+       3.7740612857742235,
+       3.7613235033641104
+      ],
+      "median": 3.7613235033641104,
+      "mad": 0.012737782410113141
+     },
+     "matrix": {
+      "samples": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "median": 0.0,
+      "mad": 0.0
+     },
+     "reuse": {
+      "samples": [
+       248,
+       248,
+       248
+      ],
+      "median": 248,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       1.7055925840395503,
+       2.0295868319517467,
+       1.9506162919860799
+      ],
+      "median": 1.9506162919860799,
+      "mad": 0.07897053996566683
+     },
+     "bytes": {
+      "samples": [
+       16402377,
+       16402362,
+       16402367
+      ],
+      "median": 16402367,
+      "mad": 5
+     }
+    },
+    "verification": {
+     "integration": {
+      "samples": [
+       171.81377970802714,
+       159.54202366704703,
+       156.8009050420078
+      ],
+      "median": 159.54202366704703,
+      "mad": 2.7411186250392348
+     },
+     "advection": {
+      "samples": [
+       117.88055487716338,
+       107.01411067313165,
+       106.22617232560879
+      ],
+      "median": 107.01411067313165,
+      "mad": 0.7879383475228678
+     },
+     "thermal": {
+      "samples": [
+       25.739229343249463,
+       26.02989084419096,
+       25.04615492821904
+      ],
+      "median": 25.739229343249463,
+      "mad": 0.29066150094149634
+     },
+     "cell": {
+      "samples": [
+       7.519838908803649,
+       7.356919084995752,
+       7.037795380194439
+      ],
+      "median": 7.356919084995752,
+      "mad": 0.16291982380789705
+     },
+     "monitor": {
+      "samples": [
+       14.7194539392367,
+       13.565082609828096,
+       13.063509136030916
+      ],
+      "median": 13.565082609828096,
+      "mad": 0.5015734737971798
+     },
+     "solver_diagnostic": {
+      "samples": [
+       7.130904909368837,
+       7.58893567166524,
+       7.247548232815461
+      ],
+      "median": 7.247548232815461,
+      "mad": 0.11664332344662398
+     },
+     "matrix": {
+      "samples": [
+       0.8502609159622807,
+       0.4599861240130849,
+       0.21674524998525158
+      ],
+      "median": 0.4599861240130849,
+      "mad": 0.24324087402783334
+     },
+     "reuse": {
+      "samples": [
+       458,
+       458,
+       458
+      ],
+      "median": 458,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       14.988607373990817,
+       12.708986377052497,
+       13.411612456984585
+      ],
+      "median": 13.411612456984585,
+      "mad": 0.702626079932088
+     },
+     "bytes": {
+      "samples": [
+       179588545,
+       179588624,
+       179588620
+      ],
+      "median": 179588620,
+      "mad": 4
+     }
+    },
+    "fine": {
+     "integration": {
+      "samples": [
+       83.96376562502701,
+       80.52636683400488,
+       81.16047687502578
+      ],
+      "median": 81.16047687502578,
+      "mad": 0.6341100410209037
+     },
+     "advection": {
+      "samples": [
+       55.81915050398675,
+       52.94468400941696,
+       54.36315878882306
+      ],
+      "median": 54.36315878882306,
+      "mad": 1.4184747794060968
+     },
+     "thermal": {
+      "samples": [
+       12.407705831254134,
+       12.425664759008214,
+       12.028705918201013
+      ],
+      "median": 12.407705831254134,
+      "mad": 0.017958927754079923
+     },
+     "cell": {
+      "samples": [
+       4.163326700916514,
+       4.078030587930698,
+       3.878665533993626
+      ],
+      "median": 4.078030587930698,
+      "mad": 0.08529611298581585
+     },
+     "monitor": {
+      "samples": [
+       8.494348155538319,
+       8.053408864769153,
+       7.93472454987932
+      ],
+      "median": 8.053408864769153,
+      "mad": 0.11868431488983333
+     },
+     "solver_diagnostic": {
+      "samples": [
+       3.7111262882244773,
+       3.865990424732445,
+       3.6756303717556875
+      ],
+      "median": 3.7111262882244773,
+      "mad": 0.0354959164687898
+     },
+     "matrix": {
+      "samples": [
+       0.1494982079602778,
+       0.09700770801282488,
+       0.06353679098538123
+      ],
+      "median": 0.09700770801282488,
+      "mad": 0.03347091702744365
+     },
+     "reuse": {
+      "samples": [
+       230,
+       230,
+       230
+      ],
+      "median": 230,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       8.796270958002424,
+       7.01129729198874,
+       6.979278000013437
+      ],
+      "median": 7.01129729198874,
+      "mad": 0.03201929197530262
+     },
+     "bytes": {
+      "samples": [
+       112048685,
+       112048716,
+       112048729
+      ],
+      "median": 112048716,
+      "mad": 13
+     }
+    },
+    "all": {
+     "integration": {
+      "samples": [
+       249.14304787502624,
+       246.18468312404002,
+       242.33981424898957
+      ],
+      "median": 246.18468312404002,
+      "mad": 2.9583647509862203
+     },
+     "advection": {
+      "samples": [
+       171.8201217042224,
+       166.46977042237995,
+       166.8059981657425
+      ],
+      "median": 166.8059981657425,
+      "mad": 0.33622774336254224
+     },
+     "thermal": {
+      "samples": [
+       38.36779701031628,
+       39.999494597432204,
+       38.18478422341286
+      ],
+      "median": 38.36779701031628,
+      "mad": 0.1830127869034186
+     },
+     "cell": {
+      "samples": [
+       10.631733957940014,
+       10.893273039575433,
+       10.379948308283929
+      ],
+      "median": 10.631733957940014,
+      "mad": 0.2517856496560853
+     },
+     "monitor": {
+      "samples": [
+       19.916053696360905,
+       19.915864154929295,
+       18.843665839987807
+      ],
+      "median": 19.915864154929295,
+      "mad": 0.00018954143160954118
+     },
+     "solver_diagnostic": {
+      "samples": [
+       10.836089832475409,
+       11.362996957439464,
+       11.008871736179572
+      ],
+      "median": 11.008871736179572,
+      "mad": 0.1727819037041627
+     },
+     "matrix": {
+      "samples": [
+       0.8502609159622807,
+       0.4599861240130849,
+       0.21674524998525158
+      ],
+      "median": 0.4599861240130849,
+      "mad": 0.24324087402783334
+     },
+     "reuse": {
+      "samples": [
+       706,
+       706,
+       706
+      ],
+      "median": 706,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       16.694199958030367,
+       14.738573209004244,
+       15.362228748970665
+      ],
+      "median": 15.362228748970665,
+      "mad": 0.6236555399664212
+     },
+     "bytes": {
+      "samples": [
+       195990922,
+       195990986,
+       195990987
+      ],
+      "median": 195990986,
+      "mad": 1
+     }
+    },
+    "other": {
+     "samples": [
+      69.58056637496338,
+      79.92902149996371,
+      68.24524446003488
+     ],
+     "median": 69.58056637496338,
+     "mad": 1.3353219149284996
+    },
+    "restart": {
+     "a-reentry": [
+      7.668011166999349,
+      7.229019,
+      616792064,
+      8
+     ],
+     "feb-4": [
+      281.26892237502034,
+      224.31238100000002,
+      1229963264,
+      0
+     ],
+     "feb-resume": [
+      107.1124364999996,
+      102.814373,
+      1079902208,
+      4
+     ]
+    }
+   },
+   "scaling": {
+    "identity_bytes": 115925,
+    "order_entry_bytes": 24.5,
+    "receipt_bytes": [
+     125995,
+     129955,
+     126080,
+     130023,
+     126077,
+     126556,
+     126101,
+     126559
+    ],
+    "logical_sizes": {
+     "files": [
+      3463033,
+      28356070,
+      3867807,
+      31852950,
+      3407425,
+      4270793,
+      3811856,
+      4912303
+     ],
+     "dependencies": [
+      827240,
+      1269962,
+      827240,
+      1319502,
+      442722,
+      25371174,
+      492262,
+      28372383
+     ],
+     "verification_files": [
+      0,
+      53430589,
+      0,
+      59719836,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "validated_bytes": {
+     "files": 531588677,
+     "dependencies": 193232406,
+     "verification_files": 785763728
+    },
+    "projections": {
+     "1": {
+      "n": 48,
+      "validations": 1224,
+      "integration_h": 0.27995022442680145,
+      "writer_h": 0.006502054306620267,
+      "product_GB": 0.196828524,
+      "receipts_GB": 0.006110808,
+      "receipt_traversal_GB": 0.155825604,
+      "product_rehash_GB": 5.019127362,
+      "dependency_rehash_GB": 1.142032698
+     },
+     "10": {
+      "n": 480,
+      "validations": 115920,
+      "integration_h": 2.799502244268014,
+      "writer_h": 0.06502054306620267,
+      "product_GB": 1.96828524,
+      "receipts_GB": 0.0661884,
+      "receipt_traversal_GB": 15.9844986,
+      "product_rehash_GB": 475.34088546,
+      "dependency_rehash_GB": 108.15721434
+     },
+     "50": {
+      "n": 2400,
+      "validations": 2883600,
+      "integration_h": 13.997511221340071,
+      "writer_h": 0.3251027153310133,
+      "product_GB": 9.8414262,
+      "receipts_GB": 0.443838,
+      "receipt_traversal_GB": 533.271357,
+      "product_rehash_GB": 11824.4735793,
+      "dependency_rehash_GB": 2690.4946797
+     },
+     "100": {
+      "n": 4800,
+      "validations": 11527200,
+      "integration_h": 27.995022442680142,
+      "writer_h": 0.6502054306620266,
+      "product_GB": 19.6828524,
+      "receipts_GB": 1.169916,
+      "receipt_traversal_GB": 2809.553274,
+      "product_rehash_GB": 47268.3700386,
+      "dependency_rehash_GB": 10755.2608794
+     },
+     "250": {
+      "n": 12000,
+      "validations": 72018000,
+      "integration_h": 69.98755610670035,
+      "writer_h": 1.6255135766550666,
+      "product_GB": 49.207131,
+      "receipts_GB": 5.04159,
+      "receipt_traversal_GB": 30257.102385,
+      "product_rehash_GB": 295316.5966965,
+      "dependency_rehash_GB": 67195.1885985
+     },
+     "4x250": {
+      "n": 48000,
+      "validations": 288072000,
+      "integration_h": 279.9502244268014,
+      "writer_h": 6.502054306620266,
+      "product_GB": 196.828524,
+      "receipts_GB": 20.16636,
+      "receipt_traversal_GB": 121028.40954,
+      "product_rehash_GB": 1181266.386786,
+      "dependency_rehash_GB": 268780.754394
+     }
+    }
+   }
+  },
+  "native": {
+   "tree": "f90d2a2b258d3f7dcefd2dcb2622f003fa8ebf36",
+   "refinement": {
+    "north": {
+     "rows": 1102,
+     "scopes": [
+      "Arctic edge",
+      "Black Sea",
+      "Canadian rapid obduction",
+      "E3_support",
+      "Global",
+      "Gulf Stream",
+      "Kuroshio",
+      "Labrador Greenland",
+      "Mediterranean",
+      "Newly internalized E1 boundary",
+      "Nordic Seas",
+      "North",
+      "North Atlantic",
+      "North Pacific",
+      "Ordinary supported interior",
+      "artificial_boundary_neighbourhood",
+      "full_active",
+      "safe_interior",
+      "strong_current_top_decile"
+     ],
+     "maxima": {
+      "rms_K": {
+       "column": 571,
+       "latitude": 35.125,
+       "longitude": -74.375,
+       "maximum_K": 0.0005879153833529549,
+       "mean_absolute_K": 6.766966947713991e-05,
+       "p95_K": 0.00026231405348632787,
+       "p99_K": 0.0005524308118513404,
+       "passed": true,
+       "rms_K": 0.00012425705458674188,
+       "row": 110,
+       "scope": "Gulf Stream",
+       "signed_local_difference_K": 0.0005879153833529549,
+       "signed_mean_K": -6.533178950330093e-06,
+       "time_seconds": 2505600.0
+      },
+      "p99_K": {
+       "column": 571,
+       "latitude": 35.125,
+       "longitude": -74.375,
+       "maximum_K": 0.0005879153833529549,
+       "mean_absolute_K": 6.766966947713991e-05,
+       "p95_K": 0.00026231405348632787,
+       "p99_K": 0.0005524308118513404,
+       "passed": true,
+       "rms_K": 0.00012425705458674188,
+       "row": 110,
+       "scope": "Gulf Stream",
+       "signed_local_difference_K": 0.0005879153833529549,
+       "signed_mean_K": -6.533178950330093e-06,
+       "time_seconds": 2505600.0
+      },
+      "maximum_K": {
+       "column": 270,
+       "latitude": 33.125,
+       "longitude": 135.125,
+       "maximum_K": 0.0010974346883076969,
+       "mean_absolute_K": 2.896576569057944e-06,
+       "p95_K": 8.99878921085497e-06,
+       "p99_K": 5.0874230000914034e-05,
+       "passed": true,
+       "rms_K": 1.762181713113955e-05,
+       "row": 114,
+       "scope": "full_active",
+       "signed_local_difference_K": -0.0010974346883076969,
+       "signed_mean_K": -1.993484228502563e-07,
+       "time_seconds": 2505600.0
+      }
+     }
+    },
+    "south": {
+     "rows": 870,
+     "scopes": [
+      "ACC",
+      "Antarctic edge",
+      "Antarctic native-extreme parent",
+      "Brazil Malvinas",
+      "E3_support",
+      "Global",
+      "Newly internalized E1 boundary",
+      "Ordinary supported interior",
+      "South",
+      "South Atlantic",
+      "Southern Indian Ocean",
+      "artificial_boundary_neighbourhood",
+      "full_active",
+      "safe_interior",
+      "strong_current_top_decile"
+     ],
+     "maxima": {
+      "rms_K": {
+       "column": 124,
+       "latitude": -44.625,
+       "longitude": 62.125,
+       "maximum_K": 0.0002110512742762305,
+       "mean_absolute_K": 1.1560660641369319e-05,
+       "p95_K": 3.936394326158867e-05,
+       "p99_K": 0.00016028125405708908,
+       "passed": true,
+       "rms_K": 2.7364936231251336e-05,
+       "row": 49,
+       "scope": "Ordinary supported interior",
+       "signed_local_difference_K": 0.0002110512742762305,
+       "signed_mean_K": 1.7173293781926146e-06,
+       "time_seconds": 1339200.0
+      },
+      "p99_K": {
+       "column": 124,
+       "latitude": -44.625,
+       "longitude": 62.125,
+       "maximum_K": 0.0002110512742762305,
+       "mean_absolute_K": 1.1560660641369319e-05,
+       "p95_K": 3.936394326158867e-05,
+       "p99_K": 0.00016028125405708908,
+       "passed": true,
+       "rms_K": 2.7364936231251336e-05,
+       "row": 49,
+       "scope": "Ordinary supported interior",
+       "signed_local_difference_K": 0.0002110512742762305,
+       "signed_mean_K": 1.7173293781926146e-06,
+       "time_seconds": 1339200.0
+      },
+      "maximum_K": {
+       "column": 39,
+       "latitude": -40.125,
+       "longitude": 19.625,
+       "maximum_K": 0.00033601544601813416,
+       "mean_absolute_K": 1.036907421233264e-06,
+       "p95_K": 3.5106437690587233e-06,
+       "p99_K": 1.5742198115588543e-05,
+       "passed": true,
+       "rms_K": 5.501779598657287e-06,
+       "row": 40,
+       "scope": "full_active",
+       "signed_local_difference_K": 0.00033601544601813416,
+       "signed_mean_K": -9.364111422980036e-09,
+       "time_seconds": 2505600.0
+      }
+     }
+    }
+   },
+   "physical": {
+    "L0/north/2008-02": {
+     "steps": 58,
+     "stages": 174,
+     "substeps": 696,
+     "max_iterations": 7,
+     "iterations": 354,
+     "max_solver_relative": 9.115055548071341e-15,
+     "heat_residual_J": 4194304.0,
+     "original_relative": 1.0882211216470325e-15,
+     "gross_relative": 6.489146695833321e-15,
+     "closure_ratio": 2.7926882937867056e-05,
+     "max_raw_cell_residual_K": 2.811709198802248e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": 2.398984785700324e+20,
+      "ekman_mean_gradient_J": -3.1441879796634026e+20,
+      "air_sea_damping_J": -2.1566208800087245e+19,
+      "horizontal_diffusion_J": 9.842077361099655,
+      "obduction_damping_J": 4.2361270997283635e+19,
+      "horizontal_advective_flux_J": -2.203900243863891e+19,
+      "advection_divergence_correction_J": -6.073026888382691e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -2.2039002438638916e+19,
+      "divergence_J": -6.073026888382688e+18,
+      "up_A_J": -4.237261940507656e+19,
+      "down_A_J": -3.6299592516693873e+19,
+      "import_J": -1.2533621337882783e+20,
+      "export_J": -1.032972109401889e+20,
+      "up_B_J": -4.236127099728365e+19,
+      "split_quadrature_mismatch_J": -1.1348407792910336e+16,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 4.236127099728365e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.032972109401889e+20,
+      "actual_import_J": -1.2533621337882783e+20,
+      "area_mean_K": 0.01133509727185382,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 4.440892098500626e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -2.1566208800087245e+19,
+        "relative_error": 0.0
+       },
+       "obduction_damping_J": {
+        "independent_J": 4.236127099728365e+19,
+        "relative_error": 9.288668356514263e-17
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04754195704784879,
+        0.048154041366927476
+       ],
+       "ekman_heating": [
+        -0.0810411860348851,
+        0.08524196318577426
+       ],
+       "horizontal_advection": [
+        -0.03603083356005275,
+        0.040340325955178974
+       ],
+       "horizontal_diffusion": [
+        -0.018273314517079968,
+        0.027055661229637974
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -1.7107962556185064e-17,
+        6.740372747496952e-17
+       ],
+       "net_tendency": [
+        -0.030073745488241842,
+        0.04029197378654693
+       ],
+       "numerical_residual": [
+        -9.695548961387063e-15,
+        6.443121898083236e-15
+       ],
+       "surface_damping": [
+        -0.012203359667887749,
+        0.005085122196072187
+       ],
+       "vertical_exchange": [
+        -0.03318889123821872,
+        0.04323730194529701
+       ]
+      },
+      "heat_content_change_J": -8.183728652612888e+19,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": 2.398984785700324e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.144187979663404e+20,
+        "relative_error": 9.928466212998602e-17
+       }
+      },
+      "index": 1,
+      "maximum_K": 1.1684672398098608,
+      "minimum_K": -0.8721386191590134,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.21735443705602367,
+       "maximum_advection_relative": 1.3836616020393044e-15,
+       "maximum_physical_W_m2": 4.887518167961957e-11,
+       "maximum_physical_relative": 9.143538036858303e-15,
+       "maximum_stage_relative": 1.784062626612157e-15
+      },
+      "predicted_control_import_J": -1.2533621337882783e+20,
+      "quadratic_K2_m3": {
+       "change": 99302715558453.7,
+       "error": -1.2589831729681436e-05,
+       "processes": {
+        "atmospheric_heating": 102686853019252.19,
+        "ekman_heating": 9699943333567.412,
+        "horizontal_advection": 958358401327.792,
+        "horizontal_diffusion": -1942429527690.276,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": 0.010148762114845439,
+        "surface_damping": -7253695561009.098,
+        "vertical_exchange": -4846314106994.365
+       }
+      },
+      "signed_heat_J": -8.183728652612888e+19,
+      "volume_mean_K": -0.002204810119207366
+     }
+    },
+    "L0/north/2008-03": {
+     "steps": 62,
+     "stages": 186,
+     "substeps": 744,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 2.213213207404406e-15,
+     "heat_residual_J": -10878976.0,
+     "original_relative": 3.5377046314395747e-15,
+     "gross_relative": 1.565716740615424e-14,
+     "closure_ratio": 4.8141292598545353e-05,
+     "max_raw_cell_residual_K": 6.1062960243774e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -4.6892858946936275e+19,
+      "ekman_mean_gradient_J": 4.1999136902989906e+20,
+      "air_sea_damping_J": -5.878078180036617e+19,
+      "horizontal_diffusion_J": -270.596869813744,
+      "obduction_damping_J": 9.020577004880165e+19,
+      "horizontal_advective_flux_J": -5.927159534863224e+19,
+      "advection_divergence_correction_J": -1.968164489197563e+19,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -5.927159534863224e+19,
+      "divergence_J": -1.9681644891975627e+19,
+      "up_A_J": -9.023168032070492e+19,
+      "down_A_J": -7.05500354287293e+19,
+      "import_J": -2.54607055421307e+20,
+      "export_J": -1.9533546007267475e+20,
+      "up_B_J": -9.020577004880164e+19,
+      "split_quadrature_mismatch_J": -2.591027190328525e+16,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 9.020577004880164e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.9533546007267475e+20,
+      "actual_import_J": -2.54607055421307e+20,
+      "area_mean_K": 0.019598400259891173,
+      "boundary_import_relative_error": 5.811107185027699e-17,
+      "cellwise_closure_K": 4.440892098500626e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -5.878078180036616e+19,
+        "relative_error": 1.672879677845183e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 9.020577004880164e+19,
+        "relative_error": 4.8228618898877773e-17
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04641399053186656,
+        0.06238565041655289
+       ],
+       "ekman_heating": [
+        -0.08030026769717587,
+        0.02623339885614145
+       ],
+       "horizontal_advection": [
+        -0.06733270900106153,
+        0.021671079683424525
+       ],
+       "horizontal_diffusion": [
+        -0.02660248458303997,
+        0.037851633423956206
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -2.1488187573390126e-17,
+        1.974227233305218e-16
+       ],
+       "net_tendency": [
+        -0.03538296365200409,
+        0.04958724399570838
+       ],
+       "numerical_residual": [
+        -1.9697729110894837e-14,
+        9.755637158319118e-15
+       ],
+       "surface_damping": [
+        -0.012353242488744191,
+        0.014307242033147217
+       ],
+       "vertical_exchange": [
+        -0.02300826383008746,
+        0.06907081104838037
+       ]
+      },
+      "heat_content_change_J": 3.2557025809077954e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -4.689285894693629e+19,
+        "relative_error": 5.409800211744749e-18
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": 4.199913690298996e+20,
+        "relative_error": 4.35279252725539e-16
+       }
+      },
+      "index": 2,
+      "maximum_K": 1.4583352530654667,
+      "minimum_K": -1.5172080250893756,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.21735443705602367,
+       "maximum_advection_relative": 1.9619305376534005e-15,
+       "maximum_physical_W_m2": 8.730882683494201e-11,
+       "maximum_physical_relative": 2.343801501196537e-15,
+       "maximum_stage_relative": 4.402262635527357e-15
+      },
+      "predicted_control_import_J": -2.5460705542130703e+20,
+      "quadratic_K2_m3": {
+       "change": 37793148884544.94,
+       "error": -2.5280591979830507e-05,
+       "processes": {
+        "atmospheric_heating": 73322127619222.53,
+        "ekman_heating": 8831802881389.479,
+        "horizontal_advection": 5656273585797.38,
+        "horizontal_diffusion": -4998371214923.105,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": -0.5628485235942888,
+        "surface_damping": -28994954533596.43,
+        "vertical_exchange": -16023729453344.473
+       }
+      },
+      "signed_heat_J": 2.437329715646507e+20,
+      "volume_mean_K": 0.006566504644782518
+     }
+    },
+    "L0/south/2008-02": {
+     "steps": 58,
+     "stages": 174,
+     "substeps": 696,
+     "max_iterations": 7,
+     "iterations": 350,
+     "max_solver_relative": 8.690888957445233e-15,
+     "heat_residual_J": 2686976.0,
+     "original_relative": 5.981107736101913e-16,
+     "gross_relative": 4.043732135708729e-15,
+     "closure_ratio": 8.182533638414076e-06,
+     "max_raw_cell_residual_K": 8.938683127013292e-14,
+     "energy_J": {
+      "atmospheric_forcing_J": -5.660958115064042e+20,
+      "ekman_mean_gradient_J": -3.824743200531622e+19,
+      "air_sea_damping_J": 2.712322360378031e+19,
+      "horizontal_diffusion_J": -18.720032858254854,
+      "obduction_damping_J": 2.318710549009668e+19,
+      "horizontal_advective_flux_J": -1.4415624006695462e+18,
+      "advection_divergence_correction_J": -8.384091071121325e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -1.4415624006695455e+18,
+      "divergence_J": -8.384091071121327e+18,
+      "up_A_J": -2.3187265662715507e+19,
+      "down_A_J": -1.4803174591594174e+19,
+      "import_J": -1.5332557369062912e+18,
+      "export_J": -9.169333623674702e+16,
+      "up_B_J": -2.3187105490096677e+19,
+      "split_quadrature_mismatch_J": -160172618829824.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 2.3187105490096677e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -9.169333623674702e+16,
+      "actual_import_J": -1.5332557369062912e+18,
+      "area_mean_K": -0.009439486553538351,
+      "boundary_import_relative_error": 2.7341060819926825e-17,
+      "cellwise_closure_K": 2.220446049250313e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 2.712322360378032e+19,
+        "relative_error": 6.33957546640359e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 2.3187105490096677e+19,
+        "relative_error": 2.6175039823995472e-17
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.01541047675157661,
+        0.018096582271300628
+       ],
+       "ekman_heating": [
+        -0.029935466231433346,
+        0.02874528696850025
+       ],
+       "horizontal_advection": [
+        -0.0130367093046633,
+        0.015657671010283834
+       ],
+       "horizontal_diffusion": [
+        -0.009487283539217139,
+        0.011914618489862088
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -7.29780220928174e-18,
+        7.656710514656252e-18
+       ],
+       "net_tendency": [
+        -0.011720976986686095,
+        0.017084734561323152
+       ],
+       "numerical_residual": [
+        -3.0823045265563074e-15,
+        2.762876134772992e-15
+       ],
+       "surface_damping": [
+        -0.0029250558559056287,
+        0.0012908126006433754
+       ],
+       "vertical_exchange": [
+        -0.01252727579424262,
+        0.01960581550090409
+       ]
+      },
+      "heat_content_change_J": -5.6385856788963164e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -5.6609581150640466e+20,
+        "relative_error": 1.1309509410318138e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.824743200531624e+19,
+        "relative_error": 9.110133568946433e-18
+       }
+      },
+      "index": 1,
+      "maximum_K": 0.4954573022783714,
+      "minimum_K": -0.33990833261389675,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.24116662326664354,
+       "maximum_advection_relative": 9.430106120468988e-16,
+       "maximum_physical_W_m2": 1.6061818541857065e-11,
+       "maximum_physical_relative": 8.692019484015398e-15,
+       "maximum_stage_relative": 9.47330980288185e-16
+      },
+      "predicted_control_import_J": -1.5332557369062932e+18,
+      "quadratic_K2_m3": {
+       "change": 56487986197831.96,
+       "error": -7.80530360687791e-05,
+       "processes": {
+        "atmospheric_heating": 46088746733800.875,
+        "ekman_heating": 15387280970900.918,
+        "horizontal_advection": 308748575506.5007,
+        "horizontal_diffusion": -607019356769.9105,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": 0.0010631972291812693,
+        "surface_damping": -2812174225870.5376,
+        "vertical_exchange": -1877596499735.87
+       }
+      },
+      "signed_heat_J": -5.6385856788963164e+20,
+      "volume_mean_K": -0.006976447404540309
+     }
+    },
+    "L0/south/2008-03": {
+     "steps": 62,
+     "stages": 186,
+     "substeps": 744,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 7.27144320783751e-16,
+     "heat_residual_J": 5570560.0,
+     "original_relative": 1.8125246721678774e-15,
+     "gross_relative": 6.452429621900746e-15,
+     "closure_ratio": 1.7939926898690012e-05,
+     "max_raw_cell_residual_K": 1.3456596947847288e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -6.683607837479463e+20,
+      "ekman_mean_gradient_J": -1.2969810975539251e+19,
+      "air_sea_damping_J": 8.159928556919454e+19,
+      "horizontal_diffusion_J": 112.15951017220505,
+      "obduction_damping_J": 7.801962726311885e+19,
+      "horizontal_advective_flux_J": -3.5518039830962893e+18,
+      "advection_divergence_correction_J": -1.8826198627582886e+19,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -3.5518039830962847e+18,
+      "divergence_J": -1.88261986275829e+19,
+      "up_A_J": -7.80205053259503e+19,
+      "down_A_J": -5.919430669836739e+19,
+      "import_J": -1.866081489557527e+19,
+      "export_J": -1.5109010912478988e+19,
+      "up_B_J": -7.801962726311885e+19,
+      "split_quadrature_mismatch_J": -878062831452160.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 7.801962726311885e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.5109010912478988e+19,
+      "actual_import_J": -1.866081489557527e+19,
+      "area_mean_K": -0.017451123637467845,
+      "boundary_import_relative_error": 9.638703489513644e-17,
+      "cellwise_closure_K": 1.3877787807814457e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 8.159928556919452e+19,
+        "relative_error": 3.909761846354411e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 7.801962726311885e+19,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.010216322159475278,
+        0.010586109669449659
+       ],
+       "ekman_heating": [
+        -0.042945529777091054,
+        0.012153410449796344
+       ],
+       "horizontal_advection": [
+        -0.022953422418506855,
+        0.0197382073664797
+       ],
+       "horizontal_diffusion": [
+        -0.0167942672952597,
+        0.020689904816744743
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -1.6116140680042596e-17,
+        1.9697505275607617e-17
+       ],
+       "net_tendency": [
+        -0.011406260080157939,
+        0.0073782382785335795
+       ],
+       "numerical_residual": [
+        -4.340837725112029e-15,
+        4.1490108839620766e-15
+       ],
+       "surface_damping": [
+        -0.004606121214335535,
+        0.0028123697046988265
+       ],
+       "vertical_exchange": [
+        -0.016118681862013526,
+        0.029791553373989445
+       ]
+      },
+      "heat_content_change_J": -5.4408968450184564e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -6.683607837479463e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -1.2969810975539253e+19,
+        "relative_error": 1.315742679210344e-18
+       }
+      },
+      "index": 2,
+      "maximum_K": 0.4660196582395384,
+      "minimum_K": -0.49384932192384834,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.24116662326664354,
+       "maximum_advection_relative": 1.308959020822951e-15,
+       "maximum_physical_W_m2": 2.064837190118851e-11,
+       "maximum_physical_relative": 7.443446712625255e-16,
+       "maximum_stage_relative": 2.066280136384749e-15
+      },
+      "predicted_control_import_J": -1.8660814895575286e+19,
+      "quadratic_K2_m3": {
+       "change": 28258143684593.23,
+       "error": -8.821321850042318e-05,
+       "processes": {
+        "atmospheric_heating": 38307176550786.67,
+        "ekman_heating": 13021266034210.85,
+        "horizontal_advection": -331711381044.66504,
+        "horizontal_diffusion": -1939682725924.3486,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": -0.13259425046580733,
+        "surface_damping": -13733044467459.305,
+        "vertical_exchange": -7065860325975.74
+       }
+      },
+      "signed_heat_J": -1.1079482523914775e+21,
+      "volume_mean_K": -0.013708300538362054
+     }
+    },
+    "L_control/north/2008-02": {
+     "steps": 58,
+     "stages": 58,
+     "substeps": 0,
+     "max_iterations": 7,
+     "iterations": 354,
+     "max_solver_relative": 8.788128514793525e-15,
+     "heat_residual_J": 3227648.0,
+     "original_relative": 8.050127556670198e-16,
+     "gross_relative": 5.596793344793896e-15,
+     "closure_ratio": 1.822567534635153e-05,
+     "max_raw_cell_residual_K": 2.7700758353788046e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": 2.398984785700324e+20,
+      "ekman_mean_gradient_J": -3.1441879796634026e+20,
+      "air_sea_damping_J": -2.237866364915142e+19,
+      "horizontal_diffusion_J": -44.06840353112784,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": 0.012013070050833874,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 3.3306690738754696e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -2.2378663649151406e+19,
+        "relative_error": 5.0119756515032134e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04754195704784879,
+        0.048154041366927476
+       ],
+       "ekman_heating": [
+        -0.0810411860348851,
+        0.08524196318577426
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.022736491155942486,
+        0.029057582492953232
+       ],
+       "native_cap_projection": [
+        -1.914177628664063e-17,
+        7.602874268850076e-17
+       ],
+       "net_tendency": [
+        -0.031044292455344187,
+        0.042159980731577555
+       ],
+       "numerical_residual": [
+        -9.551985639237257e-15,
+        5.937779004115924e-15
+       ],
+       "surface_damping": [
+        -0.012603839666446008,
+        0.00521530913063704
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": -9.689898304545605e+19,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": 2.398984785700324e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.144187979663404e+20,
+        "relative_error": 9.928466212998602e-17
+       }
+      },
+      "index": 1,
+      "maximum_K": 1.222639441215749,
+      "minimum_K": -0.9002844812049814,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 4.5992987196541435e-11,
+       "maximum_physical_relative": 8.818181119602794e-15,
+       "maximum_stage_relative": 1.1074401709689157e-15
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 108981398997449.81,
+       "error": -0.0001724555305081424,
+       "processes": {
+        "atmospheric_heating": 108272494578891.69,
+        "ekman_heating": 11006601541981.66,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -2404191299848.925,
+        "numerical_residual": 0.007121804561747823,
+        "surface_damping": -7893505823574.725,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": -9.689898304545605e+19,
+      "volume_mean_K": -0.0026105931346014585
+     }
+    },
+    "L_control/north/2008-03": {
+     "steps": 62,
+     "stages": 62,
+     "substeps": 0,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 1.8870190687165184e-15,
+     "heat_residual_J": -5177344.0,
+     "original_relative": 1.6718567632848838e-15,
+     "gross_relative": 9.763233809452539e-15,
+     "closure_ratio": 3.667750810879716e-05,
+     "max_raw_cell_residual_K": 6.180403411271129e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -4.6892858946936275e+19,
+      "ekman_mean_gradient_J": 4.1999136902989906e+20,
+      "air_sea_damping_J": -6.340564329383053e+19,
+      "horizontal_diffusion_J": 50.13433692511171,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": 0.021237950384996346,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 3.3306690738754696e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -6.340564329383053e+19,
+        "relative_error": 0.0
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.04641399053186656,
+        0.06238565041655289
+       ],
+       "ekman_heating": [
+        -0.08030026769717587,
+        0.02623339885614145
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.02772473749801471,
+        0.03593111439228742
+       ],
+       "native_cap_projection": [
+        -2.865091676452017e-17,
+        2.2092542848891725e-16
+       ],
+       "net_tendency": [
+        -0.03908612816194847,
+        0.049587243995709455
+       ],
+       "numerical_residual": [
+        -1.9936785197648803e-14,
+        8.861191350576753e-15
+       ],
+       "surface_damping": [
+        -0.012353242488743558,
+        0.01485487221551354
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": 3.09692866789127e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -4.689285894693629e+19,
+        "relative_error": 5.409800211744749e-18
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": 4.199913690298996e+20,
+        "relative_error": 4.35279252725539e-16
+       }
+      },
+      "index": 2,
+      "maximum_K": 1.4583352530652958,
+      "minimum_K": -1.584480221617048,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 9.302447701031724e-11,
+       "maximum_physical_relative": 2.010975828904447e-15,
+       "maximum_stage_relative": 3.439828226733351e-15
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 45259489843069.66,
+       "error": 0.000420954853710934,
+       "processes": {
+        "atmospheric_heating": 74884809056939.44,
+        "ekman_heating": 8848228272117.297,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -5805022996399.445,
+        "numerical_residual": -0.19012991191079026,
+        "surface_damping": -32668524489587.74,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": 2.1279388374367106e+20,
+      "volume_mean_K": 0.005732962664074717
+     }
+    },
+    "L_control/south/2008-02": {
+     "steps": 58,
+     "stages": 58,
+     "substeps": 0,
+     "max_iterations": 7,
+     "iterations": 350,
+     "max_solver_relative": 8.709973565386427e-15,
+     "heat_residual_J": 1572864.0,
+     "original_relative": 3.3766587680799245e-16,
+     "gross_relative": 2.4892922683858165e-15,
+     "closure_ratio": 5.510162711714588e-06,
+     "max_raw_cell_residual_K": 5.312417172831374e-14,
+     "energy_J": {
+      "atmospheric_forcing_J": -5.660958115064042e+20,
+      "ekman_mean_gradient_J": -3.824743200531622e+19,
+      "air_sea_damping_J": 2.7508636629266383e+19,
+      "horizontal_diffusion_J": -13.909466474615328,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": -0.009654622021177853,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 1.6653345369377348e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 2.7508636629266387e+19,
+        "relative_error": 2.060270546484707e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.01541047675157661,
+        0.018096582271300628
+       ],
+       "ekman_heating": [
+        -0.029935466231433346,
+        0.02874528696850025
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.011261425849943048,
+        0.011778685707765815
+       ],
+       "native_cap_projection": [
+        -7.89598271823926e-18,
+        6.4603494967412124e-18
+       ],
+       "net_tendency": [
+        -0.013638189196009724,
+        0.01748855261133073
+       ],
+       "numerical_residual": [
+        -1.8021982373872153e-15,
+        1.8318679906315083e-15
+       ],
+       "surface_damping": [
+        -0.0029744700556151894,
+        0.0016317321105008662
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": -5.768346068824525e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -5.6609581150640466e+20,
+        "relative_error": 1.1309509410318138e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.824743200531624e+19,
+        "relative_error": 9.110133568946433e-18
+       }
+      },
+      "index": 1,
+      "maximum_K": 0.5071680257285912,
+      "minimum_K": -0.395507486684282,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 1.4089035493825008e-11,
+       "maximum_physical_relative": 8.712425889266999e-15,
+       "maximum_stage_relative": 8.277988781616857e-16
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 61063809860949.84,
+       "error": -1.2949451616198728e-05,
+       "processes": {
+        "atmospheric_heating": 48073372886119.62,
+        "ekman_heating": 16817995259701.176,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -815305110886.0361,
+        "numerical_residual": 0.009316496347143622,
+        "surface_damping": -3012253173984.405,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": -5.768346068824525e+20,
+      "volume_mean_K": -0.007136995915652759
+     }
+    },
+    "L_control/south/2008-03": {
+     "steps": 62,
+     "stages": 62,
+     "substeps": 0,
+     "max_iterations": 6,
+     "iterations": 372,
+     "max_solver_relative": 5.253291533916758e-16,
+     "heat_residual_J": 2228224.0,
+     "original_relative": 6.921688702728723e-16,
+     "gross_relative": 2.906762256545428e-15,
+     "closure_ratio": 5.557921441839401e-06,
+     "max_raw_cell_residual_K": 3.823330541052883e-14,
+     "energy_J": {
+      "atmospheric_forcing_J": -6.683607837479463e+20,
+      "ekman_mean_gradient_J": -1.2969810975539251e+19,
+      "air_sea_damping_J": 8.523502136104292e+19,
+      "horizontal_diffusion_J": 87.7350896189455,
+      "obduction_damping_J": 0.0,
+      "horizontal_advective_flux_J": 0.0,
+      "advection_divergence_correction_J": 0.0
+     },
+     "exchange": {
+      "flux_J": 0.0,
+      "divergence_J": 0.0,
+      "up_A_J": 0.0,
+      "down_A_J": 0.0,
+      "import_J": 0.0,
+      "export_J": 0.0,
+      "up_B_J": -0.0,
+      "split_quadrature_mismatch_J": 0.0
+     },
+     "audit": {
+      "actual_export_J": 0.0,
+      "actual_import_J": 0.0,
+      "area_mean_K": -0.018537239752931513,
+      "boundary_import_relative_error": 0.0,
+      "cellwise_closure_K": 1.6653345369377348e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 8.523502136104293e+19,
+        "relative_error": 3.656963228291198e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 0.0,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2678400.0,
+      "endpoint": "2008-04-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.010216322159475278,
+        0.010586109669449659
+       ],
+       "ekman_heating": [
+        -0.042945529777091054,
+        0.012153410449796344
+       ],
+       "horizontal_advection": [
+        0.0,
+        0.0
+       ],
+       "horizontal_diffusion": [
+        -0.017595426886325264,
+        0.019679109274048093
+       ],
+       "native_cap_projection": [
+        -1.6116140680042596e-17,
+        1.9697505275607617e-17
+       ],
+       "net_tendency": [
+        -0.012265078014907328,
+        0.008235791072237066
+       ],
+       "numerical_residual": [
+        -1.2333324325977042e-15,
+        1.2212453270876722e-15
+       ],
+       "surface_damping": [
+        -0.004790300882180214,
+        0.003682413632692523
+       ],
+       "vertical_exchange": [
+        0.0,
+        0.0
+       ]
+      },
+      "heat_content_change_J": -5.960955733624403e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -6.683607837479463e+20,
+        "relative_error": 0.0
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -1.2969810975539253e+19,
+        "relative_error": 1.315742679210344e-18
+       }
+      },
+      "index": 2,
+      "maximum_K": 0.5172400043649489,
+      "minimum_K": -0.5037923497366511,
+      "month": "2008-03",
+      "passed": true,
+      "phase": "L_control",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.0,
+       "maximum_advection_relative": 0.0,
+       "maximum_physical_W_m2": 1.4030998585212728e-11,
+       "maximum_physical_relative": 5.484469988967642e-16,
+       "maximum_stage_relative": 1.4389156056222514e-15
+      },
+      "predicted_control_import_J": 0.0,
+      "quadratic_K2_m3": {
+       "change": 39128499452122.31,
+       "error": -2.4526258331704524e-05,
+       "processes": {
+        "atmospheric_heating": 42788188987621.73,
+        "ekman_heating": 14515077809394.266,
+        "horizontal_advection": 0.0,
+        "horizontal_diffusion": -2599893489036.9023,
+        "numerical_residual": 0.00816717134421957,
+        "surface_damping": -15574873855856.701,
+        "vertical_exchange": 0.0
+       }
+      },
+      "signed_heat_J": -1.1729301802448924e+21,
+      "volume_mean_K": -0.014512301803451845
+     }
+    },
+    "numerical_verification/L0/north/2008-02": {
+     "steps": 116,
+     "stages": 348,
+     "substeps": 696,
+     "max_iterations": 6,
+     "iterations": 600,
+     "max_solver_relative": 9.934043983009253e-15,
+     "heat_residual_J": 18382848.0,
+     "original_relative": 4.7694823121567314e-15,
+     "gross_relative": 2.844069531140021e-14,
+     "closure_ratio": 0.00012638370001674643,
+     "max_raw_cell_residual_K": 1.1388771870013414e-12,
+     "energy_J": {
+      "atmospheric_forcing_J": 2.3989847857003168e+20,
+      "ekman_mean_gradient_J": -3.1441879796634006e+20,
+      "air_sea_damping_J": -2.156684030011596e+19,
+      "horizontal_diffusion_J": 70.8227852555865,
+      "obduction_damping_J": 4.236508343959812e+19,
+      "horizontal_advective_flux_J": -2.2037904141828223e+19,
+      "advection_divergence_correction_J": -6.070088988373603e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -2.203790414182821e+19,
+      "divergence_J": -6.070088988373599e+18,
+      "up_A_J": -4.236787478334833e+19,
+      "down_A_J": -3.629778579497472e+19,
+      "import_J": -1.2533621337882785e+20,
+      "export_J": -1.0329830923699963e+20,
+      "up_B_J": -4.236508343959812e+19,
+      "split_quadrature_mismatch_J": -2791343750209536.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 4.236508343959812e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -1.0329830923699963e+20,
+      "actual_import_J": -1.2533621337882785e+20,
+      "area_mean_K": 0.011335296620276668,
+      "boundary_import_relative_error": 5.947256404073388e-17,
+      "cellwise_closure_K": 4.440892098500626e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": -2.156684030011596e+19,
+        "relative_error": 0.0
+       },
+       "obduction_damping_J": {
+        "independent_J": 4.236508343959812e+19,
+        "relative_error": 0.0
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.0475419570478488,
+        0.0481540413669276
+       ],
+       "ekman_heating": [
+        -0.08104118603488501,
+        0.08524196318577443
+       ],
+       "horizontal_advection": [
+        -0.03612875778733646,
+        0.04039510478686477
+       ],
+       "horizontal_diffusion": [
+        -0.018268370450055662,
+        0.027054648198027977
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -2.2013042729636725e-17,
+        1.3516262462713255e-16
+       ],
+       "net_tendency": [
+        -0.03007345172884661,
+        0.04029264758129912
+       ],
+       "numerical_residual": [
+        -3.927162713797729e-14,
+        2.5527472855863946e-14
+       ],
+       "surface_damping": [
+        -0.012202491978594396,
+        0.0050850790386118465
+       ],
+       "vertical_exchange": [
+        -0.03316123311830481,
+        0.04331314459020655
+       ]
+      },
+      "heat_content_change_J": -8.183006938700965e+19,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "north",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": 2.398984785700324e+20,
+        "relative_error": 1.793572249720459e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.144187979663404e+20,
+        "relative_error": 2.4821165532496503e-16
+       }
+      },
+      "index": 1,
+      "maximum_K": 1.1684867798576746,
+      "minimum_K": -0.8721301001365517,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.21735443705602367,
+       "maximum_advection_relative": 2.3764847244896818e-15,
+       "maximum_physical_W_m2": 2.372018137464238e-10,
+       "maximum_physical_relative": 9.945413605950034e-15,
+       "maximum_stage_relative": 7.653290936058584e-15
+      },
+      "predicted_control_import_J": -1.2533621337882783e+20,
+      "quadratic_K2_m3": {
+       "change": 99301986457314.95,
+       "error": 3.856120003505251e-05,
+       "processes": {
+        "atmospheric_heating": 102686624357835.6,
+        "ekman_heating": 9699962118550.709,
+        "horizontal_advection": 957512840306.2946,
+        "horizontal_diffusion": -1942430942277.908,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": 0.0698870405288147,
+        "surface_damping": -7253658822921.959,
+        "vertical_exchange": -4846023094177.754
+       }
+      },
+      "signed_heat_J": -8.183006938700965e+19,
+      "volume_mean_K": -0.0022046156794594558
+     }
+    },
+    "numerical_verification/L0/south/2008-02": {
+     "steps": 116,
+     "stages": 348,
+     "substeps": 696,
+     "max_iterations": 6,
+     "iterations": 591,
+     "max_solver_relative": 9.246086801363358e-15,
+     "heat_residual_J": 15466496.0,
+     "original_relative": 3.4427912726688173e-15,
+     "gross_relative": 2.3276089073210132e-14,
+     "closure_ratio": 5.0836380030700125e-05,
+     "max_raw_cell_residual_K": 6.449944744968406e-13,
+     "energy_J": {
+      "atmospheric_forcing_J": -5.660958115064059e+20,
+      "ekman_mean_gradient_J": -3.824743200531633e+19,
+      "air_sea_damping_J": 2.7123303744048017e+19,
+      "horizontal_diffusion_J": -35.69259483811038,
+      "obduction_damping_J": 2.318777701644525e+19,
+      "horizontal_advective_flux_J": -1.4409584244532436e+18,
+      "advection_divergence_correction_J": -8.384731594105232e+18,
+      "incoming_subsurface_heating_J": 0.0
+     },
+     "exchange": {
+      "flux_J": -1.440958424453248e+18,
+      "divergence_J": -8.384731594105228e+18,
+      "up_A_J": -2.318780437084193e+19,
+      "down_A_J": -1.4803072776736705e+19,
+      "import_J": -1.5332557369062912e+18,
+      "export_J": -9.229731245304882e+16,
+      "up_B_J": -2.3187777016445256e+19,
+      "split_quadrature_mismatch_J": -27354396676096.0,
+      "prescribed_subsurface_incoming_J": 0.0,
+      "generalized_vertical_exchange_J": 2.3187777016445256e+19,
+      "subsurface_reservoir": "Externally prescribed; no simulated subsurface heat is debited"
+     },
+     "audit": {
+      "actual_export_J": -9.229731245304882e+16,
+      "actual_import_J": -1.5332557369062912e+18,
+      "area_mean_K": -0.009439477189426929,
+      "boundary_import_relative_error": 2.7341060819926825e-17,
+      "cellwise_closure_K": 1.6653345369377348e-16,
+      "damping_and_paired_energy_checks": {
+       "air_sea_damping_J": {
+        "independent_J": 2.712330374404802e+19,
+        "relative_error": 2.1131871840781164e-17
+       },
+       "obduction_damping_J": {
+        "independent_J": 2.3187777016445256e+19,
+        "relative_error": 2.6174193389573725e-17
+       }
+      },
+      "duration_seconds": 2505600.0,
+      "endpoint": "2008-03-01T00:00:00",
+      "extrema_K_day": {
+       "atmospheric_heating": [
+        -0.015410476751576599,
+        0.018096582271300635
+       ],
+       "ekman_heating": [
+        -0.029935466231433408,
+        0.028745286968500282
+       ],
+       "horizontal_advection": [
+        -0.013040770064284415,
+        0.015650510365568922
+       ],
+       "horizontal_diffusion": [
+        -0.009487219113763445,
+        0.011918665402661916
+       ],
+       "incoming_subsurface_heating": [
+        0.0,
+        0.0
+       ],
+       "native_cap_projection": [
+        -1.0378431830412966e-17,
+        9.03246726919322e-18
+       ],
+       "net_tendency": [
+        -0.01172095398929722,
+        0.01708456317521765
+       ],
+       "numerical_residual": [
+        -1.1928706346452723e-14,
+        2.2241188775753122e-14
+       ],
+       "surface_damping": [
+        -0.0029250411652430213,
+        0.0012908075872642946
+       ],
+       "vertical_exchange": [
+        -0.012525083934367055,
+        0.019607054278692308
+       ]
+      },
+      "heat_content_change_J": -5.63857852769772e+20,
+      "heat_content_change_relative_error": 0.0,
+      "hemisphere": "south",
+      "independent_source_energies": {
+       "atmospheric_forcing_J": {
+        "independent_J": -5.6609581150640466e+20,
+        "relative_error": 3.069723982800637e-16
+       },
+       "ekman_mean_gradient_J": {
+        "independent_J": -3.824743200531624e+19,
+        "relative_error": 5.0105734629205385e-17
+       }
+      },
+      "index": 1,
+      "maximum_K": 0.4954523320813119,
+      "minimum_K": -0.3399076656896194,
+      "month": "2008-02",
+      "passed": true,
+      "phase": "L0",
+      "physical_guard_summary": {
+       "maximum_CFL": 0.24116662326664354,
+       "maximum_advection_relative": 1.6364224591992003e-15,
+       "maximum_physical_W_m2": 6.996003776293946e-11,
+       "maximum_physical_relative": 9.249816692802603e-15,
+       "maximum_stage_relative": 4.204517455650297e-15
+      },
+      "predicted_control_import_J": -1.5332557369062932e+18,
+      "quadratic_K2_m3": {
+       "change": 56487707385269.67,
+       "error": 1.2117158934176527e-05,
+       "processes": {
+        "atmospheric_heating": 46088677188868.22,
+        "ekman_heating": 15387247533414.232,
+        "horizontal_advection": 308580283725.6701,
+        "horizontal_diffusion": -607033907799.0936,
+        "incoming_subsurface_heating": 0.0,
+        "numerical_residual": -0.05013713696856523,
+        "surface_damping": -2812176675355.827,
+        "vertical_exchange": -1877587037583.6548
+       }
+      },
+      "signed_heat_J": -5.63857852769772e+20,
+      "volume_mean_K": -0.006976438556583794
+     }
+    }
+   },
+   "benchmark": {
+    "wall": {
+     "samples": [
+      243.43790716599324,
+      225.04825479199644,
+      227.76495745798456
+     ],
+     "median": 227.76495745798456,
+     "mad": 2.716702665988123
+    },
+    "cpu": {
+     "samples": [
+      215.581998,
+      211.086199,
+      212.415921
+     ],
+     "median": 212.415921,
+     "mad": 1.3297220000000038
+    },
+    "rss": {
+     "samples": [
+      1193803776,
+      1282375680,
+      1263616000
+     ],
+     "median": 1263616000,
+     "mad": 18759680
+    },
+    "bytes": {
+     "samples": [
+      199911331,
+      199911403,
+      199911391
+     ],
+     "median": 199911391,
+     "mad": 12
+    },
+    "startup": {
+     "samples": [
+      0.6537543330050539,
+      0.6560343749879394,
+      0.7741220000025351
+     ],
+     "median": 0.6560343749879394,
+     "mad": 0.00228004198288545
+    },
+    "admission": {
+     "samples": [
+      4.209230292006396,
+      3.3331809579976834,
+      3.815201041987166
+     ],
+     "median": 3.815201041987166,
+     "mad": 0.39402925001922995
+    },
+    "final": {
+     "samples": [
+      1.2301454999833368,
+      1.6438811249972787,
+      1.1656156659882981
+     ],
+     "median": 1.2301454999833368,
+     "mad": 0.06452983399503864
+    },
+    "products": {
+     "L0/north/2008-02": {
+      "integration": {
+       "samples": [
+        14.748232084006304,
+        14.78042829100741,
+        14.687310667010024
+       ],
+       "median": 14.748232084006304,
+       "mad": 0.032196207001106814
+      },
+      "advection": {
+       "samples": [
+        8.48298075288767,
+        8.509996954788221,
+        8.438983001047745
+       ],
+       "median": 8.48298075288767,
+       "mad": 0.027016201900551096
+      },
+      "thermal": {
+       "samples": [
+        2.947479326016037,
+        2.859735498932423,
+        2.8970175039721653
+       ],
+       "median": 2.8970175039721653,
+       "mad": 0.037282005039742216
+      },
+      "cell": {
+       "samples": [
+        0.8183937558205798,
+        0.8585804988979362,
+        0.8331357854185626
+       ],
+       "median": 0.8331357854185626,
+       "mad": 0.014742029597982764
+      },
+      "monitor": {
+       "samples": [
+        1.8200075007625856,
+        1.8593210904218722,
+        1.8300609211146366
+       ],
+       "median": 1.8300609211146366,
+       "mad": 0.010053420352051035
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.8367093780543655,
+        0.7930843338835984,
+        0.8188182080048136
+       ],
+       "median": 0.8188182080048136,
+       "mad": 0.017891170049551874
+      },
+      "matrix": {
+       "samples": [
+        0.03218595799989998,
+        0.027264042000751942,
+        0.02759345798403956
+       ],
+       "median": 0.02759345798403956,
+       "mad": 0.00032941598328761756
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        1.9454092500091065,
+        1.8594335410161875,
+        2.474048917007167
+       ],
+       "median": 1.9454092500091065,
+       "mad": 0.08597570899291895
+      },
+      "bytes": {
+       "samples": [
+        28356666,
+        28356678,
+        28356665
+       ],
+       "median": 28356666,
+       "mad": 1
+      }
+     },
+     "L0/north/2008-03": {
+      "integration": {
+       "samples": [
+        15.651853042014409,
+        16.614206666999962,
+        16.672254333010642
+       ],
+       "median": 16.614206666999962,
+       "mad": 0.05804766601067968
+      },
+      "advection": {
+       "samples": [
+        8.975289752008393,
+        9.285421258042334,
+        9.539118494896684
+       ],
+       "median": 9.285421258042334,
+       "mad": 0.2536972368543502
+      },
+      "thermal": {
+       "samples": [
+        3.1167127920489293,
+        3.444610540085705,
+        3.2854812460718676
+       ],
+       "median": 3.2854812460718676,
+       "mad": 0.15912929401383735
+      },
+      "cell": {
+       "samples": [
+        0.8854901691083796,
+        0.9268931239203084,
+        0.949900175241055
+       ],
+       "median": 0.9268931239203084,
+       "mad": 0.02300705132074654
+      },
+      "monitor": {
+       "samples": [
+        1.9594277847209014,
+        2.2055515009560622,
+        2.1132609948399477
+       ],
+       "median": 2.1132609948399477,
+       "mad": 0.09229050611611456
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.9006502900738269,
+        0.9014835020352621,
+        0.943679497751873
+       ],
+       "median": 0.9014835020352621,
+       "mad": 0.0008332119614351541
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.3631468749954365,
+        0.3585826249909587,
+        0.46640658398973756
+       ],
+       "median": 0.3631468749954365,
+       "mad": 0.004564250004477799
+      },
+      "bytes": {
+       "samples": [
+        4272106,
+        4272109,
+        4272110
+       ],
+       "median": 4272109,
+       "mad": 1
+      }
+     },
+     "L0/south/2008-02": {
+      "integration": {
+       "samples": [
+        25.85068858298473,
+        18.4642752079817,
+        22.570173749991227
+       ],
+       "median": 22.570173749991227,
+       "mad": 3.2805148329935037
+      },
+      "advection": {
+       "samples": [
+        15.992667042155517,
+        11.476225417020032,
+        13.945576116704615
+       ],
+       "median": 13.945576116704615,
+       "mad": 2.0470909254509024
+      },
+      "thermal": {
+       "samples": [
+        4.331707621982787,
+        3.3787081259069964,
+        4.070974912814563
+       ],
+       "median": 4.070974912814563,
+       "mad": 0.26073270916822366
+      },
+      "cell": {
+       "samples": [
+        1.6005478318256792,
+        1.0202878699055873,
+        1.2441645899962168
+       ],
+       "median": 1.2441645899962168,
+       "mad": 0.22387672009062953
+      },
+      "monitor": {
+       "samples": [
+        2.9499217951088212,
+        1.8720537441549823,
+        2.2993719149089884
+       ],
+       "median": 2.2993719149089884,
+       "mad": 0.42731817075400613
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.332344916969305,
+        0.980858296941733,
+        1.0870853749511298
+       ],
+       "median": 1.0870853749511298,
+       "mad": 0.10622707800939679
+      },
+      "matrix": {
+       "samples": [
+        0.038894625002285466,
+        0.03154691701638512,
+        0.20723112497944385
+       ],
+       "median": 0.038894625002285466,
+       "mad": 0.0073477079859003425
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        2.508974958996987,
+        2.500119958014693,
+        1.9956810000003316
+       ],
+       "median": 2.500119958014693,
+       "mad": 0.008855000982293859
+      },
+      "bytes": {
+       "samples": [
+        31853020,
+        31853038,
+        31853038
+       ],
+       "median": 31853038,
+       "mad": 0
+      }
+     },
+     "L0/south/2008-03": {
+      "integration": {
+       "samples": [
+        20.559552833001362,
+        19.9918539999926,
+        20.31753616698552
+       ],
+       "median": 20.31753616698552,
+       "mad": 0.24201666601584293
+      },
+      "advection": {
+       "samples": [
+        12.637985254841624,
+        12.382427748932969,
+        12.514134753117105
+       ],
+       "median": 12.514134753117105,
+       "mad": 0.12385050172451884
+      },
+      "thermal": {
+       "samples": [
+        3.8017727470432874,
+        3.706426663964521,
+        3.73171003794414
+       ],
+       "median": 3.73171003794414,
+       "mad": 0.025283373979618773
+      },
+      "cell": {
+       "samples": [
+        1.15713299807976,
+        1.1130259151977953,
+        1.135174251452554
+       ],
+       "median": 1.135174251452554,
+       "mad": 0.021958746627205983
+      },
+      "monitor": {
+       "samples": [
+        2.151639588875696,
+        2.011549101152923,
+        2.1364230808103457
+       ],
+       "median": 2.1364230808103457,
+       "mad": 0.015216508065350354
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.103522836958291,
+        1.1107158329105005,
+        1.0633940810803324
+       ],
+       "median": 1.103522836958291,
+       "mad": 0.007192995952209458
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.6410747499903664,
+        0.4122166669985745,
+        0.5882007500040345
+       ],
+       "median": 0.5882007500040345,
+       "mad": 0.05287399998633191
+      },
+      "bytes": {
+       "samples": [
+        4913355,
+        4913347,
+        4913353
+       ],
+       "median": 4913353,
+       "mad": 2
+      }
+     },
+     "L_control/north/2008-02": {
+      "integration": {
+       "samples": [
+        4.145746624999447,
+        4.181882542005042,
+        4.378172791999532
+       ],
+       "median": 4.181882542005042,
+       "mad": 0.03613591700559482
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        2.6881343810237013,
+        2.7126215030730236,
+        2.8444942438509315
+       ],
+       "median": 2.7126215030730236,
+       "mad": 0.024487122049322352
+      },
+      "cell": {
+       "samples": [
+        0.493930247874232,
+        0.48305262098438106,
+        0.5203179170493968
+       ],
+       "median": 0.493930247874232,
+       "mad": 0.010877626889850944
+      },
+      "monitor": {
+       "samples": [
+        0.5440455820062198,
+        0.5776501599757466,
+        0.566310625144979
+       ],
+       "median": 0.566310625144979,
+       "mad": 0.011339534830767661
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.7571344959142152,
+        0.880934209912084,
+        0.8107441260654014
+       ],
+       "median": 0.8107441260654014,
+       "mad": 0.05360963015118614
+      },
+      "matrix": {
+       "samples": [
+        0.0422073750232812,
+        0.0300130829855334,
+        0.04061170801287517
+       ],
+       "median": 0.04061170801287517,
+       "mad": 0.0015956670104060322
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.41253241599770263,
+        0.5853491250018124,
+        0.37808295799186453
+       ],
+       "median": 0.41253241599770263,
+       "mad": 0.034449458005838096
+      },
+      "bytes": {
+       "samples": [
+        3463371,
+        3463370,
+        3463368
+       ],
+       "median": 3463370,
+       "mad": 1
+      }
+     },
+     "L_control/north/2008-03": {
+      "integration": {
+       "samples": [
+        4.448103667004034,
+        4.8062463749956805,
+        5.686073165998096
+       ],
+       "median": 4.8062463749956805,
+       "mad": 0.3581427079916466
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        2.8360294591693673,
+        2.9450402490620036,
+        3.4981233368453104
+       ],
+       "median": 2.9450402490620036,
+       "mad": 0.10901078989263624
+      },
+      "cell": {
+       "samples": [
+        0.5588000360585283,
+        0.6215047047589906,
+        0.733719999960158
+       ],
+       "median": 0.6215047047589906,
+       "mad": 0.06270466870046221
+      },
+      "monitor": {
+       "samples": [
+        0.6083852079464123,
+        0.7393060789618175,
+        0.8492596268479247
+       ],
+       "median": 0.7393060789618175,
+       "mad": 0.10995354788610712
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.8094114580308087,
+        0.7860776261950377,
+        0.9268934599822387
+       ],
+       "median": 0.8094114580308087,
+       "mad": 0.02333383183577098
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.30371529201511294,
+        0.3704687920107972,
+        0.2890384170168545
+       ],
+       "median": 0.30371529201511294,
+       "mad": 0.014676874998258427
+      },
+      "bytes": {
+       "samples": [
+        3407764,
+        3407741,
+        3407734
+       ],
+       "median": 3407741,
+       "mad": 7
+      }
+     },
+     "L_control/south/2008-02": {
+      "integration": {
+       "samples": [
+        4.795160625013523,
+        4.965249750006478,
+        4.485346792003838
+       ],
+       "median": 4.795160625013523,
+       "mad": 0.17008912499295548
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        3.1905117519490886,
+        3.237335290905321,
+        2.9596361259464175
+       ],
+       "median": 3.1905117519490886,
+       "mad": 0.04682353895623237
+      },
+      "cell": {
+       "samples": [
+        0.575771421106765,
+        0.6247773319482803,
+        0.561728002037853
+       ],
+       "median": 0.575771421106765,
+       "mad": 0.014043419068912044
+      },
+      "monitor": {
+       "samples": [
+        0.5552322079893202,
+        0.6037580009724479,
+        0.5178557920444291
+       ],
+       "median": 0.5552322079893202,
+       "mad": 0.03737641594489105
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.9517751639650669,
+        0.9353098710125778,
+        0.8769402500765864
+       ],
+       "median": 0.9353098710125778,
+       "mad": 0.016465292952489108
+      },
+      "matrix": {
+       "samples": [
+        0.03236616699723527,
+        0.03660091699566692,
+        0.03579691701452248
+       ],
+       "median": 0.03579691701452248,
+       "mad": 0.0008039999811444432
+      },
+      "reuse": {
+       "samples": [
+        57,
+        57,
+        57
+       ],
+       "median": 57,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.40326866699615493,
+        0.540336916979868,
+        0.5334013329993468
+       ],
+       "median": 0.5334013329993468,
+       "mad": 0.006935583980521187
+      },
+      "bytes": {
+       "samples": [
+        3868139,
+        3868136,
+        3868139
+       ],
+       "median": 3868139,
+       "mad": 0
+      }
+     },
+     "L_control/south/2008-03": {
+      "integration": {
+       "samples": [
+        4.611964749987237,
+        5.052746541012311,
+        4.80849137500627
+       ],
+       "median": 4.80849137500627,
+       "mad": 0.1965266250190325
+      },
+      "advection": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "thermal": {
+       "samples": [
+        3.0203015050210524,
+        3.3224279958812986,
+        3.1257847839733586
+       ],
+       "median": 3.1257847839733586,
+       "mad": 0.10548327895230614
+      },
+      "cell": {
+       "samples": [
+        0.5744001678540371,
+        0.6185508749040309,
+        0.6054091720143333
+       ],
+       "median": 0.6054091720143333,
+       "mad": 0.013141702889697626
+      },
+      "monitor": {
+       "samples": [
+        0.5455043310648762,
+        0.594778663944453,
+        0.5877397499571089
+       ],
+       "median": 0.5877397499571089,
+       "mad": 0.007038913987344131
+      },
+      "solver_diagnostic": {
+       "samples": [
+        0.9059302911336999,
+        1.0028662102413364,
+        0.9158710448537022
+       ],
+       "median": 0.9158710448537022,
+       "mad": 0.009940753720002249
+      },
+      "matrix": {
+       "samples": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "median": 0.0,
+       "mad": 0.0
+      },
+      "reuse": {
+       "samples": [
+        62,
+        62,
+        62
+       ],
+       "median": 62,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        0.5557060830178671,
+        0.5409447919810191,
+        0.3537156250094995
+       ],
+       "median": 0.5409447919810191,
+       "mad": 0.014761291036847979
+      },
+      "bytes": {
+       "samples": [
+        3812197,
+        3812198,
+        3812187
+       ],
+       "median": 3812197,
+       "mad": 1
+      }
+     },
+     "numerical_verification/L0/north/2008-02": {
+      "integration": {
+       "samples": [
+        23.55398245799006,
+        21.31219762499677,
+        21.96637154201744
+       ],
+       "median": 21.96637154201744,
+       "mad": 0.6541739170206711
+      },
+      "advection": {
+       "samples": [
+        9.88781076023588,
+        8.845436490984866,
+        9.394422583369305
+       ],
+       "median": 9.394422583369305,
+       "mad": 0.4933881768665742
+      },
+      "thermal": {
+       "samples": [
+        5.609024042962119,
+        5.528085624915548,
+        5.607078331056982
+       ],
+       "median": 5.607078331056982,
+       "mad": 0.0019457119051367044
+      },
+      "cell": {
+       "samples": [
+        1.8945475048094522,
+        1.8951957848621532,
+        1.7472971577954013
+       ],
+       "median": 1.8945475048094522,
+       "mad": 0.0006482800527010113
+      },
+      "monitor": {
+       "samples": [
+        4.605458398204064,
+        3.7094560037949122,
+        3.8308701209316496
+       ],
+       "median": 3.8308701209316496,
+       "mad": 0.12141411713673733
+      },
+      "solver_diagnostic": {
+       "samples": [
+        1.609673500090139,
+        1.718089836096624,
+        1.7275202071177773
+       ],
+       "median": 1.718089836096624,
+       "mad": 0.009430371021153405
+      },
+      "matrix": {
+       "samples": [
+        0.03454420799971558,
+        0.02993600000627339,
+        0.030054832983296365
+       ],
+       "median": 0.030054832983296365,
+       "mad": 0.00011883297702297568
+      },
+      "reuse": {
+       "samples": [
+        115,
+        115,
+        115
+       ],
+       "median": 115,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        5.128046416997677,
+        4.268072834005579,
+        4.0376698749896605
+       ],
+       "median": 4.268072834005579,
+       "mad": 0.2304029590159189
+      },
+      "bytes": {
+       "samples": [
+        52816432,
+        52816461,
+        52816453
+       ],
+       "median": 52816453,
+       "mad": 8
+      }
+     },
+     "numerical_verification/L0/south/2008-02": {
+      "integration": {
+       "samples": [
+        37.69053058300051,
+        24.9975261669897,
+        25.641427041991847
+       ],
+       "median": 25.641427041991847,
+       "mad": 0.6439008750021458
+      },
+      "advection": {
+       "samples": [
+        18.045041538891383,
+        11.73305370809976,
+        11.970188208913896
+       ],
+       "median": 11.970188208913896,
+       "mad": 0.23713450081413612
+      },
+      "thermal": {
+       "samples": [
+        7.556215663935291,
+        6.235991123801796,
+        6.474258421600098
+       ],
+       "median": 6.474258421600098,
+       "mad": 0.23826729779830202
+      },
+      "cell": {
+       "samples": [
+        3.5434504562290385,
+        2.0237597123195883,
+        2.0971478323626798
+       ],
+       "median": 2.0971478323626798,
+       "mad": 0.07338812004309148
+      },
+      "monitor": {
+       "samples": [
+        6.510438151337439,
+        3.6083130858896766,
+        3.6858259020373225
+       ],
+       "median": 3.6858259020373225,
+       "mad": 0.07751281614764594
+      },
+      "solver_diagnostic": {
+       "samples": [
+        2.201774455199484,
+        1.999047580990009,
+        2.176658123062225
+       ],
+       "median": 2.176658123062225,
+       "mad": 0.025116332137258723
+      },
+      "matrix": {
+       "samples": [
+        0.057178916002158076,
+        0.03592754201963544,
+        0.035518125019734725
+       ],
+       "median": 0.03592754201963544,
+       "mad": 0.00040941699990071356
+      },
+      "reuse": {
+       "samples": [
+        115,
+        115,
+        115
+       ],
+       "median": 115,
+       "mad": 0
+      },
+      "output": {
+       "samples": [
+        4.025546416989528,
+        8.366101874999003,
+        5.219312750006793
+       ],
+       "median": 5.219312750006793,
+       "mad": 1.1937663330172654
+      },
+      "bytes": {
+       "samples": [
+        59232123,
+        59232167,
+        59232186
+       ],
+       "median": 59232167,
+       "mad": 19
+      }
+     }
+    },
+    "ordinary": {
+     "integration": {
+      "samples": [
+       45.27147429200704,
+       46.465053583000554,
+       47.484355041000526
+      ],
+      "median": 46.465053583000554,
+      "mad": 1.0193014579999726
+     },
+     "advection": {
+      "samples": [
+       21.613275006850017,
+       21.667849006975302,
+       22.05325324801379
+      ],
+      "median": 21.667849006975302,
+      "mad": 0.05457400012528524
+     },
+     "thermal": {
+      "samples": [
+       12.774816503282636,
+       13.418505448993528,
+       13.641099404834677
+      ],
+      "median": 13.418505448993528,
+      "mad": 0.22259395584114827
+     },
+     "cell": {
+      "samples": [
+       3.175823371100705,
+       3.279974618781125,
+       3.4242035986681003
+      ],
+      "median": 3.279974618781125,
+      "mad": 0.10415124768042006
+     },
+     "monitor": {
+      "samples": [
+       5.264956912607886,
+       5.551185345015256,
+       5.686683452455327
+      ],
+      "median": 5.551185345015256,
+      "mad": 0.13549810744007118
+     },
+     "solver_diagnostic": {
+      "samples": [
+       3.7195148761966266,
+       3.8011431713821366,
+       3.8498380836681463
+      ],
+      "median": 3.8011431713821366,
+      "mad": 0.04869491228600964
+     },
+     "matrix": {
+      "samples": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "median": 0.0,
+      "mad": 0.0
+     },
+     "reuse": {
+      "samples": [
+       248,
+       248,
+       248
+      ],
+      "median": 248,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       1.863643000018783,
+       1.6822128759813495,
+       1.697361376020126
+      ],
+      "median": 1.697361376020126,
+      "mad": 0.015148500038776547
+     },
+     "bytes": {
+      "samples": [
+       16405422,
+       16405395,
+       16405384
+      ],
+      "median": 16405395,
+      "mad": 11
+     }
+    },
+    "verification": {
+     "integration": {
+      "samples": [
+       110.78434095799457,
+       88.7015595829871,
+       93.72880258501391
+      ],
+      "median": 93.72880258501391,
+      "mad": 5.0272430020268075
+     },
+     "advection": {
+      "samples": [
+       52.40850009417045,
+       40.56471257089288,
+       43.74916991003556
+      ],
+      "median": 43.74916991003556,
+      "mad": 3.184457339142682
+     },
+     "thermal": {
+      "samples": [
+       26.323072787869023,
+       23.952477167535108,
+       24.853459539241157
+      ],
+      "median": 24.853459539241157,
+      "mad": 0.9009823717060499
+     },
+     "cell": {
+      "samples": [
+       8.926641217665747,
+       6.905653818917926,
+       7.00379128466011
+      ],
+      "median": 7.00379128466011,
+      "mad": 0.09813746574218385
+     },
+     "monitor": {
+      "samples": [
+       16.98510363540845,
+       12.230552085209638,
+       12.730295276182005
+      ],
+      "median": 12.730295276182005,
+      "mad": 0.4997431909723673
+     },
+     "solver_diagnostic": {
+      "samples": [
+       7.689411910192575,
+       7.307324128836626,
+       7.4977662892779335
+      ],
+      "median": 7.4977662892779335,
+      "mad": 0.19044216044130735
+     },
+     "matrix": {
+      "samples": [
+       0.23737724902457558,
+       0.19128850102424622,
+       0.37680616599391215
+      ],
+      "median": 0.23737724902457558,
+      "mad": 0.04608874800032936
+     },
+     "reuse": {
+      "samples": [
+       458,
+       458,
+       458
+      ],
+      "median": 458,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       14.423778125987155,
+       18.119414250017144,
+       14.638196832995163
+      ],
+      "median": 14.638196832995163,
+      "mad": 0.2144187070080079
+     },
+     "bytes": {
+      "samples": [
+       179589751,
+       179589850,
+       179589849
+      ],
+      "median": 179589849,
+      "mad": 1
+     }
+    },
+    "fine": {
+     "integration": {
+      "samples": [
+       61.24451304099057,
+       46.30972379198647,
+       47.60779858400929
+      ],
+      "median": 47.60779858400929,
+      "mad": 1.2980747920228168
+     },
+     "advection": {
+      "samples": [
+       27.932852299127262,
+       20.578490199084627,
+       21.3646107922832
+      ],
+      "median": 21.3646107922832,
+      "mad": 0.7861205931985751
+     },
+     "thermal": {
+      "samples": [
+       13.16523970689741,
+       11.764076748717343,
+       12.08133675265708
+      ],
+      "median": 12.08133675265708,
+      "mad": 0.31726000393973663
+     },
+     "cell": {
+      "samples": [
+       5.437997961038491,
+       3.9189554971817415,
+       3.844444990158081
+      ],
+      "median": 3.9189554971817415,
+      "mad": 0.07451050702366047
+     },
+     "monitor": {
+      "samples": [
+       11.115896549541503,
+       7.317769089684589,
+       7.516696022968972
+      ],
+      "median": 7.516696022968972,
+      "mad": 0.19892693328438327
+     },
+     "solver_diagnostic": {
+      "samples": [
+       3.8114479552896228,
+       3.717137417086633,
+       3.9041783301800024
+      ],
+      "median": 3.8114479552896228,
+      "mad": 0.09273037489037961
+     },
+     "matrix": {
+      "samples": [
+       0.09172312400187366,
+       0.06586354202590883,
+       0.06557295800303109
+      ],
+      "median": 0.06586354202590883,
+      "mad": 0.0002905840228777379
+     },
+     "reuse": {
+      "samples": [
+       230,
+       230,
+       230
+      ],
+      "median": 230,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       9.153592833987204,
+       12.634174709004583,
+       9.256982624996454
+      ],
+      "median": 9.256982624996454,
+      "mad": 0.10338979100924917
+     },
+     "bytes": {
+      "samples": [
+       112048555,
+       112048628,
+       112048639
+      ],
+      "median": 112048628,
+      "mad": 11
+     }
+    },
+    "all": {
+     "integration": {
+      "samples": [
+       156.05581525000161,
+       135.16661316598766,
+       141.21315762601444
+      ],
+      "median": 141.21315762601444,
+      "mad": 6.04654446002678
+     },
+     "advection": {
+      "samples": [
+       74.02177510102047,
+       62.23256157786818,
+       65.80242315804935
+      ],
+      "median": 65.80242315804935,
+      "mad": 3.5698615801811684
+     },
+     "thermal": {
+      "samples": [
+       39.09788929115166,
+       37.370982616528636,
+       38.494558944075834
+      ],
+      "median": 38.494558944075834,
+      "mad": 0.6033303470758256
+     },
+     "cell": {
+      "samples": [
+       12.102464588766452,
+       10.185628437699052,
+       10.42799488332821
+      ],
+      "median": 10.42799488332821,
+      "mad": 0.242366445629159
+     },
+     "monitor": {
+      "samples": [
+       22.250060548016336,
+       17.781737430224894,
+       18.416978728637332
+      ],
+      "median": 18.416978728637332,
+      "mad": 0.6352412984124385
+     },
+     "solver_diagnostic": {
+      "samples": [
+       11.408926786389202,
+       11.108467300218763,
+       11.34760437294608
+      ],
+      "median": 11.34760437294608,
+      "mad": 0.06132241344312206
+     },
+     "matrix": {
+      "samples": [
+       0.23737724902457558,
+       0.19128850102424622,
+       0.37680616599391215
+      ],
+      "median": 0.23737724902457558,
+      "mad": 0.04608874800032936
+     },
+     "reuse": {
+      "samples": [
+       706,
+       706,
+       706
+      ],
+      "median": 706,
+      "mad": 0
+     },
+     "output": {
+      "samples": [
+       16.28742112600594,
+       19.801627125998493,
+       16.33555820901529
+      ],
+      "median": 16.33555820901529,
+      "mad": 0.048137083009351045
+     },
+     "bytes": {
+      "samples": [
+       195995173,
+       195995245,
+       195995233
+      ],
+      "median": 195995233,
+      "mad": 12
+     }
+    },
+    "other": {
+     "samples": [
+      71.09467078998568,
+      70.0800145000103,
+      70.21624162295484
+     ],
+     "median": 70.21624162295484,
+     "mad": 0.13622712294454686
+    },
+    "restart": {
+     "a-reentry": [
+      8.633933166012866,
+      8.057452,
+      644759552,
+      8
+     ],
+     "feb-4": [
+      164.28889233400696,
+      150.27407000000002,
+      1480343552,
+      0
+     ],
+     "feb-resume": [
+      74.20246858298196,
+      70.92635299999999,
+      1104642048,
+      4
+     ]
+    }
+   },
+   "scaling": {
+    "identity_bytes": 118671,
+    "order_entry_bytes": 24.5,
+    "receipt_bytes": [
+     128831,
+     132790,
+     128916,
+     132855,
+     128913,
+     129412,
+     128937,
+     129396
+    ],
+    "logical_sizes": {
+     "files": [
+      3463371,
+      28356666,
+      3868139,
+      31853020,
+      3407764,
+      4272106,
+      3812197,
+      4913355
+     ],
+     "dependencies": [
+      827240,
+      1269962,
+      827240,
+      1319502,
+      442722,
+      25371355,
+      492262,
+      28372388
+     ],
+     "verification_files": [
+      0,
+      53430435,
+      0,
+      59719824,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "validated_bytes": {
+     "files": 531609305,
+     "dependencies": 193233140,
+     "verification_files": 785762424
+    },
+    "projections": {
+     "1": {
+      "n": 48,
+      "validations": 1224,
+      "integration_h": 0.1520700029864613,
+      "writer_h": 0.0056578712534004205,
+      "product_GB": 0.196865064,
+      "receipts_GB": 0.006247032,
+      "receipt_traversal_GB": 0.159299316,
+      "product_rehash_GB": 5.020059132,
+      "dependency_rehash_GB": 1.14204555
+     },
+     "10": {
+      "n": 480,
+      "validations": 115920,
+      "integration_h": 1.5207000298646127,
+      "writer_h": 0.0565787125340042,
+      "product_GB": 1.96865064,
+      "receipts_GB": 0.06755064,
+      "receipt_traversal_GB": 16.31347956,
+      "product_rehash_GB": 475.42912956,
+      "dependency_rehash_GB": 108.1584315
+     },
+     "50": {
+      "n": 2400,
+      "validations": 2883600,
+      "integration_h": 7.603500149323064,
+      "writer_h": 0.282893562670021,
+      "product_GB": 9.8432532,
+      "receipts_GB": 0.4506492,
+      "receipt_traversal_GB": 541.4550138,
+      "product_rehash_GB": 11826.6687198,
+      "dependency_rehash_GB": 2690.5249575
+     },
+     "100": {
+      "n": 4800,
+      "validations": 11527200,
+      "integration_h": 15.207000298646127,
+      "writer_h": 0.565787125340042,
+      "product_GB": 19.6865064,
+      "receipts_GB": 1.1835384,
+      "receipt_traversal_GB": 2842.2674676,
+      "product_rehash_GB": 47277.1451196,
+      "dependency_rehash_GB": 10755.381915
+     },
+     "250": {
+      "n": 12000,
+      "validations": 72018000,
+      "integration_h": 38.017500746615326,
+      "writer_h": 1.414467813350105,
+      "product_GB": 49.216266,
+      "receipts_GB": 5.075646,
+      "receipt_traversal_GB": 30461.489469,
+      "product_rehash_GB": 295371.420399,
+      "dependency_rehash_GB": 67195.9447875
+     },
+     "4x250": {
+      "n": 48000,
+      "validations": 288072000,
+      "integration_h": 152.0700029864613,
+      "writer_h": 5.65787125340042,
+      "product_GB": 196.865064,
+      "receipts_GB": 20.302584,
+      "receipt_traversal_GB": 121845.957876,
+      "product_rehash_GB": 1181485.681596,
+      "dependency_rehash_GB": 268783.77915
+     }
+    }
+   }
+  }
+ },
+ "speedups": [
+  1.377837240357593,
+  1.5145741883137231,
+  1.431068638019622
+ ],
+ "profile": {
+  "1": {
+   "wall": 14.90186429201276,
+   "cpu": 14.028553,
+   "peak": 728006656,
+   "calls": {
+    "hash source": 1897,
+    "ssta_model.prospective.inventory": 7,
+    "json.dumps": 49,
+    "ssta_model.prospective.native": 1,
+    "hash input": 56,
+    "ssta_model.prospective.extract": 2,
+    "ssta_model.prospective.input_record": 14,
+    "json.loads": 37,
+    "Admission.verify": 6,
+    "ssta_model.representative.real_runners": 1,
+    "json.dump": 16,
+    "Dataset.to_netcdf": 4,
+    "hash product": 47,
+    "AcceptedHistory.verified_prefix": 2,
+    "AnnualForcing.__call__": 2,
+    "ssta_model.monthly.code_records": 1,
+    "ssta_model.monthly.write_json": 12,
+    "StageMonitor.sample": 58,
+    "ssta_model.monthly.advance_month": 1,
+    "ssta_model.representative.verify": 1,
+    "AcceptedHistory._validate": 1,
+    "ssta_model.accepted_history.atomic_json": 2,
+    "AcceptedHistory.accept": 1
+   },
+   "seconds": {
+    "hash source": 0.3031708100170363,
+    "ssta_model.prospective.inventory": 0.14440248199389316,
+    "json.dumps": 0.009690541977761313,
+    "ssta_model.prospective.native": 0.06125241596600972,
+    "hash input": 1.59366762713762,
+    "ssta_model.prospective.extract": 2.571439000952523,
+    "ssta_model.prospective.input_record": 1.0400153780647088,
+    "json.loads": 0.0139687898918055,
+    "Admission.verify": 0.01830099691869691,
+    "ssta_model.representative.real_runners": 0.4144298739847727,
+    "json.dump": 0.02146683295723051,
+    "Dataset.to_netcdf": 0.33451337498263456,
+    "hash product": 0.0292862520145718,
+    "AcceptedHistory.verified_prefix": 0.0005430419987533242,
+    "AnnualForcing.__call__": 0.006243333016755059,
+    "ssta_model.monthly.code_records": 0.03870570898288861,
+    "ssta_model.monthly.write_json": 0.005735915998229757,
+    "StageMonitor.sample": 0.71740674591274,
+    "ssta_model.monthly.advance_month": 4.102516671089688,
+    "ssta_model.representative.verify": 0.22126683403621428,
+    "AcceptedHistory._validate": 0.0033440839615650475,
+    "ssta_model.accepted_history.atomic_json": 0.003693041013320908,
+    "AcceptedHistory.accept": 0.33982795901829377
+   },
+   "sizes": {
+    "hash source": 28801759,
+    "hash input": 1804683958,
+    "hash product": 20291403
+   }
+  },
+  "publish": {
+   "wall": 215.68329004198313,
+   "cpu": 205.568892,
+   "peak": 1688584192,
+   "calls": {
+    "hash source": 7317,
+    "ssta_model.prospective.inventory": 27,
+    "json.dumps": 237,
+    "ssta_model.prospective.native": 1,
+    "hash input": 224,
+    "ssta_model.prospective.extract": 2,
+    "ssta_model.prospective.input_record": 54,
+    "json.loads": 424,
+    "Admission.verify": 26,
+    "ssta_model.representative.real_runners": 1,
+    "hash product": 1103,
+    "AcceptedHistory._validate": 36,
+    "AcceptedHistory.verified_prefix": 8,
+    "AnnualForcing.__call__": 18,
+    "ssta_model.monthly.code_records": 9,
+    "json.dump": 134,
+    "ssta_model.monthly.write_json": 108,
+    "StageMonitor.sample": 1598,
+    "ssta_model.monthly.advance_month": 9,
+    "Dataset.to_netcdf": 18,
+    "ssta_model.representative.verify": 9,
+    "ssta_model.representative.refinement_reports": 2,
+    "ssta_model.representative.refine": 2,
+    "ssta_model.accepted_history.atomic_json": 13,
+    "AcceptedHistory.accept": 7
+   },
+   "seconds": {
+    "hash source": 1.54699754648027,
+    "ssta_model.prospective.inventory": 0.8197034506301861,
+    "json.dumps": 0.11940462517668493,
+    "ssta_model.prospective.native": 0.09679825001512654,
+    "hash input": 9.044945569999982,
+    "ssta_model.prospective.extract": 2.284797043976141,
+    "ssta_model.prospective.input_record": 4.86269383400213,
+    "json.loads": 0.26066575266304426,
+    "Admission.verify": 0.12445289074094035,
+    "ssta_model.representative.real_runners": 0.40845958297722973,
+    "hash product": 2.471363827760797,
+    "AcceptedHistory._validate": 1.247120782471029,
+    "AcceptedHistory.verified_prefix": 0.06067774511757307,
+    "AnnualForcing.__call__": 0.05697537597734481,
+    "ssta_model.monthly.code_records": 0.4408192919800058,
+    "json.dump": 0.3151823779044207,
+    "ssta_model.monthly.write_json": 0.034835125086829066,
+    "StageMonitor.sample": 17.239323887828505,
+    "ssta_model.monthly.advance_month": 115.43550340415095,
+    "Dataset.to_netcdf": 12.468082540959585,
+    "ssta_model.representative.verify": 7.9341436630056705,
+    "ssta_model.representative.refinement_reports": 18.879359207989182,
+    "ssta_model.representative.refine": 0.48010962491389364,
+    "ssta_model.accepted_history.atomic_json": 0.026029959961306304,
+    "AcceptedHistory.accept": 3.2891362909867894
+   },
+   "sizes": {
+    "hash source": 111092499,
+    "hash input": 7218735832,
+    "hash product": 1944827702
+   }
+  },
+  "resume": {
+   "wall": 13.87295291700866,
+   "cpu": 12.367944000000001,
+   "peak": 860389376,
+   "calls": {
+    "hash source": 1897,
+    "ssta_model.prospective.inventory": 7,
+    "json.dumps": 49,
+    "ssta_model.prospective.native": 1,
+    "hash input": 56,
+    "ssta_model.prospective.extract": 2,
+    "ssta_model.prospective.input_record": 14,
+    "json.loads": 165,
+    "Admission.verify": 6,
+    "ssta_model.representative.real_runners": 1,
+    "hash product": 578,
+    "AcceptedHistory._validate": 25,
+    "AcceptedHistory.verified_prefix": 3,
+    "AnnualForcing.__call__": 1,
+    "ssta_model.representative.verify": 1,
+    "json.dump": 1,
+    "ssta_model.accepted_history.atomic_json": 1,
+    "AcceptedHistory.accept": 1
+   },
+   "seconds": {
+    "hash source": 0.38372597482521087,
+    "ssta_model.prospective.inventory": 0.25057039814419113,
+    "json.dumps": 0.011895584961166605,
+    "ssta_model.prospective.native": 0.22886504101916216,
+    "hash input": 2.1393018760427367,
+    "ssta_model.prospective.extract": 3.106742500967812,
+    "ssta_model.prospective.input_record": 1.4791679969930556,
+    "json.loads": 0.08194971299963072,
+    "Admission.verify": 0.024841335049131885,
+    "ssta_model.representative.real_runners": 0.9301829579926562,
+    "hash product": 0.931470271141734,
+    "AcceptedHistory._validate": 0.5391058057721239,
+    "AcceptedHistory.verified_prefix": 0.03287687603733502,
+    "AnnualForcing.__call__": 0.002150457992684096,
+    "ssta_model.representative.verify": 0.1946861250034999,
+    "json.dump": 3.866601036861539e-05,
+    "ssta_model.accepted_history.atomic_json": 0.001683874987065792,
+    "AcceptedHistory.accept": 0.3322545849950984
+   },
+   "sizes": {
+    "hash source": 28801759,
+    "hash input": 1804683958,
+    "hash product": 901783054
+   }
+  }
+ },
+ "receipt_seconds": {
+  "numpy": {
+   "parse": [
+    0.009625457983929664,
+    0.009007917018607259,
+    0.01052391598932445,
+    0.008433499984676018,
+    0.014737749996129423,
+    0.09327850001864135,
+    0.009085833007702604,
+    0.010133250005310401,
+    0.009318249998614192,
+    0.008911540993722156,
+    0.012719041988020763
+   ],
+   "serialize": [
+    0.04047012500814162,
+    0.03848758299136534,
+    0.04264037500252016,
+    0.041291500005172566,
+    0.04130016700946726,
+    0.03639975000987761,
+    0.03821054199943319,
+    0.04536020799423568,
+    0.043750957993324846,
+    0.055329249997157604,
+    0.04314895800780505
+   ]
+  },
+  "native": {
+   "parse": [
+    0.008095375000266358,
+    0.008269957994343713,
+    0.0073882500000763685,
+    0.0077249580062925816,
+    0.007428833981975913,
+    0.007984333991771564,
+    0.00925758300581947,
+    0.010590874997433275,
+    0.00976116702076979,
+    0.010293375002220273,
+    0.010039125016191974
+   ],
+   "serialize": [
+    0.03463991702301428,
+    0.033425916015403345,
+    0.035178708989406005,
+    0.03469795800629072,
+    0.05655862498679198,
+    0.04051062499638647,
+    0.04008870801771991,
+    0.037380541005404666,
+    0.03772429100354202,
+    0.03452045898302458,
+    0.03383433402632363
+   ]
+  }
+ },
+ "spatial": {
+  "L0/north/2008-02": {
+   "regions": {
+    "strong_current_top_decile": [
+     3779,
+     7.771561172376096e-16
+    ],
+    "coast": [
+     4305,
+     9.992007221626409e-16
+    ],
+    "open": [
+     4796,
+     8.881784197001252e-16
+    ],
+    "polar": [
+     720,
+     2.0816681711721685e-17
+    ],
+    "high_lat": [
+     24737,
+     3.642919299551295e-16
+    ],
+    "rapid": [
+     442,
+     5.551115123125783e-16
+    ],
+    "steep": [
+     603,
+     2.7755575615628914e-16
+    ],
+    "corrected": [
+     6,
+     8.326672684688674e-17
+    ]
+   },
+   "max_tendency_delta_K_day": 1.9524611812373445e-15
+  },
+  "L0/north/2008-03": {
+   "regions": {
+    "strong_current_top_decile": [
+     3779,
+     6.661338147750939e-16
+    ],
+    "coast": [
+     4305,
+     1.3322676295501878e-15
+    ],
+    "open": [
+     4796,
+     6.661338147750939e-16
+    ],
+    "polar": [
+     720,
+     1.1102230246251565e-16
+    ],
+    "high_lat": [
+     24737,
+     9.43689570931383e-16
+    ],
+    "rapid": [
+     442,
+     3.3306690738754696e-16
+    ],
+    "steep": [
+     603,
+     1.6653345369377348e-16
+    ],
+    "corrected": [
+     6,
+     1.3877787807814457e-17
+    ]
+   },
+   "max_tendency_delta_K_day": 3.822211364616769e-15
+  },
+  "L_control/north/2008-02": {
+   "regions": {
+    "strong_current_top_decile": [
+     3779,
+     0.0
+    ],
+    "coast": [
+     4305,
+     0.0
+    ],
+    "open": [
+     4796,
+     0.0
+    ],
+    "polar": [
+     720,
+     0.0
+    ],
+    "high_lat": [
+     24737,
+     0.0
+    ],
+    "rapid": [
+     442,
+     0.0
+    ],
+    "steep": [
+     603,
+     0.0
+    ],
+    "corrected": [
+     6,
+     0.0
+    ]
+   },
+   "max_tendency_delta_K_day": 0.0
+  },
+  "L_control/north/2008-03": {
+   "regions": {
+    "strong_current_top_decile": [
+     3779,
+     0.0
+    ],
+    "coast": [
+     4305,
+     0.0
+    ],
+    "open": [
+     4796,
+     0.0
+    ],
+    "polar": [
+     720,
+     0.0
+    ],
+    "high_lat": [
+     24737,
+     0.0
+    ],
+    "rapid": [
+     442,
+     0.0
+    ],
+    "steep": [
+     603,
+     0.0
+    ],
+    "corrected": [
+     6,
+     0.0
+    ]
+   },
+   "max_tendency_delta_K_day": 0.0
+  },
+  "numerical_verification/L0/north/2008-02": {
+   "regions": {
+    "strong_current_top_decile": [
+     3779,
+     1.1102230246251565e-15
+    ],
+    "coast": [
+     4305,
+     1.6653345369377348e-15
+    ],
+    "open": [
+     4796,
+     1.3322676295501878e-15
+    ],
+    "polar": [
+     720,
+     5.204170427930421e-17
+    ],
+    "high_lat": [
+     24737,
+     3.7470027081099033e-16
+    ],
+    "rapid": [
+     442,
+     6.661338147750939e-16
+    ],
+    "steep": [
+     603,
+     4.440892098500626e-16
+    ],
+    "corrected": [
+     6,
+     6.938893903907228e-17
+    ]
+   },
+   "max_tendency_delta_K_day": 1.6430822220045151e-15
+  },
+  "L0/south/2008-02": {
+   "regions": {
+    "strong_current_top_decile": [
+     6642,
+     5.551115123125783e-16
+    ],
+    "coast": [
+     1412,
+     3.885780586188048e-16
+    ],
+    "open": [
+     2076,
+     3.3306690738754696e-16
+    ],
+    "polar": [
+     0,
+     null
+    ],
+    "high_lat": [
+     3937,
+     3.469446951953614e-17
+    ],
+    "rapid": [
+     664,
+     3.3306690738754696e-16
+    ],
+    "steep": [
+     692,
+     1.1102230246251565e-16
+    ],
+    "corrected": [
+     0,
+     null
+    ]
+   },
+   "max_tendency_delta_K_day": 3.254101968728907e-17
+  },
+  "L0/south/2008-03": {
+   "regions": {
+    "strong_current_top_decile": [
+     6642,
+     4.440892098500626e-16
+    ],
+    "coast": [
+     1412,
+     5.551115123125783e-16
+    ],
+    "open": [
+     2076,
+     4.440892098500626e-16
+    ],
+    "polar": [
+     0,
+     null
+    ],
+    "high_lat": [
+     3937,
+     5.551115123125783e-17
+    ],
+    "rapid": [
+     664,
+     2.7755575615628914e-16
+    ],
+    "steep": [
+     692,
+     2.220446049250313e-16
+    ],
+    "corrected": [
+     0,
+     null
+    ]
+   },
+   "max_tendency_delta_K_day": 3.7730235602495554e-17
+  },
+  "L_control/south/2008-02": {
+   "regions": {
+    "strong_current_top_decile": [
+     6642,
+     0.0
+    ],
+    "coast": [
+     1412,
+     0.0
+    ],
+    "open": [
+     2076,
+     0.0
+    ],
+    "polar": [
+     0,
+     null
+    ],
+    "high_lat": [
+     3937,
+     0.0
+    ],
+    "rapid": [
+     664,
+     0.0
+    ],
+    "steep": [
+     692,
+     0.0
+    ],
+    "corrected": [
+     0,
+     null
+    ]
+   },
+   "max_tendency_delta_K_day": 0.0
+  },
+  "L_control/south/2008-03": {
+   "regions": {
+    "strong_current_top_decile": [
+     6642,
+     0.0
+    ],
+    "coast": [
+     1412,
+     0.0
+    ],
+    "open": [
+     2076,
+     0.0
+    ],
+    "polar": [
+     0,
+     null
+    ],
+    "high_lat": [
+     3937,
+     0.0
+    ],
+    "rapid": [
+     664,
+     0.0
+    ],
+    "steep": [
+     692,
+     0.0
+    ],
+    "corrected": [
+     0,
+     null
+    ]
+   },
+   "max_tendency_delta_K_day": 0.0
+  },
+  "numerical_verification/L0/south/2008-02": {
+   "regions": {
+    "strong_current_top_decile": [
+     6642,
+     7.771561172376096e-16
+    ],
+    "coast": [
+     1412,
+     4.163336342344337e-16
+    ],
+    "open": [
+     2076,
+     6.106226635438361e-16
+    ],
+    "polar": [
+     0,
+     null
+    ],
+    "high_lat": [
+     3937,
+     4.163336342344337e-17
+    ],
+    "rapid": [
+     664,
+     5.551115123125783e-16
+    ],
+    "steep": [
+     692,
+     1.3877787807814457e-16
+    ],
+    "corrected": [
+     0,
+     null
+    ]
+   },
+   "max_tendency_delta_K_day": 2.679848680129691e-17
+  }
+ },
+ "comparison": {
+  "exact_same_backend_trials": 6,
+  "exact_resumed_histories": 3,
+  "decoded_values_per_comparison": 46108016,
+  "order": "N C C N N C",
+  "cross_maxima_units": [
+   "K/s",
+   "K",
+   "relative"
+  ],
+  "spatial_units": [
+   "cells",
+   "max_abs_K"
+  ],
+  "timing_units": "seconds, bytes; profile exclusive; sample order a,b,c",
+  "restart_units": [
+   "wall_s",
+   "cpu_s",
+   "rss_B",
+   "prior_receipts"
+  ],
+  "projection": "ordinary, single partition; hours and decimal GB; see report for assumptions"
+ }
+}

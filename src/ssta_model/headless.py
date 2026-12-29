@@ -1,4 +1,4 @@
-"""Headless paired qualification and non-integrating scientific preflight."""
+"""Headless portable, non-integrating preflight and bounded E03d routes."""
 
 import argparse
 from pathlib import Path
@@ -141,15 +141,16 @@ class GuardedHistory(AcceptedHistory):
         self.admission = admission
         self.rs = rs
         self.initials = {}
+        self.real = not admission.plan.portable
+        months = admission.plan.months[:3] if self.real else admission.plan.months
         self.layout = tuple(
-            LABELS[k.split("/")[0]] + "/" + k.split("/", 1)[1]
-            for k in admission.plan.order
+            LABELS[k.split("/")[0]] + "/" + k.split("/", 1)[1] for k in schedule(months)
         )
         if admission.plan.order != schedule(admission.plan.months):
             raise ValueError("Wrong transaction order")
         out = root / "output"
         identity = dict(
-            experiment="headless-portable-v1",
+            experiment="E03d" if self.real else "headless-portable-v1",
             member=admission.plan.member,
             execution=frozen,
             code={
@@ -159,25 +160,48 @@ class GuardedHistory(AcceptedHistory):
             },
             cases=self.effective(),
         )
+        if self.real:
+            identity["qualification"] = dict(
+                bounds=["2008-02-01", "2008-04-01"],
+                order=list(schedule(months)),
+                verification=["B0/" + h + "/2008-02" for h in HEMISPHERES],
+                sampling="February B0 completed steps; otherwise monthly endpoints",
+                controls="common half-day endpoints",
+                sites={h: rs["L0", h].locations for h in HEMISPHERES},
+            )
         self.seal = encode(identity)
+        calendar = np.asarray(months, dtype="datetime64[M]")
+        ordinary = monthly_contract(root, out, calendar, [])
+        refined = monthly_contract(root, out, calendar, ["2008-02"])
+
+        def contract(key, audit):
+            return (refined if self.real and key.startswith("L0/") else ordinary)(
+                key, audit
+            )
+
         super().__init__(
             root,
             out,
             identity,
             self.layout,
-            monthly_contract(
-                root, out, np.asarray(admission.plan.months, dtype="datetime64[M]"), []
-            ),
+            contract,
         )
 
     def effective(self):
-        return {
+        cases = {
             LABELS[p] + "/" + h: self.admission.check_runner(
                 self.rs[LABELS[p], h], p, h
             )
             for p in PHASES
             for h in HEMISPHERES
         }
+
+        if self.real:
+            for h in HEMISPHERES:
+                cases["refinement/" + h] = self.admission.check_runner(
+                    self.rs["fine", h], "B0", h, refinement=True
+                )
+        return cases
 
     def guard(self):
         if (
@@ -195,7 +219,12 @@ class GuardedHistory(AcceptedHistory):
 
     def verified_prefix(self):
         self.guard()
-        return super().verified_prefix()
+        count = super().verified_prefix()
+        if self.real and count == len(self.order):
+            from ssta_model.representative import verify_membership
+
+            verify_membership(self)
+        return count
 
     def accept(self, position, *args):
         if self.verified_prefix() != position:
@@ -207,14 +236,36 @@ def run(root, admission, hook=lambda *args: None):
     """Resume only a pinned portable history. A real plan never reaches a writer."""
     if not admission.plan.portable:
         raise ValueError("Real scientific admissions are preflight only")
-    from ssta_model.portable_audit import verify
+    return _execute(root, admission, hook)
+
+
+def qualify(root, admission, hook=lambda *args: None):
+    """Explicit, non-extensible E03d execution; never a general B launcher."""
+    from ssta_model.representative import check_plan
+
+    check_plan(admission)
+    return _execute(root, admission, hook)
+
+
+def _execute(root, admission, hook):
+    real = not admission.plan.portable
+    if real:
+        from ssta_model.representative import real_runners, refine, verify
+    else:
+        from ssta_model.portable_audit import verify
 
     root = absolute(root)
     member = admission.plan.member
     months = np.asarray(admission.plan.months, dtype="datetime64[M]")
     out = root / "output"
     with exclusive_writer(out):
-        rs, frozen = runners(admission)
+        if (
+            real
+            and not (out / "inputs.json").exists()
+            and any(p.name != "writer.lock" for p in out.iterdir())
+        ):
+            raise ValueError("Expected fresh output or matching E03d history")
+        rs, frozen = real_runners(admission) if real else runners(admission)
         history = GuardedHistory(root, admission, rs, frozen)
         manifest = out / "inputs.json"
         if manifest.is_symlink():
@@ -223,7 +274,9 @@ def run(root, admission, hook=lambda *args: None):
         if not started and not manifest.exists():
             atomic_json(manifest, history.identity)
         if read(manifest) != history.identity:
-            raise ValueError("Stale portable execution manifest")
+            raise ValueError(
+                "Stale portable execution manifest or incompatible qualification"
+            )
         initials = {}
         for h in HEMISPHERES:
             d = rs["L0", h].data
@@ -281,6 +334,10 @@ def run(root, admission, hook=lambda *args: None):
                 for name, value in dependencies.items():
                     if checksum(root / name) != value:
                         raise ValueError("Changed state or control endpoint")
+                if real and b.fingerprint(previous) != b.fingerprint(
+                    state(phase, i - 1)
+                ):
+                    raise ValueError("Changed initial endpoint")
                 if r.control:
                     if cb is not None or ca is not None:
                         raise ValueError("Unexpected control dependency")
@@ -300,7 +357,14 @@ def run(root, admission, hook=lambda *args: None):
                 hook("before", position)
                 history.guard()
                 check_bracket()
-                result = r.month(i, previous, cb, ca, path, completed_states=True)
+                result = r.month(
+                    i,
+                    previous,
+                    cb,
+                    ca,
+                    path,
+                    completed_states=not real or (i == 1 and not r.control),
+                )
                 np.testing.assert_array_equal(endpoint(path / "states.nc"), result)
                 hook("created", position)
 
@@ -317,13 +381,19 @@ def run(root, admission, hook=lambda *args: None):
                 atomic_json(proof, audit)
             if read(proof) != audit:
                 raise ValueError("Changed independent audit")
+            verification = {}
+            if real and i == 1 and not r.control:
+                history.guard()
+                check_bracket()
+                verification = refine(history, key, r, previous, cb, ca)
+                check_bracket()
             records = file_records(root, folder)
             hook("validated", position)
             history.accept(
                 position,
                 records,
                 dependencies,
-                {},
+                verification,
                 audit,
             )
             hook(mode, position)
@@ -334,7 +404,7 @@ def run(root, admission, hook=lambda *args: None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("portable", "preflight"))
+    parser.add_argument("mode", choices=("portable", "preflight", "e03d"))
     parser.add_argument("--backend", required=True, choices=("numpy", "native"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path)
@@ -359,8 +429,8 @@ def main():
     )
     if admission.kernel is not None:
         print(encode(admission.kernel.implementation), flush=True)
-    if args.mode == "portable":
-        history = run(root, admission)
+    if args.mode in ("portable", "e03d"):
+        history = (qualify if args.mode == "e03d" else run)(root, admission)
         print(f"Verified {history.count} accepted transactions")
     else:
         rs, frozen = runners(admission)

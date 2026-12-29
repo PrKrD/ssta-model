@@ -13,6 +13,7 @@ from ssta_model.analysis.historical_transport import (
     region_cells,
     samples,
 )
+from ssta_model.analysis.refinement import percentile as percentile
 from ssta_model.analysis.transport_tendencies import snapshot, weighted, write_csv
 from ssta_model.blended_advection import DESTINATION, gate
 from ssta_model.data.preview_history import BASELINE_MONTHS
@@ -21,16 +22,6 @@ from ssta_model.physics.ekman_mean_gradient import spherical_gradient
 
 ALPHAS = [0.0, 0.1, 0.25, 0.5, 1.0]
 LABELS = ["baseline", "a", "b", "c", "s02_a"]
-
-
-def percentile(values, weights, quantiles):
-    use = np.isfinite(values) & np.isfinite(weights) & (weights > 0)
-    a, w = values[use], weights[use]
-    if not len(a):
-        return np.full(len(quantiles), np.nan)
-    order = np.argsort(a)
-    a, w = a[order], w[order]
-    return np.interp(np.asarray(quantiles) / 100, (np.cumsum(w) - 0.5 * w) / w.sum(), a)
 
 
 def analyse(root):

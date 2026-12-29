@@ -1,14 +1,13 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E03c](docs/engineering/e03c_repository_restructuring.md) · Outcome B.**
-The [current route catalogue](docs/engineering/command_catalogue.md) separates
-scientific execution, historical reproduction and application commands.
-The shared headless runner passed portable execution and fresh-process restart
-on NumPy and native. Both retained grids passed construction only. Rechecking
-every accepted prefix costs quadratic work; retain those checks pending E04. Preserve the
-[E02b contract](docs/engineering/e02b_equivalence.json), v2 journals and
-historical identities. Fourteen verified, four partial (005–008), five open.
-No new global throughput or historical command claim.
+**29 December 2026 · [E03d](docs/engineering/e03d_representative_scale_qualification.md) · Outcome B.**
+The [headless route](docs/engineering/command_catalogue.md) qualified both
+real grids for February–March 2008 only. Both backends matched their pinned
+references and resumed histories exactly. Cross-backend arithmetic is not
+bitwise identical. The full five-year admission was not run. Preserve the
+[E02b contract](docs/engineering/e02b_equivalence.json), v2 checks and historical
+identities. Seventeen verified, one partial (008), five open. Long-prefix
+verification is the first proposed E04 priority, not an authorization.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -182,7 +181,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E03a** (complete, B) — Scientific cases, input resolution and execution identities.
 - **E03b** (complete, B) — Shared headless scientific runner and orchestration.
 - **E03c** (complete, B) — Selective restructuring, consolidation and historical isolation.
-- **E03d** — Numerical equivalence, portability and representative-scale qualification.
+- **E03d** (complete, B) — Numerical equivalence, portability and representative-scale qualification.
 - **E04** — Optimization only on measured need and benefit.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
 - **E06** — Independent engineering verification and acceptance.

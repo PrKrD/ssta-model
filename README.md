@@ -10,8 +10,9 @@ The prospective B0/control pair models **potential-temperature anomalies of
 a geographically varying, fixed late-winter layer**, not skin SST. It uses
 Annual24 heating, a transport-free thermal control and full wet-pairs-v2
 transport with paired exchange, zero initial and incoming anomalies, and
-half-day CN/ABA steps. [E03c](docs/engineering/e03c_repository_restructuring.md)
-qualifies portable histories and real input preflight only.
+half-day CN/ABA steps. [E03d](docs/engineering/e03d_representative_scale_qualification.md)
+qualifies the separate real February–March 2008 command, not the full
+five-year admission. Use the catalogue for its explicit launch and restart.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

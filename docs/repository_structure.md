@@ -102,7 +102,9 @@ original layout. Scratch, evidence, display and restart products are distinct.
 [E03b](engineering/e03b_shared_scientific_runner.md) adds the package command
 `python -m ssta_model.headless`. Its portable output root holds an output
 subdirectory with v2 journals. Real preflight writes only a manifest and
-lock, not states. Use distinct absolute roots under runs for each identity.
+lock, not states. Bounded [E03d](engineering/e03d_representative_scale_qualification.md)
+adds real v2 histories with separate numerical_verification products.
+Use distinct absolute roots under runs for each identity.
 
 ## Canonical access
 

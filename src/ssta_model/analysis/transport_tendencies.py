@@ -15,6 +15,8 @@ import xarray as xr
 
 from ssta_model.analysis.era5_comparison import REGIONS, region_mask
 from ssta_model.analysis.paint_drop_audit import periodic_grid_distance
+from ssta_model.analysis.refinement import face_validity as face_validity
+from ssta_model.analysis.refinement import independent_interior as independent_interior
 from ssta_model.baseline_sst import verify_baseline
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview import aggregate, block_layout
@@ -47,38 +49,6 @@ def aligned_indices(model, observation):
     if np.any(indices >= len(times)) or not np.array_equal(times[indices], labels):
         raise ValueError("Missing or shifted ERA5 months")
     return np.arange(1, 61), indices[1:]
-
-
-def face_validity(grid, finite, boundary_finite):
-    """Conservative stencil support, including donor slope and prescribed opens."""
-    donor = grid.donor
-    valid = finite[donor].copy()
-    for axis, enabled, first, second in [
-        (0, grid.slope_x, grid.slope_neighbours[0], grid.slope_neighbours[1]),
-        (1, grid.slope_y, grid.slope_neighbours[2], grid.slope_neighbours[3]),
-    ]:
-        use = (grid.axis == axis) & enabled[donor]
-        valid[use] &= finite[first[donor[use]]] & finite[second[donor[use]]]
-    valid[grid.open] = np.where(
-        grid.outward >= 0, finite[grid.open_cell], boundary_finite
-    )
-    return valid
-
-
-def independent_interior(grid):
-    """Exclude open cells and recipients of reconstructions using those cells.
-
-    Conservative exclusion even if an MC limiter happens to suppress the slope.
-    This isolates direct instantaneous reconstruction dependence, not accumulated
-    boundary influence already present in saved model states.
-    """
-    finite = np.ones(len(grid.active), bool)
-    finite[grid.open_cell] = False
-    face_ok = face_validity(grid, finite, np.zeros(len(grid.outward), bool))
-    interior = finite.copy()
-    interior[grid.left[grid.has_left & ~face_ok]] = False
-    interior[grid.right[grid.has_right & ~face_ok]] = False
-    return interior
 
 
 def snapshot(grid, field, boundary, rate):

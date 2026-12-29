@@ -2,10 +2,9 @@
 
 import numpy as np
 
-from ssta_model.analysis.blended_advection import percentile
-from ssta_model.analysis.modern_circulation import domains
-from ssta_model.analysis.transport_tendencies import independent_interior
-from ssta_model.boundary_consistency import difference_statistics
+from ssta_model.analysis.refinement import comparison as comparison
+from ssta_model.analysis.refinement import independent_interior
+from ssta_model.analysis.refinement import scopes as scopes
 
 
 def face_ids(grid):
@@ -94,68 +93,3 @@ def initialization(item, e1, h, radius=3.0):
         )
     assert np.isfinite(state[active]).all() and np.nanmin(state) < 0 < np.nanmax(state)
     return state, records
-
-
-def scopes(item, initial, locations):
-    data = item["data"]
-    grid = item["grid"]
-    active = data["active"]
-    interior = np.zeros(active.shape, bool)
-    interior.ravel()[grid.active] = independent_interior(grid)
-    # Area-weighted native total-velocity components define this diagnostic
-    # speed on unchanged coarse footprints; actual transport faces are untouched.
-    rate = data["diagnostic_speed_m_s"].ravel()[grid.active]
-    area = data["area"].ravel()[grid.active]
-    strong = np.zeros_like(active)
-    strong.ravel()[grid.active] = rate >= percentile(rate, area, [90])[0]
-    result = {
-        "full_active": active,
-        "E3_support": data["core"],
-        "safe_interior": interior,
-        "artificial_boundary_neighbourhood": data["core"] & ~interior,
-        "strong_current_top_decile": strong,
-        **{
-            k: v & active
-            for k, v in domains(data["latitude"], data["longitude"]).items()
-        },
-    }
-    yy, xx = np.indices(active.shape)
-    for loc in locations:
-        dx = np.minimum(
-            abs(xx - loc["column"]), active.shape[1] - abs(xx - loc["column"])
-        )
-        result[loc["name"]] = active & ((yy - loc["row"]) ** 2 + dx**2 <= 25)
-    return result
-
-
-def comparison(a, b, data, masks, times, criteria):
-    rows = []
-    diff = a - b
-    for name, mask in masks.items():
-        use = np.broadcast_to(mask, diff.shape)
-        area = np.broadcast_to(data["area"], diff.shape)
-        stats = difference_statistics(diff, area, use)
-        if stats is None:
-            continue
-        valid = use & np.isfinite(diff)
-        stats["mean_absolute_K"] = float(
-            np.average(abs(diff[valid]), weights=area[valid])
-        )
-        stats["signed_mean_K"] = float(np.average(diff[valid], weights=area[valid]))
-        t, y, x = np.unravel_index(
-            np.argmax(np.where(valid, abs(diff), -np.inf)), diff.shape
-        )
-        stats.update(
-            scope=name,
-            time_seconds=float(times[t]),
-            row=int(y),
-            column=int(x),
-            latitude=float(data["latitude"][y]),
-            longitude=float((data["longitude"][x] + 180) % 360 - 180),
-            signed_local_difference_K=float(diff[t, y, x]),
-            passed=all(
-                stats[k] <= criteria[k] for k in ["rms_K", "p99_K", "maximum_K"]
-            ),
-        )
-        rows.append(stats)
-    return rows

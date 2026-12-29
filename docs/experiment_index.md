@@ -199,9 +199,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E03a](engineering/e03a_case_and_input_architecture.md) | E02b | Paired admission, prepared science, source and schedule identity | Outcome B; ENG-005–009 partial, synthetic integration only | M |
 | [E03b](engineering/e03b_shared_scientific_runner.md) | E03a | Shared headless runner, portable restart and real preflight | Outcome B; both backends exact against matched reference, quadratic prefix verification retained | M |
 | [E03c](engineering/e03c_repository_restructuring.md) | E03b | Historical defaults, file identity, [command ownership](engineering/command_catalogue.md) | Outcome B; ENG-009 scoped verification, matched histories and preflight only | M |
+| [E03d](engineering/e03d_representative_scale_qualification.md) | E03c | Two real months, both hemispheres and backends, matched refinement and v2 restart | Outcome B; exact same-build histories, representative costs, long-prefix limits | M |
 
 ## Deferred work
 
-**D** · E03d and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

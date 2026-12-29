@@ -11,10 +11,9 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
-**29 December 2026 · [E03c](e03c_repository_restructuring.md), Outcome B.**
-Fourteen findings are corrected and verified (001–004, 009–013, 015,
-031–034), four partially mitigated (005–008), five open. The portable
-pair does not qualify historical commands, mixed layouts or display inputs.
+**29 December 2026 · [E03d](e03d_representative_scale_qualification.md), Outcome B.**
+Seventeen corrected and verified (001–007, 009–013, 015, 031–034),
+one partial (008), five open. The bounded pair is not historical replay.
 See the [command catalogue](command_catalogue.md) and [migration ledger](e03c_source_transitions.json).
 The table shows current ownership; the E01 records preserve original ownership.
 
@@ -65,8 +64,7 @@ retain pending status. Reopen on regression.
 | ENG-033 | Low | E02a-2 | Longitude chunk boundaries can split a parent during Annual24 preparation |
 | ENG-034 | Medium | E02a-2 | Argo spectral records carry model endpoint times without observation times |
 
-Follow the [roadmap](../../PROJECT_STATE.md#roadmap). E03c preserves shared synthetic
-execution and real preflight only. ENG-008 remains partial; ENG-014 stays open
+Follow the [roadmap](../../PROJECT_STATE.md#roadmap). E03d adds the bounded real pair. ENG-008 remains partial; ENG-014 stays open
 for E04. ENG-021/022 need adversarial fixtures before reuse. ENG-023 must
 not supply reference boundaries. E06 and
 V04-R are separate gates. Apply E10 (reproducibility and failure containment)

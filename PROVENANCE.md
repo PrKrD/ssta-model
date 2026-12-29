@@ -8,6 +8,14 @@
 historical callers, not their execution identities. Use the original revision
 and seals for reproduction. No method, parameter or input was superseded.
 
+**29 December 2026 · [E03d](docs/engineering/e03d_representative_scale_qualification.md).**
+Supersedes only the real preflight limitation for the bounded headless pair.
+The original V04-B comparison uses identical primary control endpoints for
+both B0 step sizes; February 2008 alone was refined here. The original
+V01-G diagnostic sites and scopes are used without its initial anomaly.
+Corrected wet-pairs-v2 execution is neither a replay of core-only-v1 nor
+new evidence of historical skill. No A14 reference, parameter or data change.
+
 ## Purpose
 
 This is the sole current scientific methods and data-lineage reference.

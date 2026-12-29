@@ -24,6 +24,9 @@ from ssta_model.analysis.historical_transport_audit import (
     preservation,
     source_statistics,
 )
+from ssta_model.analysis.refinement import (
+    difference_statistics as difference_statistics,
+)
 from ssta_model.analysis.transport_tendencies import snapshot, weighted, write_csv
 from ssta_model.blended_advection import settings as blend_settings
 from ssta_model.data.blended_advection_display import verify as verify_s04
@@ -391,19 +394,6 @@ def settings(root, variant):
         "name": f"S05-{variant.upper()} historical boundary consistency",
         "historical_boundary": "Average of adjacent historical computational cells; outflow unchanged",
         "matched_reference": entry["reference"],
-    }
-
-
-def difference_statistics(difference, area, mask):
-    use = mask & np.isfinite(difference)
-    if not use.any():
-        return None
-    d, w = np.abs(difference[use]), area[use]
-    return {
-        "rms_K": float(np.sqrt(np.average(d * d, weights=w))),
-        "p95_K": float(percentile(d, w, [95])[0]),
-        "p99_K": float(percentile(d, w, [99])[0]),
-        "maximum_K": float(d.max()),
     }
 
 

@@ -277,9 +277,13 @@ class Admission:
                 raise ValueError("Changed prepared input")
         return saved
 
-    def check_runner(self, runner, phase, h):
+    def check_runner(self, runner, phase, h, *, refinement=False):
         """Compare actual MonthlyRunner settings, not just serialized requests."""
         case = self.plan.case(phase, h)
+        if refinement:
+            if self.plan.portable or phase != "B0":
+                raise ValueError("Only real B0 has a refinement case")
+            case = b.resolve(self.root, phase, h, 0.25, case.backend)
         item, f = self.prepared[h]
         s = runner.s
         if (

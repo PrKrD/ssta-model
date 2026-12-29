@@ -9,7 +9,12 @@ display caches or a historical runner. [E03b](engineering/e03b_shared_scientific
 connects [orchestration](../src/ssta_model/headless.py) to the shared
 [month](../src/ssta_model/monthly.py), [monitors](../src/ssta_model/monthly_diagnostics.py),
 [audit](../src/ssta_model/monthly_audit.py) and [journal](../src/ssta_model/accepted_history.py).
-Only synthetic qualification advances; real runners are preflight-only.
+Preflight never advances. [E03d policy](../src/ssta_model/representative.py)
+restricts the separate real command to eight transactions within the full
+240-entry admission. The shared loop uses real geographic sites, not fixture
+probes. Each February B0 receipt additionally binds its quarter-day history,
+audit and [comparison](../src/ssta_model/analysis/refinement.py) on the same
+control endpoints. Only accepted primary endpoints feed March.
 
 ```mermaid
 flowchart LR
@@ -19,7 +24,10 @@ flowchart LR
   D --> E[Full ABA]
   C --> F[Independent monthly audit]
   E --> F
-  F --> G[Verified v2 publication]
+  F --> I{February real B0?}
+  I -->|Yes| J[Quarter-day audit and matched comparison]
+  J --> G[Verified v2 publication]
+  I -->|No| G
   G --> H[Next transaction or restart]
 ```
 

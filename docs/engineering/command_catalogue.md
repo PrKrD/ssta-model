@@ -36,12 +36,30 @@ temporary outputs, compile native code and skip explicitly unavailable
 retained evidence. Frontend build/test needs Node 22 and `npm ci` in
 [frontend](../../frontend/), then `npm run build` and `npm test`.
 
+## Bounded real qualification
+
+[The E03d route](e03d_representative_scale_qualification.md) is separate from preflight. Use an
+unused absolute root for each identity, and repeat **unchanged** only for
+recovery or verification. Do not select an existing historical directory.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -m ssta_model.headless e03d --backend numpy --output "$root/runs/qualification-numpy"
+python -m ssta_model.headless e03d --backend native --output "$root/runs/qualification-native" --cache "$root/runs/qualification-build"
+```
+
+For native restart use the trusted pin procedure above. Do not infer a pin
+from an untrusted cache. Neither backend accepts a calendar override.
+The Git revision is part of the identity: a new commit needs new outputs.
+
 ## Commands and side effects
 
 | Route and owner | Advances? | Inputs, defaults and outputs |
 |---|---|---|
 | [Headless](../../src/ssta_model/headless.py) portable | Synthetic only | [B settings](../../configs/v04b_prescribed_subsurface.toml), authenticated 6×12 fixture, February–March 2008. Float64 fixed-layer potential-temperature anomaly (K), zero initial state, half-day CN/ABA, γ 16.072239642825945, κ 1000. Writes initial and completed states, tendencies, physical proofs and v2 journal under output/. |
 | Headless preflight | No | North/south B0 and matched control; 60 months, February 2008–January 2013. Requires CNES/E3 and Annual24 below. Writes preflight.json and lock; native compilation can write cache. No real launch option. |
+| Headless e03d | Real, bounded | Same full admission; only February and March 2008, B0 and matched controls on both grids. February half/quarter-day B0 states, otherwise endpoints, tendencies, proofs and eight v2 commits. |
 | [M04 retained sources](../../experiments/verify_retained_research.py) `m04-sources` | No | Checks 20 original mappings by size and SHA-256; prints count. Not the historical two-repository `required` action. |
 | [Pinned baseline](../../experiments/run_baseline_sst.py) `--verify`; [Paint Drop](../../experiments/run_atlantic_paint_drop.py) `--verify` | No | Read existing protected packages. Baseline checks 61 float64 scientific states and display identity. Paint verifies hashes and reads diagnostics. Omit no flags: Paint without verify generates results. |
 | [Historical L](../../experiments/run_v04l_long_reference.py) `status` | No | Reads progress and counts v2 heads; can create output directory and writer lock. Not proof of a historical prefix. Never use `production --resume` across revisions. |
