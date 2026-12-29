@@ -1,8 +1,9 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E03a](docs/engineering/e03a_case_and_input_architecture.md) · Outcome B.**
-Prospective B0/control admission is qualified on both retained grids; only
-the portable synthetic pair has verified execution and restart. Preserve the
+**29 December 2026 · [E03b](docs/engineering/e03b_shared_scientific_runner.md) · Outcome B.**
+The shared headless runner passed portable execution and fresh-process restart
+on NumPy and native. Both retained grids passed construction only. Rechecking
+every accepted prefix costs quadratic work; retain those checks pending E04. Preserve the
 [E02b contract](docs/engineering/e02b_equivalence.json), v2 journals and
 historical identities. Thirteen verified, five partial (005–009), five open.
 No new global throughput or historical command claim.
@@ -177,7 +178,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E02a-4** (complete, B) — Portable end-to-end execution, output integrity and restart.
 - **E02b** (complete, B) — Profiling, resource measurements and numerical equivalence benchmarks.
 - **E03a** (complete, B) — Scientific cases, input resolution and execution identities.
-- **E03b** — Shared headless scientific runner and orchestration.
+- **E03b** (complete, B) — Shared headless scientific runner and orchestration.
 - **E03c** — Selective restructuring, consolidation and historical isolation.
 - **E03d** — Numerical equivalence, portability and representative-scale qualification.
 - **E04** — Optimization only on measured need and benefit.

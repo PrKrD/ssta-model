@@ -4,10 +4,13 @@ import numpy as np
 import xarray as xr
 from scipy.spatial import cKDTree
 
-from ssta_model.analysis.historical_transport import REGION_NAMES, region_cells
 from ssta_model.analysis.paint_drop_audit import xyz
 from ssta_model.analysis.transport_coverage import boundary_summary, mask_rows, patches
 from ssta_model.data.preview import preview_inputs
+from ssta_model.monthly_diagnostics import BOXES as BOXES
+from ssta_model.monthly_diagnostics import domains as domains
+from ssta_model.monthly_diagnostics import quantiles as quantiles
+from ssta_model.monthly_diagnostics import weighted_stats as weighted_stats
 from ssta_model.physics.masked_advection import supported_geometry
 from ssta_model.physics.paired_exchange import paired_exchange
 
@@ -16,54 +19,6 @@ YEAR = 31557600.0
 
 # These named geographical diagnostic boxes supplement, never replace, the
 # established area-weighted ocean regions. Bounds are analysis selections only.
-BOXES = {
-    "Gulf Stream": (30, 45, -80, -40),
-    "Labrador Greenland": (50, 80, -65, -10),
-    "Kuroshio": (25, 45, 125, 170),
-    "Brazil Malvinas": (-55, -30, -65, -35),
-    "ACC": (-65, -45, -180, 180),
-    "Nordic Seas": (60, 80, -20, 40),
-    "Arctic edge": (75, 90, -180, 180),
-    "Antarctic edge": (-90, -65, -180, 180),
-    "Mediterranean": (30, 46, -6, 37),
-    "Black Sea": (40, 48, 27, 42),
-}
-
-
-def domains(lat, lon):
-    yy, xx = np.meshgrid(lat, (lon + 180) % 360 - 180, indexing="ij")
-    result = {
-        name: region_cells(yy.ravel(), xx.ravel(), name).reshape(yy.shape)
-        for name in REGION_NAMES
-    }
-    for name, (s, n, w, e) in BOXES.items():
-        result[name] = (yy >= s) & (yy <= n) & (xx >= w) & (xx < e)
-    return result
-
-
-def quantiles(value, weight, probabilities=(0.01, 0.5, 0.99)):
-    good = np.isfinite(value) & np.isfinite(weight) & (weight > 0)
-    v, w = np.asarray(value)[good], np.asarray(weight)[good]
-    if not len(v):
-        return [None for _ in probabilities]
-    order = np.argsort(v)
-    return np.interp(probabilities, np.cumsum(w[order]) / w.sum(), v[order]).tolist()
-
-
-def weighted_stats(field, area, use):
-    use = use & np.isfinite(field) & (area > 0)
-    if not use.any():
-        return {"cells": 0}
-    v, w = field[use], area[use]
-    return {
-        "cells": int(use.sum()),
-        "area_m2": float(w.sum()),
-        "mean": float(np.average(v, weights=w)),
-        "rms": float(np.sqrt(np.average(v * v, weights=w))),
-        "min": float(v.min()),
-        "max": float(v.max()),
-        "p01_p50_p99": quantiles(v, w),
-    }
 
 
 def vector_comparison(u, v, reference_u, reference_v, area, use, *, units="m_s"):

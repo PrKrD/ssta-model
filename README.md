@@ -66,6 +66,12 @@ from the checkout, run `python -m pytest -ra tests/test_portable_history.py`.
 This uses temporary synthetic inputs, real solvers and NetCDF, not viewer
 assets or retained observations. A C compiler enables the native comparison.
 
+For the [headless scientific command](docs/engineering/e03b_shared_scientific_runner.md)
+after editable installation, run
+`python -m ssta_model.headless portable --backend numpy --output "$PWD/runs/portable-numpy"`.
+Repeat to verify or resume that identity. Real data support is preflight only.
+Neither command needs Node, viewer exports or a server.
+
 The [engineering register](docs/engineering/README.md) explains scope and exclusions.
 
 Use Python 3.11+ and Node.js 22+, with the retained authoritative inputs in

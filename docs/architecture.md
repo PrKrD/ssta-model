@@ -3,8 +3,11 @@
 **Current scientific admission:** [E03a](engineering/e03a_case_and_input_architecture.md)
 binds the [paired plan](../src/ssta_model/prospective.py) to
 [prepared arrays](../src/ssta_model/data/scientific.py), not to API startup,
-display caches or a historical runner. Only the existing synthetic qualification
-executes this route. Shared orchestration is E03b. Descriptions below record
+display caches or a historical runner. [E03b](engineering/e03b_shared_scientific_runner.md)
+connects [orchestration](../src/ssta_model/headless.py) to the shared
+[month](../src/ssta_model/monthly.py), [monitors](../src/ssta_model/monthly_diagnostics.py),
+[audit](../src/ssta_model/monthly_audit.py) and [journal](../src/ssta_model/accepted_history.py).
+Only synthetic qualification advances; real runners are preflight-only. Descriptions below record
 individual historical or application workflows, not prospective defaults.
 
 The [N02 higher-order study](n02_higher_order_coupling.md) adds an explicit

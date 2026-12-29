@@ -3,80 +3,16 @@
 import numpy as np
 from scipy.sparse import csr_matrix
 
-from ssta_model.analysis.paint_drop_audit import centroid
 from ssta_model.analysis.transport_tendencies import write_csv
 from ssta_model.boundary_consistency import write_json
 from ssta_model.core.diffusion import DiffusionStepper
 from ssta_model.core.higher_order_coupling import schedule
+from ssta_model.monthly_diagnostics import ProbeGrid as ProbeGrid
+from ssta_model.monthly_diagnostics import content as content
 from ssta_model.physics.horizontal_diffusion import DiffusionGeometry
 from ssta_model.physics.masked_advection import MaskedMUSCL
 from ssta_model.physics.paired_exchange import temperature_forms, verify_pair
 from ssta_model.transport_verification import RHO_CP
-
-
-def content(state, data):
-    valid = data["active"]
-    v = (data["area"] * data["H"])[valid]
-    t = state[valid]
-    if not np.isfinite(t).all():
-        raise ValueError("Nonfinite active anomaly")
-    positive = RHO_CP * float(np.sum(v * np.maximum(t, 0)))
-    negative = RHO_CP * float(np.sum(v * np.minimum(t, 0)))
-    weights = np.where(valid, data["area"] * data["H"], 0.0)
-    spread = centroid(abs(state), weights, data["latitude"], data["longitude"])
-    return {
-        "signed_heat_J": positive + negative,
-        "positive_heat_J": positive,
-        "negative_heat_J": negative,
-        "absolute_heat_J": positive - negative,
-        "volume_weighted_mean_K": float(np.average(t, weights=v)),
-        "volume_weighted_square_norm_K2_m3": float(np.sum(v * t * t)),
-        "minimum_K": float(t.min()),
-        "peak_K": float(t.max()),
-        "absolute_centroid_latitude": spread["latitude"],
-        "absolute_centroid_longitude": spread["longitude"],
-        "absolute_spread_km": spread["spread_km"],
-    }
-
-
-class ProbeGrid(MaskedMUSCL):
-    """Observe actual SSP-RK2 RHS quadrature, returning original kernel results."""
-
-    def rhs(self, t, boundary, order=2):
-        result = super().rhs(t, boundary, order)
-        q = (
-            self._q[self.open]
-            if self.kernel is not None
-            else self.reconstructed_faces(t, boundary, order)[self.open]
-        )
-        self.samples.append(
-            (
-                float(np.sum(np.maximum(self.divergence, 0) * t)),
-                float(np.sum(np.maximum(-self.divergence, 0) * t)),
-                float(np.sum(np.maximum(self.outward, 0) * q)),
-                float(np.sum(np.maximum(-self.outward, 0) * q)),
-            )
-        )
-        return result
-
-    def step(self, *args, **kwargs):
-        self.samples = []
-        result = super().step(*args, **kwargs)
-        dt = result[1]["dt_seconds"]
-        summed = 0.5 * dt * np.sum(self.samples, axis=0)
-        self.last_quadrature = dict(
-            zip(
-                ["up_A_K_m3", "down_A_K_m3", "export_K_m3", "import_K_m3"],
-                map(float, summed),
-            )
-        )
-        np.testing.assert_allclose(
-            self.last_quadrature["up_A_K_m3"] - self.last_quadrature["down_A_K_m3"],
-            result[1]["divergence_correction_K_m3"],
-            rtol=1e-12,
-            atol=1e-9,
-        )
-        return result
 
 
 def process_interval(data, grid, s, state, duration, *, paired):

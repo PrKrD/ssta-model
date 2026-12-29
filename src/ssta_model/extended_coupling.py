@@ -14,6 +14,7 @@ from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.data.refined_baseline_display import verify_publication as verify_n03
 from ssta_model.higher_order_coupling import DESTINATION as N02
 from ssta_model.historical_transport import load_context
+from ssta_model.monthly_diagnostics import StageMonitor as StageMonitor
 
 DESTINATION = "runs/scientific_analysis/n04_extended_coupling"
 CONFIG = "configs/n04_extended_coupling.toml"
@@ -111,71 +112,6 @@ def prepare(root):
         },
     )
     print("N03 protected products and all eight N02 references verified", flush=True)
-
-
-class StageMonitor:
-    """Read-only N02/N03 scalar diagnostics after each actual A/B split stage."""
-
-    def __init__(self, item, s):
-        from ssta_model.refined_baseline import high_mode
-
-        self.item = item
-        self.s = s
-        self.mode = high_mode(s)
-        self.normal = float(np.sum(s.geometry.mass * self.mode**2))
-        self.records = []
-        self.month = None
-        self.seconds = {"A": 0.0, "B": 0.0, "initial": 0.0}
-
-    def sample(self, state, kind, dt):
-        from time import perf_counter
-
-        from ssta_model.analysis.higher_order_coupling import roughness
-        from ssta_model.boundary_consistency import gradient_magnitude
-
-        started = perf_counter()
-        s = self.s
-        data = self.item["data"]
-        g = s.geometry
-        reduced = g.reduce(state, s.native_mass) / g.mass
-        r, m = roughness(state, self.item)
-        gradient = gradient_magnitude(state, data)
-        use = np.isfinite(gradient) & data["active"]
-        self.records.append(
-            {
-                "month": self.month,
-                "stage_index": len(self.records),
-                "operator": kind,
-                "dt_seconds": float(dt),
-                "high_mode_projection_K": float(
-                    np.sum(g.mass * reduced * self.mode) / self.normal
-                ),
-                "volume_weighted_square_norm_K2_m3": float(np.sum(g.mass * reduced**2)),
-                "neighbour_contrast_rms_K": r,
-                "neighbour_contrast_maximum_K": m,
-                "gradient_rms_K_100km": float(
-                    np.sqrt(np.average(gradient[use] ** 2, weights=data["area"][use]))
-                    * 1e5
-                ),
-                "minimum_K": float(state[data["active"]].min()),
-                "maximum_K": float(state[data["active"]].max()),
-            }
-        )
-        self.seconds[kind] += perf_counter() - started
-
-    def proxy(self, actual, kind):
-        monitor = self
-
-        class Proxy:
-            def __getattr__(self, name):
-                return getattr(actual, name)
-
-            def step(self, *args, **kwargs):
-                result = actual.step(*args, **kwargs)
-                monitor.sample(result[0], kind, args[2] if kind == "B" else args[1])
-                return result
-
-        return Proxy()
 
 
 def instrumented_window(context, p, h, days, label, first=1):

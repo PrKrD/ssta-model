@@ -7,39 +7,12 @@ import numpy as np
 import xarray as xr
 
 from ssta_model.analysis.baseline_sst import persistence, retrospective
-from ssta_model.analysis.era5_comparison import REGIONS
 from ssta_model.analysis.transport_tendencies import snapshot, weighted, write_csv
 from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.historical_transport import ANALYSIS, load_context
+from ssta_model.monthly_diagnostics import REGION_NAMES as REGION_NAMES
+from ssta_model.monthly_diagnostics import region_cells as region_cells
 from ssta_model.physics.ekman_mean_gradient import spherical_gradient
-
-REGION_NAMES = [
-    "Global",
-    "North",
-    "South",
-    "North Atlantic",
-    "North Pacific",
-    "South Atlantic",
-    "Southern Indian Ocean",
-]
-
-
-def region_cells(lat, lon, name):
-    if name == "Global":
-        return np.ones(len(lat), bool)
-    if name in ["North", "South"]:
-        return lat > 0 if name == "North" else lat < 0
-    _, south, north, west, east = REGIONS[name]
-    lon = (lon + 180) % 360 - 180
-    return (
-        (lat >= south)
-        & (lat <= north)
-        & (
-            (lon >= west) & (lon < east)
-            if west < east
-            else (lon >= west) | (lon < east)
-        )
-    )
 
 
 def samples(months, lat, season):

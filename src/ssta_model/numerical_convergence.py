@@ -18,10 +18,12 @@ from ssta_model.boundary_consistency import (
 from ssta_model.boundary_consistency import (
     verify as verify_s05,
 )
-from ssta_model.core.preview import advance_month, diffusion_stepper
+from ssta_model.core.preview import advance_month
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.historical_transport import load_context, verify_records
+from ssta_model.monthly_diagnostics import SolverSink as SolverSink
+from ssta_model.monthly_diagnostics import stepper as stepper
 
 DESTINATION = "runs/scientific_analysis/n01_numerical_convergence"
 CONFIG = "configs/n01_numerical_convergence.toml"
@@ -115,56 +117,6 @@ def prepare(root):
         flush=True,
     )
     return context
-
-
-class SolverSink:
-    """Small scalar record per implicit solve, including the rejected solve."""
-
-    def __init__(self, item, label):
-        self.item = item
-        self.label = label
-        self.records = []
-        self.month = None
-        self.month_step = 0
-
-    def begin_month(self, month):
-        self.month = str(month)
-        self.month_step = 0
-
-    def __call__(self, record):
-        self.month_step += 1
-        y, x = np.unravel_index(
-            record["representative_native_index"], self.item["grid"].shape
-        )
-        self.records.append(
-            {
-                **record,
-                "experiment": self.label,
-                "month": self.month,
-                "coupling_step": self.month_step,
-                "latitude": float(self.item["data"]["latitude"][y]),
-                "longitude": float(self.item["data"]["longitude"][x]),
-            }
-        )
-
-
-def stepper(item, parameters, rtol, sink, *, control=False):
-    rate = (
-        None
-        if control
-        else np.where(item["exchange"]["supported"], item["exchange"]["lambda"], 0.0)
-    )
-    s = diffusion_stepper(
-        item["geometry"],
-        item["data"],
-        parameters["gamma_w_m2_k"],
-        parameters["kappa_m2_s"],
-        rate,
-    )
-    # Explicit opt-in N01 settings. The shared factory/API defaults are untouched.
-    s.rtol = rtol
-    s.diagnostics = sink
-    return s
 
 
 def forcing(context, h, i):

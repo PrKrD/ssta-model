@@ -148,10 +148,10 @@
     "ENG-005": {
       "original": "e01_original_findings.json#/records/4",
       "severity": "Medium",
-      "owner": "E03b",
-      "scope": "B0/control and portable half-day admission",
+      "owner": "E03d",
+      "scope": "Headless half-day B0/control construction and portable histories",
       "status": "Partially mitigated",
-      "disposition": "Separate settings owners now share the pinned B resolver and compare the actual runner with a frozen paired request.",
+      "disposition": "Shared factory checks the admitted settings against each running solver and control pair.",
       "history": [
         {
           "date": "2026-12-29",
@@ -186,10 +186,23 @@
           "prior_checks": "Mutated coefficients, backend, operator, dates, source, donor, phase, precision and labels. Exact decoded restart across months.",
           "prior_reopen": "Reopen on failed control, changed journal or execution contract, inconsistent replay or contradictory historical evidence.",
           "prior_future_owner": "E03"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E03b",
+          "status": "Partially mitigated",
+          "prior_owner": "E03b",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "B0/control and portable half-day admission",
+          "prior_disposition": "Separate settings owners now share the pinned B resolver and compare the actual runner with a frozen paired request.",
+          "prior_outstanding": "Shared command construction and E03d scale qualification.",
+          "prior_checks": "Mutate gamma, diffusivity, timestep, phase, operator, backend and solver.",
+          "prior_reopen": "Reopen on failed checks or any extension beyond B0/control and portable half-day admission.",
+          "prior_future_owner": "E03b"
         }
       ],
-      "outstanding": "Shared command construction and E03d scale qualification.",
-      "reopen": "Reopen on failed checks or any extension beyond B0/control and portable half-day admission.",
+      "outstanding": "Qualify representative execution and deployment; no historical B relaunch or independent E06 conclusion.",
+      "reopen": "Reopen on regression, failed original checks or extension beyond Headless half-day B0/control construction and portable histories.",
       "verification_evidence": [
         "e02a2_case_and_input_qualification.md",
         "../../tests/test_case_qualification.py",
@@ -197,18 +210,20 @@
         "../../tests/portable_history.py",
         "../../tests/test_portable_history.py",
         "e03a_case_and_input_architecture.md",
-        "../../tests/test_e03a.py"
+        "../../tests/test_e03a.py",
+        "e03b_shared_scientific_runner.md",
+        "../../tests/test_e03b.py"
       ],
-      "future_owner": "E03b",
-      "checks": "Mutate gamma, diffusivity, timestep, phase, operator, backend and solver."
+      "future_owner": "E03d",
+      "checks": "Mutate effective settings, phase, member, bracket, donor, backend and clock."
     },
     "ENG-006": {
       "original": "e01_original_findings.json#/records/5",
       "severity": "Medium",
-      "owner": "E03b",
-      "scope": "Two signed real grids; isolated synthetic admission",
+      "owner": "E03c",
+      "scope": "Shared sampling, monitoring and execution without historical preparation",
       "status": "Partially mitigated",
-      "disposition": "Historical context and display cache no longer supply admission. Extract CNES, reduced diffusion and Annual24 directly.",
+      "disposition": "Moved common month, diagnostics and audits out of experiment drivers. The isolated package and frozen config execute the portable pair.",
       "history": [
         {
           "date": "2026-12-29",
@@ -232,26 +247,41 @@
           "prior_checks": "Empty checkout except config; reject geometry, forcing, exchange and manifest drift.",
           "prior_reopen": "Reopen on regression or extension beyond Headless prepared-input admission only, including failed controls: Empty checkout except config; reject geometry, forcing, exchange and manifest drift.",
           "prior_future_owner": "E03"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E03b",
+          "status": "Partially mitigated",
+          "prior_owner": "E03b",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "Two signed real grids; isolated synthetic admission",
+          "prior_disposition": "Historical context and display cache no longer supply admission. Extract CNES, reduced diffusion and Annual24 directly.",
+          "prior_outstanding": "Shared runner must isolate legacy imports and sample-site definitions; real output not exercised.",
+          "prior_checks": "Remove display/history dependencies; match E02b grids, heat, exchange and projected operators.",
+          "prior_reopen": "Reopen on failed checks or any extension beyond Two signed real grids; isolated synthetic admission.",
+          "prior_future_owner": "E03b"
         }
       ],
-      "outstanding": "Shared runner must isolate legacy imports and sample-site definitions; real output not exercised.",
-      "reopen": "Reopen on failed checks or any extension beyond Two signed real grids; isolated synthetic admission.",
+      "outstanding": "Classify remaining historical imports and source inventory at E03c; exercise representative output at E03d.",
+      "reopen": "Reopen on regression, failed original checks or extension beyond Shared sampling, monitoring and execution without historical preparation.",
       "verification_evidence": [
         "e02a2_case_and_input_qualification.md",
         "../../tests/test_case_qualification.py",
         "e03a_case_and_input_architecture.md",
-        "../../tests/test_e03a.py"
+        "../../tests/test_e03a.py",
+        "e03b_shared_scientific_runner.md",
+        "../../tests/test_e03b.py"
       ],
-      "future_owner": "E03b",
-      "checks": "Remove display/history dependencies; match E02b grids, heat, exchange and projected operators."
+      "future_owner": "E03c",
+      "checks": "Run and re-enter from unrelated cwd without tests, adapters, viewer, observations or old outputs."
     },
     "ENG-007": {
       "original": "e01_original_findings.json#/records/6",
       "severity": "Medium",
       "owner": "E03c",
-      "scope": "Current CNES and Annual24 inputs, M04 originals",
+      "scope": "Package command and earlier M04/CNES/Annual24 boundaries",
       "status": "Partially mitigated",
-      "disposition": "Mixed access narrowed to explicit checkout, non-competing canonical data root and exact local prepared pairs.",
+      "disposition": "Absolute output and checkout; no cwd, sibling or application fallback. Both real grids admitted in place.",
       "history": [
         {
           "date": "2026-12-29",
@@ -275,16 +305,31 @@
           "prior_checks": "Alternative absolute root, same-size substitution, symlinks, mapping tamper and capacity refusal.",
           "prior_reopen": "Reopen on regression or extension beyond Canonical M04 reads and heating dependencies, including failed controls: Alternative absolute root, same-size substitution, symlinks, mapping tamper and capacity refusal.",
           "prior_future_owner": "E03"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E03b",
+          "status": "Partially mitigated",
+          "prior_owner": "E03c",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "Current CNES and Annual24 inputs, M04 originals",
+          "prior_disposition": "Mixed access narrowed to explicit checkout, non-competing canonical data root and exact local prepared pairs.",
+          "prior_outstanding": "Classify remaining historical-only layouts; E03d must repeat on a deployed alternate scientific root.",
+          "prior_checks": "Check relocation, mapping, same-size substitution, missing inputs, aliases and unrelated cwd.",
+          "prior_reopen": "Reopen on failed checks or any extension beyond Current CNES and Annual24 inputs, M04 originals.",
+          "prior_future_owner": "E03c"
         }
       ],
       "outstanding": "Classify remaining historical-only layouts; E03d must repeat on a deployed alternate scientific root.",
-      "reopen": "Reopen on failed checks or any extension beyond Current CNES and Annual24 inputs, M04 originals.",
+      "reopen": "Reopen on regression, failed original checks or extension beyond Package command and earlier M04/CNES/Annual24 boundaries.",
       "verification_evidence": [
         "e02a2_case_and_input_qualification.md",
         "../../tests/test_original_sources.py",
         "../../tests/test_case_qualification.py",
         "e03a_case_and_input_architecture.md",
-        "../../tests/test_e03a.py"
+        "../../tests/test_e03a.py",
+        "e03b_shared_scientific_runner.md",
+        "../../tests/test_e03b.py"
       ],
       "future_owner": "E03c",
       "checks": "Check relocation, mapping, same-size substitution, missing inputs, aliases and unrelated cwd."
@@ -292,10 +337,10 @@
     "ENG-008": {
       "original": "e01_original_findings.json#/records/7",
       "severity": "Medium",
-      "owner": "E03b",
-      "scope": "Prospective identity and portable v2 journal",
+      "owner": "E04",
+      "scope": "Headless execution identity, journal and repeated verification",
       "status": "Partially mitigated",
-      "disposition": "Historical repeated scans and order builds remain. Bind source bytes, ordered paired schedule, inputs and loaded build once; recheck at boundaries.",
+      "disposition": "Preserve schedule, source, native and input checks through commit and final review. Eight transactions made 29 inventories and 44 receipt validations.",
       "history": [
         {
           "date": "2026-12-29",
@@ -319,27 +364,42 @@
           "prior_disposition": "Nine scans per portable run; repeated long-driver comprehension confirmed. Schedule cost secondary.",
           "prior_outstanding": "Bind immutable per-run manifest, native identity and schedule; reject mid-run source/set changes and restart corruption before reuse.",
           "prior_reopen": "Reopen on failed original verification or changed scope after disposition"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E03b",
+          "status": "Partially mitigated",
+          "prior_owner": "E03b",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "Prospective identity and portable v2 journal",
+          "prior_disposition": "Historical repeated scans and order builds remain. Bind source bytes, ordered paired schedule, inputs and loaded build once; recheck at boundaries.",
+          "prior_outstanding": "Enforce source isolation and mutation-safe continuation in shared orchestration; do not drop monthly scans on this evidence.",
+          "prior_checks": "Add/remove/substitute source, tamper with build, reorder transactions, change member or corrupt prefix.",
+          "prior_reopen": "Reopen on failed checks or any extension beyond Prospective identity and portable v2 journal.",
+          "prior_future_owner": "E03b"
         }
       ],
-      "outstanding": "Enforce source isolation and mutation-safe continuation in shared orchestration; do not drop monthly scans on this evidence.",
-      "reopen": "Reopen on failed checks or any extension beyond Prospective identity and portable v2 journal.",
+      "outstanding": "E03d representative costs; E04 must address quadratic prefix work without weakening detection. No historical driver correction.",
+      "reopen": "Reopen on regression, failed original checks or extension beyond Headless execution identity, journal and repeated verification.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
         "e02b_baseline.json",
         "e02b_equivalence.json",
         "e03a_case_and_input_architecture.md",
-        "../../tests/test_e03a.py"
+        "../../tests/test_e03a.py",
+        "e03b_shared_scientific_runner.md",
+        "../../tests/test_e03b.py"
       ],
-      "checks": "Add/remove/substitute source, tamper with build, reorder transactions, change member or corrupt prefix.",
-      "future_owner": "E03b"
+      "checks": "Source and array changes, native substitution, bad prefix, failed publication, fresh-process cuts and re-entry.",
+      "future_owner": "E04"
     },
     "ENG-009": {
       "original": "e01_original_findings.json#/records/8",
       "severity": "Low",
       "owner": "E03c",
-      "scope": "Active scientific entry and data-root guidance",
+      "scope": "Current scientific command versus historical and application entry points",
       "status": "Partially mitigated",
-      "disposition": "Previously mixed viewer-era and scientific guidance now distinguishes headless admission from application access.",
+      "disposition": "Documented portable execution, explicit restart and preflight only. No generic launch.",
       "history": [
         {
           "date": "2026-12-29",
@@ -356,13 +416,28 @@
           "prior_disposition": "Unresolved; proposed ownership only",
           "prior_outstanding": "Small E03 documentation patch.",
           "prior_reopen": "Reopen on failed original verification or changed scope after disposition"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E03b",
+          "status": "Partially mitigated",
+          "prior_owner": "E03c",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "Active scientific entry and data-root guidance",
+          "prior_disposition": "Previously mixed viewer-era and scientific guidance now distinguishes headless admission from application access.",
+          "prior_outstanding": "Complete wider documentation and historical classification audit.",
+          "prior_checks": "Follow command matrix from isolated checkout; verify links and current ownership.",
+          "prior_reopen": "Reopen on failed checks or any extension beyond Active scientific entry and data-root guidance.",
+          "prior_future_owner": "E03c"
         }
       ],
       "outstanding": "Complete wider documentation and historical classification audit.",
-      "reopen": "Reopen on failed checks or any extension beyond Active scientific entry and data-root guidance.",
+      "reopen": "Reopen on regression, failed original checks or extension beyond Current scientific command versus historical and application entry points.",
       "verification_evidence": [
         "e03a_case_and_input_architecture.md",
-        "../../tests/test_e03a.py"
+        "../../tests/test_e03a.py",
+        "e03b_shared_scientific_runner.md",
+        "../../tests/test_e03b.py"
       ],
       "checks": "Follow command matrix from isolated checkout; verify links and current ownership.",
       "future_owner": "E03c"
@@ -484,9 +559,9 @@
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
       "owner": "E04",
-      "scope": "Research timings include overlapping diagnostics and repeated face work",
+      "scope": "Portable paired exclusive clocks and repeated integrity work",
       "status": "Open",
-      "disposition": "Nested timers confirmed; NumPy reconstructs three times per RHS on the portable pair. C reuses the trace.",
+      "disposition": "Separated split, stage monitoring, writer, admission and receipt work. Retained repeated face reconstruction and all guards.",
       "history": [
         {
           "date": "2026-12-29",
@@ -499,15 +574,30 @@
           "status": "Open",
           "previous_owner": "E02b",
           "owner": "E04"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E03b",
+          "status": "Open",
+          "prior_owner": "E04",
+          "prior_status": "Open",
+          "prior_scope": "Research timings include overlapping diagnostics and repeated face work",
+          "prior_disposition": "Nested timers confirmed; NumPy reconstructs three times per RHS on the portable pair. C reuses the trace.",
+          "prior_outstanding": "Measure shared read-only traces and reductions; require exact observer ledgers, signs, work, limiter, trajectories and matched complete timings.",
+          "prior_reopen": "Reopen on failed original verification or changed scope after disposition"
         }
       ],
-      "outstanding": "Measure shared read-only traces and reductions; require exact observer ledgers, signs, work, limiter, trajectories and matched complete timings.",
-      "reopen": "Reopen on failed original verification or changed scope after disposition",
+      "outstanding": "Profile representative traces and reductions; require exact observer ledgers, signs, work, limiter, trajectories and complete matched timings.",
+      "reopen": "Reopen on regression, failed original checks or extension beyond Portable paired exclusive clocks and repeated integrity work.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
         "e02b_baseline.json",
-        "e02b_equivalence.json"
-      ]
+        "e02b_equivalence.json",
+        "e03b_shared_scientific_runner.md",
+        "../../tests/test_e03b.py"
+      ],
+      "checks": "Compare exclusive spans, calls and logical bytes with E02b controls; no tiny-grid throughput claim.",
+      "future_owner": "E04"
     },
     "ENG-015": {
       "original": "e01_original_findings.json#/records/14",

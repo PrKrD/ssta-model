@@ -11,7 +11,7 @@ import numpy as np
 import xarray as xr
 
 from ssta_model import accepted_history as journal
-from ssta_model import fixed_layer_baseline as monthly
+from ssta_model import monthly as monthly
 from ssta_model.analysis.transport_verification import ProbeGrid
 from ssta_model.core import diffusion, preview, solver_diagnostics
 from ssta_model.physics.masked_advection import MaskedMUSCL

@@ -252,7 +252,7 @@ class Admission:
     def verify(self):
         saved = json.loads(self.manifest)
         files = saved["source"]["files"]
-        if inventory(self.root, self.plan.portable) != files or encode(
+        if inventory(self.root, "experiments/e03a.py" in files) != files or encode(
             self.plan.record()
         ) != encode(saved["request"]):
             raise ValueError("Execution source, configuration or schedule changed")
@@ -322,7 +322,13 @@ def admit(
     """Read-only scientific admission. No integration, writer or implicit paths."""
     root = absolute(root)
     portable = fixture is not None
-    original = source(root, portable, qualification)
+    # The archived external adapter has three additional source commitments.
+    external = False
+    if portable:
+        from ssta_model.qualification import inputs
+
+        external = fixture is not inputs
+    original = source(root, external, qualification)
     plan = resolve(root, backend, portable=portable, member=member)
     if (backend == "native") != (cache is not None) or (
         backend == "numpy" and expected is not None

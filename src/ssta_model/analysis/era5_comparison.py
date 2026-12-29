@@ -10,14 +10,7 @@ import xarray as xr
 
 from ssta_model.data.model_inputs import require, same_grid
 from ssta_model.data.prepare import checksum
-
-REGIONS = {
-    "North Atlantic": ("north", 20, 65, -80, 0),
-    "North Pacific": ("north", 20, 65, 120, -100),
-    "South Atlantic": ("south", -60, -20, -70, 20),
-    "South Pacific": ("south", -60, -20, 150, -70),
-    "Southern Indian Ocean": ("south", -60, -20, 20, 150),
-}
+from ssta_model.monthly_diagnostics import REGIONS as REGIONS
 
 
 def correlation(x, y):

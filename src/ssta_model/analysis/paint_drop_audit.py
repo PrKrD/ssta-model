@@ -12,75 +12,21 @@ from scipy.spatial import cKDTree
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_cache import prepare_cache
 from ssta_model.data.wind_stress import prepare_faces
+from ssta_model.monthly_diagnostics import RADIUS_KM as RADIUS_KM
+from ssta_model.monthly_diagnostics import centroid as centroid
+from ssta_model.monthly_diagnostics import xyz as xyz
 from ssta_model.paint_drop import REGIONS, load_inputs, snapshot_times
 from ssta_model.paths import resolve_path
 from ssta_model.physics.masked_advection import MaskedMUSCL
 from ssta_model.pinned_experiments import verify_pinned
 
-RADIUS_KM = 6371.0
 THRESHOLDS = (0.5, 0.1, 0.01, 0.001)
-
-
-def xyz(latitude, longitude):
-    latitude, longitude = np.broadcast_arrays(
-        np.deg2rad(latitude), np.deg2rad(longitude)
-    )
-    return np.stack(
-        [
-            np.cos(latitude) * np.cos(longitude),
-            np.cos(latitude) * np.sin(longitude),
-            np.sin(latitude),
-        ],
-        axis=-1,
-    )
 
 
 def great_circle(a, b):
     return float(
         2 * RADIUS_KM * np.arcsin(np.clip(np.linalg.norm(np.asarray(a) - b) / 2, 0, 1))
     )
-
-
-def centroid(field, weights, latitude, longitude):
-    """Positive-anomaly weighted spherical-vector mean; never average wrapped longitude."""
-    vectors = xyz(latitude[:, None], longitude[None, :])
-    weight = np.where(
-        np.isfinite(field) & np.isfinite(weights), np.maximum(field, 0) * weights, 0
-    )
-    total = float(weight.sum())
-    if total <= 0:
-        return {
-            "latitude": None,
-            "longitude": None,
-            "spread_km": None,
-            "resultant_fraction": 0.0,
-            "positive_weight": total,
-        }
-    vector = np.sum(vectors * weight[..., None], axis=(0, 1)) / total
-    fraction = float(np.linalg.norm(vector))
-    if fraction < 1e-6:
-        return {
-            "latitude": None,
-            "longitude": None,
-            "spread_km": None,
-            "resultant_fraction": fraction,
-            "positive_weight": total,
-        }
-    direction = vector / fraction
-    distance = (
-        2
-        * RADIUS_KM
-        * np.arcsin(np.clip(np.linalg.norm(vectors - direction, axis=-1) / 2, 0, 1))
-    )
-    return {
-        "latitude": float(
-            np.rad2deg(np.arctan2(direction[2], np.hypot(*direction[:2])))
-        ),
-        "longitude": float(np.rad2deg(np.arctan2(direction[1], direction[0]))),
-        "spread_km": float(np.sqrt(np.sum(weight * distance**2) / total)),
-        "resultant_fraction": fraction,
-        "positive_weight": total,
-    }
 
 
 def periodic_grid_distance(target):

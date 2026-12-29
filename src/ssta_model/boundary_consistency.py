@@ -30,6 +30,9 @@ from ssta_model.data.blended_advection_display import verify as verify_s04
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.historical_transport import integrate, load_context, verify_records
+from ssta_model.monthly_diagnostics import code_records as code_records
+from ssta_model.monthly_diagnostics import gradient_magnitude as gradient_magnitude
+from ssta_model.monthly_diagnostics import write_json as write_json
 
 DESTINATION = "runs/scientific_analysis/s05_boundary_consistency"
 CONFIG = "configs/s05_boundary_consistency.toml"
@@ -39,20 +42,6 @@ ANALYSES = [
     "s03_historical_transport_audit",
     "s04_blended_advection",
 ]
-
-
-def write_json(path, value):
-    """Never overwrite execution evidence, including failed or partial records."""
-    with Path(path).open("x") as stream:
-        json.dump(value, stream, indent=2, allow_nan=False)
-        stream.write("\n")
-
-
-def code_records(root):
-    return {
-        str(p.relative_to(root)): checksum(p)
-        for p in (root / "src/ssta_model").rglob("*.py")
-    }
 
 
 def protected_records(root):
@@ -422,22 +411,6 @@ def accepts(stats, criteria):
     return stats is not None and all(
         stats[key] <= criteria[key] for key in ["rms_K", "p99_K", "maximum_K"]
     )
-
-
-def gradient_magnitude(field, data):
-    """Use the existing S01/S04 strict stencil, excluding reduced polar caps."""
-    from ssta_model.physics.ekman_mean_gradient import spherical_gradient
-
-    ordinary = abs(data["latitude"]) != 90
-    dx, dy = spherical_gradient(
-        field[ordinary],
-        data["latitude"][ordinary],
-        data["longitude"],
-        data["active"][ordinary],
-    )
-    result = np.full_like(field, np.nan)
-    result[ordinary] = np.hypot(dx, dy)
-    return result
 
 
 def preflight(root, *, resume=False):

@@ -222,7 +222,16 @@ class AcceptedHistory:
         self.count = count
         return count
 
-    def accept(self, position, files, dependencies, verification_files, audit):
+    def accept(
+        self,
+        position,
+        files,
+        dependencies,
+        verification_files,
+        audit,
+        *,
+        before_commit=None,
+    ):
         if self.count is None:
             self.verified_prefix()
         if position != self.count or not 0 <= position < len(self.order):
@@ -269,6 +278,8 @@ class AcceptedHistory:
             raise ValueError("Conflicting receipt")
         durable_files(self.root, [marker.relative_to(self.root)])
         digest = checksum(marker)
+        if before_commit is not None:
+            before_commit()
         atomic_json(head, self._binding(position, digest))
         durable_files(self.root, [head.relative_to(self.root)])
         draft.unlink()

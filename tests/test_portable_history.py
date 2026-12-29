@@ -11,7 +11,7 @@ import pytest
 import xarray as xr
 
 from ssta_model import accepted_history as ah
-from ssta_model import fixed_layer_baseline as baseline
+from ssta_model import monthly as baseline
 from tests.portable_history import (
     MONTHS,
     ORDER,

@@ -20,6 +20,7 @@ from ssta_model.data.preview_history import BASELINE_MONTHS
 from ssta_model.higher_order_coupling import DESTINATION as N02
 from ssta_model.higher_order_coupling import verify as verify_n02
 from ssta_model.historical_transport import load_context, verify_records
+from ssta_model.monthly_diagnostics import high_mode as high_mode
 from ssta_model.numerical_convergence import SolverSink, forcing, stepper
 from ssta_model.pinned_experiments import verify_pinned
 
@@ -90,25 +91,6 @@ def prepare(root):
             "monitoring": "Original N02 roughness and approximate high-mode projection; actual per-B-stage extrema/projection plus monthly roughness/gradients. Diagnose material ringing before publication; no clipping or method switch.",
         },
     )
-
-
-def high_mode(s):
-    """Same deterministic sparse power diagnostic as N02; not an exact eigenmode."""
-    from scipy.sparse import diags
-
-    g = s.geometry
-    relaxation = g.area * s.gamma / s.rho_cp
-    if s.additional_rate is not None:
-        relaxation = relaxation + s.additional_mass_rate
-    inv = 1 / np.sqrt(g.mass)
-    operator = diags(inv) @ (g.matrix + diags(relaxation)) @ diags(inv)
-    v = np.random.default_rng(0).normal(size=len(inv))
-    v /= np.linalg.norm(v)
-    for _ in range(40):
-        v = operator @ v
-        v /= np.linalg.norm(v)
-    mode = inv * v
-    return mode / abs(mode).max()
 
 
 def integrate(root):

@@ -31,6 +31,7 @@ from ssta_model.expanded_annual_forcing import AnnualForcing, setup
 from ssta_model.expanded_annual_forcing import config as annual_config
 from ssta_model.expanded_seasonal_forcing import snapshot
 from ssta_model.fixed_layer_baseline import MonthlyRunner, geometry_identity
+from ssta_model.monthly_audit import SOURCE_NAME as SOURCE_NAME
 from ssta_model.subsurface_anomaly_diagnosis import DESTINATION as PRIOR
 from ssta_model.subsurface_anomaly_diagnosis import O01, geometry
 from ssta_model.zero_initialized_policy import comparison
@@ -51,7 +52,6 @@ SOURCES = [
     "experiments/run_v04b_prescribed_subsurface.py",
     "tests/test_prescribed_subsurface.py",
 ]
-SOURCE_NAME = "incoming_subsurface_heating"
 
 
 def config(root):

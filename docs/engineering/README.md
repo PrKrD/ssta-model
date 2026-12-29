@@ -11,7 +11,7 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
-**29 December 2026 · [E03a](e03a_case_and_input_architecture.md), Outcome B.**
+**29 December 2026 · [E03b](e03b_shared_scientific_runner.md), Outcome B.**
 Thirteen findings are corrected and verified (001–004, 010–013, 015,
 031–034), five partially mitigated (005–009), five open. The portable
 pair does not qualify historical commands, mixed layouts or display inputs.
@@ -44,10 +44,10 @@ retain pending status. Reopen on regression.
 | ENG-002 | High | E02a-1 | Python optimisation can remove scientific acceptance gates |
 | ENG-003 | Medium | E02a-4 | The open end of a restart journal trusts its own file inventory |
 | ENG-004 | Low | E02a-2 | The donor API accepts the placeholder month as the final donor sample |
-| ENG-005 | Medium | E03b | Declared B settings and executed settings have separate owners |
-| ENG-006 | Medium | E03b | The research runner depends on retained historical experiments and display-era caches |
+| ENG-005 | Medium | E03d | Declared B settings and executed settings have separate owners |
+| ENG-006 | Medium | E03c | The research runner depends on retained historical experiments and display-era caches |
 | ENG-007 | Medium | E03c | Historical preparation and current access resolve different data roots |
-| ENG-008 | Medium | E03b | The long driver repeatedly hashes the package and rebuilds the case order |
+| ENG-008 | Medium | E04 | The long driver repeatedly hashes the package and rebuilds the case order |
 | ENG-009 | Low | E03c | Active guidance mixes historical viewer policies with current routes |
 | ENG-010 | Medium | E02a-4 | No direct research runner fixture was found in the inspected portable tests |
 | ENG-011 | Medium | E02a-3 | The packed step can return a different heat change from the one it reports |
@@ -64,8 +64,8 @@ retain pending status. Reopen on regression.
 | ENG-033 | Low | E02a-2 | Longitude chunk boundaries can split a parent during Annual24 preparation |
 | ENG-034 | Medium | E02a-2 | Argo spectral records carry model endpoint times without observation times |
 
-Follow the [roadmap](../../PROJECT_STATE.md#roadmap). E03a qualifies prospective
-admission, not global execution. ENG-008 remains partial; ENG-014 stays open
+Follow the [roadmap](../../PROJECT_STATE.md#roadmap). E03b qualifies shared synthetic
+execution and real preflight only. ENG-008 remains partial; ENG-014 stays open
 for E04. ENG-021/022 need adversarial fixtures before reuse. ENG-023 must
 not supply reference boundaries. E06 and
 V04-R are separate gates. Apply E10 (reproducibility and failure containment)

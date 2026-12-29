@@ -16,6 +16,7 @@ from ssta_model.boundary_consistency import (
 from ssta_model.data.prepare import checksum
 from ssta_model.higher_order_coupling import DESTINATION, N01, settings
 from ssta_model.historical_transport import load_context, verify_records
+from ssta_model.monthly_diagnostics import roughness as roughness
 
 
 def read(path):
@@ -23,30 +24,6 @@ def read(path):
         return None
     with xr.open_dataset(path) as ds:
         return ds.sst_anomaly.values
-
-
-def roughness(state, item):
-    """Four-neighbour temperature contrast, K; diagnostic, not the flux operator."""
-    data = item["data"]
-    active = data["active"]
-    use = active.copy()
-    for dy, dx in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
-        use &= np.roll(active, (dy, dx), (0, 1))
-    use[[0, -1]] = False
-    lat = data["latitude"]
-    for i in range(1, len(lat) - 1):
-        if not np.isclose(lat[i - 1] - lat[i], lat[i] - lat[i + 1]):
-            use[i] = False
-    values = state - 0.25 * (
-        np.roll(state, 1, 0)
-        + np.roll(state, -1, 0)
-        + np.roll(state, 1, 1)
-        + np.roll(state, -1, 1)
-    )
-    w = data["area"][use]
-    return float(np.sqrt(np.average(values[use] ** 2, weights=w))), float(
-        abs(values[use]).max()
-    )
 
 
 def phase_metrics(root, phase, destination):
