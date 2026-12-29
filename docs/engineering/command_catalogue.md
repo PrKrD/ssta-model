@@ -66,6 +66,16 @@ performance records. Older records lack this partition. Never add nested
 solver, probe or stage clocks to integration. Run the independent stage
 replay with `python -m pytest tests/test_e04c.py` (native needs cc).
 
+[E04d](e04d_advection_optimisation.md) changes the native ABI. For a new campaign
+select an unused output root **and** fresh cache path. Do not mix builds,
+reuse an E04c pin, or overwrite its cache. Retain the emitted identity for
+restart. No new dependency or flag. For direct comparison, buffer checks
+and negative controls run:
+
+```sh
+python -m pytest tests/test_e04d.py tests/test_e04c.py tests/test_numerical_interfaces.py
+```
+
 ## Full verification before reuse outside the writer
 
 Run [the verifier](../../src/ssta_model/verify_history.py) on a **completed**

@@ -203,9 +203,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04a](engineering/e04a_history_verification.md) | E03d | Compact v3, incremental acceptance, delayed inactive detection; same bounded pair | Outcome B; linear receipt visits, admission costs remain | M |
 | [E04b](engineering/e04b_execution_identity_efficiency.md) | E04a | Execution-scoped identity, static inputs and matched real trials | Outcome B; ENG-008 verified for new headless runs, full boundary checks retained | M |
 | [E04c](engineering/e04c_monitoring_and_diagnostics.md) | E04b | Stage-local face reuse, fixed monitor support and exclusive timing | Outcome A; ENG-014 verified, full monitoring retained | M |
+| [E04d](engineering/e04d_advection_optimisation.md) | E04c | Native face loop, compiled cell bins and calibrated matched trials | Outcome A; same-backend exact, 1.53× combined in repeat block | M |
 
 ## Deferred work
 
-**D** · E04d and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04e and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

@@ -12,6 +12,21 @@ from time import perf_counter
 import numpy as np
 
 
+def _buffers(arrays, lengths, outputs):
+    """Check extents and ownership before ctypes checks dtype and layout."""
+    for j, (a, size) in enumerate(zip(arrays, lengths, strict=True)):
+        if (
+            not isinstance(a, np.ndarray)
+            or a.shape != (size,)
+            or np.ma.isMaskedArray(a)
+        ):
+            raise ValueError("Invalid native vector extent")
+        if j >= len(arrays) - outputs and (
+            not a.flags.writeable or any(np.may_share_memory(a, b) for b in arrays[:j])
+        ):
+            raise ValueError("Native outputs must be writable and disjoint")
+
+
 def load_kernel(cache=Path("runs/advection_kernel_cache")):
     compiler = shutil.which("cc")
     if not compiler:
@@ -56,33 +71,56 @@ def load_kernel(cache=Path("runs/advection_kernel_cache")):
     if binary != receipt.read_text():
         raise ValueError("Compiled MUSCL checksum mismatch")
     library = ctypes.CDLL(str(target.resolve()))
-    function = library.muscl_rhs
-    f = np.ctypeslib.ndpointer(dtype=np.float64, ndim=1, flags="C_CONTIGUOUS")
-    i = np.ctypeslib.ndpointer(dtype=np.int64, ndim=1, flags="C_CONTIGUOUS")
-    b = np.ctypeslib.ndpointer(dtype=np.bool_, ndim=1, flags="C_CONTIGUOUS")
-    function.argtypes = [
-        ctypes.c_int64,
-        ctypes.c_int64,
-        f,
-        f,
-        f,
-        i,
-        i,
-        i,
-        i,
-        i,
-        i,
-        b,
-        b,
-        i,
-        i,
-        f,
-        f,
-        f,
-        f,
-        f,
-    ]
-    function.restype = None
+    rhs = library.muscl_rhs
+    f = np.ctypeslib.ndpointer(dtype=np.float64, ndim=1, flags="C_CONTIGUOUS,ALIGNED")
+    i = np.ctypeslib.ndpointer(dtype=np.int64, ndim=1, flags="C_CONTIGUOUS,ALIGNED")
+    b = np.ctypeslib.ndpointer(dtype=np.bool_, ndim=1, flags="C_CONTIGUOUS,ALIGNED")
+    size = ctypes.c_int64
+    rhs.argtypes = [size, size] + [f] * 3 + [i] * 6 + [b, b, i, i] + [f] * 5 + [size]
+    rhs.restype = ctypes.c_int
+    account = library.muscl_account
+    account.argtypes = [size, size, size, f, f, f, i, i, f, i, f, f, f, f]
+    account.restype = ctypes.c_int
+
+    def function(n, faces, *arrays):
+        openings = len(arrays[13])
+        lengths = (
+            (n, n) + (faces,) * 3 + (n,) * 6 + (faces, faces, openings, n, n, faces, n)
+        )
+        _buffers(arrays, lengths, 4)
+        status = rhs(n, faces, *arrays, openings)
+        if status:
+            kind = {1: "slope neighbour", 2: "face cell", 3: "boundary"}[status]
+            raise ValueError(f"Invalid native {kind} index")
+
+    def accumulate(
+        t, divergence, flux, left, right, q, cells, incoming, outgoing, sums, work
+    ):
+        n, faces, openings = len(t), len(flux), len(cells)
+        arrays = (
+            t,
+            divergence,
+            flux,
+            left,
+            right,
+            q,
+            cells,
+            incoming,
+            outgoing,
+            sums,
+            work,
+        )
+        lengths = (n, n) + (faces,) * 4 + (openings,) * 3 + (6 * n, 5 * n)
+        _buffers(arrays, lengths, 2)
+        status = account(n, faces, openings, *arrays)
+        if status:
+            raise ValueError(
+                "Invalid native accounting face"
+                if status == 1
+                else "Invalid native open cell"
+            )
+
+    function.accumulate = accumulate
     function.library = library
     function.implementation = dict(
         build=identity,

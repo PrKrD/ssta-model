@@ -110,6 +110,9 @@ in the headless process, not in a persistent cache. Use distinct absolute
 roots under runs for each identity. [E04c](engineering/e04c_monitoring_and_diagnostics.md)
 keeps observation in [monthly diagnostics](../src/ssta_model/monthly_diagnostics.py)
 and cell accounting in [monthly advancement](../src/ssta_model/monthly.py).
+[E04d](engineering/e04d_advection_optimisation.md) adds the native ledger pass to the
+[existing C kernel](../src/ssta_model/physics/muscl_kernel.c), loaded through
+[the checked interface](../src/ssta_model/core/advection_acceleration.py).
 
 ## Canonical access
 

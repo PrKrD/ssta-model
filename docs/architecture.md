@@ -36,6 +36,11 @@ between RHS calls. Only the fixed contrast mask and weights persist with
 the stage monitor. Independent replay and post-write audits do not consume
 a stored face trace.
 
+[E04d](engineering/e04d_advection_optimisation.md) keeps CFL, RK clocks and acceptance in
+Python. Two checked native calls per RHS handle advancement and ordered
+accounting separately. A single grid owns its writable scratch; use separate
+runners for independent concurrent work. NumPy requires no native library.
+
 ```mermaid
 flowchart LR
   A[Signed inputs and B cases] --> B[Ordered paired plan]

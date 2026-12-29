@@ -37,6 +37,14 @@ closure, independent control imports, thermal residuals and signed physical
 audits remain. Fixed stencil support is runner-local. Same sampling, method,
 inputs and acceptance limits; new source identity, no historical resealing.
 
+**29 December 2026 · [E04d](docs/engineering/e04d_advection_optimisation.md).**
+Implementation amendment only: native reconstruction now accumulates the
+left tendency in the face loop, then the right. Compiled signed cell bins
+are still separate from advancement and combined in the original order.
+No change to the physical graph, donor, time quadrature, acceptance limits,
+parameters, forcing or evidence cadence. Native source, ABI, wrapper and
+binary identities changed; historical pins and products remain unmodified.
+
 ## Purpose
 
 This is the sole current scientific methods and data-lineage reference.

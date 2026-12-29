@@ -735,9 +735,9 @@
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
       "owner": "E04c",
-      "scope": "Maintained monthly pair, portable and full E03d grids, both backends",
+      "scope": "E04d native and NumPy monthly pair, portable and full E03d grids",
       "status": "Corrected and verified",
-      "disposition": "One synchronous trace per RHS, shared signed partitions, fixed contrast support and additive integration timings. Same-backend replay exact.",
+      "disposition": "Reverified synchronous observation with compiled cell accumulation, same reduction order and separate probe timing. Direct NumPy replay retained.",
       "history": [
         {
           "date": "2026-12-29",
@@ -813,10 +813,23 @@
           "prior_checks": "Matched repeats, real restarts, face/order probes, signed budgets and quadratic checks.",
           "prior_reopen": "Reopen on failed original checks, regression or extension beyond Full-resolution cold history and interrupted exclusive profile.",
           "prior_future_owner": "E04c"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E04d",
+          "status": "Corrected and verified",
+          "prior_owner": "E04c",
+          "prior_status": "Corrected and verified",
+          "prior_scope": "Maintained monthly pair, portable and full E03d grids, both backends",
+          "prior_disposition": "One synchronous trace per RHS, shared signed partitions, fixed contrast support and additive integration timings. Same-backend replay exact.",
+          "prior_outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
+          "prior_checks": "Six matched pairs per backend, exclusive profiles, direct face and cell replay, matched endpoint serialization, signed work, physical verification and split recovery.",
+          "prior_reopen": "Reopen on changed sampling, trace ownership, arithmetic, scope or a timing or equivalence regression.",
+          "prior_future_owner": "E06"
         }
       ],
       "outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
-      "reopen": "Reopen on changed sampling, trace ownership, arithmetic, scope or a timing or equivalence regression.",
+      "reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
         "e02b_baseline.json",
@@ -834,9 +847,12 @@
         "../../tests/test_e04a.py",
         "e04c_monitoring_and_diagnostics.md",
         "e04c_results.json",
-        "../../tests/test_e04c.py"
+        "../../tests/test_e04c.py",
+        "e04d_advection_optimisation.md",
+        "e04d_results.json",
+        "../../tests/test_e04d.py"
       ],
-      "checks": "Six matched pairs per backend, exclusive profiles, direct face and cell replay, matched endpoint serialization, signed work, physical verification and split recovery.",
+      "checks": "Six calibrated native pairs, both backend restarts, exact signed cell and stage replay, independent budgets, sanitizer and buffer faults.",
       "future_owner": "E06"
     },
     "ENG-015": {

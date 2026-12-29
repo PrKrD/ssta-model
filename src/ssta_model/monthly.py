@@ -135,8 +135,36 @@ class CellProbe(ProbeGrid):
 
     def _observe_faces(self, t, q, info):
         start = perf_counter()
-        up, down, export, incoming = super()._observe_faces(t, q, info)
         self.signed_samples.append(info["divergence_correction_K_m3_s"])
+        if self.kernel is None:
+            self._numpy_cells(t, q, info)
+        else:
+            # Synchronous borrow: finish all reductions before the next RHS.
+            boundary = q[self._open_edges]
+            incoming = np.maximum(-self.outward, 0) * boundary
+            outgoing = np.maximum(self.outward, 0) * boundary
+            self.kernel.accumulate(
+                t,
+                self.divergence,
+                self.flux,
+                self.left,
+                self.right,
+                q,
+                self.open_cell,
+                incoming,
+                outgoing,
+                self._ledger,
+                self._work,
+            )
+            up, down, absolute = self._work.reshape(5, len(t))[2:]
+            self.samples.append(
+                tuple(float(np.sum(v)) for v in (up, down, outgoing, incoming))
+            )
+            self.native_absolute_samples.append(float(np.sum(absolute)))
+        self.observer_seconds += perf_counter() - start
+
+    def _numpy_cells(self, t, q, info):
+        up, down, export, incoming = super()._observe_faces(t, q, info)
         n = len(t)
         flux = np.bincount(
             self.left_cell, weights=self.left_flux * q[self.left_edge], minlength=n
@@ -155,15 +183,19 @@ class CellProbe(ProbeGrid):
         self.native_absolute_samples.append(float(np.sum(np.abs(values["divergence"]))))
         for k, v in values.items():
             self.cell_sums[k] += v
-        self.observer_seconds += perf_counter() - start
 
     def step(self, *args, **kwargs):
         start = perf_counter()
         self.observer_seconds = 0.0
-        self.cell_sums = {
-            k: np.zeros(len(self.active))
-            for k in ["flux", "divergence", "up_A", "down_A", "import", "export"]
-        }
+        # Row order is the muscl_account ABI. Scratch is private to this A
+        # interval, reused at every RK stage and never returned to callers.
+        keys = ("flux", "divergence", "up_A", "down_A", "import", "export")
+        n = len(self.active)
+        self._ledger = np.zeros(6 * n)
+        self.cell_sums = dict(zip(keys, self._ledger.reshape(6, n), strict=True))
+        if self.kernel is not None:
+            self._work = np.empty(5 * n)
+            self._open_edges = np.flatnonzero(self.open)
         self.samples = []
         self.signed_samples = []
         self.native_absolute_samples = []

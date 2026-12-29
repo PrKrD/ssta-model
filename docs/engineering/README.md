@@ -11,7 +11,7 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
-**29 December 2026 · [E04c](e04c_monitoring_and_diagnostics.md), Outcome A.**
+**29 December 2026 · [E04d](e04d_advection_optimisation.md), Outcome A.**
 Nineteen corrected and verified (001–015, 031–034), four open. The bounded pair is not historical replay.
 See the [command catalogue](command_catalogue.md) and [migration ledger](e03c_source_transitions.json).
 The table shows current ownership; the E01 records preserve original ownership.
@@ -64,7 +64,7 @@ retain pending status. Reopen on regression.
 | ENG-034 | Medium | E02a-2 | Argo spectral records carry model endpoint times without observation times |
 
 Follow the [roadmap](../../PROJECT_STATE.md#roadmap). The bounded pair now uses v3 incremental checks.
-ENG-008 is verified for new headless runs; ENG-014 is verified for the maintained monthly pair. ENG-021/022 need adversarial fixtures before reuse. ENG-023 must
+ENG-008 is verified for new headless runs; ENG-014 was reverified for native cell accounting and the direct monthly pair. ENG-021/022 need adversarial fixtures before reuse. ENG-023 must
 not supply reference boundaries. E06 and
 V04-R are separate gates. Apply E10 (reproducibility and failure containment)
 and E11 (end-to-end scientific delivery) alongside [A14 E1–E9](../a14_engineering_handoff.md);
