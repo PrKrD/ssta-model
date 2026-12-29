@@ -3,6 +3,14 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-3](docs/engineering/e04g3_implicit_solver.md) (30 December 2026):
+same fixed winter volume, historically configured damping, forcing, split
+and calendar. Separate experimental solves may exceed the original limits;
+each retained breach disqualifies reference acceptance. Independent signed
+balances and matched controls remain mandatory. No change to production CG,
+scientific evidence, or retention. Reproduce earlier runs with their
+original package inventory; evaluation hooks change the fresh source identity.
+
 [E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) (30 December 2026):
 same per-stage extrema and reduced-volume norms; shared exact refinement
 sort, invariant gradient stencil and within-month forcing increments.

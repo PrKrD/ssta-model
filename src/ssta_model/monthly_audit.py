@@ -46,8 +46,23 @@ def reporting_rows(monitors, solves, reporting, days, control):
     return monitors[stride * stages - 1 :: stride * stages]
 
 
-def case_summary(folder, *, reporting=None, days=None, control=None):
+def case_summary(folder, *, reporting=None, days=None, control=None, evaluation=None):
     def checked(value, field, limit):
+        if (
+            evaluation is not None
+            and isfinite(value)
+            and value > limit
+            and field
+            in {
+                "physical_maximum_W_m2",
+                "physical_norm_relative_residual",
+                "relative_budget_residual",
+                "whole_step_relative_budget",
+                "maximum_cell_closure_tolerance_ratio",
+            }
+        ):
+            evaluation.breaches.append((field, value, limit))
+            return value
         if not isfinite(value) or value > limit:
             raise ValueError(
                 f"{folder}: {field}={value!r} must be finite and <= {limit}"
@@ -66,7 +81,9 @@ def case_summary(folder, *, reporting=None, days=None, control=None):
     m = read(folder / "monitor.json")
     detail = m if reporting is None else reporting_rows(m, s, reporting, days, control)
     for i, solve in enumerate(s):
-        if solve["rejected"] or solve["cg_status"] != 0:
+        if evaluation is not None:
+            evaluation.check(solve, i)
+        elif solve["rejected"] or solve["cg_status"] != 0:
             raise ValueError(
                 f"{folder}: rejected step or failed cg_status at solve {i}"
             )
@@ -302,10 +319,15 @@ def audit_case(
     code=None,
     completed_states=False,
     reporting=None,
+    evaluation=None,
 ):
     """Independent actual-calendar source/heat/paired/damping/boundary audit."""
     summary = case_summary(
-        folder, reporting=reporting, days=days, control=phase == "L_control"
+        folder,
+        reporting=reporting,
+        days=days,
+        control=phase == "L_control",
+        evaluation=evaluation,
     )
     data = item["data"]
     active = data["active"]
@@ -529,7 +551,7 @@ def audit_case(
             and budget["obduction_damping_J"] == 0
         )
     return {
-        "passed": True,
+        "passed": evaluation is None,
         "index": index,
         "month": str(month),
         "endpoint": str((month + 1).astype("datetime64[s]")),

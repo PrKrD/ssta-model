@@ -427,6 +427,7 @@ class MonthlyRunner:
         detailed=False,
         completed_states=False,
         provenance=None,
+        evaluation=None,
     ):
         if self.preflight_only:
             raise RuntimeError("Input qualification cannot integrate")
@@ -522,6 +523,8 @@ class MonthlyRunner:
                 old = args[0]
                 dt = args[2] if self.kind == "B" else args[1]
                 start = perf_counter()
+                if self.kind == "B" and evaluation is not None:
+                    kwargs["evaluation"] = evaluation
                 new, info = self.actual.step(*args, **kwargs)
                 wall[self.kind] += perf_counter() - start
                 start = perf_counter()
@@ -640,6 +643,7 @@ class MonthlyRunner:
                 stages=stages,
                 advection_diagnostics=adv.append,
                 prescribed_sources=sources,
+                evaluation=evaluation,
             )
         except Exception as error:
             write_json(
@@ -675,9 +679,10 @@ class MonthlyRunner:
                     ),
                 },
             )
-            raise RuntimeError(
-                "Actual cellwise increments exceed original physical residual tolerance"
-            )
+            if evaluation is None:
+                raise RuntimeError(
+                    "Actual cellwise increments exceed original physical residual tolerance"
+                )
         assert (
             geometry_identity(self.item) == self.identity
             and np.isfinite(state[valid]).all()
@@ -865,5 +870,8 @@ class MonthlyRunner:
             "maximum_native_cap_projection_K": max_cell_projection,
             "output_seconds": perf_counter() - write_start,
         }
+        if evaluation is not None:
+            for stat in ("mean", "max"):
+                perf["iterations_" + stat] = perf.pop("CG_" + stat)
         write_json(folder / "performance.json", perf)
         return state

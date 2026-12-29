@@ -135,7 +135,7 @@ def real_runners(a, *, annual=False):
     return rs, frozen
 
 
-def verify(folder, r, i, previous, cb, ca, frozen):
+def verify(folder, r, i, previous, cb, ca, frozen, *, evaluation=None):
     phase = "L_control" if r.control else "L0"
     execution = read(folder / "execution.json")
     label = "refinement" if r.days == 0.25 else phase
@@ -165,6 +165,7 @@ def verify(folder, r, i, previous, cb, ca, frozen):
         code=frozen["code"],
         completed_states=not r.control and i == 1,
         reporting=frozen["qualification"]["reporting"],
+        evaluation=evaluation,
     )
     m = r.data["active"]
     v = (r.data["area"] * r.data["H"])[m]
@@ -226,7 +227,12 @@ def verify(folder, r, i, previous, cb, ca, frozen):
             row["cg_rtol"],
             row["cg_atol"],
             row["dt_seconds"],
-        ) != (r.case.method, r.case.cg_rtol, 0, r.days * 86400):
+        ) != (
+            r.case.method,
+            r.case.cg_rtol if evaluation is None else evaluation.rtol,
+            0 if evaluation is None else evaluation.atol,
+            r.days * 86400,
+        ):
             raise ValueError("Changed solver schedule")
     return audit
 

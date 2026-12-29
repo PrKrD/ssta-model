@@ -56,6 +56,7 @@ def advance_month(
     prescribed_sources=None,
     transport=None,
     exchange=None,
+    evaluation=None,
 ):
     """Full implicit stage ledgers, with stage-average CN thermodynamic work.
 
@@ -235,7 +236,11 @@ def advance_month(
                 rho_cp * float(np.sum(volume * abs(state[valid] - old[valid]))),
                 1.0,
             )
-            if not np.isfinite(state[valid]).all() or abs(residual) / scale > 1e-10:
+            if evaluation is not None:
+                evaluation.stage(kind, state[valid], abs(residual) / scale)
+            if not np.isfinite(state[valid]).all() or (
+                (evaluation is None or kind != "B") and abs(residual) / scale > 1e-10
+            ):
                 raise RuntimeError(
                     f"Split {kind} stage heat budget failed: {abs(residual) / scale:.6g}"
                 )
@@ -279,7 +284,9 @@ def advance_month(
         1.0,
     )
     relative = abs(residual) / scale
-    if relative > 1e-8:
+    if evaluation is not None:
+        evaluation.month(relative)
+    elif relative > 1e-8:
         raise RuntimeError("Split coupled monthly heat budget failed")
     # Independent prescribed-energy check; split implicit halves must not double it.
     for key, field in [

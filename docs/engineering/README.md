@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-3](e04g3_implicit_solver.md) compares sparse direct, preconditioned and
+inexact solves. Experimental results are not scientific histories.
+See the [roadmap](../../PROJECT_STATE.md#roadmap) for joint lightweight qualification.
+
 [E04g-2](e04g2_diagnostic_overhead.md) measures exact diagnostic reuse
 and an optional reduced service. ENG-014 retains its full-service scope.
 

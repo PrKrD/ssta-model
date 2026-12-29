@@ -1,5 +1,12 @@
 # Fixed winter layer · current project state
 
+**30 December 2026 · [E04g-3](docs/engineering/e04g3_implicit_solver.md) complete.**
+The qualified solver remains float64 line-preconditioned CG at 1e−14.
+Reused global LU and fixed line corrections are research candidates,
+not accepted scientific policies. See the [frontier](docs/engineering/e04g3_results.json)
+for matched times and original guard failures. No mixed precision,
+timestep change or reduced bookkeeping was introduced.
+
 **30 December 2026 · [E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) complete.**
 Matched native year 188.20 → 175.68 s with full evidence (default);
 162.27 s with experimental daily detail. Both reproduced the original
@@ -204,8 +211,10 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04f** (complete, A) — Integrated qualification and full-precision annual reference.
 - **E04g-1** (complete) — Numerical fidelity calibration and Pareto selection.
 - **E04g-2** (complete) — Diagnostic overhead, reporting cadence and weighted statistics.
-- **E04g-3** (proposed only) — Solver algorithms, preconditioning and convergence tolerances.
-- **E04g-4–6** (deferred) — Precision and kernels, time integration, then combined qualification.
+- **E04g-3** (complete) — Solver algorithms, preconditioning and convergence tolerances.
+- **E04g-4** (recommended next, not started) — Precision and compiler/kernel experiments.
+- **E04g-5** (deferred) — Integration methods and timestep.
+- **E04g-6** (deferred) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
 - **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — encoding, retention, restart and analysis trade-offs; no policy change.
 - **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
 - **V04-R** — Interactive restoration and historical replay.

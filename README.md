@@ -26,6 +26,8 @@ twelve months through January 2009 with a July restart and full audits.
 [E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) reuses invariant
 diagnostic work and keeps full reporting by default. Daily detail is
 experimental and omits observations, not physical checks.
+[E04g-3](docs/engineering/e04g3_implicit_solver.md) compares solver cost and heat-budget
+error in isolated trials. Production CG and its acceptance limits are unchanged.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

@@ -126,7 +126,7 @@ class DiffusionStepper:
             ):
                 raise ValueError("Stale thermal matrix or factorisation")
 
-    def step(self, temperature, forcing, dt):
+    def step(self, temperature, forcing, dt, *, evaluation=None):
         if self.diagnostics is not None:
             from time import perf_counter
 
@@ -177,6 +177,8 @@ class DiffusionStepper:
             preconditioner = LinearOperator(
                 matrix.shape, matvec=inverse.solve, dtype="f8"
             )
+            if evaluation is not None:
+                evaluation.prepare(matrix, inverse)
             self.systems[key] = (matrix, preconditioner)
             self._built[key] = (
                 matrix,
@@ -192,7 +194,8 @@ class DiffusionStepper:
             nonlocal iterations
             iterations += 1
 
-        x, info = cg(
+        solve = cg if evaluation is None else evaluation.solve
+        x, info = solve(
             matrix,
             rhs,
             x0=g.area * old,
@@ -250,12 +253,17 @@ class DiffusionStepper:
                 matrix_setup_seconds=setup_seconds,
                 matrix_reused=reused,
             )
+            if evaluation is not None:
+                evaluation.describe(record)
+                iterations = record["iterations"]
             self.diagnostics(record)
         if info != 0:
             raise RuntimeError(
                 f"Diffusion CG failed: info={info}, iterations={iterations}"
             )
-        if (
+        if evaluation is not None:
+            evaluation.bound(new, relative, maximum)
+        elif (
             not np.isfinite(new).all()
             or relative > self.relative_limit
             or maximum > self.budget_limit
