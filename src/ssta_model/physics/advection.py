@@ -26,10 +26,10 @@ def require_state(field, shape):
 
 def masked_step(grid, field, duration, boundary, cfl):
     require_state(field, grid.shape)
-    packed = field.flat[grid.active]
+    packed = field.ravel()[grid.active]
     result, diagnostics = grid.advance(packed, duration, boundary, "muscl", cfl=cfl)
     new = np.array(field, copy=True, order="C")
-    new.flat[grid.active] = result
+    new.ravel()[grid.active] = result
     return new, diagnostics
 
 

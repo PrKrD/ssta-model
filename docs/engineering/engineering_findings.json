@@ -907,7 +907,10 @@
         "../../tests/test_e04g2.py",
         "e04g3_implicit_solver.md",
         "e04g3_results.json",
-        "../../tests/test_e04g3.py"
+        "../../tests/test_e04g3.py",
+        "e04g4a_memory.md",
+        "e04g4a_results.json",
+        "../../tests/test_e04g4a.py"
       ],
       "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring.",
       "future_owner": "E06"

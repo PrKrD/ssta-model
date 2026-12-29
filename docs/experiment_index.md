@@ -209,9 +209,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04g-1](engineering/e04g1_numerical_fidelity.md) | E04f | Offline numerical fidelity and Pareto calibration | Exact restart; February contrast NRMSE 0.0575% at endpoint; no production change | M |
 | [E04g-2](engineering/e04g2_diagnostic_overhead.md) | E04f / E04g-1 | Exact diagnostic reuse and cadence | Native year 1.071× full; 1.160× with reduced detail, exact states | M |
 | [E04g-3](engineering/e04g3_implicit_solver.md) | E04f / E04g-1–2 | Full-reporting implicit solver frontier | Reused LU and inexact corrections evaluated; no scientific default change | M |
+| [E04g-4a](engineering/e04g4a_memory.md) | E04f / E04g-1–3 | Packed native transport and full reporting | Four years and February restart exact; memory and timing trade-offs measured | M |
 
 ## Deferred work
 
-**D** · E04g-4 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04g-4b and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

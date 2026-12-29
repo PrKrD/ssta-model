@@ -3,6 +3,14 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-4a](docs/engineering/e04g4a_memory.md) (30 December 2026):
+new native ABI and package identity, not a discretisation change. Compact
+packed indices and earlier independent flux binning keep wet-pairs-v2,
+fixed winter H, gamma 16.072239642825945 W m⁻² K⁻¹, MC/SSP-RK2, original
+CG and full reporting. Weighted residual tails preserve the measured tie
+order on the qualified host. Use the original build and inventory for
+old histories; no rebinding or retention change.
+
 [E04g-3](docs/engineering/e04g3_implicit_solver.md) (30 December 2026):
 same fixed winter volume, historically configured damping, forcing, split
 and calendar. Separate experimental solves may exceed the original limits;

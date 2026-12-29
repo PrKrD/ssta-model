@@ -163,6 +163,7 @@ class CellProbe(ProbeGrid):
                 outgoing,
                 self._ledger,
                 self._work,
+                binned=q is self._q and self._bins is not None,
             )
             up, down, absolute = self._work.reshape(5, len(t))[2:]
             self.samples.append(
@@ -202,13 +203,17 @@ class CellProbe(ProbeGrid):
         self._ledger = np.zeros(6 * n)
         self.cell_sums = dict(zip(keys, self._ledger.reshape(6, n), strict=True))
         if self.kernel is not None:
-            self._work = np.empty(5 * n)
-            self._open_edges = np.flatnonzero(self.open)
+            if not hasattr(self, "_work"):
+                self._work = np.empty(5 * n)
+            self._bins = self._work[: 2 * n]
         self.samples = []
         self.signed_samples = []
         self.native_absolute_samples = []
         self.observer_seconds += perf_counter() - start
-        new, info = MaskedMUSCL.step(self, *args, **kwargs)
+        try:
+            new, info = MaskedMUSCL.step(self, *args, **kwargs)
+        finally:
+            self._bins = None
         start = perf_counter()
         self.last_quadrature, roundoff = checked_quadrature(
             self.samples,

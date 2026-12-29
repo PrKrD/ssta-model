@@ -286,7 +286,18 @@ class MaskedMUSCL(TransportGrid):
         )
 
         if kernel is not None:
-            self.boundary_index = np.full(len(self.flux), -1, dtype=np.int64)
+            # Only packed cell and opening indices cross the narrow ABI.
+            # Counts, grid offsets and ledger arithmetic remain wide.
+            if max(n, len(self.flux)) > np.iinfo(np.int32).max:
+                raise ValueError("Packed grid exceeds int32; use the NumPy backend")
+            self.left = self.left.astype(np.int32)
+            self.right = self.right.astype(np.int32)
+            self.slope_neighbours = tuple(
+                v.astype(np.int32) for v in self.slope_neighbours
+            )
+            self._open_edges = np.flatnonzero(self.open)
+            self._bins = None
+            self.boundary_index = np.full(len(self.flux), -1, dtype=np.int32)
             self.boundary_index[self.open] = np.arange(self.open.sum())
             self._sx = np.empty(n)
             self._sy = np.empty(n)
@@ -344,7 +355,7 @@ class MaskedMUSCL(TransportGrid):
         arrays = [getattr(self, k) for k in keys]
         arrays.extend(self.slope_neighbours)
         if self.kernel is not None:
-            arrays.append(self.boundary_index)
+            arrays.extend((self.boundary_index, self._open_edges))
         c = self.connectivity
         topology = LEGACY if c is _LEGACY else (c.ocean_sha256, c.mapping_sha256)
         return self.shape, topology, tuple(_digest(a) for a in arrays)
@@ -421,9 +432,13 @@ class MaskedMUSCL(TransportGrid):
             self._sy,
             self._q,
             rate,
+            bins=self._bins,
+            east_count=self.east_count,
         )
         return rate, {
-            "external_outward_K_m3_s": float(np.sum(self.outward * self._q[self.open])),
+            "external_outward_K_m3_s": float(
+                np.sum(self.outward * self._q[self._open_edges])
+            ),
             "divergence_correction_K_m3_s": float(np.sum(t * self.divergence)),
         }
 

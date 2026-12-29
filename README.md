@@ -29,6 +29,9 @@ experimental and omits observations, not physical checks.
 [E04g-3](docs/engineering/e04g3_implicit_solver.md) compares solver cost and heat-budget
 error in isolated trials. Production CG and its acceptance limits are unchanged.
 
+[E04g-4a](docs/engineering/e04g4a_memory.md) reduces native face traffic and
+full-reporting scratch without changing the annual trajectory.
+
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
 ```sh

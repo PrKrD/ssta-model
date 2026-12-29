@@ -118,7 +118,7 @@ class DiffusionStepper:
         ):
             raise ValueError("Changed thermal operator or stale systems")
         for key, (matrix, preconditioner) in self.systems.items():
-            original, factor, signature = self._built[key]
+            original, factor, signature, _ = self._built[key]
             if (
                 matrix is not original
                 or preconditioner is not factor
@@ -180,10 +180,12 @@ class DiffusionStepper:
             if evaluation is not None:
                 evaluation.prepare(matrix, inverse)
             self.systems[key] = (matrix, preconditioner)
+            values = matrix.diagonal()
             self._built[key] = (
                 matrix,
                 preconditioner,
                 _signature(*_sparse_parts(matrix)),
+                (values.min(), values.max()),
             )
             if self.diagnostics is not None:
                 setup_seconds = perf_counter() - setup_started
@@ -237,7 +239,18 @@ class DiffusionStepper:
         )
         if self.diagnostics is not None:
             solve_seconds = perf_counter() - started
-            record = solver_record(self, matrix, rhs, x, old, new, source, residual, dt)
+            record = solver_record(
+                self,
+                matrix,
+                rhs,
+                x,
+                old,
+                new,
+                source,
+                residual,
+                dt,
+                diagonal_range=self._built[key][3],
+            )
             record.update(
                 iterations=iterations,
                 cg_status=int(info),
