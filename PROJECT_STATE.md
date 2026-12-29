@@ -1,9 +1,10 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E02a-4](docs/engineering/e02a4_execution_and_restart.md) · Outcome B.**
-The synthetic two-month path is qualified for bounded E02b comparisons,
-including matched control, NumPy/C, lossless output and completed-month
-restart. This is not global throughput or historical command qualification.
+**29 December 2026 · [E02b](docs/engineering/e02b_performance_baseline.md) · Outcome B.**
+The portable pair, manufactured scaling and isolated authenticated kernels
+support selective E03 design under the [equivalence contract](docs/engineering/e02b_equivalence.json).
+They do not measure current global throughput. ENG-008 and ENG-014 remain
+open (E03 and E04); 13 verified, three partial, seven open.
 ENG-005–007 remain partial. Prospective journals require v2; preserve
 original readers and seals for historical products.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
@@ -175,7 +176,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
   input validation and cache qualification. Bounded qualification complete.
 - **E02a-3** (complete, B) — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
 - **E02a-4** (complete, B) — Portable end-to-end execution, output integrity and restart.
-- **E02b** — Profiling, resource measurements and numerical equivalence benchmarks.
+- **E02b** (complete, B) — Profiling, resource measurements and numerical equivalence benchmarks.
 - **E03** — Selective restructuring and shared scientific execution architecture.
 - **E04** — Optimization only on measured need and benefit.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.

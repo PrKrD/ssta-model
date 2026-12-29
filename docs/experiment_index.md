@@ -195,9 +195,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E02a-2](engineering/e02a2_case_and_input_qualification.md) | E02a-1 | B/control admission, forcing, cache and clock checks | Outcome B; six scoped corrections, three partial; no integration | M |
 | [E02a-3](engineering/e02a3_numerical_interface_safety.md) | E02a-2 | State, exchange and inflow guards | Outcome B; ENG-011–013 verified on bounded numerical routes | M |
 | [E02a-4](engineering/e02a4_execution_and_restart.md) | E02a-3 | Portable monthly pair, output and journal restart | Outcome B; ENG-003/010 scoped verification, ENG-005 partial | M |
+| [E02b](engineering/e02b_performance_baseline.md) | E02a-4 | Portable profile, scaling, authenticated isolated kernels and equivalence | Outcome B; ENG-008/014 measured, open; no global throughput claim | M |
 
 ## Deferred work
 
-**D** · E02b and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E03 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

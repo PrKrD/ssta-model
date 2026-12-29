@@ -11,11 +11,11 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
-**29 December 2026 · [E02a-4](e02a4_execution_and_restart.md), Outcome B.**
+**29 December 2026 · [E02b](e02b_performance_baseline.md), Outcome B.**
 Thirteen findings are corrected and verified (001–004, 010–013, 015,
 031–034), three partially mitigated (005–007), seven open. The portable
 pair does not qualify historical commands, mixed layouts or display inputs.
-The table retains original ownership.
+The table shows current ownership; the E01 records preserve original ownership.
 
 ## How to read and update the register
 
@@ -47,13 +47,13 @@ retain pending status. Reopen on regression.
 | ENG-005 | Medium | E02a-2 | Declared B settings and executed settings have separate owners |
 | ENG-006 | Medium | E02a-2 | The research runner depends on retained historical experiments and display-era caches |
 | ENG-007 | Medium | E02a-2 | Historical preparation and current access resolve different data roots |
-| ENG-008 | Medium | E02b | The long driver repeatedly hashes the package and rebuilds the case order |
+| ENG-008 | Medium | E03 | The long driver repeatedly hashes the package and rebuilds the case order |
 | ENG-009 | Low | E03 | Active guidance mixes historical viewer policies with current routes |
 | ENG-010 | Medium | E02a-4 | No direct research runner fixture was found in the inspected portable tests |
 | ENG-011 | Medium | E02a-3 | The packed step can return a different heat change from the one it reports |
 | ENG-012 | Medium | E02a-3 | A higher-order step can close its heat budget with exchange attached to the wrong cells |
 | ENG-013 | Medium | E02a-3 | Unused control values at outflow can conceal a stage extremum |
-| ENG-014 | Medium | E02b | Research timings include overlapping diagnostics and repeated face work |
+| ENG-014 | Medium | E04 | Research timings include overlapping diagnostics and repeated face work |
 | ENG-015 | Medium | E02a-2 | The generic thermal path cannot tell missing required Ekman heating from unsupported heating |
 | ENG-021 | Medium | E05 | The preview preparation key omits inputs used on a cold build |
 | ENG-022 | Medium | E05 | Preview result verification can accept an incomplete file inventory |
@@ -64,12 +64,10 @@ retain pending status. Reopen on regression.
 | ENG-033 | Low | E02a-2 | Longitude chunk boundaries can split a parent during Annual24 preparation |
 | ENG-034 | Medium | E02a-2 | Argo spectral records carry model endpoint times without observation times |
 
-Follow the [roadmap](../../PROJECT_STATE.md#roadmap). Before E02b, qualify the
-chosen headless cases, input and operator identities, state and exchange
-interfaces, portable fixture, containment and restart. Exclude unqualified
-viewer paths and caches; ENG-021/022 need adversarial fixtures before reuse,
-ENG-023 must not supply reference boundaries. E02b measures ENG-008/014,
-not permission to optimize. E03–E05 remedies depend on evidence. E06 and
+Follow the [roadmap](../../PROJECT_STATE.md#roadmap). E02b qualified bounded headless
+measurements only. ENG-008 (integrity lifecycle) and ENG-014 (observer cost)
+remain open. Exclude unqualified viewer paths and caches; ENG-021/022 need
+adversarial fixtures before reuse, ENG-023 must not supply reference boundaries. E03–E05 remedies depend on evidence. E06 and
 V04-R are separate gates. Apply E10 (reproducibility and failure containment)
 and E11 (end-to-end scientific delivery) alongside [A14 E1–E9](../a14_engineering_handoff.md);
 these are acceptance families, not milestones.

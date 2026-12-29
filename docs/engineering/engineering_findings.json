@@ -247,20 +247,31 @@
     "ENG-008": {
       "original": "e01_original_findings.json#/records/7",
       "severity": "Medium",
-      "owner": "E02b",
+      "owner": "E03",
       "scope": "The long driver repeatedly hashes the package and rebuilds the case order",
       "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "disposition": "Nine scans per portable run; repeated long-driver comprehension confirmed. Schedule cost secondary.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02b",
+          "status": "Open",
+          "previous_owner": "E02b",
+          "owner": "E03"
         }
       ],
-      "outstanding": "E02 quantify. E03 or E04 only when justified.",
+      "outstanding": "Bind immutable per-run manifest, native identity and schedule; reject mid-run source/set changes and restart corruption before reuse.",
       "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "verification_evidence": [
+        "e02b_performance_baseline.md",
+        "e02b_baseline.json",
+        "e02b_equivalence.json"
+      ]
     },
     "ENG-009": {
       "original": "e01_original_findings.json#/records/8",
@@ -396,20 +407,31 @@
     "ENG-014": {
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
-      "owner": "E02b",
+      "owner": "E04",
       "scope": "Research timings include overlapping diagnostics and repeated face work",
       "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "disposition": "Nested timers confirmed; NumPy reconstructs three times per RHS on the portable pair. C reuses the trace.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E02b",
+          "status": "Open",
+          "previous_owner": "E02b",
+          "owner": "E04"
         }
       ],
-      "outstanding": "E02 attribution, E04 only if measured",
+      "outstanding": "Measure shared read-only traces and reductions; require exact observer ledgers, signs, work, limiter, trajectories and matched complete timings.",
       "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": []
+      "verification_evidence": [
+        "e02b_performance_baseline.md",
+        "e02b_baseline.json",
+        "e02b_equivalence.json"
+      ]
     },
     "ENG-015": {
       "original": "e01_original_findings.json#/records/14",

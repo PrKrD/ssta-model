@@ -1,0 +1,41 @@
+{
+  "base": "e8bd5ef6688db41df30f0790b10ab52c16274a43",
+  "thread_limit": 1,
+  "replicates": 5,
+  "portable_repeats": 3,
+  "scales": [
+    [
+      6,
+      12
+    ],
+    [
+      36,
+      180
+    ],
+    [
+      72,
+      360
+    ],
+    [
+      141,
+      720
+    ]
+  ],
+  "variants": [
+    "fragment",
+    "fast",
+    "thin",
+    "sparse"
+  ],
+  "months": [
+    "2008-02",
+    "2008-03",
+    "2009-02"
+  ],
+  "criteria": "Exact A decoded scientific products and stable records including restarts; v2 static inputs, C traces and ordered fluxes exact, A02b RHS and isolated step 8eps scaled, CN original guards; independently verify heat, forcing, diagnostic and isolated control equivalence. Stop failed comparisons without dropping samples. Preserve E02a3-OBS-01; E06 holdbacks excluded.",
+  "A": "E02a4 unchanged complete fixture both backends, baseline and nested exclusive trace, completed verification, cut after February then resume, fresh interpreter pairs alternating, cache absent vs verified; separate startup. Endpoint-only & frequent output microtest.",
+  "B": "Manufactured wet rectangles descending north pole to 20, varying fixed H and areas, internal eastward transport, open fringe, zero wet south; at 36x180 vary core fragmentation, fraction, low H and flow for multiple substeps. Multiply flow to set maximum absolute face CFL .1 vs .7 per 21600s. Fixed CN 43200 s plus quarter-day cache. Smooth sinusoidal state, positive heating. E4 fixed footprint periodic smooth wave time/space refinement and polar quadratic flux with both radii.",
+  "C": "B seal and Annual24 pins, both hemispheres; B0 previous and control bracket states. Independent E3 child oracle. Only isolated v2 RHS/one CFL-limited step, diagnostic step, forcing, isolated CN with independent residual. No chained historical states; exclude failed identity or agreement. No legacy replay.",
+  "metrics": "wall user sys peak process RSS, logical and allocated output, call/operation counts and allocation probes. First vs warm builds, one warmup, alternating backends, median MAD range. Warm helper discovery open read digest order and mutation tests. Rank measured exclusive shares and isolated ratios separately by cost, risk, burden, evidence. Amdahl scenarios only.",
+  "limits": "one worker; 30 min initially, 60 min hard; scratch 5GB retained 500MB; >=20GB free; <8GiB total, monitor swap and thermal, no global cache flush. Preserve all originals and failed records. No src changes."
+}

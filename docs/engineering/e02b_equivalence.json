@@ -1,0 +1,101 @@
+{
+  "baseline": "e8bd5ef6688db41df30f0790b10ab52c16274a43",
+  "authority": "e01_independent_audit.md § E1–E11; original scopes and stricter case-specific rules prevail",
+  "classes": {
+    "identity": "Match complete signed input set, clocks, resolution, precision, masks, support, backend/build and operator policy exactly. Log intentional candidate identity separately. Never relabel core-only-v1 as wet-pairs-v2.",
+    "bitwise": "Unchanged arithmetic, same build: require identical finite float64 bits (including signed zero) and missing masks at every common stage, increments, per-cell process terms and endpoints. Compare decoded coordinates, schema, membership and scientific records exactly. Exclude only declared timing/build metadata. Container byte hashes still bind each artifact. E02b array equality alone does not test signed zero.",
+    "roundoff": "Only independently bounded reordered arithmetic, never blanket allclose. Require exact ordered oracle, face traces, signs, limiter branches, pairing and all existing guards.",
+    "physical": "Retain original units, schedule, convergence and denominators. Report absolute, original relative and gross-scaled residual separately. E02a3-OBS-01: 0.00390625 J against 1 J normalization floor still fails; cancellation does not waive rejection.",
+    "statistical": "No distributional replacement for deterministic comparisons. Future ensembles need independently frozen estimands, sampling uncertainty and equivalence margins before inspection.",
+    "performance": "Separate scientific pass from timing. Paired replicates, same hardware, threads, output, cache state and checks; retain failures, report dispersion. No CI timing gate."
+  },
+  "holdback": "E06 independently selects unseen cases before candidate evaluation. No new spatial envelope approved. Preserve reference outputs under unchanged arithmetic; investigate deviations, never widen a guard.",
+  "families": [
+    {
+      "id": "E1",
+      "classes": [
+        "identity",
+        "bitwise"
+      ],
+      "requirements": "Validate the full case and byte inventory before computing. Check Pa/hPa, axis reversals, seam, 00 UTC pressure versus 06 UTC surface, leap months, signed east/north stress and hemispheric Coriolis. Preserve 574-month standardisation, slope-only reconstruction and paired turbulent and stress scores. A simultaneous EOF, score and map sign reversal in a declared test leaves fields invariant. Reject an unpaired flip, permutation, shifted month, missing supported heating or wrong control. Keep identity change visible even in the metamorphic test."
+    },
+    {
+      "id": "E2",
+      "classes": [
+        "identity",
+        "physical"
+      ],
+      "requirements": "Independently calculate ±100 W/m² for 29 days at H = 100 and 200 m, pure CN decay, uniform tracer with matched inflow and base, zero base and signed export. Verify one factor of H, absolute face units, net upward rate from exactly the same graph, independent water balance and source energy ΣA Q Δt exactly once. Swap rates, omit coverage and test a partial donor without renormalisation."
+    },
+    {
+      "id": "E3",
+      "classes": [
+        "identity",
+        "roundoff",
+        "physical"
+      ],
+      "requirements": "Enumerate native pair eligibility with a small scalar loop independent of packing. Test both directions, signs, seam, closed wall, zero flow, cancellation, partial face, fringe, unknown metadata and actual incoming controls. Preserve the failing v1 wall response and v2 isolation. For original A02b cases compare exact traces and C-order replay, NumPy rate differences within 8ε × absolute rate × (max absolute trace + absolute T), step bound 8ε × max(1, max absolute T), and original relative step residual limit 10⁻¹². Check the returned array, shape and precision independently."
+    },
+    {
+      "id": "E4",
+      "classes": [
+        "bitwise",
+        "physical"
+      ],
+      "requirements": "Repeat ring, smooth, wet and sharp-gradient cases. Refine time at fixed grid and space at fixed physical footprint with independent time control. Compare phase, amplitude, limiter use, extrema, regional errors and signed work. For F18 use a smooth polar quadratic, integrated cap flux versus refinement, first-two-row exclusion and both metric conventions as labelled sensitivities. The local 25/12 example is not an integrated error bound. Predeclare new envelopes in E02."
+    },
+    {
+      "id": "E5",
+      "classes": [
+        "physical"
+      ],
+      "requirements": "Retain half-day CN/ABA and CG relative tolerance 10⁻¹⁴ for these cases. Absolute-face CFL ≤0.25, original arithmetic guard as recorded. For V02-R keep physical maximum ≤10⁻⁶ W/m², physical relative, stage and advection relative ≤10⁻¹⁰ and integrated month relative ≤10⁻⁸ under original normalisations. Require accepted solves, active finite, inactive NaN, shared cap, cell closure tolerance ratio ≤1, no clipping. Compare absolute and gross-scaled residuals separately."
+    },
+    {
+      "id": "E6",
+      "classes": [
+        "physical",
+        "roundoff"
+      ],
+      "requirements": "V02-R half versus quarter day at **every original scope and common date** must retain RMS ≤0.005 K, area p99 ≤0.01 K and maximum ≤0.05 K. Preserve the one-day Gulf Stream p99 failure of 0.01131908 K on 12 February 1980. Audit actual change in ΣVT²/2 separately from heat. Retain CN midpoint loss, face transport, divergence, MC correction, RK remainder, cap, inflow, downward export, donor, regional cuts and signed split mismatch. Reject extra smoothing even on a closed heat budget."
+    },
+    {
+      "id": "E7",
+      "classes": [
+        "identity",
+        "bitwise"
+      ],
+      "requirements": "Interrupt at a leap transition, control boundary, committed month and every supported partial cut. Compare subsequent scientific states, actual clocks, brackets, output count and ledgers. Delayed or paused observers must not change acceptance. Reject altered native build, tail, state, solver schedule and wrong epoch. Test both same-build identity and qualified cross-build equivalence."
+    },
+    {
+      "id": "E8",
+      "classes": [
+        "statistical",
+        "physical"
+      ],
+      "requirements": "Check constant and integrated overlap, 0 dbar conversion before averaging, physical volume then regional area weighting, phase, proxy versus endpoint and denominator. Require local variance = regional + departure, grouped covariance, Parseval and paired +10 K ECCO invariance. Preserve A03 absolute 10⁻¹⁰ K² identities, original L Parseval 2 × 10⁻¹² absolute and relative, and A10 scaled 10⁻¹⁰ only for their defined guards. Check even and odd lengths, missing bands and co-located equal and opposite waves."
+    },
+    {
+      "id": "E9",
+      "classes": [
+        "performance"
+      ],
+      "requirements": "Use the paired measurement programme in section 5. Freeze output and observer cost, report distributions and failures, restart and peak working space, CPU, peak RSS and wall per model month. Require a predeclared useful improvement within measured hardware and storage budgets for any performance claim."
+    },
+    {
+      "id": "E10",
+      "classes": [
+        "identity"
+      ],
+      "requirements": "E10 covers reproducibility and failure containment. Qualify both an empty-cache and a hit path on a fresh checkout with no sibling. Mutate each upstream dependency and helper, signs, axes, clock, region, precision, build, input bytes and required file set. Reject unexpected missing or extra members, incomplete receipts and optimised-away checks. Prove a tiny public example and its table can be reproduced without conversation history. This completes the engineering part of F19 only after independent verification."
+    },
+    {
+      "id": "E11",
+      "classes": [
+        "identity",
+        "bitwise"
+      ],
+      "requirements": "E11 covers end-to-end delivery. Drive the actual selector, provider, control, full runner, writer, receipt and reader with a portable asymmetric grid and known forcing. Include a crash, concurrent writers, an isolated second member and delayed presentation. Compare the published fields, timestamps, display selection and branch identity against the same headless run. Add a real worker-to-browser smoke check when V04-R becomes authorised. Do not require a live viewer to qualify earlier headless work."
+    }
+  ]
+}
