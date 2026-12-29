@@ -82,7 +82,18 @@ flowchart TD
   rewritten to claim it originally ran using a later location.
 - The 15 unresolved temporary Git packs remain untouched.
 
+## Prospective science versus application access
+
+[E03a](engineering/e03a_case_and_input_architecture.md) takes an explicit
+absolute checkout. Only declared data products use SSTA_DATA_ROOT; the
+pinned Annual24 pair remains under its original checkout-relative runs paths.
+Do not start a server, search external aliases or use an archived sibling for
+scientific admission. Earlier preparation commands may still require their
+original layout. Scratch, evidence, display and restart products are distinct.
+
 ## Canonical access
+
+The API example below concerns application access, not E03a.
 
 [paths.py](../src/ssta_model/paths.py) exposes `project_root`, `data_root`,
 `raw_root`, `partner_root`, `stress_regression_root`, `processed_root`, `cache_root`,

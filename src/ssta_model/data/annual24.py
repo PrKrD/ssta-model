@@ -5,6 +5,7 @@ import xarray as xr
 
 from ssta_model.artifact_retirement import bounded_path
 from ssta_model.data.prepare import checksum
+from ssta_model.forcing.historical import reconstruct_month
 
 # Published V04-L source_identity_preflight.json. Runtime maps have no
 # standalone hemisphere attribute; the signed pairing is part of the identity.
@@ -19,6 +20,26 @@ PAIRS = {
     ),
 }
 CALENDAR = np.datetime64("1979-01", "M") + np.arange(574)
+
+
+class AnnualForcing:
+    """Fixed maps applied directly to external dimensionless PC vectors."""
+
+    def __init__(self, pcs, turbulent, ekman, identity):
+        self.pcs, self.turbulent, self.ekman = pcs, turbulent, ekman
+        self.identity = identity
+
+    def sources(self, pc):
+        return reconstruct_month(pc, self.turbulent), reconstruct_month(pc, self.ekman)
+
+    def __call__(self, index):
+        if (
+            not isinstance(index, (int, np.integer))
+            or isinstance(index, (bool, np.bool_))
+            or not 0 <= index < len(self.pcs)
+        ):
+            raise ValueError("Invalid Annual24 index")
+        return self.sources(self.pcs[index])
 
 
 def checked_fields(scores, maps, h, months, latitude, longitude):

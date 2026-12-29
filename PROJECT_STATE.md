@@ -1,12 +1,11 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E02b](docs/engineering/e02b_performance_baseline.md) · Outcome B.**
-The portable pair, manufactured scaling and isolated authenticated kernels
-support selective E03 design under the [equivalence contract](docs/engineering/e02b_equivalence.json).
-They do not measure current global throughput. ENG-008 and ENG-014 remain
-open (E03 and E04); 13 verified, three partial, seven open.
-ENG-005–007 remain partial. Prospective journals require v2; preserve
-original readers and seals for historical products.
+**29 December 2026 · [E03a](docs/engineering/e03a_case_and_input_architecture.md) · Outcome B.**
+Prospective B0/control admission is qualified on both retained grids; only
+the portable synthetic pair has verified execution and restart. Preserve the
+[E02b contract](docs/engineering/e02b_equivalence.json), v2 journals and
+historical identities. Thirteen verified, five partial (005–009), five open.
+No new global throughput or historical command claim.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -177,12 +176,15 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E02a-3** (complete, B) — Numerical interfaces: precision, shapes, geometry, exchange pairing and diagnostic guards.
 - **E02a-4** (complete, B) — Portable end-to-end execution, output integrity and restart.
 - **E02b** (complete, B) — Profiling, resource measurements and numerical equivalence benchmarks.
-- **E03** — Selective restructuring and shared scientific execution architecture.
+- **E03a** (complete, B) — Scientific cases, input resolution and execution identities.
+- **E03b** — Shared headless scientific runner and orchestration.
+- **E03c** — Selective restructuring, consolidation and historical isolation.
+- **E03d** — Numerical equivalence, portability and representative-scale qualification.
 - **E04** — Optimization only on measured need and benefit.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
 - **E06** — Independent engineering verification and acceptance.
 - **V04-R** — Interactive restoration and historical replay.
-- **U01–U12** — Personal scientific understanding and consolidation.
+- **U01–U12** — Personal scientific understanding and consolidation in a separate interactive ChatGPT conversation.
 - **V05** — Stochastic atmospheric forcing development. Later long integrations,
   ensembles, analysis and dissertation work remain conditional. The
   [future design](docs/a14_future_research_design.md) is precision planning,

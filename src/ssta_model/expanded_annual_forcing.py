@@ -22,6 +22,7 @@ from ssta_model.analysis.recovered_baseline import case_summary as diagnostics
 from ssta_model.argo_observations import write_dataset
 from ssta_model.atmospheric_forcing_characterization import read, save
 from ssta_model.boundary_consistency import code_records
+from ssta_model.data.annual24 import AnnualForcing
 from ssta_model.data.original_sources import scientific_source
 from ssta_model.data.prepare import checksum
 from ssta_model.data.preview_history import BASELINE_MONTHS
@@ -93,26 +94,6 @@ def preserved(root):
         "declared_live_source_extensions": sorted(CHANGED),
         "original_source_bytes_archived": True,
     }
-
-
-class AnnualForcing:
-    """Fixed maps applied directly to external dimensionless PC vectors."""
-
-    def __init__(self, pcs, turbulent, ekman, identity):
-        self.pcs, self.turbulent, self.ekman = pcs, turbulent, ekman
-        self.identity = identity
-
-    def sources(self, pc):
-        return reconstruct_month(pc, self.turbulent), reconstruct_month(pc, self.ekman)
-
-    def __call__(self, index):
-        if (
-            not isinstance(index, (int, np.integer))
-            or isinstance(index, (bool, np.bool_))
-            or not 0 <= index < len(self.pcs)
-        ):
-            raise ValueError("Invalid Annual24 index")
-        return self.sources(self.pcs[index])
 
 
 def provider(root, h):

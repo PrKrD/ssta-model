@@ -48,7 +48,10 @@ class Case:
 
 
 def resolve(root, phase, h, days, backend):
-    cfg = frozen_config(root)
+    return resolve_settings(frozen_config(root), phase, h, days, backend)
+
+
+def resolve_settings(cfg, phase, h, days, backend):
     p, n = cfg["physics"], cfg["numerics"]
     if (
         phase not in ("control", "B0", "B1")

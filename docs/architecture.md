@@ -1,5 +1,12 @@
 # Architecture
 
+**Current scientific admission:** [E03a](engineering/e03a_case_and_input_architecture.md)
+binds the [paired plan](../src/ssta_model/prospective.py) to
+[prepared arrays](../src/ssta_model/data/scientific.py), not to API startup,
+display caches or a historical runner. Only the existing synthetic qualification
+executes this route. Shared orchestration is E03b. Descriptions below record
+individual historical or application workflows, not prospective defaults.
+
 The [N02 higher-order study](n02_higher_order_coupling.md) adds an explicit
 Crank–Nicolson option to the existing sparse implicit stepper and a separate
 array-only split-composition kernel. Original backward-Euler/Lie defaults are
@@ -86,6 +93,11 @@ results share interactive concurrency/retention; promoted scientific evidence
 is protected separately. No native research configuration is changed.
 
 ## Scientific responsibilities
+
+The 12-PC, observed-initialization and calendar-month descriptions below
+refer to the original baseline. The E03a pair instead uses 24 ordered PCs,
+zero initialization, half-day coupling and a dedicated prospective resolver.
+Historical and interactive defaults do not select its scientific settings.
 
 - [physics](../src/ssta_model/physics/) owns explicit physical calculations.
   `surface_flux.py` supplies heat capacity/tendency; `horizontal_diffusion.py`

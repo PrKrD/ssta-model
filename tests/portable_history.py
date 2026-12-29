@@ -20,7 +20,6 @@ from ssta_model.analysis.quadratic_temperature import quadratic_allocation
 from ssta_model.boundary_consistency import code_records
 from ssta_model.core.advection_acceleration import load_kernel
 from ssta_model.data.prepare import checksum
-from ssta_model.expanded_annual_forcing import AnnualForcing
 from ssta_model.fixed_layer_baseline import PROCESSES, RHO_CP, MonthlyRunner
 from ssta_model.long_historical_reference import (
     REQUIRED,
@@ -28,10 +27,12 @@ from ssta_model.long_historical_reference import (
     endpoint,
     monthly_contract,
 )
-from ssta_model.physics.horizontal_diffusion import build_diffusion
-from ssta_model.physics.masked_advection import MaskedMUSCL, WetFaces
-from ssta_model.physics.paired_exchange import paired_exchange
 from ssta_model.prescribed_subsurface_experiment import SOURCE_NAME
+
+if __package__:
+    from .scientific_inputs import inputs
+else:  # standalone crash/restart subprocess
+    from scientific_inputs import inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 MONTHS = np.arange("2008-01", "2008-04", dtype="datetime64[M]")
@@ -45,64 +46,6 @@ ORDER = [
 
 def read(path):
     return json.loads(path.read_bytes())
-
-
-def inputs(h, kernel):
-    north = h == "north"
-    y, x = np.indices((6, 12))
-    area = 1e8 * (1 + (x + y) / 100)
-    depth = 50.0 + x + 2 * y
-    active = np.ones(area.shape, bool)
-    active[5 if north else 0, 0] = False
-    core = np.zeros_like(active)
-    core[2:4, 3:9] = True
-    lat = (90.0 if north else -85.0) - np.arange(6)
-    lon = np.arange(12) * 30.0
-    east = np.zeros_like(area)
-    east[2:4, 2:9] = 100.0
-    east[2, 5] = 200.0
-    south = np.zeros_like(area)
-    grid = MaskedMUSCL(
-        area * depth, core, east, south, kernel=kernel, connectivity=WetFaces(active)
-    )
-    exchange = paired_exchange(grid, area, depth)
-    np.testing.assert_array_equal(grid.divergence, [0, 0, 100, -100, 0, 0] + [0] * 6)
-    d = dict(
-        area=area,
-        H=depth,
-        latitude=lat,
-        longitude=lon,
-        active=active,
-        core=core,
-        east=east,
-        south=south,
-    )
-    item = dict(
-        data=d,
-        geometry=build_diffusion(lat, lon, area, depth, active, 1.0),
-        grid=grid,
-        exchange=exchange,
-        circulation_selection=dict(source="synthetic", support="wet-core"),
-    )
-    pcs = np.zeros((3, 24))
-    pcs[:, 0] = [np.nan, 1.0, 2.0] if north else [np.nan, 3.0, 4.0]
-    maps = np.zeros((24, 6, 12))
-    ek = maps.copy()
-    maps[0] = 10 + x + y
-    ek[0] = 1 + y
-    maps[:, ~active] = ek[:, ~active] = np.nan
-    f = AnnualForcing(
-        pcs,
-        maps,
-        ek,
-        dict(
-            synthetic=True,
-            hemisphere=h,
-            months=MONTHS.astype(str).tolist(),
-            arrays=list(map(b.fingerprint, (pcs, maps, ek))),
-        ),
-    )
-    return item, f
 
 
 class Zero:
@@ -338,16 +281,20 @@ def journal(root, rs, member):
     )
 
 
-def run(root, member="one", native=None, hook=lambda *args: None):
+def run(root, member="one", native=None, hook=lambda *args: None, *, session=None):
     out = root / "output"
     with exclusive_writer(out):
-        rs = runners(native, member)
-        history = journal(root, rs, member)
+        if session is None:
+            rs = runners(native, member)
+            history = journal(root, rs, member)
+        else:
+            rs, history = session(root, member)
         manifest = out / "inputs.json"
         started = (out / "committed").exists() or (out / "accepted").exists()
         if not started and not manifest.exists():
             atomic_json(manifest, history.identity)
-        assert read(manifest) == history.identity
+        if read(manifest) != history.identity:
+            raise AssertionError("Stale portable execution manifest")
         for h in ("north", "south"):
             d = rs["L0", h].data
             path = out / f"initial_{h}.nc"
@@ -369,7 +316,7 @@ def run(root, member="one", native=None, hook=lambda *args: None):
                 xr.testing.assert_identical(initial, saved)
         hook("restart", 0)
         prefix = history.verified_prefix()
-        for position, key in enumerate(ORDER[prefix:], prefix):
+        for position, key in enumerate(history.order[prefix:], prefix):
             phase, h, label = key.split("/")
             i = 1 + position // 4
             r = rs[phase, h]
