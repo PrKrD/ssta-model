@@ -1,10 +1,12 @@
 """Durable exact-case journal for the authorized long historical reference."""
 
 import fcntl
+import hashlib
 import json
 import os
 import re
 import socket
+import stat
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -71,8 +73,9 @@ def file_records(root, folder):
 
 
 def verify_files(root, records):
+    root = Path(root)
     for name, digest in records.items():
-        if checksum(Path(root) / name) != digest:
+        if checksum(root / name) != digest:
             raise ValueError("Accepted file/dependency changed: " + name)
 
 
@@ -96,25 +99,46 @@ def durable_files(root, records):
             os.close(fd)
 
 
-def checked_path(root, path):
-    """Only plain root-relative names, no symlinks even in parent components."""
+def _checked_entry(root, path):
+    """Inspect each component, returning the final non-following stat if present."""
     path = Path(path)
     if path.is_absolute() or ".." in path.parts or not path.parts:
         raise ValueError(f"Unsafe transaction path: {path}")
-    target = Path(root)
+    target = os.fspath(root)
     for part in path.parts:
-        target /= part
-        if target.is_symlink():
-            raise ValueError(f"Symlink in transaction: {target}")
-    return target
+        target = os.path.join(target, part)
+        try:
+            entry = os.lstat(target)
+        except FileNotFoundError:
+            entry = None
+        else:
+            if stat.S_ISLNK(entry.st_mode):
+                raise ValueError(f"Symlink in transaction: {target}")
+    return target, entry
+
+
+def checked_path(root, path):
+    """Only plain root-relative names, no symlinks even in parent components."""
+    return Path(_checked_entry(root, path)[0])
+
+
+def _product_size(root, name):
+    # A single metadata observation within this check, never a content cache.
+    _, entry = _checked_entry(root, name)
+    if entry is None or not stat.S_ISREG(entry.st_mode) or not entry.st_size:
+        raise ValueError("Missing or empty product: " + name)
+    return entry.st_size
 
 
 class AcceptedHistory:
     """V2: an independently specified inventory and one immutable head per prefix."""
 
+    version = 2
+
     def __init__(self, root, out, identity, order, contract):
         self.root, self.out = Path(root), Path(out)
         checked_path(self.root, self.out.relative_to(self.root))
+        self.receipt_identity = identity
         self.identity, self.order, self.contract = identity, tuple(order), contract
         if len(set(self.order)) != len(self.order):
             raise ValueError("Duplicate transaction")
@@ -145,8 +169,8 @@ class AcceptedHistory:
             "verification_files",
             "sizes",
         } or (
-            receipt["version"] != 2
-            or receipt["identity"] != self.identity
+            receipt["version"] != self.version
+            or receipt["identity"] != self.receipt_identity
             or receipt["key"] != key
             or receipt["previous_global_receipt_sha256"] != self.previous
             or receipt["audit"].get("passed") is not True
@@ -162,17 +186,17 @@ class AcceptedHistory:
             if not isinstance(records, dict) or set(records) != set(names):
                 raise ValueError("Wrong transaction membership: " + field)
             for name in records:
-                p = checked_path(self.root, name)
-                if not p.is_file() or p.stat().st_size == 0:
-                    raise ValueError("Missing or empty product: " + name)
-                sizes[name] = p.stat().st_size
+                sizes[name] = _product_size(self.root, name)
             verify_files(self.root, records)
         if receipt["sizes"] != sizes:
             raise ValueError("Transaction size mismatch")
 
+    def _committed(self, receipt):
+        """Hook for indexing only committed products, never a draft."""
+
     def _binding(self, position, digest):
         return dict(
-            version=2,
+            version=self.version,
             position=position,
             key=self.order[position],
             receipt_sha256=digest,
@@ -207,7 +231,9 @@ class AcceptedHistory:
             digest = checksum(marker)
             if json.loads(head.read_bytes()) != self._binding(position, digest):
                 raise ValueError("Changed committed receipt")
-            self._validate(key, json.loads(marker.read_bytes()))
+            receipt = json.loads(marker.read_bytes())
+            self._validate(key, receipt)
+            self._committed(receipt)
             known.update((marker, head))
             self.previous = digest
             count += 1
@@ -240,6 +266,12 @@ class AcceptedHistory:
         marker, head, draft = self.marker(key), self.head(key), self.draft(key)
         for path in (marker, head, draft):
             checked_path(self.root, path.relative_to(self.root))
+        if position:
+            for path in (
+                self.marker(self.order[position - 1]),
+                self.head(self.order[position - 1]),
+            ):
+                checked_path(self.root, path.relative_to(self.root))
         if position and (
             checksum(self.marker(self.order[position - 1])) != self.previous
             or json.loads(self.head(self.order[position - 1]).read_bytes())
@@ -248,18 +280,16 @@ class AcceptedHistory:
             raise ValueError("Predecessor changed")
         records = files | dependencies | verification_files
         receipt = dict(
-            version=2,
+            version=self.version,
             key=key,
-            identity=self.identity,
+            identity=self.receipt_identity,
             files=files,
             dependencies=dependencies,
             verification_files=verification_files,
             audit=audit,
             previous_global_receipt_sha256=self.previous,
             accepted_at_UTC=datetime.now(timezone.utc).isoformat(),
-            sizes={
-                name: checked_path(self.root, name).stat().st_size for name in records
-            },
+            sizes={name: _product_size(self.root, name) for name in records},
         )
         self._validate(key, receipt)
         durable_files(self.root, records)
@@ -285,6 +315,7 @@ class AcceptedHistory:
         draft.unlink()
         self.previous = digest
         self.count += 1
+        self._committed(receipt)
 
 
 def recover_or_compute(
@@ -339,3 +370,51 @@ def recover_or_compute(
         )
     compute(folder)
     return validate(folder), "computed_missing_or_incomplete_case"
+
+
+class CompactHistory(AcceptedHistory):
+    """V3: a single canonical inputs.json, with full checks at trust boundaries."""
+
+    version = 3
+
+    def __init__(self, root, out, identity, order, contract):
+        super().__init__(root, out, identity, order, contract)
+        raw = (
+            json.dumps(identity, sort_keys=True, indent=2, allow_nan=False) + "\n"
+        ).encode()
+        self.receipt_identity = {"manifest_sha256": hashlib.sha256(raw).hexdigest()}
+        self.states = {}
+
+    def check_manifest(self):
+        path = checked_path(
+            self.root, (self.out / "inputs.json").relative_to(self.root)
+        )
+        if checksum(path) != self.receipt_identity["manifest_sha256"]:
+            raise ValueError("Changed execution manifest")
+
+    def verified_prefix(self):
+        self.count = None
+        self.states.clear()
+        self.check_manifest()
+        count = super().verified_prefix()
+        self.check_manifest()
+        return count
+
+    def _validate(self, key, receipt):
+        super()._validate(key, receipt)
+        for name, value in receipt["dependencies"].items():
+            if name.endswith("/states.nc") and self.states.get(name) != value:
+                raise ValueError("Changed accepted dependency")
+
+    def _committed(self, receipt):
+        for name, value in receipt["files"].items():
+            if name.endswith("/states.nc"):
+                self.states[name] = value
+
+    def dependency(self, name):
+        """Never adopt a new digest from the file being consumed."""
+        path = checked_path(self.root, name)
+        expected = self.states.get(name)
+        if expected is None or checksum(path) != expected:
+            raise ValueError("Changed or uncommitted state: " + name)
+        return expected

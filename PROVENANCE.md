@@ -16,6 +16,13 @@ V01-G diagnostic sites and scopes are used without its initial anomaly.
 Corrected wet-pairs-v2 execution is neither a replay of core-only-v1 nor
 new evidence of historical skill. No A14 reference, parameter or data change.
 
+**29 December 2026 · [E04a](docs/engineering/e04a_history_verification.md).**
+Owner-authorized timing amendment for new trusted local headless runs only:
+v3 binds the full identity by digest. Active dependencies remain checked;
+inactive damage can surface only at reuse or full verification. Verify
+before later scientific use. Preserve original v2 bytes, source identities
+and seals. No scientific method, input, threshold or sampling change.
+
 ## Purpose
 
 This is the sole current scientific methods and data-lineage reference.

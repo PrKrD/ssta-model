@@ -433,10 +433,10 @@
     "ENG-008": {
       "original": "e01_original_findings.json#/records/7",
       "severity": "Medium",
-      "owner": "E04",
-      "scope": "Representative source, prepared input and v2 receipt validation",
+      "owner": "E04b",
+      "scope": "Trusted local headless v3 acceptance and full verification boundaries",
       "status": "Partially mitigated",
-      "disposition": "Measured repeated inventory, hashes, receipt work and replay. No integrity reduction.",
+      "disposition": "Linear journal validation visits; owner accepts delayed detection of inactive damage. No source or input optimization.",
       "history": [
         {
           "date": "2026-12-29",
@@ -499,10 +499,23 @@
           "prior_checks": "Matched inventories, schedule-only serialization, journal counts, exact results and mutation tests.",
           "prior_reopen": "Reopen on regression, failed original checks or extension beyond E03c identity and traversal costs.",
           "prior_future_owner": "E04"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E04a",
+          "status": "Partially mitigated",
+          "prior_owner": "E04",
+          "prior_status": "Partially mitigated",
+          "prior_scope": "Representative source, prepared input and v2 receipt validation",
+          "prior_disposition": "Measured repeated inventory, hashes, receipt work and replay. No integrity reduction.",
+          "prior_outstanding": "E04 must retain corruption detection and exact identity while addressing cumulative work; E06 independent verification.",
+          "prior_checks": "Compare matched histories, stale build, prefix, altered refinement, helper and source mutations.",
+          "prior_reopen": "Reopen on failed original checks, regression or extension beyond Representative source, prepared input and v2 receipt validation.",
+          "prior_future_owner": "E04"
         }
       ],
-      "outstanding": "E04 must retain corruption detection and exact identity while addressing cumulative work; E06 independent verification.",
-      "reopen": "Reopen on failed original checks, regression or extension beyond Representative source, prepared input and v2 receipt validation.",
+      "outstanding": "Repeated source, schedule and prepared input checks remain for E04b. Independent E06 verification reserved.",
+      "reopen": "Revisit on missed corruption, changed trust, membership, launch scope or scaling regression.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
         "e02b_baseline.json",
@@ -516,10 +529,13 @@
         "../../tests/test_e03c.py",
         "e03d_representative_scale_qualification.md",
         "e03d_results.json",
-        "../../tests/test_e03d.py"
+        "../../tests/test_e03d.py",
+        "e04a_history_verification.md",
+        "e04a_results.json",
+        "../../tests/test_e04a.py"
       ],
-      "checks": "Compare matched histories, stale build, prefix, altered refinement, helper and source mutations.",
-      "future_owner": "E04"
+      "checks": "Compare frozen v2 and v3, incremental use, inactive faults, restart, full inspection and scaling.",
+      "future_owner": "E04b"
     },
     "ENG-009": {
       "original": "e01_original_findings.json#/records/8",
@@ -702,7 +718,7 @@
     "ENG-014": {
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
-      "owner": "E04",
+      "owner": "E04c",
       "scope": "Full-resolution cold history and interrupted exclusive profile",
       "status": "Open",
       "disposition": "Measured all ten monthly products and isolated verification, monitoring and writing. No kernel changes.",
@@ -755,9 +771,22 @@
           "prior_checks": "Compare exclusive clocks, stages, source counts, restart cases and work; no performance waiver.",
           "prior_reopen": "Reopen on regression, failed original checks or extension beyond Matched portable full-output accounting.",
           "prior_future_owner": "E04"
+        },
+        {
+          "date": "2026-12-29",
+          "stage": "E04a",
+          "status": "Open",
+          "prior_owner": "E04",
+          "prior_status": "Open",
+          "prior_scope": "Full-resolution cold history and interrupted exclusive profile",
+          "prior_disposition": "Measured all ten monthly products and isolated verification, monitoring and writing. No kernel changes.",
+          "prior_outstanding": "E04 must bound observer and trace costs with matched instrumentation and diagnostic replay before any change.",
+          "prior_checks": "Matched repeats, real restarts, face/order probes, signed budgets and quadratic checks.",
+          "prior_reopen": "Reopen on failed original checks, regression or extension beyond Full-resolution cold history and interrupted exclusive profile.",
+          "prior_future_owner": "E04"
         }
       ],
-      "outstanding": "E04 must bound observer and trace costs with matched instrumentation and diagnostic replay before any change.",
+      "outstanding": "E04c must bound observer and trace costs with matched instrumentation and diagnostic replay before any change.",
       "reopen": "Reopen on failed original checks, regression or extension beyond Full-resolution cold history and interrupted exclusive profile.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
@@ -770,10 +799,13 @@
         "../../tests/test_e03c.py",
         "e03d_representative_scale_qualification.md",
         "e03d_results.json",
-        "../../tests/test_e03d.py"
+        "../../tests/test_e03d.py",
+        "e04a_history_verification.md",
+        "e04a_results.json",
+        "../../tests/test_e04a.py"
       ],
       "checks": "Matched repeats, real restarts, face/order probes, signed budgets and quadratic checks.",
-      "future_owner": "E04"
+      "future_owner": "E04c"
     },
     "ENG-015": {
       "original": "e01_original_findings.json#/records/14",

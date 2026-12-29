@@ -200,9 +200,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E03b](engineering/e03b_shared_scientific_runner.md) | E03a | Shared headless runner, portable restart and real preflight | Outcome B; both backends exact against matched reference, quadratic prefix verification retained | M |
 | [E03c](engineering/e03c_repository_restructuring.md) | E03b | Historical defaults, file identity, [command ownership](engineering/command_catalogue.md) | Outcome B; ENG-009 scoped verification, matched histories and preflight only | M |
 | [E03d](engineering/e03d_representative_scale_qualification.md) | E03c | Two real months, both hemispheres and backends, matched refinement and v2 restart | Outcome B; exact same-build histories, representative costs, long-prefix limits | M |
+| [E04a](engineering/e04a_history_verification.md) | E03d | Compact v3, incremental acceptance, delayed inactive detection; same bounded pair | Outcome B; linear receipt visits, admission costs remain | M |
 
 ## Deferred work
 
-**D** · E04 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04b and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

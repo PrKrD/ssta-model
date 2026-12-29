@@ -53,13 +53,28 @@ For native restart use the trusted pin procedure above. Do not infer a pin
 from an untrusted cache. Neither backend accepts a calendar override.
 The Git revision is part of the identity: a new commit needs new outputs.
 
+## Full verification before reuse outside the writer
+
+Run [the verifier](../../src/ssta_model/verify_history.py) on a **completed**
+portable or E03d root (not its output subdirectory) before scientific use:
+
+```sh
+python -m ssta_model.verify_history --output "$root/runs/qualification-numpy"
+```
+
+Supply `--manifest-sha256 HEX` from independent evidence when available.
+Require exit zero; keep the directory unchanged until consumed. This reads
+under a shared lock, checks v2 or v3 integrity and membership, and neither
+resumes nor requalifies the source or reruns physics. See [E04a](e04a_history_verification.md).
+Use the original verification routes for other historical formats.
+
 ## Commands and side effects
 
 | Route and owner | Advances? | Inputs, defaults and outputs |
 |---|---|---|
-| [Headless](../../src/ssta_model/headless.py) portable | Synthetic only | [B settings](../../configs/v04b_prescribed_subsurface.toml), authenticated 6×12 fixture, February–March 2008. Float64 fixed-layer potential-temperature anomaly (K), zero initial state, half-day CN/ABA, γ 16.072239642825945, κ 1000. Writes initial and completed states, tendencies, physical proofs and v2 journal under output/. |
+| [Headless](../../src/ssta_model/headless.py) portable | Synthetic only | [B settings](../../configs/v04b_prescribed_subsurface.toml), authenticated 6×12 fixture, February–March 2008. Float64 fixed-layer potential-temperature anomaly (K), zero initial state, half-day CN/ABA, γ 16.072239642825945, κ 1000. Writes initial and completed states, tendencies, physical proofs and v3 journal under output/. |
 | Headless preflight | No | North/south B0 and matched control; 60 months, February 2008–January 2013. Requires CNES/E3 and Annual24 below. Writes preflight.json and lock; native compilation can write cache. No real launch option. |
-| Headless e03d | Real, bounded | Same full admission; only February and March 2008, B0 and matched controls on both grids. February half/quarter-day B0 states, otherwise endpoints, tendencies, proofs and eight v2 commits. |
+| Headless e03d | Real, bounded | Same full admission; only February and March 2008, B0 and matched controls on both grids. February half/quarter-day B0 states, otherwise endpoints, tendencies, proofs and eight v3 commits. |
 | [M04 retained sources](../../experiments/verify_retained_research.py) `m04-sources` | No | Checks 20 original mappings by size and SHA-256; prints count. Not the historical two-repository `required` action. |
 | [Pinned baseline](../../experiments/run_baseline_sst.py) `--verify`; [Paint Drop](../../experiments/run_atlantic_paint_drop.py) `--verify` | No | Read existing protected packages. Baseline checks 61 float64 scientific states and display identity. Paint verifies hashes and reads diagnostics. Omit no flags: Paint without verify generates results. |
 | [Historical L](../../experiments/run_v04l_long_reference.py) `status` | No | Reads progress and counts v2 heads; can create output directory and writer lock. Not proof of a historical prefix. Never use `production --resume` across revisions. |

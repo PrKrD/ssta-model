@@ -333,6 +333,10 @@ def verify_membership(history):
     for key in history.order:
         marker = history.marker(key)
         expected.update((marker, history.head(key)))
+        # A crash after head publication may leave the verified draft hard link.
+        draft = history.draft(key)
+        if draft.exists() and not draft.is_symlink() and draft.samefile(marker):
+            expected.add(draft)
         receipt = read(marker)
         for group in ("files", "verification_files"):
             expected.update(history.root / name for name in receipt[group])

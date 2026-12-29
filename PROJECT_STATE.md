@@ -1,13 +1,13 @@
 # Fixed winter layer · current project state
 
-**29 December 2026 · [E03d](docs/engineering/e03d_representative_scale_qualification.md) · Outcome B.**
-The [headless route](docs/engineering/command_catalogue.md) qualified both
-real grids for February–March 2008 only. Both backends matched their pinned
-references and resumed histories exactly. Cross-backend arithmetic is not
-bitwise identical. The full five-year admission was not run. Preserve the
-[E02b contract](docs/engineering/e02b_equivalence.json), v2 checks and historical
-identities. Seventeen verified, one partial (008), five open. Long-prefix
-verification is the first proposed E04 priority, not an authorization.
+**29 December 2026 · [E04a](docs/engineering/e04a_history_verification.md) · Outcome B.**
+New [headless runs](docs/engineering/command_catalogue.md) use compact v3
+receipts. Verify active state/control bytes before use and the full history
+at restart, completion and before later analysis. Inactive corruption may
+survive interim commits. Never resume v2 as v3. Scope remains the E03d
+February–March 2008 pair, not a five-year run. Both backends reproduce
+their own references, not each other bitwise. Preserve the [E02b contract](docs/engineering/e02b_equivalence.json).
+Seventeen verified, one partial (008), five open. E04b is proposed, not started.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -182,9 +182,14 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E03b** (complete, B) — Shared headless scientific runner and orchestration.
 - **E03c** (complete, B) — Selective restructuring, consolidation and historical isolation.
 - **E03d** (complete, B) — Numerical equivalence, portability and representative-scale qualification.
-- **E04** — Optimization only on measured need and benefit.
+- **E04a** (complete, B) — Incremental acceptance and compact history.
+- **E04b** — Execution identity, source and input verification.
+- **E04c** — Monitoring, diagnostics and redundant numerical evaluations.
+- **E04d** — Advection kernels, allocation and data movement.
+- **E04e** — Thermal solver and diffusion efficiency only if profiling warrants it.
+- **E04f** — Integrated performance and equivalence requalification.
 - **E05** — Storage, checkpointing, restart, headless and visualization infrastructure.
-- **E06** — Independent engineering verification and acceptance.
+- **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
 - **V04-R** — Interactive restoration and historical replay.
 - **U01–U12** — Personal scientific understanding and consolidation in a separate interactive ChatGPT conversation.
 - **V05** — Stochastic atmospheric forcing development. Later long integrations,

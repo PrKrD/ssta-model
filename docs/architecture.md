@@ -16,6 +16,13 @@ probes. Each February B0 receipt additionally binds its quarter-day history,
 audit and [comparison](../src/ssta_model/analysis/refinement.py) on the same
 control endpoints. Only accepted primary endpoints feed March.
 
+[E04a](engineering/e04a_history_verification.md) pins a canonical manifest
+and keeps committed state digests inside the exclusive writer. Verify active
+dependencies before reading; validate each new transaction and its predecessor
+without rescanning inactive history. Full checks at restart and completion
+bound delayed detection. Use the [read-only verifier](../src/ssta_model/verify_history.py)
+before later consumption. Historical v2 is not a v3 restart source.
+
 ```mermaid
 flowchart LR
   A[Signed inputs and B cases] --> B[Ordered paired plan]
@@ -26,7 +33,7 @@ flowchart LR
   E --> F
   F --> I{February real B0?}
   I -->|Yes| J[Quarter-day audit and matched comparison]
-  J --> G[Verified v2 publication]
+  J --> G[Verified v3 publication]
   I -->|No| G
   G --> H[Next transaction or restart]
 ```

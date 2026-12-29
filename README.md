@@ -12,7 +12,9 @@ Annual24 heating, a transport-free thermal control and full wet-pairs-v2
 transport with paired exchange, zero initial and incoming anomalies, and
 half-day CN/ABA steps. [E03d](docs/engineering/e03d_representative_scale_qualification.md)
 qualifies the separate real February–March 2008 command, not the full
-five-year admission. Use the catalogue for its explicit launch and restart.
+five-year admission. [E04a](docs/engineering/e04a_history_verification.md) uses compact v3 receipts for
+new runs. Before later analysis, verify the full history; inactive damage
+can go undetected between full checks. Use the catalogue for its explicit launch and restart.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

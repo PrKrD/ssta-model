@@ -8,8 +8,9 @@ import xarray as xr
 
 from ssta_model import b_case as b
 from ssta_model.accepted_history import (
-    AcceptedHistory,
+    CompactHistory,
     atomic_json,
+    checked_path,
     exclusive_writer,
     file_records,
     recover_or_compute,
@@ -136,7 +137,18 @@ def runners(admission):
     return result, frozen
 
 
-class GuardedHistory(AcceptedHistory):
+def history_contract(root, out, months, real):
+    calendar = np.asarray(months, dtype="datetime64[M]")
+    ordinary = monthly_contract(root, out, calendar, [])
+    refined = monthly_contract(root, out, calendar, ["2008-02"])
+
+    def contract(key, audit):
+        return (refined if real and key.startswith("L0/") else ordinary)(key, audit)
+
+    return contract
+
+
+class GuardedHistory(CompactHistory):
     def __init__(self, root, admission, rs, frozen):
         self.admission = admission
         self.rs = rs
@@ -150,6 +162,7 @@ class GuardedHistory(AcceptedHistory):
             raise ValueError("Wrong transaction order")
         out = root / "output"
         identity = dict(
+            journal_version=3,
             experiment="E03d" if self.real else "headless-portable-v1",
             member=admission.plan.member,
             execution=frozen,
@@ -170,21 +183,12 @@ class GuardedHistory(AcceptedHistory):
                 sites={h: rs["L0", h].locations for h in HEMISPHERES},
             )
         self.seal = encode(identity)
-        calendar = np.asarray(months, dtype="datetime64[M]")
-        ordinary = monthly_contract(root, out, calendar, [])
-        refined = monthly_contract(root, out, calendar, ["2008-02"])
-
-        def contract(key, audit):
-            return (refined if self.real and key.startswith("L0/") else ordinary)(
-                key, audit
-            )
-
         super().__init__(
             root,
             out,
             identity,
             self.layout,
-            contract,
+            history_contract(root, out, months, self.real),
         )
 
     def effective(self):
@@ -213,23 +217,28 @@ class GuardedHistory(AcceptedHistory):
             or self.identity["execution"] != self.admission.verify()
             or self.seal != encode(self.identity)
             or self.effective() != self.identity["cases"]
-            or encode(read(self.out / "inputs.json")) != self.seal
         ):
             raise ValueError("Execution identity changed")
 
     def verified_prefix(self):
         self.guard()
         count = super().verified_prefix()
-        if self.real and count == len(self.order):
+        if count == len(self.order):
             from ssta_model.representative import verify_membership
 
             verify_membership(self)
         return count
 
     def accept(self, position, *args):
-        if self.verified_prefix() != position:
+        self.guard()
+        if self.count != position:
             raise ValueError("Wrong accepted prefix")
-        return super().accept(position, *args, before_commit=self.guard)
+
+        def precommit():
+            self.guard()
+            self.check_manifest()
+
+        return super().accept(position, *args, before_commit=precommit)
 
 
 def run(root, admission, hook=lambda *args: None):
@@ -320,7 +329,13 @@ def _execute(root, admission, hook):
                     else out / f"initial_{h}.nc"
                 )
 
-                dependencies[str(path.relative_to(root))] = checksum(path)
+                name = str(path.relative_to(root))
+                if index:
+                    dependencies[name] = history.dependency(name)
+                else:
+                    if checksum(checked_path(root, name)) != initials[h]:
+                        raise ValueError("Changed initial state")
+                    dependencies[name] = initials[h]
                 return endpoint(path)
 
             previous = state(phase, i - 1)
@@ -332,7 +347,7 @@ def _execute(root, admission, hook):
 
             def check_bracket():
                 for name, value in dependencies.items():
-                    if checksum(root / name) != value:
+                    if checksum(checked_path(root, name)) != value:
                         raise ValueError("Changed state or control endpoint")
                 if real and b.fingerprint(previous) != b.fingerprint(
                     state(phase, i - 1)
