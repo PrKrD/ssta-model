@@ -3,6 +3,17 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-4d](docs/engineering/e04g4d_full_precision.md) (30 December 2026):
+user decision supersedes proposals for further reduced-precision computation.
+Retain float64 for evolving states, stages, MC transport, physical inputs,
+geometry, transformed matrices, factors, solutions, budgets, residuals,
+reference and restart, alongside compact integer indexing. E04g-4b/c did
+not show repeatable end-to-end benefit sufficient to justify implementation
+complexity and numerical consequences here, not a general precision result.
+Keep old trials unchanged. E05 concerns separately encoded archives only.
+Stream + LU64 preserves the measured physical criteria, not CG rounding.
+E04f remains the implementation anchor; no physical or default change.
+
 [E04g-4c](docs/engineering/e04g4c_simd.md) (30 December 2026):
 only isolated experiments may change the MC kernel arithmetic. Strict
 admission, budgets, thermal control, CG and scientific limits remain.

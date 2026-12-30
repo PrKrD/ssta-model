@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-4d](e04g4d_full_precision.md) closes computational precision work
+at float64. [Factorial results](e04g4d_results.json) separate common
+integration from unequal checkpoint services. ENG-014 scope unchanged.
+
 [E04g-4c](e04g4c_simd.md) isolates compiler and SIMD experiments.
 [Measurements](e04g4c_results.json) include generated instructions,
 paired full-service years and independent conservation stops.

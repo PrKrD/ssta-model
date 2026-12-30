@@ -212,6 +212,7 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04g-4a](engineering/e04g4a_memory.md) | E04f / E04g-1–3 | Packed native transport and full reporting | Four years and February restart exact; memory and timing trade-offs measured | M |
 | [E04g-4b](engineering/e04g4b_precision.md) | E04f / E04g-1–4a | Mixed precision and residual refinement | Seven annual policies; retain float64, report experimental guard failures | M |
 | [E04g-4c](engineering/e04g4c_simd.md) | E04f / E04g-1–4b | Compiler, vector lanes and arithmetic | Nine annual runs; strict paired faces outperform broad fast math. No promotion | M |
+| [E04g-4d](engineering/e04g4d_full_precision.md) | Reconstructed E04f / E04g-1–4c | Full-precision transport × solver | 21 annual runs; Stream + Direct LU64 1.452× common integration vs E04f. Computational precision closed at float64 | M |
 
 ## Deferred work
 

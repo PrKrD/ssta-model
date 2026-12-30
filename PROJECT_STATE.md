@@ -1,5 +1,18 @@
 # Fixed winter layer · current project state
 
+**30 December 2026 · [E04g-4d](docs/engineering/e04g4d_full_precision.md)
+concludes E04g-4.** Carry strict Stream + reusable Direct LU64 (D) into
+further qualification. [Matched measurements](docs/engineering/e04g4d_results.json)
+show 1.452× annual integration versus freshly reconstructed E04f; D is
+near-equivalent, not bitwise CG. Keep native CG64 as the scientific
+default and reproduction route. Native + Direct (C) needs no NEON.
+
+**Decision:** computational mixed-precision exploration is closed. Keep
+states, stages, transport, geometry, matrices, solutions, budgets, residuals,
+reference and restart data float64, with compact integer indices. On this
+host and service the reduced-precision gains did not justify complexity
+and numerical effects. Historical trials are evidence, not active arms.
+
 **30 December 2026 · [E04g-4c](docs/engineering/e04g4c_simd.md) complete.**
 The strongest exact candidate pairs neighbouring faces with two-lane
 float64 NEON. Its kernel advantage shrank to a small full-year gain.
@@ -237,17 +250,17 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-4a** (complete, A) — Memory traffic, layout, allocation and native kernels.
 - **E04g-4b** (complete, experimental) — Mixed floating-point precision and reduced-precision arithmetic.
 - **E04g-4c** (complete, experimental) — Compiler settings, SIMD requiring flag changes, reassociation, fused and controlled approximate arithmetic, fast math.
-- **E04g-4d** (recommended next, not started) — Combined precision and kernel performance qualification. Compare strict paired faces, guarded MC storage and refined LU32 against unchanged CG and LU64. Keep unrefined defect solves experimental.
-- **E04g-5** (deferred) — Integration methods and timestep.
+- **E04g-4d** (complete) — Full-precision factorial qualification; Stream + Direct LU64 recommended, no default change.
+- **E04g-5** (recommended next, not started) — Integration methods and timestep.
 - **E04g-6** (deferred) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
   Carry four solver arms: original line-preconditioned CG (1e−14, reference
   and reproduction); reusable global sparse direct LU (preferred near-equivalent
   scientific candidate); three fixed preconditioned corrections (aggressive
-  scientific candidate); two (interactive candidate). Both fixed policies fail
+  scientific candidate); two (interactive candidate). These are float64 incomplete solves, not reduced precision. Both fixed policies fail
   reference acceptance and remain experimental. Reject one for science.
   Consider sharing factors across forcing or ensemble members only for identical
   operators including timestep. No ensemble execution is authorized here.
-- **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — encoding, retention, restart and analysis trade-offs; no policy change.
+- **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — float32 archival fields, scale-offset integer packing, controlled quantisation, lossless compression, selective retention, output frequency and downstream fidelity. Distinct from float64 restart and computation; no policy change.
 - **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
 - **V04-R** — Interactive restoration and historical replay.
 - **U01–U12** — Personal scientific understanding and consolidation in a separate interactive ChatGPT conversation.

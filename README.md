@@ -39,6 +39,10 @@ precision choices. The scientific default remains float64 CG.
 vector kernels with strict, contracted and approximate arithmetic. No new
 compiler flags are required for normal runs.
 
+[E04g-4d](docs/engineering/e04g4d_full_precision.md) compares six float64
+configurations with fresh E04f years. Stream plus reusable Direct LU64
+is the research recommendation, not a change to the default.
+
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
 ```sh
