@@ -3,6 +3,16 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-5a](docs/engineering/e04g5a_timestep.md) (30 December 2026):
+the user authorised isolated clock and CFL screens, not adoption. Hold
+historical γ, κ, support, Annual24 and physical guards fixed. Calendar
+subdivision uses equal pieces; evaluation audits check actual durations
+and rounded calendar labels, not the nominal ceiling. Separate E04f
+fixed-bracket B0 from regenerated controls. Six hours is a finite
+comparison, not truth. No change to production half-day/0.25, acceptance,
+archival format or restart. Exact prior live bytes and digest transitions
+are retained with the local E04g-5a evidence.
+
 [E04g-4d](docs/engineering/e04g4d_full_precision.md) (30 December 2026):
 user decision supersedes proposals for further reduced-precision computation.
 Retain float64 for evolving states, stages, MC transport, physical inputs,

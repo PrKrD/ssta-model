@@ -138,7 +138,11 @@ def real_runners(a, *, annual=False):
 def verify(folder, r, i, previous, cb, ca, frozen, *, evaluation=None):
     phase = "L_control" if r.control else "L0"
     execution = read(folder / "execution.json")
-    label = "refinement" if r.days == 0.25 else phase
+    label = (
+        "refinement"
+        if r.days == 0.25 and not getattr(evaluation, "primary_clock", False)
+        else phase
+    )
     if (
         execution["resolved_case"] != frozen["cases"][label + "/" + r.h]
         or execution["masked_advection"]
@@ -215,9 +219,12 @@ def verify(folder, r, i, previous, cb, ca, frozen, *, evaluation=None):
             atol=1e5,
         )
     step = r.days * 86400
+    if evaluation is not None:
+        seconds = audit["duration_seconds"]
+        step = seconds / int(np.ceil(seconds / step))
     for j, row in enumerate(read(folder / "advection.json")):
         if (
-            row["offset_seconds"] != j * step / 2
+            row["offset_seconds"] != (j // 2) * step + (j % 2) * (step / 2)
             or row["coupling_dt_seconds"] != step / 2
         ):
             raise ValueError("Wrong advection bracket")
@@ -231,7 +238,7 @@ def verify(folder, r, i, previous, cb, ca, frozen, *, evaluation=None):
             r.case.method,
             r.case.cg_rtol if evaluation is None else evaluation.rtol,
             0 if evaluation is None else evaluation.atol,
-            r.days * 86400,
+            step,
         ):
             raise ValueError("Changed solver schedule")
     return audit

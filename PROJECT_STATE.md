@@ -1,5 +1,11 @@
 # Fixed winter layer · current project state
 
+**30 December 2026 · [E04g-5a](docs/engineering/e04g5a_timestep.md) complete.**
+Keep half-day CN/ABA and absolute CFL 0.25. The [bounded screen](docs/engineering/e04g5a_results.json)
+separates integration error from control changes. Daily coupling saves
+solves, not most transport work. Fast thermal modes can oscillate even
+at six hours. No new timestep or backend was adopted.
+
 **30 December 2026 · [E04g-4d](docs/engineering/e04g4d_full_precision.md)
 concludes E04g-4.** Carry strict Stream + reusable Direct LU64 (D) into
 further qualification. [Matched measurements](docs/engineering/e04g4d_results.json)
@@ -251,8 +257,20 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-4b** (complete, experimental) — Mixed floating-point precision and reduced-precision arithmetic.
 - **E04g-4c** (complete, experimental) — Compiler settings, SIMD requiring flag changes, reassociation, fused and controlled approximate arithmetic, fast math.
 - **E04g-4d** (complete) — Full-precision factorial qualification; Stream + Direct LU64 recommended, no default change.
-- **E04g-5** (recommended next, not started) — Integration methods and timestep.
+- **E04g-5a** (complete) — Timestep architecture, stability, costs and bounded sensitivity.
+- **E04g-5b** (recommended next, not started) — Coupling interval and advection subcycling optimisation.
+- **E04g-5c** (conditional) — Alternative integration and splitting only for demonstrated accuracy or stiff-mode limitations.
+- **E04g-5d** (deferred) — Integrated timestep and numerical performance qualification.
 - **E04g-6** (deferred) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
+  Future automatic selection: D (strict Stream + Direct LU64) on qualified
+  Apple Silicon only, C (portable native + Direct LU64) on other qualified
+  hosts. Check CPU/ISA, OS, compiler, library and numerical admission before
+  choosing. ARM alone is insufficient. Offer reproducible explicit overrides,
+  R (native CG64) for reference/reproduction and A (Stream CG64) for qualified
+  bitwise execution. Record backend, compiler, solver, arithmetic and binary/source
+  identity. Reject incompatible caches or resumes. Only capability absence
+  permits documented pre-run D→C fallback; otherwise report incompatibility.
+  Never switch mid-run or conceal scientific failure by retrying another solver.
   Carry four solver arms: original line-preconditioned CG (1e−14, reference
   and reproduction); reusable global sparse direct LU (preferred near-equivalent
   scientific candidate); three fixed preconditioned corrections (aggressive

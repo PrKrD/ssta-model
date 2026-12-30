@@ -213,9 +213,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04g-4b](engineering/e04g4b_precision.md) | E04f / E04g-1–4a | Mixed precision and residual refinement | Seven annual policies; retain float64, report experimental guard failures | M |
 | [E04g-4c](engineering/e04g4c_simd.md) | E04f / E04g-1–4b | Compiler, vector lanes and arithmetic | Nine annual runs; strict paired faces outperform broad fast math. No promotion | M |
 | [E04g-4d](engineering/e04g4d_full_precision.md) | Reconstructed E04f / E04g-1–4c | Full-precision transport × solver | 21 annual runs; Stream + Direct LU64 1.452× common integration vs E04f. Computational precision closed at float64 | M |
+| [E04g-5a](engineering/e04g5a_timestep.md) | E04f, N and V evidence, E04g-4d | Calendar cost, stability and clock sensitivity | Two-month coupled and fixed-control screens; isolated transport only above 0.25. No adoption | M |
 
 ## Deferred work
 
-**D** · E04g-4c and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04g-5b and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

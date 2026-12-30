@@ -43,6 +43,9 @@ compiler flags are required for normal runs.
 configurations with fresh E04f years. Stream plus reusable Direct LU64
 is the research recommendation, not a change to the default.
 
+[E04g-5a](docs/engineering/e04g5a_timestep.md) explains the coupling and
+transport clocks. The half-day maximum and 0.25 CFL remain unchanged.
+
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
 ```sh

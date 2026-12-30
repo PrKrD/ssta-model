@@ -376,6 +376,9 @@ def audit_case(
         raise ValueError("Incomplete or changed execution source inventory")
     count = int(duration / days)
     step = days * 86400
+    if evaluation is not None:
+        count = int(np.ceil(seconds / step))
+        step = seconds / count
     pattern = (
         [("B", step, 0)]
         if phase == "L_control"
@@ -427,9 +430,13 @@ def audit_case(
             and d.attrs["days"] == days
         )
         times = np.arange(count + 1) * step if completed_states else np.array([seconds])
+        if evaluation is not None and completed_states:
+            # Writer accumulates intervals, then rounds calendar labels to seconds.
+            times = np.cumsum(np.r_[0.0, np.full(count, step)])
         np.testing.assert_array_equal(d.elapsed_seconds, times)
         np.testing.assert_array_equal(
-            d.time, month.astype("datetime64[s]") + times.astype("timedelta64[s]")
+            d.time,
+            month.astype("datetime64[s]") + np.rint(times).astype("timedelta64[s]"),
         )
         if completed_states:
             saved = d.temperature_anomaly.values
