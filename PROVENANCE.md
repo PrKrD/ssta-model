@@ -3,6 +3,14 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-4c](docs/engineering/e04g4c_simd.md) (30 December 2026):
+only isolated experiments may change the MC kernel arithmetic. Strict
+admission, budgets, thermal control, CG and scientific limits remain.
+New evaluation state files say accepted=0, experimental=1 and “not a
+production history”; the monthly audit checks this distinction. Production
+keeps accepted=1. For historical trials use their exact source and trial
+records, not that attribute alone. No earlier file or manifest was changed.
+
 [E04g-4b](docs/engineering/e04g4b_precision.md) (30 December 2026):
 precision trials preserve original double inputs, geometry, residual
 evaluation, physical ledgers and reporting. Separate policies for stored

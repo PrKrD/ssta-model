@@ -417,7 +417,12 @@ def audit_case(
             and d.temperature_anomaly.units == "K"
         )
         assert (
-            d.attrs["accepted"] == 1
+            d.attrs["accepted"] == int(evaluation is None)
+            and d.attrs.get("experimental", 0) == int(evaluation is not None)
+            and (
+                evaluation is None
+                or d.attrs.get("acceptance") == "not a production history"
+            )
             and d.attrs["month"] == str(month)
             and d.attrs["days"] == days
         )

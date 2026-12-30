@@ -1,5 +1,12 @@
 # Fixed winter layer · current project state
 
+**30 December 2026 · [E04g-4c](docs/engineering/e04g4c_simd.md) complete.**
+The strongest exact candidate pairs neighbouring faces with two-lane
+float64 NEON. Its kernel advantage shrank to a small full-year gain.
+[Measurements](docs/engineering/e04g4c_results.json) do not justify
+global fast math or switching defaults. Experimental state products
+now explicitly deny production acceptance.
+
 **30 December 2026 · [E04g-4b](docs/engineering/e04g4b_precision.md) complete.**
 The full-service precision [frontier](docs/engineering/e04g4b_results.json)
 favours float64 reusable LU for near-equivalent research execution. Float32
@@ -229,8 +236,8 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-3** (complete) — Solver algorithms, preconditioning and convergence tolerances.
 - **E04g-4a** (complete, A) — Memory traffic, layout, allocation and native kernels.
 - **E04g-4b** (complete, experimental) — Mixed floating-point precision and reduced-precision arithmetic.
-- **E04g-4c** (recommended next, not started) — Compiler settings, SIMD requiring flag changes, reassociation, fused and controlled approximate arithmetic, fast math.
-- **E04g-4d** (deferred) — Combined precision and kernel performance qualification. Compare guarded MC storage and refined LU32 against unchanged CG and LU64. Keep unrefined defect solves experimental.
+- **E04g-4c** (complete, experimental) — Compiler settings, SIMD requiring flag changes, reassociation, fused and controlled approximate arithmetic, fast math.
+- **E04g-4d** (recommended next, not started) — Combined precision and kernel performance qualification. Compare strict paired faces, guarded MC storage and refined LU32 against unchanged CG and LU64. Keep unrefined defect solves experimental.
 - **E04g-5** (deferred) — Integration methods and timestep.
 - **E04g-6** (deferred) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
   Carry four solver arms: original line-preconditioned CG (1e−14, reference

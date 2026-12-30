@@ -913,7 +913,10 @@
         "../../tests/test_e04g4a.py",
         "e04g4b_precision.md",
         "e04g4b_results.json",
-        "../../tests/test_e04g4b.py"
+        "../../tests/test_e04g4b.py",
+        "e04g4c_simd.md",
+        "e04g4c_results.json",
+        "../../tests/test_e04g4c.py"
       ],
       "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring.",
       "future_owner": "E06"

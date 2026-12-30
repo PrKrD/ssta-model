@@ -35,6 +35,10 @@ full-reporting scratch without changing the annual trajectory.
 [E04g-4b](docs/engineering/e04g4b_precision.md) compares experimental
 precision choices. The scientific default remains float64 CG.
 
+[E04g-4c](docs/engineering/e04g4c_simd.md) compares optional Apple Silicon
+vector kernels with strict, contracted and approximate arithmetic. No new
+compiler flags are required for normal runs.
+
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
 ```sh

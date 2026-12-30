@@ -740,7 +740,12 @@ class MonthlyRunner:
             {"temperature_anomaly": (("time", "latitude", "longitude"), array)},
             coords={**coords, "time": timestamps, "elapsed_seconds": ("time", times)},
             attrs={
-                "accepted": 1,
+                "accepted": int(evaluation is None),
+                **(
+                    {"experimental": 1, "acceptance": "not a production history"}
+                    if evaluation is not None
+                    else {}
+                ),
                 "variable": "Fixed-layer temperature anomaly Theta prime, K",
                 "month": str(month),
                 "days": self.days,
