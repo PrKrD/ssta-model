@@ -1,6 +1,6 @@
 # Which route should I use?
 
-For prospective science start with the **headless pair**, not the viewer or
+For prospective science start with the **maintained paired year**, not the viewer or
 a historical baseline. The [scientific reference](../a14_scientific_synthesis.md)
 defines the interpretation; [the index](../experiment_index.md) records why
 each earlier route exists. A retained command is not permission to rerun it.
@@ -35,6 +35,76 @@ thermodynamics. None is needed for base portable execution. Tests can create
 temporary outputs, compile native code and skip explicitly unavailable
 retained evidence. Frontend build/test needs Node 22 and `npm ci` in
 [frontend](../../frontend/), then `npm run build` and `npm test`.
+
+## Maintained paired year
+
+Use [Annual](../../src/ssta_model/execution.py) from a Git checkout with the
+editable install above, the real preflight inputs below and `cc`. Use the
+one-thread limits below for comparisons. No viewer or old run is needed.
+Each constructor needs a **new** directory. Run from the repository root:
+
+```python
+from ssta_model.execution import Annual
+
+year = Annual("runs/research")  # scientific, auto
+print(year.backend, year.service.value)  # D or C; see identity.json
+
+def sample(phase, hemisphere, interval, temperature):
+    # One-based completed 12 h intervals reset each month; field is yours.
+    if phase == "B0" and hemisphere == "north" and interval == 2:
+        print(temperature.shape)  # end of 1 February, 00 UTC on 2 February
+
+feb = year.month(observe=sample)
+print(feb["B0/north"]["budget"])
+south = year.snapshot("B0", "south")
+checkpoint = year.checkpoint("feb.npz")
+year.check()
+
+# Keep both the returned path and SHA-256 independently, plus the original
+# native cache at its path. Reopen on the same checkout/build and backend.
+continued = Annual("runs/march", backend=year.backend, restart=checkpoint)
+while continued.completed < 12:
+    summaries = continued.month()
+continued.check()
+```
+
+The observation callback runs for every completed interval on each phase
+and hemisphere when supplied. Omit it for monthly results only. Store
+returned summaries and requested snapshots in your own analysis adapter;
+the service doesn't serialize them automatically. Fields are float64 K
+anomalies, NaN off active support, latitude × cyclic longitude on the
+admitted grids. The identity records input and coordinate fingerprints.
+Positive heat enters the layer; monthly energy terms are J. Checkpoints
+are paired, month-boundary, full precision, not crash recovery. Do not
+reuse a checkpoint across revisions or silently change backend on restart.
+
+```python
+from ssta_model.execution import Annual
+
+audit = Annual("runs/detail", service="verification", backend="C")
+audit.month()  # detailed files, independent audit, both grids
+audit.check()
+
+live = Annual("runs/live", service="interactive")  # or backend="D" on NEON Mac
+left = live.advance()  # prepare donors and take one 12 h B0 step on each grid
+north = live.snapshot()  # owned current B0/north
+while left:
+    left = live.advance()
+live.check()
+```
+
+Interactive prepares each full control month before its first B0 step,
+so the first call costs more and a control snapshot shows the **following
+donor**, not the current B0 time. `month()` finishes the current month.
+No brush inputs or accepted scientific evidence. Treat an exception as
+a failed run. Call `check()` before using results to recheck admitted
+inputs, source and native implementation.
+
+For the native reference use `Annual("runs/reference", backend="R",
+service="verification")` and the same month loop. For historical **journal**
+reproduction, refinement and convergence work use the unchanged E04f command
+below, not Annual. The latter does not issue v3 receipts. See the
+[decision and limitations](e04g6c_closure.md).
 
 ## Bounded real qualification
 

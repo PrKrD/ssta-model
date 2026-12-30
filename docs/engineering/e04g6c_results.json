@@ -1,0 +1,423 @@
+{
+  "predecessor": "5227ebc4b3ccfcfeb25653dde73b66254838eaba",
+  "workload": "2008-02 through 2009-01, both hemispheres, thermal control and B0; 366 days",
+  "machine": "Apple M1",
+  "numerical_threads": 1,
+  "order": [
+    "S",
+    "I",
+    "V",
+    "C",
+    "R",
+    "repeat"
+  ],
+  "trials": {
+    "R": {
+      "backend": "R",
+      "service": "verification",
+      "setup_s": 5.166507541027386,
+      "integration_s": 179.21325216483092,
+      "output_s": 15.729444664204493,
+      "audit_s": 10.834991959971376,
+      "wall_s": 212.64494245802052,
+      "peak_MiB": 1514.5,
+      "global_factors": 0,
+      "solves": 2928,
+      "rk2_steps": 17568,
+      "years_hour": 16.92962907270036,
+      "days_second": 1.721178955724537,
+      "median_snapshot_us": 22.603984689339995,
+      "manifest": "1fb55f9eb170a19cd094aa2fe6c935b883b0f5a2bc9c3892a602c9a0e426496b",
+      "exact_endpoints": 48,
+      "exact_budgets": 0,
+      "exact_observations": 0,
+      "policy": {
+        "backend": "R",
+        "cfl": 0.25,
+        "coupling": "ABA",
+        "hours": 12,
+        "machine": "arm64",
+        "numpy": "1.26.4",
+        "precision": "float64",
+        "scipy": "1.17.1",
+        "service": "verification",
+        "solver": "CG64",
+        "stream": null
+      },
+      "native": {
+        "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+        "flags": [
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-dynamiclib",
+          "-fPIC"
+        ],
+        "implementation": {
+          "binary": "4b38b97a842c4d2b5ac14ef417372b78d8a59571a6c6e9651188f476e31a756b",
+          "build": "f1e4f1e2d94ad98f04088cd0f1da04245bbc8c24cd0e99d5bd2dbcc382d00268",
+          "source": "1ea05b2b9d8c727609998a67d733aaaa5621ec16b5fff608d2c33b5d16542245",
+          "wrapper": "34294be6758832a73882f89ca93ec48d53d6b1d6918deee26b8dbe636b98c8e1"
+        }
+      },
+      "tree": "5a2f9b4c8d43c5cf403ea52670495d7a1194e1d0",
+      "records_sha256": "8b518f36f9b3c1cab7b9ee52c51f9b99e3fb5610bb2e2c2395c9858293666525",
+      "cg_iterations": 17556,
+      "matrix_builds": 4,
+      "peak_physical_W_m2": 9.596605732298258e-10,
+      "peak_relative": 9.991274511294129e-15
+    },
+    "V": {
+      "backend": "D",
+      "service": "verification",
+      "setup_s": 5.9923272500163876,
+      "integration_s": 105.7213208337198,
+      "output_s": 15.725305749976542,
+      "audit_s": 10.795092749584,
+      "wall_s": 139.92388445796678,
+      "peak_MiB": 1772.4375,
+      "global_factors": 4,
+      "solves": 2928,
+      "rk2_steps": 8784,
+      "years_hour": 25.728273725001124,
+      "days_second": 2.6157078287084476,
+      "median_snapshot_us": 22.916501620784402,
+      "manifest": "be85f4c3be5499aabe2dcded287adae3cec012deca05878f61e6432c03c02588",
+      "exact_endpoints": 48,
+      "exact_budgets": 0,
+      "exact_observations": 0,
+      "policy": {
+        "backend": "D",
+        "cfl": 0.5,
+        "coupling": "ABA",
+        "hours": 12,
+        "machine": "arm64",
+        "numpy": "1.26.4",
+        "precision": "float64",
+        "scipy": "1.17.1",
+        "service": "verification",
+        "solver": "Direct LU64",
+        "stream": {
+          "binary": "651b2e4541213f2c3aa5a6e953f4072ae03e5620cce986991828608001a7ec20",
+          "flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-dynamiclib",
+            "-fPIC",
+            "-install_name",
+            "stream.dylib"
+          ],
+          "source": "b9ec0175bc0dd49dcfb84d37e6f6e98973c97e7084e5c5e75387ef31bdabfc77"
+        }
+      },
+      "native": {
+        "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+        "flags": [
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-dynamiclib",
+          "-fPIC"
+        ],
+        "implementation": {
+          "binary": "0ed0d56e47e46a11d513bdad6bb464aef95e4c964796ca7e4a603f060ae1cdb0",
+          "build": "f1e4f1e2d94ad98f04088cd0f1da04245bbc8c24cd0e99d5bd2dbcc382d00268",
+          "source": "1ea05b2b9d8c727609998a67d733aaaa5621ec16b5fff608d2c33b5d16542245",
+          "wrapper": "34294be6758832a73882f89ca93ec48d53d6b1d6918deee26b8dbe636b98c8e1"
+        }
+      },
+      "tree": "5a2f9b4c8d43c5cf403ea52670495d7a1194e1d0",
+      "records_sha256": "6b970b58df4acb1924a504f681c97711240587d50e8294bcf22499ae2376e28a",
+      "cg_iterations": 0,
+      "matrix_builds": 4,
+      "peak_physical_W_m2": 8.627609737743569e-11,
+      "peak_relative": 1.813732236221926e-15
+    },
+    "S": {
+      "backend": "D",
+      "service": "scientific",
+      "setup_s": 6.241474125010427,
+      "integration_s": 68.07127671001945,
+      "output_s": 0.034943579870741814,
+      "audit_s": 0,
+      "wall_s": 75.02718162501696,
+      "peak_MiB": 874.0625,
+      "global_factors": 4,
+      "solves": 2928,
+      "rk2_steps": 8784,
+      "years_hour": 47.98261006247929,
+      "days_second": 4.878232023018727,
+      "median_snapshot_us": 26.97901800274849,
+      "manifest": "95d3fe08b784d93ec6d6276f9b65ed8ea73c5c99bb4a360e82b6106f6a366fc9",
+      "exact_endpoints": 48,
+      "exact_budgets": 48,
+      "exact_observations": 116,
+      "policy": {
+        "backend": "D",
+        "cfl": 0.5,
+        "coupling": "ABA",
+        "hours": 12,
+        "machine": "arm64",
+        "numpy": "1.26.4",
+        "precision": "float64",
+        "scipy": "1.17.1",
+        "service": "scientific",
+        "solver": "Direct LU64",
+        "stream": {
+          "binary": "651b2e4541213f2c3aa5a6e953f4072ae03e5620cce986991828608001a7ec20",
+          "flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-dynamiclib",
+            "-fPIC",
+            "-install_name",
+            "stream.dylib"
+          ],
+          "source": "b9ec0175bc0dd49dcfb84d37e6f6e98973c97e7084e5c5e75387ef31bdabfc77"
+        }
+      },
+      "native": {
+        "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+        "flags": [
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-dynamiclib",
+          "-fPIC"
+        ],
+        "implementation": {
+          "binary": "629ff33d7cf2d77918d1df7b7cc0fd9313ce66bb50382d8d24badb46246aa9de",
+          "build": "f1e4f1e2d94ad98f04088cd0f1da04245bbc8c24cd0e99d5bd2dbcc382d00268",
+          "source": "1ea05b2b9d8c727609998a67d733aaaa5621ec16b5fff608d2c33b5d16542245",
+          "wrapper": "34294be6758832a73882f89ca93ec48d53d6b1d6918deee26b8dbe636b98c8e1"
+        }
+      },
+      "tree": "5a2f9b4c8d43c5cf403ea52670495d7a1194e1d0",
+      "records_sha256": "f43588720863d97d784e5ad1f1e75407dca57281fe693c5f9f66f97a16f92e8f",
+      "exact_budgets_vs_verification": 48,
+      "nested_timers_s": {
+        "thermal_s": 31.45041757763829,
+        "advection_s": 25.56491939170519,
+        "linear_s": 18.843823772273026
+      }
+    },
+    "repeat": {
+      "backend": "D",
+      "service": "scientific",
+      "setup_s": 6.39514204201987,
+      "integration_s": 59.43544791714521,
+      "output_s": 0.038307290989905596,
+      "audit_s": 0,
+      "wall_s": 66.27429475000827,
+      "peak_MiB": 862.8125,
+      "global_factors": 4,
+      "solves": 2928,
+      "rk2_steps": 8784,
+      "years_hour": 54.31970288902321,
+      "days_second": 5.522503127050693,
+      "median_snapshot_us": 28.125010430812836,
+      "manifest": "3e7568a3f7b573ea958d991e9072ba349f9bceec739775886ba6ee38be186e7c",
+      "exact_endpoints": 48,
+      "exact_budgets": 48,
+      "exact_observations": 116,
+      "policy": {
+        "backend": "D",
+        "calendar": "2008-02 through 2009-01",
+        "cfl": 0.5,
+        "coupling": "ABA",
+        "hours": 12,
+        "machine": "arm64",
+        "numpy": "1.26.4",
+        "precision": "float64",
+        "python": "3.11.6",
+        "scipy": "1.17.1",
+        "service": "scientific",
+        "solver": "Direct LU64",
+        "stream": {
+          "binary": "90c4b4a1bf0e1af348fe2ff670d67e80835b475d9ff9c88fd5eb9903280a3d35",
+          "flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-dynamiclib",
+            "-fPIC",
+            "-install_name",
+            "stream.dylib"
+          ],
+          "source": "360d7e05531eb272b25f93c3ed29b8f630f4340e5f2d0469be101b85cc8c72c4"
+        },
+        "transport": "strict Stream SIMD"
+      },
+      "native": {
+        "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+        "flags": [
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-dynamiclib",
+          "-fPIC"
+        ],
+        "implementation": {
+          "binary": "f4bab03052f07c563d18b718a0c297eae5b5f06092af31a0024950e6e763ef3a",
+          "build": "f1e4f1e2d94ad98f04088cd0f1da04245bbc8c24cd0e99d5bd2dbcc382d00268",
+          "source": "1ea05b2b9d8c727609998a67d733aaaa5621ec16b5fff608d2c33b5d16542245",
+          "wrapper": "34294be6758832a73882f89ca93ec48d53d6b1d6918deee26b8dbe636b98c8e1"
+        }
+      },
+      "tree": "7fb3bb89188b6730d146194e5c64369068180796",
+      "records_sha256": "f43588720863d97d784e5ad1f1e75407dca57281fe693c5f9f66f97a16f92e8f",
+      "exact_budgets_vs_verification": 48,
+      "nested_timers_s": {
+        "thermal_s": 28.11299571127165,
+        "advection_s": 21.864045143360272,
+        "linear_s": 17.126051938335877
+      }
+    },
+    "I": {
+      "backend": "D",
+      "service": "interactive",
+      "setup_s": 5.311696959019173,
+      "integration_s": 51.689761499117594,
+      "output_s": 0,
+      "audit_s": 0,
+      "wall_s": 57.4956153340172,
+      "peak_MiB": 869.34375,
+      "global_factors": 4,
+      "solves": 2928,
+      "rk2_steps": 8784,
+      "years_hour": 62.613470246140054,
+      "days_second": 6.365702808357573,
+      "median_snapshot_us": 24.49951716698706,
+      "manifest": "52429cb842067dcee5482d22b8844846036926dc3ff6272fdae9fc2b2ae7686c",
+      "exact_endpoints": 48,
+      "exact_budgets": 0,
+      "exact_observations": 0,
+      "policy": {
+        "backend": "D",
+        "cfl": 0.5,
+        "coupling": "ABA",
+        "hours": 12,
+        "machine": "arm64",
+        "numpy": "1.26.4",
+        "precision": "float64",
+        "scipy": "1.17.1",
+        "service": "interactive",
+        "solver": "Direct LU64",
+        "stream": {
+          "binary": "651b2e4541213f2c3aa5a6e953f4072ae03e5620cce986991828608001a7ec20",
+          "flags": [
+            "-O3",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-dynamiclib",
+            "-fPIC",
+            "-install_name",
+            "stream.dylib"
+          ],
+          "source": "b9ec0175bc0dd49dcfb84d37e6f6e98973c97e7084e5c5e75387ef31bdabfc77"
+        }
+      },
+      "native": {
+        "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+        "flags": [
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-dynamiclib",
+          "-fPIC"
+        ],
+        "implementation": {
+          "binary": "2c77d2c0f031152392c6a8daaf51bf6d86c006c0cf4b71bb6f9ec90151a2970e",
+          "build": "f1e4f1e2d94ad98f04088cd0f1da04245bbc8c24cd0e99d5bd2dbcc382d00268",
+          "source": "1ea05b2b9d8c727609998a67d733aaaa5621ec16b5fff608d2c33b5d16542245",
+          "wrapper": "34294be6758832a73882f89ca93ec48d53d6b1d6918deee26b8dbe636b98c8e1"
+        }
+      },
+      "tree": "5a2f9b4c8d43c5cf403ea52670495d7a1194e1d0",
+      "records_sha256": "6b970b58df4acb1924a504f681c97711240587d50e8294bcf22499ae2376e28a"
+    },
+    "C": {
+      "backend": "C",
+      "service": "scientific",
+      "setup_s": 5.245241625001654,
+      "integration_s": 64.48391979397275,
+      "output_s": 0.04250466625671834,
+      "audit_s": 0,
+      "wall_s": 70.17245641699992,
+      "peak_MiB": 846.796875,
+      "global_factors": 4,
+      "solves": 2928,
+      "rk2_steps": 8784,
+      "years_hour": 51.30218014041001,
+      "days_second": 5.21572164760835,
+      "median_snapshot_us": 27.604022761806846,
+      "manifest": "db58866504a05acc84005add691a9c73ae98912f281234c226dbd7fd5a008a1b",
+      "exact_endpoints": 48,
+      "exact_budgets": 48,
+      "exact_observations": 116,
+      "policy": {
+        "backend": "C",
+        "cfl": 0.5,
+        "coupling": "ABA",
+        "hours": 12,
+        "machine": "arm64",
+        "numpy": "1.26.4",
+        "precision": "float64",
+        "scipy": "1.17.1",
+        "service": "scientific",
+        "solver": "Direct LU64",
+        "stream": null
+      },
+      "native": {
+        "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+        "flags": [
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-dynamiclib",
+          "-fPIC"
+        ],
+        "implementation": {
+          "binary": "feec81971a1c17c4ad813c8fd9cb8c5e727433189abbc620072b52576316a874",
+          "build": "f1e4f1e2d94ad98f04088cd0f1da04245bbc8c24cd0e99d5bd2dbcc382d00268",
+          "source": "1ea05b2b9d8c727609998a67d733aaaa5621ec16b5fff608d2c33b5d16542245",
+          "wrapper": "34294be6758832a73882f89ca93ec48d53d6b1d6918deee26b8dbe636b98c8e1"
+        }
+      },
+      "tree": "5a2f9b4c8d43c5cf403ea52670495d7a1194e1d0",
+      "records_sha256": "f43588720863d97d784e5ad1f1e75407dca57281fe693c5f9f66f97a16f92e8f",
+      "exact_budgets_vs_verification": 48,
+      "nested_timers_s": {
+        "thermal_s": 27.95071159634972,
+        "advection_s": 26.544844457355794,
+        "linear_s": 17.18105790199479
+      }
+    }
+  },
+  "continuation_and_interactive": {
+    "restarted_exact": 4,
+    "checkpoint_sha256": "bc6eb37e401e4c889e7d2ae15a4b442dbf4edc6b3a10ff9e68e0bd5890e0de2b",
+    "first_pair_s": 2.787564709025901,
+    "warm_pair_ms": [
+      45.147292024921626,
+      46.3370083947666
+    ],
+    "snapshot_us": [
+      26.10401134006679,
+      34.677700023166835
+    ]
+  },
+  "earlier_matched_integration_speedups_vs_reconstructed_E04f": {
+    "E04g-6a": {
+      "verification": 1.92,
+      "scientific": 3.5,
+      "interactive": 4.19
+    },
+    "E04g-6b": {
+      "SX1-12": 5.22,
+      "SX1-24": 6.93
+    }
+  }
+}

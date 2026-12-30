@@ -1,79 +1,17 @@
 # Fixed winter layer · current project state
 
-**31 December 2026 · [E04g-6b](docs/engineering/e04g6b_lightweight.md) complete.**
-Keep D50 for scientific and full-fidelity interactive work. Over five years
-the seeded thermal predictor SX1-12 reduced paired wall time from 255.00
-to 198.50 s with 0.0000537% relative B0 area RMS discrepancy. SX1-24
-took 152.64 s but failed the same winter frontal checks as daily LU.
-Both miss scientific solver limits. Test, do not adopt, these two
-approximations alongside D50 under sharp inputs; no visual qualification.
-
-**31 December 2026 · [E04g-6a](docs/engineering/e04g6a_services.md) complete.**
-Opt-in verification, scientific and interactive reporting share D50's
-mathematical operators. Scientific retained exact monthly budgets and
-both compact services reproduced all tested states over five years.
-Scientific is the preferred routine candidate, not an accepted production
-journal. Interactive latency excludes rendering and painting. No adoption.
-
-**31 December 2026 · [E04g-5d](docs/engineering/e04g5d_decade.md) concludes timestep qualification.**
-Production and historical reproduction remain native CG64, 12 h/.25.
-Recommend strict Stream + Direct LU64, 12 h/.50 (D50) for future
-scientific policy, not automatic adoption. In ten continuous years Q6
-matched saved daily states but omitted noon observations. Genuine daily
-D24 missed the Gulf Stream p99 gate in both winter windows; exploration
-only. Keep 6 h/.125 as a finite comparison, not truth.
-Retire all 18 h policies (sparse coincidences, more factors, unnecessary
-calendar complexity); retain prior evidence and do not reopen 36–72 h.
-
-**30 December 2026 · [E04g-4d](docs/engineering/e04g4d_full_precision.md)
-concludes E04g-4.** Carry strict Stream + reusable Direct LU64 (D) into
-further qualification. [Matched measurements](docs/engineering/e04g4d_results.json)
-show 1.452× annual integration versus freshly reconstructed E04f; D is
-near-equivalent, not bitwise CG. Keep native CG64 as the scientific
-default and reproduction route. Native + Direct (C) needs no NEON.
-
-**Decision:** computational mixed-precision exploration is closed. Keep
-states, stages, transport, geometry, matrices, solutions, budgets, residuals,
-reference and restart data float64, with compact integer indices. On this
-host and service the reduced-precision gains did not justify complexity
-and numerical effects. Historical trials are evidence, not active arms.
-
-**30 December 2026 · [E04g-4c](docs/engineering/e04g4c_simd.md) complete.**
-The strongest exact candidate pairs neighbouring faces with two-lane
-float64 NEON. Its kernel advantage shrank to a small full-year gain.
-[Measurements](docs/engineering/e04g4c_results.json) do not justify
-global fast math or switching defaults. Experimental state products
-now explicitly deny production acceptance.
-
-**30 December 2026 · [E04g-4b](docs/engineering/e04g4b_precision.md) complete.**
-The full-service precision [frontier](docs/engineering/e04g4b_results.json)
-favours float64 reusable LU for near-equivalent research execution. Float32
-LU with one wide refinement met the original measured guards but cost more
-time than LU64. Solving only for the increment sharply reduced the raw
-single-precision error, not enough to pass. Retain the original CG default.
-These are isolated evaluations, not scientific histories.
-
-**30 December 2026 · [E04g-4a](docs/engineering/e04g4a_memory.md) complete.**
-Native transport now uses checked compact indices, independent conservative
-bins in the face loop, sparse openings and reusable scratch. Full CG reporting
-retains every observation. Four matched years reproduced E04f fields exactly;
-see [measurements](docs/engineering/e04g4a_results.json) for memory trade-offs.
-No change to the precision, compiler arithmetic, solver or integration policy.
-
-**30 December 2026 · [E04g-3](docs/engineering/e04g3_implicit_solver.md) complete.**
-The qualified solver remains float64 line-preconditioned CG at 1e−14.
-Reused global LU and fixed line corrections are research candidates,
-not accepted scientific policies. See the [frontier](docs/engineering/e04g3_results.json)
-for matched times and original guard failures. No mixed precision,
-timestep change or reduced bookkeeping was introduced.
-
-**30 December 2026 · [E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) complete.**
-Matched native year 188.20 → 175.68 s with full evidence (default);
-162.27 s with experimental daily detail. Both reproduced the original
-E04f decoded states and tendencies exactly. Daily monitoring misses
-transient features and is not full-service evidence. No approximate mode
-qualified. [E04g-1](docs/engineering/e04g1_numerical_fidelity.md) remains
-the comparison contract.
+**31 December 2026 · E04 complete.** [Final integration and decisions](docs/engineering/e04g6c_closure.md)
+adopt [Annual](src/ssta_model/execution.py) for new supported paired research:
+float64, 12 h ABA, CFL .50, reusable Direct LU64 and scientific reporting.
+Automatic D (strict Stream on compatible Apple Silicon), otherwise C (native).
+Verification retains detailed diagnostics. Interactive runs the same maths,
+not a scientific record. The maintained scope is February 2008–January 2009
+on the admitted grids; the [decade](docs/engineering/e04g5d_decade.md)
+establishes near-equivalence, not identity to CG or observational skill.
+Reproduce historical work with its own settings, including native CG64,
+12 h/.25 for the reference. Never reinterpret existing experiment IDs.
+Keep numerical and restart precision at float64. No mixed precision,
+relaxed arithmetic, daily or 18 h adoption. **Next: E05 storage and output.**
 
 **[E04f](docs/engineering/e04f_integrated_qualification.md) · Outcome A.**
 Direct E03d → E04e native speedup 1.52× end to end. Both backends
@@ -151,7 +89,7 @@ removes heat even though its direct concentration effect cancels. See
 Preserve **γ = 16.072239642825945 W m⁻² K⁻¹** for historical reference
 experiments, audit references, engineering equivalence benchmarks and
 historical V04-R replay. Reproduce deliberate sensitivity overrides as
-executed. **γ = 16 W m⁻² K⁻¹** is the intended future V05 convention only.
+executed. **γ = 16 W m⁻² K⁻¹** is a rounded candidate for V05 only.
 It is not a reinterpretation of old scores or a change to defaults.
 
 ## Findings worth carrying forward
@@ -282,33 +220,31 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-5d** (complete) — [Paired decade and direct costs](docs/engineering/e04g5d_decade.md); retain Q6 for daily reporting and D24 for exploration only.
 - **E04g-6a** (complete) — [Reporting separation and measured costs](docs/engineering/e04g6a_services.md).
 - **E04g-6b** (complete) — [Lightweight execution and error attribution](docs/engineering/e04g6b_lightweight.md).
-- **E04g-6c** (recommended next, not started) — Sharp painted anomalies, predictor invalidation, polar alternating memory and visual responsiveness before V04-R.
-- **E04g-6d/e** (deferred) — Backend selection, final integrated qualification and adoption decisions.
-  Future automatic selection: D (strict Stream + Direct LU64) on qualified
-  Apple Silicon only, C (portable native + Direct LU64) on other qualified
-  hosts. Check CPU/ISA, OS, compiler, library and numerical admission before
-  choosing. ARM alone is insufficient. Offer reproducible explicit overrides,
-  R (native CG64) for reference/reproduction and A (Stream CG64) for qualified
-  bitwise execution. Record backend, compiler, solver, arithmetic and binary/source
-  identity. Reject incompatible caches or resumes. Only capability absence
-  permits documented pre-run D→C fallback; otherwise report incompatibility.
-  Never switch mid-run or conceal scientific failure by retrying another solver.
-  Historical comparison arms: original line-preconditioned CG (1e−14, reference
-  and reproduction); reusable global sparse direct LU (preferred near-equivalent
-  scientific candidate); three fixed preconditioned corrections (aggressive
-  scientific candidate); two (interactive candidate). These are float64 incomplete solves, not reduced precision. Both fixed policies fail
-  reference acceptance and remain experimental. Reject one for science.
-  Consider sharing factors across forcing or ensemble members only for identical
-  operators including timestep. No ensemble execution is authorized here.
+- **E04g-6c** (complete) — [Final execution integration and E04 closure](docs/engineering/e04g6c_closure.md), including backend selection and final qualification.
 - **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — float32 archival fields, scale-offset integer packing, controlled quantisation, lossless compression, selective retention, output frequency and downstream fidelity. Distinct from float64 restart and computation; no policy change.
-- **E06** — Independent engineering verification and acceptance; reserve independent holdbacks.
-- **V04-R** — Interactive restoration and historical replay.
-- **U01–U12** — Personal scientific understanding and consolidation in a separate interactive ChatGPT conversation.
-- **V05** — Stochastic atmospheric forcing development. Later long integrations,
+- **E06** — Remaining engineering consolidation, independent qualification and acceptance; reserve independent holdbacks.
+- **V04-R** — Restore the visual simulator first on full-fidelity
+  LU64-12, retaining historical replay. Then integrate and evaluate
+  [SX1-12 and SX1-24](docs/engineering/e04g6b_lightweight.md) for fast interaction
+  and rapid exploration respectively. Invalidate and reseed predictor history
+  after external edits; handle discontinuous donors and missing or incompatible
+  restart history. Stress sharp positive/negative paint, Gaussian and single-cell
+  anomalies, repeated strokes and frequent reseeding, polar checkerboards,
+  stiff thermal modes, Gulf Stream and rapid obduction, coasts and artificial
+  boundaries. Test pause, restart and mode switching. Assess actual visual
+  fidelity, latency, rendering, sustained responsiveness and throughput with
+  and without frequent perturbations. Neither approximation passes scientific residuals.
+- **U01–U12** — Scientific consolidation, mathematical derivation, independent explanation and master's viva preparation in a separate interactive ChatGPT conversation.
+- **V05** — Further scientific development and validation, including stochastic atmospheric forcing. Later long integrations,
   ensembles, analysis and dissertation work remain conditional. The
   [future design](docs/a14_future_research_design.md) is precision planning,
   not a production requirement or evidence of predictive skill.
 
+
+- **Final dissertation/publication preparation** — Preserve the complete repository
+  on a permanent `research-archive` branch at a tagged commit, then streamline
+  main for lightweight reproduction. No history rewrite or parallel development.
+  Do not perform this consolidation during engineering.
 
 ### Owner-approved consolidation before V05
 

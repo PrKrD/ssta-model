@@ -11,6 +11,11 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+**E04 closed · [E04g-6c synthesis](e04g6c_closure.md).** [Maintained usage](command_catalogue.md#maintained-paired-year)
+and [annual measurements](e04g6c_results.json). Scientific is the new annual
+research default, not a replacement for historical journals. Nineteen verified
+within scope; ENG-021–023 remain with E05 and ENG-024 with V04-R.
+
 [E04g-6b](e04g6b_lightweight.md) compares nine solvers at two clocks.
 [Measurements](e04g6b_results.json) include 13 continuous five-year paths.
 Carry SX1 to sharp-input testing only; no scientific acceptance.

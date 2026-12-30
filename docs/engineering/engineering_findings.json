@@ -751,9 +751,9 @@
       "original": "e01_original_findings.json#/records/13",
       "severity": "Medium",
       "owner": "E04c",
-      "scope": "E04e native and NumPy monthly pair, portable and full E03d grids. Also E04f annual B0/control qualification.",
+      "scope": "E04e native and NumPy monthly pair, portable and full E03d grids. Also E04f annual B0/control qualification. Maintained annual verification and explicitly reduced services.",
       "status": "Corrected and verified",
-      "disposition": "Reverified E04d observation and full thermal records after native projection and paired face changes. Same-backend replay exact.",
+      "disposition": "Shared RK face work retained. Service-specific cost and output measured separately, without treating omitted observations as verified.",
       "history": [
         {
           "date": "2026-12-29",
@@ -868,9 +868,22 @@
           "prior_checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures.",
           "prior_reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
           "prior_future_owner": "E06"
+        },
+        {
+          "date": "2026-12-31",
+          "stage": "E04g-6c",
+          "status": "Corrected and verified",
+          "prior_owner": "E04c",
+          "prior_status": "Corrected and verified",
+          "prior_scope": "E04e native and NumPy monthly pair, portable and full E03d grids. Also E04f annual B0/control qualification.",
+          "prior_disposition": "Reverified E04d observation and full thermal records after native projection and paired face changes. Same-backend replay exact.",
+          "prior_outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
+          "prior_checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring. E04g-4d retains float64 computation and restart after insufficient repeatable mixed-precision gains for the added complexity and numerical effects on this workload. Archival precision remains E05.",
+          "prior_reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
+          "prior_future_owner": "E06"
         }
       ],
-      "outstanding": "No reduced coverage authorized. Remaining kernel, thermal and storage costs are separate investigations; E06 independent verification reserved.",
+      "outstanding": "E05 output cost and E06 independent qualification remain separate. Compact services are not accepted histories.",
       "reopen": "Reopen on changed bin order, trace or buffer lifetime, backend semantics, monitoring, safety or timing regression.",
       "verification_evidence": [
         "e02b_performance_baseline.md",
@@ -938,7 +951,10 @@
         "../../tests/test_e04g6a.py",
         "e04g6b_lightweight.md",
         "e04g6b_results.json",
-        "../../tests/test_e04g6b.py"
+        "../../tests/test_e04g6b.py",
+        "e04g6c_closure.md",
+        "e04g6c_results.json",
+        "../../tests/test_e04g6c.py"
       ],
       "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring. E04g-4d retains float64 computation and restart after insufficient repeatable mixed-precision gains for the added complexity and numerical effects on this workload. Archival precision remains E05.",
       "future_owner": "E06"

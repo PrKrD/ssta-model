@@ -2,6 +2,50 @@
 
 [Current command catalogue](engineering/command_catalogue.md) · [Ownership and migrations](engineering/e03c_repository_restructuring.md)
 
+## Maintained execution after E04
+
+[Annual](../src/ssta_model/execution.py) composes existing interfaces.
+[Examples](engineering/command_catalogue.md#maintained-paired-year) ·
+[Decisions](engineering/e04g6c_closure.md)
+
+```mermaid
+flowchart TD
+  A[Signed Annual24 inputs + fixed H + wet pairs] --> B[Admit both grids and control/B0 cases]
+  B --> C{Resolve once}
+  C -->|auto or explicit D/C| D[Stream or native + LU64 / 12 h ABA / .50]
+  C -->|explicit R| R[Native CG64 / 12 h ABA / .25]
+  D --> V[Verification: shared month + independent audit]
+  R --> V
+  D --> S[Scientific: shared month + scalar accounting]
+  D --> I[Interactive: persistent half-day advancement]
+  V --> F[Detailed maps and stage files]
+  S --> O[Owned observations, summaries and paired restart]
+  I --> T[Owned snapshot]
+```
+
+The base case remains the authenticated reference, **not** a report of
+the accelerated solver or effective CFL. Read the top-level policy with
+the base cases in the run identity. [Accelerated bindings](../src/ssta_model/core/accelerated.py)
+apply the qualified .50 subcycle count at the original .25 adapter call;
+they do not widen the public transport bound. Stream replaces only native
+RHS and accounting, not thermal face arithmetic. Its separate strict
+[translation unit](../src/ssta_model/physics/stream.c) contains the 4c
+float64 two-lane variant without experimental precision branches.
+The native ABI checks typed extents and disjoint scratch. Runtime protection
+excludes writable face bins, not physical coefficients or connectivity.
+
+Each hemisphere and phase owns one fixed-system solver and scratch.
+The stepper checks the geometry, masses, exchange, damping and matrix;
+a second matrix is refused rather than reusing a stale factor. A new
+trajectory rebuilds systems. Control endpoints bracket the whole month;
+inflow face means are interpolated at physical RK times. No model or
+numerical code depends on a file format chosen for compact observations.
+Verification retains its own detailed writer and audit. Scientific
+checkpoints bind calendar position and four exact endpoints to the run
+identity; no sparse factors, scratch or emitted samples are restart state.
+
+## Historical and shared execution
+
 **Current scientific admission:** [E03a](engineering/e03a_case_and_input_architecture.md)
 binds the [paired plan](../src/ssta_model/prospective.py) to
 [prepared arrays](../src/ssta_model/data/scientific.py), not to API startup,

@@ -5,6 +5,14 @@
 
 ## Current scientific route
 
+For new supported research, use the [Annual Python interface](docs/engineering/command_catalogue.md#maintained-paired-year).
+It defaults to scientific reporting, automatic strict Stream (D) or native
+(C) transport, reusable Direct LU64 and 12 h ABA at CFL .50. Select
+verification for full diagnostics or interactive for persistent 12 h steps.
+[Final E04 results](docs/engineering/e04g6c_closure.md) cover both hemispheres,
+February 2008–January 2009. Existing headless commands and historical case
+definitions remain unchanged. E05 concerns storage, not numerical precision.
+
 Start with the [command and ownership catalogue](docs/engineering/command_catalogue.md).
 The prospective B0/control pair models **potential-temperature anomalies of
 a geographically varying, fixed late-winter layer**, not skin SST. It uses
@@ -13,7 +21,7 @@ transport with paired exchange, zero initial and incoming anomalies, and
 half-day CN/ABA steps. [E03d](docs/engineering/e03d_representative_scale_qualification.md)
 qualifies the separate real February–March 2008 command, not the full
 five-year admission. [E04a](docs/engineering/e04a_history_verification.md) uses compact v3 receipts for
-new runs. [E04b](docs/engineering/e04b_execution_identity_efficiency.md) binds execution inputs at admission.
+new headless journals. [E04b](docs/engineering/e04b_execution_identity_efficiency.md) binds execution inputs at admission.
 Inactive damage can go undetected between full checks. Require successful
 completion and verify the full history before analysis. See the catalogue
 for launch and restart. [E04c](docs/engineering/e04c_monitoring_and_diagnostics.md)
@@ -27,13 +35,13 @@ twelve months through January 2009 with a July restart and full audits.
 diagnostic work and keeps full reporting by default. Daily detail is
 experimental and omits observations, not physical checks.
 [E04g-3](docs/engineering/e04g3_implicit_solver.md) compares solver cost and heat-budget
-error in isolated trials. Production CG and its acceptance limits are unchanged.
+error in isolated trials. Historical CG and its acceptance limits are unchanged.
 
 [E04g-4a](docs/engineering/e04g4a_memory.md) reduces native face traffic and
 full-reporting scratch without changing the annual trajectory.
 
 [E04g-4b](docs/engineering/e04g4b_precision.md) compares experimental
-precision choices. The scientific default remains float64 CG.
+precision choices. The historical reference remains float64 CG.
 
 [E04g-4c](docs/engineering/e04g4c_simd.md) compares optional Apple Silicon
 vector kernels with strict, contracted and approximate arithmetic. No new
@@ -41,14 +49,14 @@ compiler flags are required for normal runs.
 
 [E04g-4d](docs/engineering/e04g4d_full_precision.md) compares six float64
 configurations with fresh E04f years. Stream plus reusable Direct LU64
-is the research recommendation, not a change to the default.
+is now the preferred Annual backend; older commands retain their defaults.
 
 [E04g-5a](docs/engineering/e04g5a_timestep.md) explains the coupling and
 transport clocks. [E04g-5b](docs/engineering/e04g5b_cfl.md) tests both
 together and finds a winter Gulf Stream failure at daily coupling.
 [E04g-5c](docs/engineering/e04g5c_splitting.md) tests daily alternatives.
 [E04g-5d](docs/engineering/e04g5d_decade.md) recommends half-day CFL 0.50
-after ten continuous years; production stays at 0.25.
+after ten continuous years; historical reproduction stays at 0.25.
 [E04g-6a](docs/engineering/e04g6a_services.md) separates opt-in verification,
 scientific reporting and persistent interactive advancement without changing
 the numerical method. [E04g-6b](docs/engineering/e04g6b_lightweight.md)

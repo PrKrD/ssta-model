@@ -3,6 +3,19 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+**31 December 2026 amendment · [E04g-6c](docs/engineering/e04g6c_closure.md).**
+Owner-authorised adoption supersedes the earlier candidate-only decision for
+**new Annual runs only**. D50 (C50 when strict Stream is unavailable) changes
+the scaled CN solve to sparse Direct LU64 and the absolute-face CFL ceiling
+to .50, not the 12 h ABA clock or the physical case. Retain the signed
+Annual24 inputs, fixed geographic late-winter H, original damping, zero start,
+paired exchange, zero subsurface input anomaly and matched RK-time control
+interpolation. Positive heat input warms the layer. The base admission records
+the reference settings; the execution policy records the effective overrides.
+[Integrated checks](docs/engineering/e04g6c_results.json) compare like workloads,
+not skill against observations. No migration of old runs, no approximate solve,
+no relaxation of the scientific residuals or adoption of a new storage format.
+
 [E04g-6b](docs/engineering/e04g6b_lightweight.md) (31 December 2026):
 the experimental interactive path predicts area-scaled thermal increments,
 not the full coupled update. SX1 seeds each forcing month with two

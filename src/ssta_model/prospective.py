@@ -342,7 +342,7 @@ def runtime_guard(admission, runners):
             [
                 k
                 for k, v in fields.items()
-                if isinstance(v, np.ndarray) and k not in ("_sx", "_sy", "_q")
+                if isinstance(v, np.ndarray) and k not in ("_sx", "_sy", "_q", "_bins")
             ],
         )
 
