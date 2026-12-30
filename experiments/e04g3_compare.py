@@ -212,10 +212,10 @@ def replay(left, right):
     return count
 
 
-def summarise(path, grids, n):
+def summarise(path, grids, n, *, directory=D):
     f = fidelity(path, grids, n)
     t = performance(path)
-    save(D / (path.name + ".details.json"), dict(fidelity=f, performance=t))
+    save(directory / (path.name + ".details.json"), dict(fidelity=f, performance=t))
     peak = max(
         (k for k in f["regions"] if "/B0/" in k),
         key=lambda k: f["regions"][k]["volume"]["rms_K"],

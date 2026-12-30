@@ -32,6 +32,9 @@ error in isolated trials. Production CG and its acceptance limits are unchanged.
 [E04g-4a](docs/engineering/e04g4a_memory.md) reduces native face traffic and
 full-reporting scratch without changing the annual trajectory.
 
+[E04g-4b](docs/engineering/e04g4b_precision.md) compares experimental
+precision choices. The scientific default remains float64 CG.
+
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
 ```sh

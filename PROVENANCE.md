@@ -3,6 +3,15 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-4b](docs/engineering/e04g4b_precision.md) (30 December 2026):
+precision trials preserve original double inputs, geometry, residual
+evaluation, physical ledgers and reporting. Separate policies for stored
+slopes, limiter arithmetic, face values, reduced LU and rounded B outputs
+are opt-in only. Single precision in the absolute solution produced
+measurable drift; solving for an increment reduced it, while full residual
+refinement restored the measured physical criteria. No change to scientific
+thresholds, accepted history, archival precision, forcing or solver default.
+
 [E04g-4a](docs/engineering/e04g4a_memory.md) (30 December 2026):
 new native ABI and package identity, not a discretisation change. Compact
 packed indices and earlier independent flux binning keep wet-pairs-v2,

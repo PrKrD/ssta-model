@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-4b](e04g4b_precision.md) measures mixed-precision transport and
+thermal errors. [Results](e04g4b_results.json) distinguish experimental
+trajectories from reference qualification.
+
 [E04g-4a](e04g4a_memory.md) qualifies compact transport and exact diagnostics
 against E04f. [Data](e04g4a_results.json) separate estimated reads from RSS.
 

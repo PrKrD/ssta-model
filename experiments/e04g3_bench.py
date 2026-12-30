@@ -17,8 +17,7 @@ def read(p):
     return json.loads(p.read_bytes())
 
 
-def admit():
-    old = ROOT / "runs/e04g2"
+def admit(old=ROOT / "runs/e04g2"):
     a = prospective.admit(
         ROOT,
         "native",
@@ -34,7 +33,7 @@ class Captured(Exception):
     pass
 
 
-def sample(r, i):
+def sample(r, i, *, directory=D):
     phase = "L_control" if r.control else "L0"
 
     def state(p, j):
@@ -70,7 +69,7 @@ def sample(r, i):
     import tempfile
 
     with (
-        tempfile.TemporaryDirectory(dir=D) as tmp,
+        tempfile.TemporaryDirectory(dir=directory) as tmp,
         patch.object(diffusion, "cg", capture),
         patch.object(r.s, "step", stage),
     ):
@@ -101,7 +100,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(name, tag, months, prior=None):
+def run(name, tag, months, prior=None, *, experiment=None):
     import os
     import resource
     import time
@@ -112,11 +111,12 @@ def run(name, tag, months, prior=None):
 
     if not __debug__ or not tag.isalnum() or not 1 <= months <= 12:
         raise ValueError("Invalid trial")
-    root = D / tag
+    directory = D if experiment is None else experiment.directory
+    root = directory / tag
     root.mkdir()
     start = time.perf_counter()
     cpu = time.process_time()
-    a, rs, f = admit()
+    a, rs, f = admit() if experiment is None else admit(experiment.cache)
     history = GuardedHistory(root, a, rs, f, annual=True)
     lib = D / "lines.so"
     identity = dict(
@@ -125,16 +125,24 @@ def run(name, tag, months, prior=None):
         experimental=True,
         artifacts={
             p.name: digest(p)
-            for p in [
-                lib,
-                Path(__file__),
-                Path(__file__).with_name("e04g3_solver.py"),
-                Path(__file__).with_name("e04g3_lines.c"),
-            ]
+            for p in (
+                []
+                if experiment is not None
+                else [
+                    lib,
+                    Path(__file__),
+                    Path(__file__).with_name("e04g3_solver.py"),
+                    Path(__file__).with_name("e04g3_lines.c"),
+                ]
+            )
         },
     )
+    if experiment is None:
+        ev = {k: Trial(r, name, lib) for k, r in rs.items()}
+    else:
+        identity.update(experiment.identity())
+        ev = {k: experiment.trial(r) for k, r in rs.items()}
     save(root / "trial.json", identity)
-    ev = {k: Trial(r, name, lib) for k, r in rs.items()}
     out = root / "output"
     previous = {}
     starts = 1
@@ -142,18 +150,18 @@ def run(name, tag, months, prior=None):
         if (
             not prior.isalnum()
             or months != 2
-            or read(D / prior / "trial.json") != identity
+            or read(directory / prior / "trial.json") != identity
         ):
             raise ValueError("Not a matched experiment")
         starts = 2
     for h in ("north", "south"):
         for phase in ("L_control", "L0"):
             if prior:
-                path = D / prior / "output" / phase / h / "2008-02/states.nc"
+                path = directory / prior / "output" / phase / h / "2008-02/states.nc"
                 if (
                     digest(path)
-                    != read(D / prior / "result.json")["states"][
-                        str(path.relative_to(D / prior))
+                    != read(directory / prior / "result.json")["states"][
+                        str(path.relative_to(directory / prior))
                     ]
                 ):
                     raise ValueError("Changed restart")
@@ -178,6 +186,8 @@ def run(name, tag, months, prior=None):
                 )
                 provenance = history.provenance("refinement" if fine else phase, h)
                 provenance["experimental_solver"] = name
+                if experiment is not None:
+                    provenance["experimental_precision"] = identity["precision"]
                 result = r.month(
                     i,
                     initial,
