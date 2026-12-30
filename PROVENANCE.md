@@ -3,6 +3,16 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-5d](docs/engineering/e04g5d_decade.md) (31 December 2026):
+the research calendar extends the authenticated Annual24 PC slice
+through January 2018, preserving the original 60 intervals, fixed
+maps, exact damping, zero initial state and each arm’s own control.
+No repeated years, new calibration or production admission. The
+paired decade and two mature seasonal windows support recommending
+12 h/.50 D50, not replacing 12 h/.25 CG64. Daily Q6 changes reporting;
+D24 again fails locally. Historical evidence and the six live document
+preimages are retained with the local completion record.
+
 [E04g-5c](docs/engineering/e04g5c_splitting.md) (30 December 2026):
 the user supersedes the 18 h research recommendation in 5b. Retire
 all such schedules for calendar alignment, common dates and simpler

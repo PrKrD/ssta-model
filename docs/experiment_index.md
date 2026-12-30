@@ -216,9 +216,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04g-5a](engineering/e04g5a_timestep.md) | E04f, N and V evidence, E04g-4d | Calendar cost, stability and clock sensitivity | Two-month coupled and fixed-control screens; isolated transport only above 0.25. No adoption | M |
 | [E04g-5b](engineering/e04g5b_cfl.md) | E04g-5a, V02, E04f | Coupled clocks, transport and stiff-mode tests | Daily fails developed Gulf Stream; half-day 0.50 experimental only | M |
 | [E04g-5c](engineering/e04g5c_splitting.md) | N02, V02, E04g-5b | Recover daily frontal accuracy? | Two thermal solves recover gates; 12 h/.50 preferred, 18 h retired | M |
+| [E04g-5d](engineering/e04g5d_decade.md) | E04f, E04g-5b/c | Does acceleration preserve decade statistics? | D50 recommended, Q6 shared states exact, daily winter p99 failure repeats | M |
 
 ## Deferred work
 
-**D** · E04g-5d and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04g-6 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

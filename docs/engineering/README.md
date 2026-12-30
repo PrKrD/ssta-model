@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-5d](e04g5d_decade.md) compares five paired decade integrations
+and fresh E04f timings. [Results](e04g5d_results.json) support D50
+for future science, Q6 for daily sampling and D24 only for exploration.
+
 [E04g-5c](e04g5c_splitting.md) isolates the daily frontal error.
 [Matched measurements](e04g5c_results.json) support half-day CFL 0.50
 for qualification, not adoption; 18 h policies are retired.

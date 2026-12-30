@@ -1,12 +1,12 @@
 # Fixed winter layer · current project state
 
-**30 December 2026 · [E04g-5c](docs/engineering/e04g5c_splitting.md) complete.**
-Production and historical reproduction remain 12 h/.25 CN/ABA.
-The user prefers 12 h/.50 for scientific qualification; 6 h/.125
-is a finite comparator. Original daily .50 is exploratory only. The
-[daily alternatives](docs/engineering/e04g5c_results.json) that recover
-accuracy still require two thermal solves per day. Q6 reproduces
-half-day states at daily endpoints, not the missing noon samples.
+**31 December 2026 · [E04g-5d](docs/engineering/e04g5d_decade.md) concludes timestep qualification.**
+Production and historical reproduction remain native CG64, 12 h/.25.
+Recommend strict Stream + Direct LU64, 12 h/.50 (D50) for future
+scientific policy, not automatic adoption. In ten continuous years Q6
+matched saved daily states but omitted noon observations. Genuine daily
+D24 missed the Gulf Stream p99 gate in both winter windows; exploration
+only. Keep 6 h/.125 as a finite comparison, not truth.
 Retire all 18 h policies (sparse coincidences, more factors, unnecessary
 calendar complexity); retain prior evidence and do not reopen 36–72 h.
 
@@ -264,8 +264,8 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-5a** (complete) — Timestep architecture, stability, costs and bounded sensitivity.
 - **E04g-5b** (complete) — Coupled calendar and uniform CFL screens, developed holdbacks and annual comparisons.
 - **E04g-5c** (complete) — Daily splitting, local loss and transport placement.
-- **E04g-5d** (recommended next, not started) — Integrated timestep and performance qualification of 12 h/.50; Q6 only as a daily-output comparison.
-- **E04g-6** (deferred) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
+- **E04g-5d** (complete) — [Paired decade and direct costs](docs/engineering/e04g5d_decade.md); retain Q6 for daily reporting and D24 for exploration only.
+- **E04g-6** (recommended next, not started) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
   Test sharp painted anomalies for polar alternating memory in E04g-6/V04-R.
   Future automatic selection: D (strict Stream + Direct LU64) on qualified
   Apple Silicon only, C (portable native + Direct LU64) on other qualified

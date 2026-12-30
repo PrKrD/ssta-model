@@ -928,7 +928,10 @@
         "../../tests/test_e04g5b.py",
         "e04g5c_splitting.md",
         "e04g5c_results.json",
-        "../../tests/test_e04g5c.py"
+        "../../tests/test_e04g5c.py",
+        "e04g5d_decade.md",
+        "e04g5d_results.json",
+        "../../tests/test_e04g5d.py"
       ],
       "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring. E04g-4d retains float64 computation and restart after insufficient repeatable mixed-precision gains for the added complexity and numerical effects on this workload. Archival precision remains E05.",
       "future_owner": "E06"

@@ -47,7 +47,8 @@ is the research recommendation, not a change to the default.
 transport clocks. [E04g-5b](docs/engineering/e04g5b_cfl.md) tests both
 together and finds a winter Gulf Stream failure at daily coupling.
 [E04g-5c](docs/engineering/e04g5c_splitting.md) tests daily alternatives.
-Half-day CFL 0.50 is preferred for qualification; production stays at 0.25.
+[E04g-5d](docs/engineering/e04g5d_decade.md) recommends half-day CFL 0.50
+after ten continuous years; production stays at 0.25.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
