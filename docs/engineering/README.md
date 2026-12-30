@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-6b](e04g6b_lightweight.md) compares nine solvers at two clocks.
+[Measurements](e04g6b_results.json) include 13 continuous five-year paths.
+Carry SX1 to sharp-input testing only; no scientific acceptance.
+
 [E04g-6a](e04g6a_services.md) separates verification, scientific and
 interactive services. [Measurements](e04g6a_results.json) include annual
 costs, five-year comparisons and warm snapshot latency. No default change.

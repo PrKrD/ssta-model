@@ -51,7 +51,9 @@ together and finds a winter Gulf Stream failure at daily coupling.
 after ten continuous years; production stays at 0.25.
 [E04g-6a](docs/engineering/e04g6a_services.md) separates opt-in verification,
 scientific reporting and persistent interactive advancement without changing
-the numerical method.
+the numerical method. [E04g-6b](docs/engineering/e04g6b_lightweight.md)
+compares 18 interactive solver and clock combinations. The seeded
+predictor is experimental; retain D50 for full fidelity.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

@@ -3,6 +3,18 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-6b](docs/engineering/e04g6b_lightweight.md) (31 December 2026):
+the experimental interactive path predicts area-scaled thermal increments,
+not the full coupled update. SX1 seeds each forcing month with two
+three-correction solves, then extrapolates the last two increments and
+corrects once. This supersedes carrying plain fixed counts as the main
+interactive candidates, not scientific acceptance. D50 remains the
+temperature comparator. The March 2010 finite reference is a separate
+one-month sensitivity check. All approximate paths miss strict physical
+limits. The direct [measurements](docs/engineering/e04g6b_results.json)
+exclude the misbound pilot grid; full histories and implementation
+preimages remain local. No changes to forcing, fixed H or production.
+
 [E04g-6a](docs/engineering/e04g6a_services.md) (31 December 2026):
 explicit service selection is separate from the D50 numerical policy.
 Scientific retains the original scalar heat budget and checks every

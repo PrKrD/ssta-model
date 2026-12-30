@@ -1,5 +1,13 @@
 # Fixed winter layer · current project state
 
+**31 December 2026 · [E04g-6b](docs/engineering/e04g6b_lightweight.md) complete.**
+Keep D50 for scientific and full-fidelity interactive work. Over five years
+the seeded thermal predictor SX1-12 reduced paired wall time from 255.00
+to 198.50 s with 0.0000537% relative B0 area RMS discrepancy. SX1-24
+took 152.64 s but failed the same winter frontal checks as daily LU.
+Both miss scientific solver limits. Test, do not adopt, these two
+approximations alongside D50 under sharp inputs; no visual qualification.
+
 **31 December 2026 · [E04g-6a](docs/engineering/e04g6a_services.md) complete.**
 Opt-in verification, scientific and interactive reporting share D50's
 mathematical operators. Scientific retained exact monthly budgets and
@@ -273,8 +281,8 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-5c** (complete) — Daily splitting, local loss and transport placement.
 - **E04g-5d** (complete) — [Paired decade and direct costs](docs/engineering/e04g5d_decade.md); retain Q6 for daily reporting and D24 for exploration only.
 - **E04g-6a** (complete) — [Reporting separation and measured costs](docs/engineering/e04g6a_services.md).
-- **E04g-6b** (recommended next, not started) — Lightweight solver and D24 combinations under fixed service contracts; separate numerical error from reporting.
-- **E04g-6c** (deferred) — Sharp painted anomalies, polar alternating memory, stress and visual responsiveness before V04-R.
+- **E04g-6b** (complete) — [Lightweight execution and error attribution](docs/engineering/e04g6b_lightweight.md).
+- **E04g-6c** (recommended next, not started) — Sharp painted anomalies, predictor invalidation, polar alternating memory and visual responsiveness before V04-R.
 - **E04g-6d/e** (deferred) — Backend selection, final integrated qualification and adoption decisions.
   Future automatic selection: D (strict Stream + Direct LU64) on qualified
   Apple Silicon only, C (portable native + Direct LU64) on other qualified
@@ -285,7 +293,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
   identity. Reject incompatible caches or resumes. Only capability absence
   permits documented pre-run D→C fallback; otherwise report incompatibility.
   Never switch mid-run or conceal scientific failure by retrying another solver.
-  Carry four solver arms: original line-preconditioned CG (1e−14, reference
+  Historical comparison arms: original line-preconditioned CG (1e−14, reference
   and reproduction); reusable global sparse direct LU (preferred near-equivalent
   scientific candidate); three fixed preconditioned corrections (aggressive
   scientific candidate); two (interactive candidate). These are float64 incomplete solves, not reduced precision. Both fixed policies fail

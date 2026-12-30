@@ -935,7 +935,10 @@
         "e04g6a_services.md",
         "e04g6a_results.json",
         "../../src/ssta_model/services.py",
-        "../../tests/test_e04g6a.py"
+        "../../tests/test_e04g6a.py",
+        "e04g6b_lightweight.md",
+        "e04g6b_results.json",
+        "../../tests/test_e04g6b.py"
       ],
       "checks": "Paired graph replay, stage digests, exact decoded diagnostics, cell and physical audits, split restart, native buffer failures. Exact direct stage hashes and 48 primary annual transactions, both backends and unchanged monitoring. E04g-4d retains float64 computation and restart after insufficient repeatable mixed-precision gains for the added complexity and numerical effects on this workload. Archival precision remains E05.",
       "future_owner": "E06"

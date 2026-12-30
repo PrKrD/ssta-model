@@ -218,9 +218,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04g-5c](engineering/e04g5c_splitting.md) | N02, V02, E04g-5b | Recover daily frontal accuracy? | Two thermal solves recover gates; 12 h/.50 preferred, 18 h retired | M |
 | [E04g-5d](engineering/e04g5d_decade.md) | E04f, E04g-5b/c | Does acceleration preserve decade statistics? | D50 recommended, Q6 shared states exact, daily winter p99 failure repeats | M |
 | [E04g-6a](engineering/e04g6a_services.md) | E04f, E04g-5d | What does reporting cost? | Identical sampled D50 states; scientific 1.91× and interactive 2.28× integration | M |
+| [E04g-6b](engineering/e04g6b_lightweight.md) | E04g-6a, E04g-5d | How much does an inexact solve save? | SX1-12 saves 22.7% annual integration; daily frontal errors persist. Stress testing only | M |
 
 ## Deferred work
 
-**D** · E04g-6b and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · E04g-6c and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.
