@@ -3,6 +3,16 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-6a](docs/engineering/e04g6a_services.md) (31 December 2026):
+explicit service selection is separate from the D50 numerical policy.
+Scientific retains the original scalar heat budget and checks every
+physical solve. Directional exchange uses scalar RK reductions, not
+stored cell maps; equivalent within measured summation roundoff.
+Interactive snapshots have no scientific audit claim. No source,
+parameter or solver substitution in the physical model. Original
+verification remains available; exact live document and implementation
+preimages and the qualification tree are bound in the local receipt.
+
 [E04g-5d](docs/engineering/e04g5d_decade.md) (31 December 2026):
 the research calendar extends the authenticated Annual24 PC slice
 through January 2018, preserving the original 60 intervals, fixed

@@ -1,5 +1,12 @@
 # Fixed winter layer · current project state
 
+**31 December 2026 · [E04g-6a](docs/engineering/e04g6a_services.md) complete.**
+Opt-in verification, scientific and interactive reporting share D50's
+mathematical operators. Scientific retained exact monthly budgets and
+both compact services reproduced all tested states over five years.
+Scientific is the preferred routine candidate, not an accepted production
+journal. Interactive latency excludes rendering and painting. No adoption.
+
 **31 December 2026 · [E04g-5d](docs/engineering/e04g5d_decade.md) concludes timestep qualification.**
 Production and historical reproduction remain native CG64, 12 h/.25.
 Recommend strict Stream + Direct LU64, 12 h/.50 (D50) for future
@@ -265,8 +272,10 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-5b** (complete) — Coupled calendar and uniform CFL screens, developed holdbacks and annual comparisons.
 - **E04g-5c** (complete) — Daily splitting, local loss and transport placement.
 - **E04g-5d** (complete) — [Paired decade and direct costs](docs/engineering/e04g5d_decade.md); retain Q6 for daily reporting and D24 for exploration only.
-- **E04g-6** (recommended next, not started) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
-  Test sharp painted anomalies for polar alternating memory in E04g-6/V04-R.
+- **E04g-6a** (complete) — [Reporting separation and measured costs](docs/engineering/e04g6a_services.md).
+- **E04g-6b** (recommended next, not started) — Lightweight solver and D24 combinations under fixed service contracts; separate numerical error from reporting.
+- **E04g-6c** (deferred) — Sharp painted anomalies, polar alternating memory, stress and visual responsiveness before V04-R.
+- **E04g-6d/e** (deferred) — Backend selection, final integrated qualification and adoption decisions.
   Future automatic selection: D (strict Stream + Direct LU64) on qualified
   Apple Silicon only, C (portable native + Direct LU64) on other qualified
   hosts. Check CPU/ISA, OS, compiler, library and numerical admission before

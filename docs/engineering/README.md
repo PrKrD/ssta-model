@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-6a](e04g6a_services.md) separates verification, scientific and
+interactive services. [Measurements](e04g6a_results.json) include annual
+costs, five-year comparisons and warm snapshot latency. No default change.
+
 [E04g-5d](e04g5d_decade.md) compares five paired decade integrations
 and fresh E04f timings. [Results](e04g5d_results.json) support D50
 for future science, Q6 for daily sampling and D24 only for exploration.

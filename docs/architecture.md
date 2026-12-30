@@ -20,6 +20,13 @@ through January 2009 in the same loop. Both policies bind the actual order
 and bounds separately from the 240-entry admission. The annual command is
 v3 only, with the same February-only refinement; histories cannot mix.
 
+[E04g-6a](engineering/e04g6a_services.md) exposes opt-in [reporting services](../src/ssta_model/services.py)
+for already admitted runners. Choose once before binding the numerical
+backend. Verification uses the full month; scientific streams completed
+observations and returns a scalar ledger; interactive owns the live field
+and returns copies. Neither compact route issues accepted-history receipts.
+All retain the numerical operators and matched control boundary clock.
+
 [E04a](engineering/e04a_history_verification.md) pins a canonical manifest
 and keeps committed state digests inside the exclusive writer. Verify active
 dependencies before reading; validate each new transaction and its predecessor

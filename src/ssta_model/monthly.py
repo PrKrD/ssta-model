@@ -55,7 +55,7 @@ def _forcing_increments(s, atm, ek, dt, sources):
 
 
 def implicit_increments(
-    s, old, new, atm, ek, dt, prescribed_sources=None, *, forcing=None
+    s, old, new, atm, ek, dt, prescribed_sources=None, *, forcing=None, midpoint=None
 ):
     """Actual CN increments on shared thermal DOFs, expanded to native cells.
 
@@ -66,6 +66,8 @@ def implicit_increments(
     before = g.reduce(old, s.native_mass) / g.mass
     after = g.reduce(new, s.native_mass) / g.mass
     avg = 0.5 * (before + after)
+    if midpoint is not None:
+        midpoint.append(g.expand(avg))
     projection = g.expand(before) - old
     values = {
         **(
@@ -522,12 +524,26 @@ class MonthlyRunner:
         max_cell_projection = 0.0
         parent = self
 
+        midpoint = (
+            []
+            if getattr(self, "service", None) == "verification"
+            and self.s.method == "crank_nicolson"
+            else None
+        )
+
         class Observe:
             def __init__(self, actual, kind):
                 self.actual, self.kind = actual, kind
+                self.reuse_stage = midpoint is not None
 
             def __getattr__(self, name):
                 return getattr(self.actual, name)
+
+            def ledger_temperature(self, old, new):
+                # Consume the exact reduced CN average once, within this B stage.
+                if midpoint is not None:
+                    return midpoint.pop()
+                return self.actual.ledger_temperature(old, new)
 
             def step(self, *args, **kwargs):
                 nonlocal stage_count, physical, max_cell_projection
@@ -553,6 +569,7 @@ class MonthlyRunner:
                         dt,
                         sources,
                         forcing=forcing_by_dt[dt],
+                        midpoint=midpoint,
                     )
                     for k, v in fields.items():
                         increments[k] += v

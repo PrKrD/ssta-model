@@ -49,6 +49,9 @@ together and finds a winter Gulf Stream failure at daily coupling.
 [E04g-5c](docs/engineering/e04g5c_splitting.md) tests daily alternatives.
 [E04g-5d](docs/engineering/e04g5d_decade.md) recommends half-day CFL 0.50
 after ten continuous years; production stays at 0.25.
+[E04g-6a](docs/engineering/e04g6a_services.md) separates opt-in verification,
+scientific reporting and persistent interactive advancement without changing
+the numerical method.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

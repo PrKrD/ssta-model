@@ -171,6 +171,17 @@ def advance_month(
     implicit_stages = 0
     max_iterations = 0
     compose = getattr(evaluation, "experimental_schedule", schedule)
+    reuse = getattr(stepper, "reuse_stage", False)
+    source_power = {}
+
+    def power(name, field):
+        # Only the opt-in fixed forcing service can reuse a monthly sum.
+        if not reuse:
+            return float(np.sum(area[valid] * field[valid]))
+        if name not in source_power:
+            source_power[name] = float(np.sum(area[valid] * field[valid]))
+        return source_power[name]
+
     for k in range(first, completed):
         for kind, dt, offset in compose(order, delta, k * delta):
             old = state
@@ -181,8 +192,8 @@ def advance_month(
                 pooled = g.reduce(average, stepper.native_mass) / g.mass
                 ledger = {
                     "atmospheric_forcing_J": dt
-                    * float(np.sum(area[valid] * atmospheric[valid])),
-                    "ekman_mean_gradient_J": dt * float(np.sum(area[valid] * q[valid])),
+                    * power("atmospheric_forcing_J", atmospheric),
+                    "ekman_mean_gradient_J": dt * power("ekman_mean_gradient_J", q),
                     "air_sea_damping_J": -dt
                     * float(np.sum(area[valid] * stepper.gamma * average[valid])),
                     "horizontal_diffusion_J": -rho_cp
@@ -196,7 +207,7 @@ def advance_month(
                 }
                 ledger.update(
                     {
-                        name + "_J": dt * float(np.sum(area[valid] * field[valid]))
+                        name + "_J": dt * power(name + "_J", field)
                         for name, field in extras.items()
                     }
                 )
@@ -229,17 +240,22 @@ def advance_month(
                 }
             else:
                 continue
-            change = rho_cp * float(np.sum(volume * (state[valid] - old[valid])))
+            active_state = state[valid]
+            delta_state = active_state - old[valid]
+            change = rho_cp * float(np.sum(volume * delta_state))
             residual = change - sum(ledger.values())
+            magnitude = abs(delta_state) if reuse else abs(state[valid] - old[valid])
             scale = max(
                 abs(change),
                 sum(abs(v) for v in ledger.values()),
-                rho_cp * float(np.sum(volume * abs(state[valid] - old[valid]))),
+                rho_cp * float(np.sum(volume * magnitude)),
                 1.0,
             )
             if evaluation is not None:
-                evaluation.stage(kind, state[valid], abs(residual) / scale)
-            if not np.isfinite(state[valid]).all() or (
+                evaluation.stage(
+                    kind, active_state if reuse else state[valid], abs(residual) / scale
+                )
+            if not np.isfinite(active_state if reuse else state[valid]).all() or (
                 (evaluation is None or kind != "B") and abs(residual) / scale > 1e-10
             ):
                 raise RuntimeError(
