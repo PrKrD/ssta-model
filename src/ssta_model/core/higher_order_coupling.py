@@ -170,8 +170,9 @@ def advance_month(
     maximum_residual = relative_residual = 0.0
     implicit_stages = 0
     max_iterations = 0
+    compose = getattr(evaluation, "experimental_schedule", schedule)
     for k in range(first, completed):
-        for kind, dt, offset in schedule(order, delta, k * delta):
+        for kind, dt, offset in compose(order, delta, k * delta):
             old = state
             if kind == "B":
                 state, info = stepper.step(old, forcing, dt)

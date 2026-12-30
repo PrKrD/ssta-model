@@ -3,6 +3,17 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-5c](docs/engineering/e04g5c_splitting.md) (30 December 2026):
+the user supersedes the 18 h research recommendation in 5b. Retire
+all such schedules for calendar alignment, common dates and simpler
+factor reuse. Keep 6 h/.125 as a finite reference, historical 12 h/.25
+as default, 12 h/.50 preferred pending qualification and daily .50
+experimental. Controlled omission tests implicate transport across
+heterogeneous obduction; they do not change the scientific equations.
+The research compositions retain actual CN midpoint and RK ledgers
+and check both clocks independently. Prior bytes and exact live hash
+transitions are sealed locally. No new solver or adoption.
+
 [E04g-5b](docs/engineering/e04g5b_cfl.md) (30 December 2026):
 the authorised research driver alone varies the uniform absolute-face
 target through 0.50 on the existing wet graph. It reuses float64 MC/RK2,

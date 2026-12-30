@@ -512,7 +512,13 @@ class MonthlyRunner:
         adv = []
         wall = {"probe": 0.0, "A": 0.0, "B": 0.0, "cell_diagnostics": 0.0}
         physical = 0.0
-        a_count = 0
+        stage_count = 0
+        split = getattr(evaluation, "experimental_split", None)
+        stages_per_piece = (
+            (2 if self.control else (3 if split == "BAB" else 5))
+            if split
+            else (1 if self.control else 3)
+        )
         max_cell_projection = 0.0
         parent = self
 
@@ -524,7 +530,7 @@ class MonthlyRunner:
                 return getattr(self.actual, name)
 
             def step(self, *args, **kwargs):
-                nonlocal a_count, physical, max_cell_projection
+                nonlocal stage_count, physical, max_cell_projection
                 old = args[0]
                 dt = args[2] if self.kind == "B" else args[1]
                 start = perf_counter()
@@ -554,18 +560,16 @@ class MonthlyRunner:
                     max_cell_projection = max(
                         max_cell_projection, float(np.nanmax(abs(proj)))
                     )
-                    if parent.control:
-                        physical += dt
                 else:
                     wall["probe"] += parent.grid.observer_seconds
                     increments["horizontal_advection"][:] += new - old
                     for k, v in parent.grid.cell_quadrature.items():
                         transport[k].ravel()[parent.grid.active] += v
-                    a_count += 1
-                    if a_count % 2 == 0:
-                        physical += 2 * dt
+                stage_count += 1
+                completed = stage_count % stages_per_piece == 0
+                if completed:
+                    physical += 86400.0 if split else (dt if parent.control else 2 * dt)
                 wall["cell_diagnostics"] += perf_counter() - start
-                completed = parent.control or (self.kind == "A" and a_count % 2 == 0)
                 monitor.sample(
                     new,
                     self.kind,
@@ -585,9 +589,7 @@ class MonthlyRunner:
                 if detailed:
                     saved_stages.append(new.copy())
                     operators.append(self.kind)
-                if save_completed and (
-                    parent.control or self.kind == "A" and a_count % 2 == 0
-                ):
+                if save_completed and completed:
                     daily.append(new.copy())
                     times.append(physical)
                 return new, info

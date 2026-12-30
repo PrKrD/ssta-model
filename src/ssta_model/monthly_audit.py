@@ -389,6 +389,23 @@ def audit_case(
         if phase == "L_control"
         else [("A", step / 2, 0), ("B", step, 0), ("A", step / 2, step / 2)]
     )
+    split = getattr(evaluation, "experimental_split", None)
+    if split:
+        if step != 86400 or execution.get("experimental_split") != split:
+            raise ValueError("Wrong experimental composition")
+        widths = {"BAB": (0, 24, 0), "Q4": (4, 16, 4), "Q6": (6, 12, 6)}[split]
+        left, middle, right = (n * 3600 for n in widths)
+        pattern = [
+            (op, dt, t)
+            for op, dt, t in [
+                ("A", left, 0),
+                ("B", 43200, 0),
+                ("A", middle, left),
+                ("B", 43200, 43200),
+                ("A", right, left + middle),
+            ]
+            if dt and (phase != "L_control" or op == "B")
+        ]
     stages = read(folder / "stages.json")
     assert [
         (
@@ -408,9 +425,11 @@ def audit_case(
     assert [(s["month"], s["operator"], s["dt_seconds"]) for s in monitor] == [
         (s["month"], s["operator"], s["dt_seconds"]) for s in stages
     ]
-    assert len(read(folder / "solves.json")) == count
-    assert len(read(folder / "advection.json")) == (
-        0 if phase == "L_control" else 2 * count
+    assert len(read(folder / "solves.json")) == count * sum(
+        op == "B" for op, _, _ in pattern
+    )
+    assert len(read(folder / "advection.json")) == count * sum(
+        op == "A" for op, _, _ in pattern
     )
 
     def coordinates(dataset):

@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-5c](e04g5c_splitting.md) isolates the daily frontal error.
+[Matched measurements](e04g5c_results.json) support half-day CFL 0.50
+for qualification, not adoption; 18 h policies are retired.
+
 [E04g-5b](e04g5b_cfl.md) tests complete and fixed-control policies.
 The [measurements](e04g5b_results.json) distinguish the daily winter
 failure from transport acceleration. No default or finding status changed.

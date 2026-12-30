@@ -223,12 +223,27 @@ def verify(folder, r, i, previous, cb, ca, frozen, *, evaluation=None):
     if evaluation is not None:
         seconds = audit["duration_seconds"]
         step = seconds / int(np.ceil(seconds / step))
-    for j, row in enumerate(read(folder / "advection.json")):
-        if (
-            row["offset_seconds"] != (j // 2) * step + (j % 2) * (step / 2)
-            or row["coupling_dt_seconds"] != step / 2
-        ):
+    if getattr(evaluation, "experimental_split", None):
+        # The independent monthly audit checked every stage and both clocks.
+        expected = [
+            (s["physical_offset_seconds"], s["dt_seconds"])
+            for s in read(folder / "stages.json")
+            if s["operator"] == "A"
+        ]
+        actual = [
+            (s["offset_seconds"], s["coupling_dt_seconds"])
+            for s in read(folder / "advection.json")
+        ]
+        if actual != expected:
             raise ValueError("Wrong advection bracket")
+        step /= 2
+    else:
+        for j, row in enumerate(read(folder / "advection.json")):
+            if (
+                row["offset_seconds"] != (j // 2) * step + (j % 2) * (step / 2)
+                or row["coupling_dt_seconds"] != step / 2
+            ):
+                raise ValueError("Wrong advection bracket")
     for row in read(folder / "solves.json"):
         if (
             row["implicit_method"],
