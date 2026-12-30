@@ -1,10 +1,10 @@
 # Fixed winter layer · current project state
 
-**30 December 2026 · [E04g-5a](docs/engineering/e04g5a_timestep.md) complete.**
-Keep half-day CN/ABA and absolute CFL 0.25. The [bounded screen](docs/engineering/e04g5a_results.json)
-separates integration error from control changes. Daily coupling saves
-solves, not most transport work. Fast thermal modes can oscillate even
-at six hours. No new timestep or backend was adopted.
+**30 December 2026 · [E04g-5b](docs/engineering/e04g5b_cfl.md) complete.**
+Keep half-day CN/ABA and absolute CFL 0.25. The [coupled screens](docs/engineering/e04g5b_results.json)
+show why: daily coupling fails the developed Gulf Stream p99 test
+against six hours even when a half-day comparison passes. Half-day
+0.50 halves transport steps and merits qualification, not adoption.
 
 **30 December 2026 · [E04g-4d](docs/engineering/e04g4d_full_precision.md)
 concludes E04g-4.** Carry strict Stream + reusable Direct LU64 (D) into
@@ -258,8 +258,8 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-4c** (complete, experimental) — Compiler settings, SIMD requiring flag changes, reassociation, fused and controlled approximate arithmetic, fast math.
 - **E04g-4d** (complete) — Full-precision factorial qualification; Stream + Direct LU64 recommended, no default change.
 - **E04g-5a** (complete) — Timestep architecture, stability, costs and bounded sensitivity.
-- **E04g-5b** (recommended next, not started) — Coupling interval and advection subcycling optimisation.
-- **E04g-5c** (conditional) — Alternative integration and splitting only for demonstrated accuracy or stiff-mode limitations.
+- **E04g-5b** (complete) — Coupled calendar and uniform CFL screens, developed holdbacks and annual comparisons.
+- **E04g-5c** (recommended next, not started) — Test whether modified splitting can recover the daily Gulf Stream discrepancy at lower cost than half-day coupling.
 - **E04g-5d** (deferred) — Integrated timestep and numerical performance qualification.
 - **E04g-6** (deferred) — Jointly qualify numerical optimisations and a genuinely lightweight interactive path on one physical model. Compare REFERENCE (full verification and reproduction), SCIENTIFIC (qualified long runs, required outputs and monitoring) and LIGHTWEIGHT / INTERACTIVE (exploration with essential safeguards). Test which transport observers, ledgers, solver diagnostics, audits and intermediate records can be omitted: even E04g-2 daily kept the roughly 20 s/year transport observer. Measure throughput, fidelity, lost information, stability and actual visual responsiveness separately; headless gains do not imply preview gains.
   Future automatic selection: D (strict Stream + Direct LU64) on qualified

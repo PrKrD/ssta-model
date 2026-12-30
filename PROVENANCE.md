@@ -3,6 +3,16 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+[E04g-5b](docs/engineering/e04g5b_cfl.md) (30 December 2026):
+the authorised research driver alone varies the uniform absolute-face
+target through 0.50 on the existing wet graph. It reuses float64 MC/RK2,
+checks the actual ceiling independently and counts exceedances of 0.25.
+Same-date V02 tests on Annual24 are a regression, not recovery of the
+archived historical fields. The developed northern winter result rules
+out adopting daily coupling. No scientific defaults, acceptance limits
+or archival rules change. Local seals retain prior bytes and exact
+transitions, including the shared step loop and audit interface.
+
 [E04g-5a](docs/engineering/e04g5a_timestep.md) (30 December 2026):
 the user authorised isolated clock and CFL screens, not adoption. Hold
 historical γ, κ, support, Annual24 and physical guards fixed. Calendar

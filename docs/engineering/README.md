@@ -11,6 +11,10 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+[E04g-5b](e04g5b_cfl.md) tests complete and fixed-control policies.
+The [measurements](e04g5b_results.json) distinguish the daily winter
+failure from transport acceleration. No default or finding status changed.
+
 [E04g-5a](e04g5a_timestep.md) separates clock sensitivity, fixed donors
 and isolated CFL tests. [Measurements](e04g5a_results.json) support
 further investigation, not production changes or wider ENG-014 closure.

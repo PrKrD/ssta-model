@@ -167,7 +167,8 @@ def verify(folder, r, i, previous, cb, ca, frozen, *, evaluation=None):
         configuration_path=b.CONFIG,
         frozen=frozen["execution"]["source"]["files"],
         code=frozen["code"],
-        completed_states=not r.control and i == 1,
+        completed_states=not r.control
+        and (i == 1 or getattr(evaluation, "sample_completed", False)),
         reporting=frozen["qualification"]["reporting"],
         evaluation=evaluation,
     )

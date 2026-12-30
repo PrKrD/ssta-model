@@ -87,6 +87,9 @@ def case_summary(folder, *, reporting=None, days=None, control=None, evaluation=
             raise ValueError(
                 f"{folder}: rejected step or failed cg_status at solve {i}"
             )
+    cfl_limit = getattr(evaluation, "experimental_cfl", 0.25)
+    if not 0 < cfl_limit <= 0.5:
+        raise ValueError("Invalid evaluation CFL")
     r = {
         "path": str(folder),
         "performance": p,
@@ -99,7 +102,9 @@ def case_summary(folder, *, reporting=None, days=None, control=None, evaluation=
         "maximum_advection_relative": maximum(
             a, "relative_budget_residual", 1e-10, default=0.0
         ),
-        "maximum_CFL": maximum(a, "max_absolute_face_CFL", 0.25 + 1e-12, default=0.0),
+        "maximum_CFL": maximum(
+            a, "max_absolute_face_CFL", cfl_limit + 1e-12, default=0.0
+        ),
         "minimum_K": min(x["minimum_K"] for x in m),
         "maximum_K": max(x["maximum_K"] for x in m),
         "maximum_neighbour_contrast_K": max(

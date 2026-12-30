@@ -248,6 +248,10 @@ class TransportGrid:
                 raise ValueError("Positive maximum step required")
             limit = min(limit, max_step)
         n = max(1, int(np.ceil(duration / limit)))
+        return self._advance_steps(t, duration, boundary, method, offset, n)
+
+    def _advance_steps(self, t, duration, boundary, method, offset, n):
+        """Integrate an admitted integer schedule with the original stage guards."""
         dt = duration / n
         require_state(t, self.volume.shape)
         if not np.isfinite(t).all():

@@ -44,7 +44,9 @@ configurations with fresh E04f years. Stream plus reusable Direct LU64
 is the research recommendation, not a change to the default.
 
 [E04g-5a](docs/engineering/e04g5a_timestep.md) explains the coupling and
-transport clocks. The half-day maximum and 0.25 CFL remain unchanged.
+transport clocks. [E04g-5b](docs/engineering/e04g5b_cfl.md) tests both
+together and finds a winter Gulf Stream failure at daily coupling.
+The half-day maximum and 0.25 CFL remain unchanged.
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 
