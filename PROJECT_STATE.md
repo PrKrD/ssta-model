@@ -240,11 +240,14 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E05** (complete) — [Storage optimisation, output architecture and archival qualification](docs/engineering/e05_storage.md).
 - **E06** (complete) — [Generalised execution, independent qualification and closure](docs/engineering/e06_closure.md).
 - **M06** — After E06 qualification, audit completed engineering evidence
-  for external archival before V04-R. Identify exact paths, dependencies,
+  for external archival before U01–U06. Identify exact paths, dependencies,
   recovery steps and reclaimable space. Keep required inputs, compact evidence,
   original seals and replay dependencies available. Verify external copies
   and test restoration before proposing local retirement. This roadmap entry
   authorises no transfer or deletion. Follow the [retention policy](docs/scientific_data_retention_policy.md).
+- **U01–U06** — Study the physical model, governing equations, forcing,
+  circulation and numerical methods. Use these foundations to choose
+  demonstrations and controls for V04-R.
 - **V04-R** — Restore the visual simulator first on full-fidelity
   LU64-12, retaining historical replay. Then integrate and evaluate
   [SX1-12 and SX1-24](docs/engineering/e04g6b_lightweight.md) for fast interaction
@@ -256,7 +259,9 @@ delivery) extend E1–E9 as acceptance families, not milestones.
   boundaries. Correct ENG-024 and test playback alignment, pause, restart and mode switching. Assess actual visual
   fidelity, latency, rendering, sustained responsiveness and throughput with
   and without frequent perturbations. Neither approximation passes scientific residuals.
-- **U01–U12** — Scientific consolidation, mathematical derivation, active recall, independent explanation and master's viva preparation in a separate interactive ChatGPT conversation.
+- **U07–U12** — Use the restored model to examine observations, statistics,
+  experimental decisions and limitations. Cover stochastic modelling and
+  finish with an independent mock viva before V05.
 - **V05** — Further scientific development and validation, including stochastic atmospheric forcing and the damping-policy decision (16 versus the established 16.072239642825945 W m⁻² K⁻¹). Later long integrations,
   ensembles, analysis and dissertation work remain conditional. The
   [future design](docs/a14_future_research_design.md) is precision planning,
@@ -270,10 +275,11 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 
 ### Owner-approved consolidation before V05
 
-After V04-R, use a separate interactive ChatGPT conversation with the
-repository, reports, original theoretical notes and restored visual model
-as appropriate. The aim is to derive, explain and independently defend the
-model, assumptions, experimental decisions and conclusions. Roadmap only.
+Use a separate interactive ChatGPT conversation for both study blocks.
+After M06, work through U01–U06 using the original notes and repository.
+After V04-R, continue with U07–U12 using the reports and restored visual
+model. Practise derivations and active recall throughout so the researcher
+can independently explain and defend the model, assumptions and conclusions.
 
 | Unit | Proposed focus | Unit | Proposed focus |
 |---|---|---|---|
