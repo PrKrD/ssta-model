@@ -232,6 +232,12 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-6c** (complete) — [Final execution integration and E04 closure](docs/engineering/e04g6c_closure.md), including backend selection and final qualification.
 - **E05** (complete) — [Storage optimisation, output architecture and archival qualification](docs/engineering/e05_storage.md).
 - **E06** — Remaining engineering consolidation, generalised execution, cross-platform testing, independent qualification and acceptance; reserve independent holdbacks.
+- **M06** — After E06 qualification, audit completed engineering evidence
+  for external archival before V04-R. Identify exact paths, dependencies,
+  recovery steps and reclaimable space. Keep required inputs, compact evidence,
+  original seals and replay dependencies available. Verify external copies
+  and test restoration before proposing local retirement. This roadmap entry
+  authorises no transfer or deletion. Follow the [retention policy](docs/scientific_data_retention_policy.md).
 - **V04-R** — Restore the visual simulator first on full-fidelity
   LU64-12, retaining historical replay. Then integrate and evaluate
   [SX1-12 and SX1-24](docs/engineering/e04g6b_lightweight.md) for fast interaction
