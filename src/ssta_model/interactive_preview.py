@@ -121,32 +121,125 @@ def identity(root, settings, static_identity, engine):
     )
 
 
-def verify_result(folder, expected=None):
+def verify_result(folder, expected=None, *, legacy=False):
+    """Allow unbound old diagnostics only for explicit historical inspection."""
     try:
         record = json.loads((folder / "integrity.json").read_text())
         if expected and record["identity"] != expected:
             return False
-        if not all(
-            (folder / name).is_file() and checksum(folder / name) == digest
-            for name, digest in record["files"].items()
+        if not legacy and not {"summary_sha256", "months"} <= record.keys():
+            return False
+        summary = json.loads((folder / "summary.json").read_text())
+        settings = summary["parameters"]
+        if summary["identity"] != record["identity"]:
+            return False
+        end = "1984-02" if settings.get("mode") == "baseline" else "1981-01"
+        dates = np.arange("1979-01", end, dtype="datetime64[M]")
+        expected_months = dates.astype(str).tolist()
+        if (
+            settings["start_month"] != expected_months[0]
+            or settings["end_month"] != expected_months[-1]
+            or record.get("months", expected_months) != expected_months
         ):
             return False
-        for prefix in ["display", "display/control"]:
-            manifest = json.loads((folder / prefix / "manifest.json").read_text())
-            expected_months = record.get(
-                "months",
-                np.arange("1979-01", "1981-01", dtype="datetime64[M]")
-                .astype(str)
-                .tolist(),
-            )
-            dates = np.array(expected_months, dtype="datetime64[M]")
-            if not len(dates) or not np.array_equal(
-                dates, np.arange(dates[0], dates[-1] + 1, dtype="datetime64[M]")
+        names = {"model/north.nc", "model/south.nc"}
+        layers = {"depth.bin", "coverage.bin"}
+        if settings["obduction"]:
+            layers.add("obduction_coverage.bin")
+            if settings.get("obduction_scheme") == "legacy":
+                layers.add("obduction_gamma.bin")
+        for prefix in ("display", "display/control"):
+            names.update(f"{prefix}/{name}" for name in layers | {"manifest.json"})
+            names.update(f"{prefix}/frames/{i:04d}.bin" for i in range(len(dates)))
+        actual = {
+            str(p.relative_to(folder))
+            for d in ("model", "display")
+            for p in (folder / d).rglob("*")
+            if p.is_file()
+        }
+        if (
+            actual != names
+            or set(record["files"]) != names
+            or any(checksum(folder / k) != record["files"][k] for k in names)
+        ):
+            return False
+        if (
+            "summary_sha256" in record
+            and checksum(folder / "summary.json") != record["summary_sha256"]
+        ):
+            return False
+        for h in ("north", "south"):
+            if "summary_sha256" in record and any(
+                len(summary["diagnostics"][h][role]) != len(dates) - 1
+                for role in ("model", "control")
             ):
                 return False
+            with xr.open_dataset(folder / "model" / f"{h}.nc") as model:
+                if (
+                    model.attrs["identity"] != record["identity"]
+                    or json.loads(model.attrs["parameters_json"]) != settings
+                    or not np.array_equal(
+                        model.month.values.astype(str), expected_months
+                    )
+                    or not np.array_equal(
+                        model.time.values, (dates + 1).astype("datetime64[ns]")
+                    )
+                ):
+                    return False
+                if not {"sst_anomaly", "control", "H", "active", "area", "core"} <= set(
+                    model
+                ):
+                    return False
+                required = {"sst_anomaly", "control"}
+                if settings["obduction"]:
+                    required.update(
+                        {"obduction_lambda", "obduction_gamma"}
+                        if settings.get("obduction_scheme") == "legacy"
+                        else {
+                            "paired_lambda",
+                            "paired_supported",
+                            "paired_boundary_adjacent",
+                            "paired_up_m3_s",
+                            "paired_down_m3_s",
+                            "paired_S_u",
+                            "paired_divergence_m3_s",
+                        }
+                    )
+                if settings.get("ekman_mean_gradient") and not any(
+                    k.startswith("ekman_mean_gradient_") for k in model
+                ):
+                    return False
+                if not required <= set(model):
+                    return False
+                if "summary_sha256" in record and (
+                    any(
+                        model[k].dims != ("time", "latitude", "longitude")
+                        for k in ("sst_anomaly", "control", "control_boundary")
+                    )
+                    or model.control_boundary.dtype != np.float64
+                    or model.control_boundary.attrs.get("origin") != "computed-f64-v2"
+                ):
+                    return False
+        for prefix in ["display", "display/control"]:
+            manifest = json.loads((folder / prefix / "manifest.json").read_text())
             n = len(manifest["grid"]["cells"])
             if (
-                manifest["format"] != "sst-comparison-f32-v4"
+                not n
+                or (
+                    "summary_sha256" in record
+                    and manifest["timestamps"]
+                    != [f"{month}-01T00:00:00Z" for month in dates + 1]
+                )
+                or manifest["configuration_identity"] != record["identity"]
+                or manifest["parameters"] != settings
+                or manifest["role"]
+                != (
+                    "preview_model"
+                    if prefix == "display"
+                    else "matched_no_advection_control"
+                )
+                or any((folder / prefix / k).stat().st_size != 4 * n for k in layers)
+                or manifest["format"] != "sst-comparison-f32-v4"
                 or manifest["months"] != expected_months
                 or len(manifest["frames"]) != len(expected_months)
             ):
@@ -154,11 +247,12 @@ def verify_result(folder, expected=None):
             for i, frame in enumerate(manifest["frames"]):
                 if (
                     frame["file"] != f"frames/{i:04d}.bin"
+                    or frame["sha256"] != record["files"][prefix + "/" + frame["file"]]
                     or (folder / prefix / frame["file"]).stat().st_size != n * 8
                 ):
                     return False
         return True
-    except (OSError, KeyError, ValueError, TypeError):
+    except (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError):
         return False
 
 
@@ -218,7 +312,7 @@ def control_identity(root, settings, static_identity):
     ]
     return cache_identity(
         {
-            "schema": "float64-monthly-matched-control-v1",
+            "schema": "float64-monthly-matched-control-v2",
             "adapter": checksum(root / "src/ssta_model/interactive_preview.py"),
             "static": static_identity,
             "parameters": {k: settings.get(k) for k in keys},
@@ -230,9 +324,7 @@ def control_identity(root, settings, static_identity):
     )
 
 
-def reusable_control(
-    root, data, settings, static_identity, hemisphere, *, boundary_precision=False
-):
+def reusable_control(root, data, settings, static_identity, hemisphere):
     """Reuse only checked complete controls; old registration requires input proof.
 
     A fresh February bitwise check guards the unchanged no-ocean solver path.
@@ -299,16 +391,18 @@ def reusable_control(
                 )
             ):
                 continue
-            if boundary_precision and "control_boundary" not in source:
+            if (
+                "control_boundary" not in source
+                or source.control_boundary.dtype != np.float64
+                or source.control_boundary.attrs.get("origin") != "computed-f64-v2"
+            ):
                 continue
-            values = (
-                source.control_boundary.values.copy()
-                if boundary_precision
-                else source.control.values.copy()
-            )
-        expected_initial = (
-            data["initial"] if boundary_precision else data["initial"].astype("f4")
-        )
+            values = source.control_boundary.values.copy()
+            if not np.array_equal(
+                np.isfinite(values), np.broadcast_to(data["active"], values.shape)
+            ):
+                continue
+        expected_initial = data["initial"]
         if not np.array_equal(values[0], expected_initial, equal_nan=True):
             continue
         # Rebuild only the first month as a bounded solver-compatibility check.
@@ -329,7 +423,7 @@ def reusable_control(
             settings["gamma_w_m2_k"],
         )
         if not np.array_equal(
-            check if boundary_precision else check.astype("f4"),
+            check,
             values[1],
             equal_nan=True,
         ):
@@ -341,9 +435,7 @@ def reusable_control(
                 "run_id": folder.name,
                 "sha256": checksum(path),
                 "static_identity": static_identity,
-                "february_bitwise_match_precision": "float64"
-                if boundary_precision
-                else "float32",
+                "february_bitwise_match_precision": "float64",
                 "control_identity": summary["control_identity"],
                 "control_physics": "forcing, air-sea damping and diffusion only",
             },
@@ -435,7 +527,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         ):
             for name in ["model", "display"]:
                 shutil.copytree(prior / name, folder / name)
-            shutil.copyfile(prior / "integrity.json", folder / "integrity.json")
+
             summary = {
                 **json.loads((prior / "summary.json").read_text()),
                 "identity": run_identity,
@@ -445,6 +537,11 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
                 "timings": timings,
             }
             (folder / "summary.json").write_text(json.dumps(summary, indent=2))
+            record = json.loads((prior / "integrity.json").read_text())
+            record["summary_sha256"] = checksum(folder / "summary.json")
+            (folder / "integrity.json").write_text(json.dumps(record, indent=2))
+            if not verify_result(folder, run_identity):
+                raise RuntimeError("Invalid preview copy")
             return summary
     states = {}
     controls = {}
@@ -504,7 +601,6 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
             settings,
             manifest["identity"],
             hemisphere,
-            boundary_precision=settings["advection"],
         )
         control_sources[hemisphere] = reused[2] if reused else None
         if reused:
@@ -668,6 +764,7 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         )
         output.control.attrs["obduction"] = "disabled"
         output.control_boundary.attrs.update(
+            origin="computed-f64-v2",
             units="K",
             role="Float64 matched-control monthly states for identical prescribed inflow; no extra months",
         )
@@ -780,18 +877,6 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         for p in directory.rglob("*")
         if p.is_file()
     }
-    (folder / "integrity.json").write_text(
-        json.dumps(
-            {
-                "identity": run_identity,
-                "files": files,
-                "months": months.astype(str).tolist(),
-            },
-            indent=2,
-        )
-    )
-    if not verify_result(folder, run_identity):
-        raise RuntimeError("Preview completion checks failed")
     summary = {
         "identity": run_identity,
         "parameters": settings,
@@ -810,6 +895,19 @@ def run_preview(root, folder, settings, *, history=None, scientific_float64=Fals
         ),
     }
     (folder / "summary.json").write_text(json.dumps(summary, indent=2))
+    (folder / "integrity.json").write_text(
+        json.dumps(
+            {
+                "identity": run_identity,
+                "files": files,
+                "summary_sha256": checksum(folder / "summary.json"),
+                "months": months.astype(str).tolist(),
+            },
+            indent=2,
+        )
+    )
+    if not verify_result(folder, run_identity):
+        raise RuntimeError("Preview completion checks failed")
     return summary
 
 

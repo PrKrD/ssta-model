@@ -86,7 +86,7 @@ def existing_evidence(root):
     for directory in ["combined_preview_validation", "ekman_mean_gradient_validation"]:
         for case in (root / "runs" / directory).glob("*/model"):
             folder = case.parent
-            if not verify_result(folder):
+            if not verify_result(folder, legacy=True):
                 raise ValueError("Existing two-year evidence failed integrity")
             for path in folder.rglob("*"):
                 if path.is_file():

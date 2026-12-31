@@ -3,6 +3,18 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+**31 December 2026 amendment · [E05](docs/engineering/e05_storage.md).**
+Supersedes E04's output proposal, not the physical or numerical policy.
+Archive original completed fields in K at their physical instant. Fixed H (m),
+active mask and area (m²) accompany the paired member. Retain all signed
+monthly energy terms (J) from the solver, never recompute closure from
+packed endpoints. Explicit routine/visual exports round once to nearest even
+at 0.0001/0.01 K. The [measurements](docs/engineering/e05_results.json)
+show why neither establishes weak sensitivity or exact threshold membership.
+Checkpoints remain lossless, linked to exact software, forcing and binaries.
+New preview caches include configuration and preparation code. Historical
+seals and precision claims are not upgraded.
+
 **31 December 2026 amendment · [E04g-6c](docs/engineering/e04g6c_closure.md).**
 Owner-authorised adoption supersedes the earlier candidate-only decision for
 **new Annual runs only**. D50 (C50 when strict Stream is unavailable) changes

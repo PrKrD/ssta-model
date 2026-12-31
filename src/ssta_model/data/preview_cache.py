@@ -1,6 +1,8 @@
 """Source-bound fixed half-degree inputs and explicit wet-footprint display weights."""
 
 import json
+import tempfile
+from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
@@ -62,7 +64,8 @@ def footprint_weights(latitude, longitude, area, active, mapping, keys):
     ).tocsr()
 
 
-def sources(root):
+def sources(root, config=None):
+    """List standard paths without reading files; builds pass the resolved configuration."""
     paths = [
         resolve_path(root, "data/processed") / name
         for name in [
@@ -93,9 +96,19 @@ def sources(root):
             "physics/masked_advection.py",
             "physics/horizontal_diffusion.py",
             "data/runtime.py",
+            "data/model_inputs.py",
+            "core/configuration.py",
+            "physics/advection.py",
+            "paths.py",
+            "data/prepare.py",
         ]
     ]
-    return paths
+    return paths + [
+        root / "configs/historical_surface_flux_bilinear_h.toml",
+        Path(config["surface_damping"]["configuration"])
+        if config is not None
+        else root / "configs/surface_damping.toml",
+    ]
 
 
 def prepare_cache(root):
@@ -103,10 +116,22 @@ def prepare_cache(root):
     started = perf_counter()
     base = cache_root(root) / "preview"
     base.mkdir(parents=True, exist_ok=True)
-    paths = sources(root)
+    config = load_configuration(
+        root / "configs/historical_surface_flux_bilinear_h.toml", root
+    )
+    initial = config["initial_conditions"]
+    if initial.get("kind") != "era5" or initial["month"] != "1979-01":
+        raise ValueError("Preview requires January 1979 ERA5 initial conditions")
+    paths = sources(root, config)
     fingerprints = {source_key(root, p): checksum(p) for p in paths}
     identity = cache_identity(
-        {"schema": "half-degree-wet-footprints-v2", "sources": fingerprints}
+        {
+            "schema": "half-degree-wet-footprints-v3",
+            "libraries": {
+                k: version(k) for k in ("numpy", "scipy", "xarray", "netCDF4")
+            },
+            "sources": fingerprints,
+        }
     )
     folder = base / identity
     if folder.exists():
@@ -124,6 +149,7 @@ def prepare_cache(root):
         if (
             manifest.get("identity") == identity
             and set(manifest["products"]) == expected
+            and {p.name for p in folder.iterdir()} == expected | {"manifest.json"}
             and manifest.get("sources") == fingerprints
             and all(
                 checksum(folder / name) == digest
@@ -138,10 +164,8 @@ def prepare_cache(root):
         raise ValueError(
             "Static cache integrity failed; preserve damaged products for review"
         )
-    folder.mkdir()
-    config = load_configuration(
-        root / "configs/historical_surface_flux_bilinear_h.toml", root
-    )
+    target = folder
+    folder = Path(tempfile.mkdtemp(prefix=".building-", dir=base))
     historical = json.loads(
         (root / "frontend/public/data/static/manifest.json").read_text()
     )
@@ -260,7 +284,10 @@ def prepare_cache(root):
         "description": "Exact native active wet-footprint spherical overlap; uniform subcell wet fraction; clipped to existing extratropical display geometry",
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
-    return folder, manifest, {"seconds": perf_counter() - started, "reused": False}
+    if fingerprints != {source_key(root, p): checksum(p) for p in paths}:
+        raise ValueError("Changed preview dependencies during preparation")
+    folder.rename(target)
+    return target, manifest, {"seconds": perf_counter() - started, "reused": False}
 
 
 def load_cached(folder, hemisphere):

@@ -293,7 +293,7 @@ def test_result_integrity_and_configuration_isolation(tmp_path):
     (tmp_path / "integrity.json").write_text(
         json.dumps({"identity": "expected", "files": files})
     )
-    assert verify_result(tmp_path, "expected")
+    assert not verify_result(tmp_path, "expected")  # display alone is incomplete
     assert not verify_result(tmp_path, "other")
     (tmp_path / "display/frames/0001.bin").write_bytes(b"corrupt!")
     assert not verify_result(tmp_path, "expected")

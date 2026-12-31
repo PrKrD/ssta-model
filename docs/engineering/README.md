@@ -11,10 +11,15 @@ and [original records](e01_original_findings.json). Their original filenames
 and SHA-256 identities are in the [qualification report](e02a1_verification_hardening.md).
 The original acceptance flag records engineering acceptance, not audit closure.
 
+**[E05 closed](e05_storage.md).** [Policies and measurements](e05_results.json)
+and [usage](command_catalogue.md#observation-collections). ENG-021–023 corrected
+and verified for new products. Twenty-two verified within scope; only ENG-024
+remains open (V04-R). Historical counts below describe their own milestones.
+
 **E04 closed · [E04g-6c synthesis](e04g6c_closure.md).** [Maintained usage](command_catalogue.md#maintained-paired-year)
 and [annual measurements](e04g6c_results.json). Scientific is the new annual
 research default, not a replacement for historical journals. Nineteen verified
-within scope; ENG-021–023 remain with E05 and ENG-024 with V04-R.
+within scope; ENG-021–023 were deferred to E05 and ENG-024 with V04-R.
 
 [E04g-6b](e04g6b_lightweight.md) compares nine solvers at two clocks.
 [Measurements](e04g6b_results.json) include 13 continuous five-year paths.
@@ -119,8 +124,7 @@ retain pending status. Reopen on regression.
 | ENG-034 | Medium | E02a-2 | Argo spectral records carry model endpoint times without observation times |
 
 Follow the [roadmap](../../PROJECT_STATE.md#roadmap). The bounded pair now uses v3 incremental checks.
-ENG-008 is verified for new headless runs; ENG-014 was reverified for native cell accounting and the direct monthly pair. ENG-021/022 need adversarial fixtures before reuse. ENG-023 must
-not supply reference boundaries. E06 and
+ENG-008 is verified for new headless runs; ENG-014 was reverified for native cell accounting and the direct monthly pair. E05 tests cache invalidation, inventory completeness and full-precision control lineage. Never promote legacy display fields to reference boundaries. E06 and
 V04-R are separate gates. Apply E10 (reproducibility and failure containment)
 and E11 (end-to-end scientific delivery) alongside [A14 E1–E9](../a14_engineering_handoff.md);
 these are acceptance families, not milestones.

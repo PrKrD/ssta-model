@@ -240,3 +240,51 @@ solver residual percentiles. Use the same option on restart; no change
 within a history. Null fields mean unsampled. This is not a switch for
 portable, preflight or interactive execution. Do not feed reduced evidence
 to full-record historical analyses. See [policy and replay](e04g2_diagnostic_overhead.md).
+
+## Observation collections
+
+Use the [maintained paired year](#maintained-paired-year) prerequisites.
+The following example advances February, checkpoints, then appends March
+from the exact restart. Use fresh paths. Preserve the latest tip and
+checkpoint digest with the experiment evidence, not just beside the data.
+
+```python
+from ssta_model.execution import Annual
+from ssta_model.archive import Collection
+
+year = Annual("runs/new-year")
+out = Collection.create("runs/observations", year, profile="routine", member="A")
+feb = out.append(year)
+checkpoint = year.checkpoint("feb.npz")
+continued = Annual("runs/new-continuation", backend=year.backend, restart=checkpoint)
+tip = Collection("runs/observations", feb).append(continued, months=1)
+print(tip, checkpoint)
+
+view = Collection("runs/observations", tip)  # full verification
+print(view.meta["profile"], view.summary()["2008-03"]["B0/north"]["budget"])
+with view.open("north", batch=0) as ds:
+    print(ds.time.values, list(ds.data_vars), ds.B0.attrs)
+    field = ds.B0.isel(time=-1).load()
+    region = ds.control.isel(latitude=slice(20, 40), longitude=slice(30, 60)).load()
+view.verify()
+```
+
+Select `reference` (default, exact), `routine` (monthly regional analysis)
+or `visual` (display). For a whole new paired year use one append of 12
+months. To inspect multiple batches, iterate over `range(len(view.blocks))`
+and load only needed slices inside each context. Use xarray directly on
+the geometry and batch NetCDF files after verification. Coordinates are
+latitude and east longitude, time is an instant. Day and half-day sampling
+(`cadence="daily"` or `"half-day"`) requires scientific service; the default
+is `monthly`. Extra frequencies are exports, not new statistical qualifications.
+For interactive select `service="interactive"` and visual monthly B0 only.
+For detailed audits select `service="verification"`; retain its own evidence
+directory, optionally exporting reference monthly fields as well.
+Bare `year.month()` is still available for summaries or custom observations.
+
+Keep the exact native directory with the original checkpoint, or pass
+`restart_cache=` the moved native directory. A checkpoint made after a
+restart may still refer to that original build. Require the same trusted
+pin, admitted inputs, build, backend, source revision and environment.
+Use a fresh runner from a known checkpoint after a failed append. Never
+publish staging directories. See [policy and limits](e05_storage.md).

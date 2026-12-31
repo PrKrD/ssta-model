@@ -1,10 +1,12 @@
 """Maintained Annual24 pair. Separate the execution policy from historical journals."""
 
 import json
+import os
 import platform
 import subprocess
 from functools import partial
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import perf_counter
 
 import numpy as np
@@ -29,6 +31,7 @@ class Annual:
         backend="auto",
         service="scientific",
         restart=None,
+        restart_cache=None,
         qualification=False,
     ):
         self._service = Service(service)
@@ -41,6 +44,8 @@ class Annual:
         self.directory = Path(directory).resolve()
         self.directory.mkdir(parents=True)
         expected = None
+        if restart_cache is not None and restart is None:
+            raise ValueError("Cache override requires checkpoint")
         if restart is not None:
             if self.service != Service.SCIENTIFIC:
                 raise ValueError("Only scientific checkpoints can resume")
@@ -52,6 +57,16 @@ class Annual:
                 expected = saved["execution"]["native"]["implementation"]
                 self._index = int(data["index"])
                 cache = Path(str(data["cache"]))
+                if restart_cache is not None:
+                    cache = Path(restart_cache).absolute()
+                elif not cache.is_absolute():
+                    cache = Path(path).absolute().parent / cache
+                if (
+                    data["index"].shape != ()
+                    or data["index"].dtype.kind not in "iu"
+                    or len(set(data.files)) != len(data.files)
+                ):
+                    raise ValueError("Invalid checkpoint structure")
                 states = {
                     k: data[k]
                     for k in data.files
@@ -132,6 +147,15 @@ class Annual:
                 or not 1 <= self._index < 12
             ):
                 raise ValueError("Incompatible checkpoint")
+            for key, x in states.items():
+                if (
+                    x.dtype != np.float64
+                    or np.isinf(x).any()
+                    or not np.array_equal(
+                        np.isfinite(x), self._runners[key].data["active"]
+                    )
+                ):
+                    raise ValueError("Invalid checkpoint state")
             self._states = states
         (self.directory / "identity.json").write_text(self._manifest)
         self._sessions = (
@@ -180,14 +204,20 @@ class Annual:
             raise ValueError("Need a completed scientific month and a filename")
         self.check()
         path = self.directory / name
-        with path.open("xb") as file:
-            np.savez(
+        with NamedTemporaryFile(dir=self.directory, delete=False) as file:
+            np.savez_compressed(
                 file,
-                cache=str(self._cache),
+                cache="native"
+                if self._cache == self.directory / "native"
+                else str(self._cache),
                 identity=self._manifest,
                 index=self.completed,
                 **self._states,
             )
+        try:
+            os.link(file.name, path)
+        finally:
+            os.unlink(file.name)
         return path, digest(path)
 
     def check(self):

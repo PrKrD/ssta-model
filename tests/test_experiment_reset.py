@@ -215,10 +215,22 @@ def test_identical_static_rebuild_reuses_hash_bound_cache(tmp_path, monkeypatch)
 
     source = tmp_path / "static.json"
     source.write_text("unchanged fixed science")
-    monkeypatch.setattr(preview_cache, "sources", lambda root: [source])
+    monkeypatch.setattr(preview_cache, "sources", lambda root, config: [source])
+    monkeypatch.setattr(
+        preview_cache,
+        "load_configuration",
+        lambda *args: {"initial_conditions": {"kind": "era5", "month": "1979-01"}},
+    )
     fingerprints = {"static.json": digest(source)}
     identity = cache_identity(
-        {"schema": "half-degree-wet-footprints-v2", "sources": fingerprints}
+        {
+            "schema": "half-degree-wet-footprints-v3",
+            "libraries": {
+                k: preview_cache.version(k)
+                for k in ("numpy", "scipy", "xarray", "netCDF4")
+            },
+            "sources": fingerprints,
+        }
     )
     base = tmp_path / "runs/application_cache/preview"
     folder = base / identity

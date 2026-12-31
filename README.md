@@ -11,7 +11,10 @@ It defaults to scientific reporting, automatic strict Stream (D) or native
 verification for full diagnostics or interactive for persistent 12 h steps.
 [Final E04 results](docs/engineering/e04g6c_closure.md) cover both hemispheres,
 February 2008–January 2009. Existing headless commands and historical case
-definitions remain unchanged. E05 concerns storage, not numerical precision.
+definitions remain unchanged. [E05 collections](docs/engineering/command_catalogue.md#observation-collections)
+store exact fields by default. Choose routine for qualified regional statistics
+or visual for display only. Neither replaces a checkpoint.
+[Storage evidence and limits](docs/engineering/e05_storage.md).
 
 Start with the [command and ownership catalogue](docs/engineering/command_catalogue.md).
 The prospective B0/control pair models **potential-temperature anomalies of

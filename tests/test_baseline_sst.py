@@ -191,7 +191,7 @@ def test_variable_length_result_integrity_preserves_strict_frame_count(tmp_path)
             }
         )
     )
-    assert verify_result(folder, "five-year")
+    assert not verify_result(folder, "five-year")  # not a complete simulation
     m = folder / "display/manifest.json"
     data = json.loads(m.read_text())
     data["frames"].pop()

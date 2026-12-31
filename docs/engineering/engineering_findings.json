@@ -993,57 +993,90 @@
       "severity": "Medium",
       "owner": "E05",
       "scope": "The preview preparation key omits inputs used on a cold build",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "status": "Corrected and verified",
+      "disposition": "Validate January ERA5 before lookup, include configuration, resolved damping, preparation sources and library versions in a new key; publish only complete builds.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-31",
+          "stage": "E05",
+          "status": "Corrected and verified",
+          "evidence": "e05_storage.md"
         }
       ],
-      "outstanding": "E02 negative tests, then a bounded cache correction before new builds",
+      "outstanding": "No open defect in this scope. Old products retain original authority only.",
       "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": [],
-      "isolation": "Exclude this preview/control route from headless qualification; require negative fixture before reuse."
+      "verification_evidence": [
+        "e05_storage.md",
+        "e05_results.json",
+        "../../tests/test_e05.py",
+        "../../tests/test_experiment_reset.py"
+      ],
+      "isolation": "Prospective preview only; not a scientific restart or a change to pinned history."
     },
     "ENG-022": {
       "original": "e01_original_findings.json#/records/16",
       "severity": "Medium",
       "owner": "E05",
       "scope": "Preview result verification can accept an incomplete file inventory",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "status": "Corrected and verified",
+      "disposition": "Require independently derived model and display inventory, bound diagnostics, timestamps and frame digests. Historical inspection is not reuse authority.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-31",
+          "stage": "E05",
+          "status": "Corrected and verified",
+          "evidence": "e05_storage.md"
         }
       ],
-      "outstanding": "E02 fixture and evidence qualification, E03 or E05 writer change",
+      "outstanding": "No open defect in this scope. Old products retain original authority only.",
       "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": [],
-      "isolation": "Exclude this preview/control route from headless qualification; require negative fixture before reuse."
+      "verification_evidence": [
+        "e05_storage.md",
+        "e05_results.json",
+        "../../tests/test_e05.py",
+        "../../tests/test_interactive_preview.py"
+      ],
+      "isolation": "Prospective preview only; not a scientific restart or a change to pinned history."
     },
     "ENG-023": {
       "original": "e01_original_findings.json#/records/17",
       "severity": "Low",
       "owner": "E05",
       "scope": "One control reuse path writes rounded values as float64 boundary states",
-      "status": "Open",
-      "disposition": "Unresolved; proposed ownership only",
+      "status": "Corrected and verified",
+      "disposition": "Require current control identity, full-precision lineage and genuine float64 boundary on both branches; recompute otherwise.",
       "history": [
         {
           "date": "2026-12-29",
           "stage": "E01",
           "status": "Open"
+        },
+        {
+          "date": "2026-12-31",
+          "stage": "E05",
+          "status": "Corrected and verified",
+          "evidence": "e05_storage.md"
         }
       ],
-      "outstanding": "Before adapting legacy controls to E05 or V04-R. No block on independent fixed-layer profiling.",
+      "outstanding": "No open defect in this scope. Old products retain original authority only.",
       "reopen": "Reopen on failed original verification or changed scope after disposition",
-      "verification_evidence": [],
-      "isolation": "Exclude this preview/control route from headless qualification; require negative fixture before reuse."
+      "verification_evidence": [
+        "e05_storage.md",
+        "e05_results.json",
+        "../../tests/test_e05.py",
+        "../../tests/test_pc_ekman.py"
+      ],
+      "isolation": "Prospective preview only; not a scientific restart or a change to pinned history."
     },
     "ENG-024": {
       "original": "e01_original_findings.json#/records/18",

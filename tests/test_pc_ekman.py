@@ -311,8 +311,9 @@ def test_reused_advection_control_preserves_float64_boundary_states(
 
     folder = tmp_path / "runs/interactive_damping" / ("d" * 32)
     (folder / "model").mkdir(parents=True)
-    initial = np.array([[0.123456789123, 0.987654321987]])
+    initial = np.array([[0.125, 0.875]])
     values = np.stack([initial + i * 0.010000001 for i in range(24)])
+    values[1] = initial + 0.125
     data = {
         "initial": initial,
         "H": np.full((1, 2), 50.0),
@@ -342,6 +343,7 @@ def test_reused_advection_control_preserves_float64_boundary_states(
         },
         attrs={"parameters_json": json.dumps(settings)},
     )
+    dataset.control_boundary.attrs["origin"] = "computed-f64-v2"
     dataset.to_netcdf(folder / "model/north.nc")
     (folder / "summary.json").write_text(
         json.dumps(
@@ -365,12 +367,17 @@ def test_reused_advection_control_preserves_float64_boundary_states(
     monkeypatch.setattr(module, "load_cached", load)
     monkeypatch.setattr(module, "diffusion_stepper", lambda *args: None)
     monkeypatch.setattr(module, "advance_month", lambda *args: (values[1], {}))
-    reused = module.reusable_control(
-        tmp_path, data, settings, "static", "north", boundary_precision=True
-    )
+    reused = module.reusable_control(tmp_path, data, settings, "static", "north")
     np.testing.assert_array_equal(np.asarray(reused[0]), values)
     assert np.asarray(reused[0]).dtype == np.dtype("f8")
     assert reused[2]["february_bitwise_match_precision"] == "float64"
+    settings["advection"] = False
+    np.testing.assert_array_equal(
+        module.reusable_control(tmp_path, data, settings, "static", "north")[0], values
+    )
+    dataset.control_boundary.attrs.clear()
+    dataset.to_netcdf(folder / "model/north.nc")
+    assert module.reusable_control(tmp_path, data, settings, "static", "north") is None
 
 
 def test_circulation_cache_identity_and_independent_control_identity(tmp_path):

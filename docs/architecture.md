@@ -44,6 +44,19 @@ Verification retains its own detailed writer and audit. Scientific
 checkpoints bind calendar position and four exact endpoints to the run
 identity; no sparse factors, scratch or emitted samples are restart state.
 
+## Observation products
+
+[Collection](../src/ssta_model/archive.py) consumes owned Annual snapshots or
+completed scientific callbacks, never solver scratch. A member directory
+contains one immutable execution identity, two authenticated fixed grids and
+ordered, atomically published batches. Each receipt binds its predecessor,
+month range, unrounded service summaries and both NetCDF files. Seal the
+latest digest outside the collection. Open verifies the full chain; subsequent
+lazy slices presume immutable files. A separate exact checkpoint binds the
+same execution policy and native build. No import from archival fields into
+the model. [Usage](engineering/command_catalogue.md#observation-collections)
+and [qualification](engineering/e05_storage.md).
+
 ## Historical and shared execution
 
 **Current scientific admission:** [E03a](engineering/e03a_case_and_input_architecture.md)

@@ -1,6 +1,15 @@
 # Fixed winter layer · current project state
 
-**31 December 2026 · E04 complete.** [Final integration and decisions](docs/engineering/e04g6c_closure.md)
+**31 December 2026 · [E05 complete](docs/engineering/e05_storage.md).**
+[Output collections](docs/engineering/command_catalogue.md#observation-collections)
+keep exact summaries and shared geometry. Reference is lossless, routine
+0.1 mK steps for bulk monthly statistics, visual 10 mK for display only.
+Use reference for differences, events and budgets; use only pinned float64
+checkpoints for restart. No retrospective conversion or retirement.
+Twenty-two engineering findings verified within scope; ENG-024 remains V04-R.
+**Next: E06 generalised execution and independent qualification.**
+
+**E04 complete.** [Final integration and decisions](docs/engineering/e04g6c_closure.md)
 adopt [Annual](src/ssta_model/execution.py) for new supported paired research:
 float64, 12 h ABA, CFL .50, reusable Direct LU64 and scientific reporting.
 Automatic D (strict Stream on compatible Apple Silicon), otherwise C (native).
@@ -11,7 +20,7 @@ establishes near-equivalence, not identity to CG or observational skill.
 Reproduce historical work with its own settings, including native CG64,
 12 h/.25 for the reference. Never reinterpret existing experiment IDs.
 Keep numerical and restart precision at float64. No mixed precision,
-relaxed arithmetic, daily or 18 h adoption. **Next: E05 storage and output.**
+relaxed arithmetic, daily or 18 h adoption.
 
 **[E04f](docs/engineering/e04f_integrated_qualification.md) · Outcome A.**
 Direct E03d → E04e native speedup 1.52× end to end. Both backends
@@ -26,7 +35,7 @@ interim commits. Require successful completion and independent v3 inspection
 before analysis. No cross-identity resume. Both backends reproduce their
 own February–March 2008 references; no five-year execution.
 Preserve [E02b](docs/engineering/e02b_equivalence.json) and historical seals.
-Nineteen verified within scope, four open.
+At E04 closure, nineteen were verified within scope and four open.
 The scientific reference remains [A14, Outcome B](docs/a14_scientific_synthesis.md).
 No historical trajectory was demonstrated invalid. No new integration, parameter
 change, restructuring or optimization is authorized by this record.
@@ -221,8 +230,8 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-6a** (complete) — [Reporting separation and measured costs](docs/engineering/e04g6a_services.md).
 - **E04g-6b** (complete) — [Lightweight execution and error attribution](docs/engineering/e04g6b_lightweight.md).
 - **E04g-6c** (complete) — [Final execution integration and E04 closure](docs/engineering/e04g6c_closure.md), including backend selection and final qualification.
-- **E05** — [Storage proposal](docs/engineering/e04g1_numerical_fidelity.md#storage-proposal) — float32 archival fields, scale-offset integer packing, controlled quantisation, lossless compression, selective retention, output frequency and downstream fidelity. Distinct from float64 restart and computation; no policy change.
-- **E06** — Remaining engineering consolidation, independent qualification and acceptance; reserve independent holdbacks.
+- **E05** (complete) — [Storage optimisation, output architecture and archival qualification](docs/engineering/e05_storage.md).
+- **E06** — Remaining engineering consolidation, generalised execution, cross-platform testing, independent qualification and acceptance; reserve independent holdbacks.
 - **V04-R** — Restore the visual simulator first on full-fidelity
   LU64-12, retaining historical replay. Then integrate and evaluate
   [SX1-12 and SX1-24](docs/engineering/e04g6b_lightweight.md) for fast interaction
@@ -231,7 +240,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
   restart history. Stress sharp positive/negative paint, Gaussian and single-cell
   anomalies, repeated strokes and frequent reseeding, polar checkerboards,
   stiff thermal modes, Gulf Stream and rapid obduction, coasts and artificial
-  boundaries. Test pause, restart and mode switching. Assess actual visual
+  boundaries. Test playback alignment, pause, restart and mode switching. Assess actual visual
   fidelity, latency, rendering, sustained responsiveness and throughput with
   and without frequent perturbations. Neither approximation passes scientific residuals.
 - **U01–U12** — Scientific consolidation, mathematical derivation, independent explanation and master's viva preparation in a separate interactive ChatGPT conversation.
