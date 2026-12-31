@@ -14,26 +14,39 @@ import scipy
 
 from ssta_model import prospective, representative
 from ssta_model.core.accelerated import Direct, advance50, select
+from ssta_model.data.annual24 import historical_months
+from ssta_model.data.scientific import verified_products
 from ssta_model.file_identity import digest
-from ssta_model.headless import LABELS, ROOT
 from ssta_model.services import Interactive, Service, configure, scientific_month
+
+ROOT = Path(__file__).resolve().parents[2]
+LABELS = {"control": "L_control", "B0": "L0"}
+
 
 HEMS = prospective.HEMISPHERES
 
 
-class Annual:
-    """One paired year, February 2008–January 2009, with owned snapshots in K."""
+def input_files():
+    """Authenticate and locate both geometry and forcing pairs, without compiling."""
+    return {h: verified_products(ROOT, h) for h in HEMS}
+
+
+class Model:
+    """Continuous paired historical months inclusive; new integrations start at zero."""
 
     def __init__(
         self,
         directory,
         *,
+        start,
+        end,
         backend="auto",
         service="scientific",
         restart=None,
         restart_cache=None,
         qualification=False,
     ):
+        historical_months(start, end)
         self._service = Service(service)
         if backend not in ("auto", "D", "C", "R"):
             raise ValueError("Choose auto, C, D or R")
@@ -52,7 +65,22 @@ class Annual:
             path, pin = restart
             if digest(path) != pin:
                 raise ValueError("Checkpoint digest mismatch")
-            with np.load(path, allow_pickle=False) as data:
+            try:
+                checkpoint = np.load(path, allow_pickle=False)
+            except ValueError as error:
+                raise ValueError(
+                    "Expected an exact scientific NPZ checkpoint, not an observation file"
+                ) from error
+            if not isinstance(checkpoint, np.lib.npyio.NpzFile):
+                raise ValueError("Expected a complete NPZ checkpoint")
+            with checkpoint as data:
+                if set(data.files) != {
+                    "identity",
+                    "index",
+                    "cache",
+                    *(phase + "/" + h for phase in LABELS for h in HEMS),
+                }:
+                    raise ValueError("Incomplete checkpoint")
                 saved = json.loads(str(data["identity"]))
                 expected = saved["execution"]["native"]["implementation"]
                 self._index = int(data["index"])
@@ -83,7 +111,12 @@ class Annual:
                 cache=cache,
                 expected=expected,
                 qualification=qualification,
+                period=(start, end),
             )
+        except FileNotFoundError as error:
+            raise FileNotFoundError(
+                f"Missing input, native compiler or pinned restart build: {error}"
+            ) from error
         except (OSError, subprocess.SubprocessError) as error:
             raise RuntimeError(
                 "Check signed scientific inputs, Git checkout and strict native cc build; no solver fallback"
@@ -92,7 +125,12 @@ class Annual:
         self._admission = a
         self._backend, kernel = select(backend, a.kernel, self.directory)
         self._kernel = kernel
-        rs, frozen = representative.real_runners(a, annual=True)
+        rs, frozen = (
+            representative.real_runners(a, annual=True)
+            if a.plan.portable
+            else representative.historical_runners(a)
+        )
+        self._months = a.plan.months[1:]
         self._runners = {}
         self._solvers = {}
         self._states = {}
@@ -113,7 +151,7 @@ class Annual:
         self._guard = prospective.runtime_guard(a, self._runners)
         self._policy = dict(
             transport="strict Stream SIMD" if self.backend == "D" else "native",
-            calendar="2008-02 through 2009-01",
+            calendar=f"{self.months[0]} through {self.months[-1]}",
             python=platform.python_version(),
             backend=self.backend,
             service=self.service.value,
@@ -137,14 +175,14 @@ class Annual:
                 for k, v in frozen["source"]["files"].items()
                 if k.endswith(".py") and k.startswith("src/")
             },
-            months=representative.calendar(True)[1:],
+            months=self.months,
         )
         self._manifest = prospective.encode(self._identity)
         if restart is not None:
             if (
                 prospective.encode(saved) != self._manifest
                 or set(states) != set(self._states)
-                or not 1 <= self._index < 12
+                or not 1 <= self._index < len(self.months)
             ):
                 raise ValueError("Incompatible checkpoint")
             for key, x in states.items():
@@ -187,6 +225,37 @@ class Annual:
             s is not None and s.matrix is not None for s in self._solvers.values()
         )
 
+    @property
+    def months(self):
+        return self._months
+
+    @property
+    def identity(self):
+        """Owned JSON-compatible execution record; no mutable solver objects."""
+        return json.loads(self._manifest)
+
+    @property
+    def at_boundary(self):
+        return not self._busy and not self._remaining
+
+    @property
+    def time(self):
+        """Instant of the current B0 state, not the interactive look-ahead donor."""
+        if self._busy:
+            raise ValueError("No committed time during a failed or active advance")
+        if self._remaining:
+            return (np.datetime64(self.months[self.completed]) + 1).astype(
+                "datetime64[h]"
+            ) - np.timedelta64(12 * self._remaining, "h")
+        return (np.datetime64(self.months[0]) + self.completed).astype("datetime64[h]")
+
+    def geometry(self, hemisphere):
+        """Owned coordinate, support, area (m²) and fixed depth (m) arrays."""
+        data = self._runners["B0/" + hemisphere].data
+        return {
+            k: data[k].copy() for k in ("latitude", "longitude", "active", "area", "H")
+        }
+
     def snapshot(self, phase="B0", hemisphere="north"):
         key = phase + "/" + hemisphere
         if self._sessions:
@@ -198,7 +267,7 @@ class Annual:
         if (
             self.service != Service.SCIENTIFIC
             or self._busy
-            or not 1 <= self.completed < 12
+            or not 1 <= self.completed < len(self.months)
             or Path(name).name != name
         ):
             raise ValueError("Need a completed scientific month and a filename")
@@ -225,7 +294,7 @@ class Annual:
         if self.backend == "D":
             self._kernel.check()
         if (self.directory / "identity.json").read_text() != self._manifest:
-            raise ValueError("Changed annual identity")
+            raise ValueError("Changed annual identity or historical request")
         self._admission.verify()
 
     def _verify_month(self, key, i, initial, before, after):
@@ -266,13 +335,38 @@ class Annual:
             audit_seconds=perf_counter() - start,
         )
 
+    def month_means(self):
+        """Advance one scientific month, returning rows and right-end 12 h sample means in K.
+
+        These are not endpoint states or exact integrals. Never use as donors.
+        """
+        sums = {}
+        counts = {}
+
+        def add(phase, h, j, field):
+            key = phase + "/" + h
+            if j != counts.get(key, 0) + 1:
+                raise ValueError("Nonconsecutive observations")
+            if j == 1:
+                sums[key] = field
+            else:
+                sums[key] += field
+            counts[key] = j
+
+        rows = self.month(observe=add)
+        return rows, {key: x / counts[key] for key, x in sums.items()}
+
     def advance(self):
         """One interactive B0 interval on both grids; return steps left this month.
 
         Prepare each control bracket at month entry. A control snapshot thus
         shows the following donor endpoint, not an instantaneous control.
         """
-        if self.service != Service.INTERACTIVE or self._busy or self.completed >= 12:
+        if (
+            self.service != Service.INTERACTIVE
+            or self._busy
+            or self.completed >= len(self.months)
+        ):
             raise ValueError("Need a live interactive trajectory")
         self._busy = True
         self._guard()
@@ -299,7 +393,7 @@ class Annual:
 
     def month(self, *, observe=None):
         """Advance both pairs. Scientific observe(phase, hemisphere, interval, K)."""
-        if self._busy or self.completed >= 12:
+        if self._busy or self.completed >= len(self.months):
             raise ValueError("Trajectory busy, failed or complete")
         if observe is not None and self.service != Service.SCIENTIFIC:
             raise ValueError("Completed-field callbacks require scientific reporting")
@@ -346,3 +440,10 @@ class Annual:
         self._index = i
         self._busy = False
         return rows
+
+
+class Annual(Model):
+    """The original paired benchmark, inclusive February 2008–January 2009."""
+
+    def __init__(self, directory, **options):
+        super().__init__(directory, start="2008-02", end="2009-01", **options)

@@ -22,10 +22,26 @@ PAIRS = {
 CALENDAR = np.datetime64("1979-01", "M") + np.arange(574)
 
 
+def historical_months(start, end):
+    """Inclusive signed forcing labels; index zero is a calendar marker, never a PC."""
+    import re
+
+    for value in (start, end):
+        if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-(0[1-9]|1[0-2])", value
+        ):
+            raise ValueError("Expected a month in YYYY-MM format")
+    first, last = np.datetime64(start, "M"), np.datetime64(end, "M")
+    if not CALENDAR[0] <= first <= last <= CALENDAR[-1]:
+        raise ValueError(f"Require {CALENDAR[0]} <= start <= end <= {CALENDAR[-1]}")
+    return tuple(map(str, np.arange(first - 1, last + 1, dtype="datetime64[M]")))
+
+
 class AnnualForcing:
     """Fixed maps applied directly to external dimensionless PC vectors."""
 
-    def __init__(self, pcs, turbulent, ekman, identity):
+    def __init__(self, pcs, turbulent, ekman, identity, *, first_index=0):
+        self.first_index = first_index
         self.pcs, self.turbulent, self.ekman = pcs, turbulent, ekman
         self.identity = identity
 
@@ -36,10 +52,10 @@ class AnnualForcing:
         if (
             not isinstance(index, (int, np.integer))
             or isinstance(index, (bool, np.bool_))
-            or not 0 <= index < len(self.pcs)
+            or not self.first_index <= index < len(self.pcs) + self.first_index
         ):
             raise ValueError("Invalid Annual24 index")
-        return self.sources(self.pcs[index])
+        return self.sources(self.pcs[index - self.first_index])
 
 
 def checked_fields(scores, maps, h, months, latitude, longitude):

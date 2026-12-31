@@ -64,12 +64,20 @@ class ZeroIncoming:
     enabled = False
     identity = {"enabled": False, "policy": "B0 zero incoming anomaly"}
 
-    def __init__(self, active, *, annual=False):
+    def __init__(self, active, *, annual=False, intervals=None):
+        self.intervals = intervals
         self.annual = annual
         self.active = active
 
     def __call__(self, index):
-        if index not in range(1, 13 if self.annual else 3):
+        if index not in range(
+            1,
+            self.intervals + 1
+            if self.intervals is not None
+            else 13
+            if self.annual
+            else 3,
+        ):
             raise ValueError("Outside qualification")
         return {SOURCE_NAME: np.where(self.active, 0.0, np.nan)}
 
@@ -101,19 +109,57 @@ class BoundedMonth(MonthlyRunner):
         return super().month(index, *args, **kwargs)
 
 
+class HistoricalMonth(MonthlyRunner):
+    first_forcing_index = 1
+
+    def _resolved(self, phase, backend):
+        donor = self.prescribed_source_provider
+        if (
+            self.preflight_only
+            or self.configuration_path != b.CONFIG
+            or self.locations != sites(self.data, self.h)
+            or (
+                donor is not None
+                if self.control
+                else type(donor) is not ZeroIncoming
+                or donor.active is not self.data["active"]
+                or donor.enabled
+                or donor.intervals != len(self.months) - 1
+            )
+        ):
+            raise ValueError("Changed historical execution policy")
+        return b.dated(
+            b.resolve(self.root, phase, self.h, self.days, backend), self.months
+        )
+
+
 def real_runners(a, *, annual=False):
     check_plan(a)
+    return _build(a, annual=annual, historical=False)
+
+
+def historical_runners(a):
+    plan = a.plan
+    if plan.portable or plan != resolve(
+        a.root, "native", member=plan.member, period=(plan.months[1], plan.months[-1])
+    ):
+        raise ValueError("Historical request differs from signed plan")
+    return _build(a, annual=False, historical=True)
+
+
+def _build(a, *, annual, historical):
     frozen = a.verify()
     rs = {}
     for h in HEMISPHERES:
         item, f = a.prepared[h]
-        for label in ("L_control", "L0", "fine"):
+        for label in ("L_control", "L0") if historical else ("L_control", "L0", "fine"):
             control = label == "L_control"
             phase = "control" if control else "B0"
             case = a.plan.case(phase, h)
             if label == "fine":
                 case = b.resolve(a.root, phase, h, 0.25, case.backend)
-            rs[label, h] = BoundedMonth(
+            runner = HistoricalMonth if historical else BoundedMonth
+            rs[label, h] = runner(
                 a.root,
                 {},
                 item,
@@ -122,11 +168,13 @@ def real_runners(a, *, annual=False):
                 days=case.days,
                 configuration_path=b.CONFIG,
                 forcing_provider=f,
-                months=b.MONTHS,
+                months=np.array(a.plan.months, dtype="datetime64[M]"),
                 prescribed_source_provider=None
                 if control
                 else ZeroIncoming(
-                    item["data"]["active"], annual=annual and label != "fine"
+                    item["data"]["active"],
+                    annual=annual and label != "fine",
+                    intervals=len(a.plan.months) - 1 if historical else None,
                 ),
                 b_case=case,
                 sites=sites(item["data"], h),

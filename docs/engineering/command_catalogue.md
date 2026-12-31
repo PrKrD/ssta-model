@@ -1,6 +1,6 @@
 # Which route should I use?
 
-For prospective science start with the **maintained paired year**, not the viewer or
+For prospective science start with the **[historical execution](#historical-execution)**, not the viewer or
 a historical baseline. The [scientific reference](../a14_scientific_synthesis.md)
 defines the interpretation; [the index](../experiment_index.md) records why
 each earlier route exists. A retained command is not permission to rerun it.
@@ -35,6 +35,88 @@ thermodynamics. None is needed for base portable execution. Tests can create
 temporary outputs, compile native code and skip explicitly unavailable
 retained evidence. Frontend build/test needs Node 22 and `npm ci` in
 [frontend](../../frontend/), then `npm run build` and `npm test`.
+
+## Historical execution
+
+Install as above with Git and a native C compiler available on PATH.
+Real execution is **not** a data download or a standalone wheel. Obtain
+the original prepared release from the project data custodian. To list
+the exact relative paths and SHA-256 values even before provisioning:
+
+```python
+from ssta_model.data.scientific import products
+for h in ("north", "south"):
+    for path, sha in products(h).items():
+        print(path, sha)
+```
+
+Restore both supplied native and E3 coarse files under data and both
+score/map pairs under runs as listed. See [root rules](#ownership-and-eligibility),
+[extraction](e03a_case_and_input_architecture.md), [score preparation](../v03b_expanded_seasonal_forcing.md)
+and [map preparation](../v03b2_expanded_annual_forcing.md). A refit, even if
+scientifically similar, is not that release. Missing, changed or mislabelled
+inputs require restoration, not adjusted hashes. No legacy model outputs,
+observation archives, API or viewer needed.
+
+Use canonical YYYY-MM, inclusive, **1979-01 through 2026-10**. Scores are
+monthly means used over real calendar lengths; no previous or following PC
+is required. The opening state is zero on both grids for each new request.
+Control runs first each month to supply both B0 inflow endpoints. A new
+later start is a common-start diagnostic, not history inherited from the
+earlier run. Choose the entire intended duration before checkpointing.
+
+```python
+from pathlib import Path
+import json
+from ssta_model.execution import Model, input_files
+from ssta_model.archive import Collection
+
+print(input_files())  # authenticate eight files; constructor also checks labels
+period = dict(start="2008-02", end="2013-01")
+run = Model("runs/five", **period)
+print(run.backend, run.months, run.time, run.identity["policy"])
+out = Collection.create("runs/five-fields", run, profile="reference")
+tip = out.append(run, 11)  # through December 2008
+path, pin = run.checkpoint("dec.npz")
+with Path("runs/five-dec-receipt.json").open("x") as f:
+    json.dump([str(path), pin, tip, run.backend], f)
+
+# In a new process restore the imports, period and trusted receipt.
+path, pin, tip, backend = json.loads(Path("runs/five-dec-receipt.json").read_text())
+run = Model("runs/five-resumed", **period, backend=backend, restart=(path, pin))
+out = Collection("runs/five-fields", tip)
+while run.completed < len(run.months):
+    tip = out.append(run, min(12, len(run.months) - run.completed))
+    with Path(f"runs/five-{run.completed}.json").open("x") as f:
+        checkpoint = None
+        if run.completed < len(run.months):
+            p, digest = run.checkpoint(f"after-{run.completed}.npz")
+            checkpoint = [str(p), digest]
+        json.dump([tip, checkpoint], f)
+run.check()
+view = Collection("runs/five-fields", tip)
+view.verify(require_complete=True)
+with view.open("south", batch=-1) as ds:
+    print(ds.time.values, (ds.B0 - ds.control).isel(time=-1).load())
+```
+
+Keep these receipts independently trusted, outside the collection and
+backed up with experiment identity. A prefix can be intact but incomplete.
+Never append with a stale tip, or reconstruct a lost trusted tip by trusting
+the last file. After a crash inspect committed batches; if a newer batch is
+untrusted, replay from the last trusted checkpoint against a separate
+verified copy of its matching prefix. Do not edit the chain.
+
+For in-memory output instead of append, `rows, means = run.month_means()`
+advances one scientific month and returns the simple mean of equally spaced
+12 h **right endpoints** by phase/hemisphere, not a trapezoid or a monthly
+endpoint. Alternatively use `run.month(observe=callback)`: callback receives
+phase, hemisphere, 1-based interval and an owned K field (inactive NaN).
+Timestamp = opening + interval × 12 h. Do not advance twice for the same
+month. Use `run.geometry("north")` for active, H (m), area (m²) and axes.
+The following benchmark and service examples also work with Model and
+explicit dates. Use C if Stream hardware is absent; a failed native build
+requires fixing the toolchain, not switching to approximate arithmetic.
 
 ## Maintained paired year
 

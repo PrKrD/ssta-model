@@ -1,5 +1,9 @@
 # Engineering evidence and ownership
 
+**[E06 · engineering closed](e06_closure.md)** · [Measurements](e06_results.json)
+· [Run the model](command_catalogue.md#historical-execution). M06 is next.
+Twenty-two findings verified within scope; ENG-024 remains with V04-R.
+
 **E01 closed, Outcome C (29 December 2026).** The owner accepted Astra Pro's
 independent audit at its stated scope, not the software for broad changes.
 All 23 findings were open: 2 High, 17 Medium, 4 Low. E01b-01 was sufficient;

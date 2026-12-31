@@ -11,7 +11,7 @@ import numpy as np
 from ssta_model import b_case as b
 from ssta_model.core import higher_order_coupling, preview
 from ssta_model.core.advection_acceleration import load_kernel
-from ssta_model.data.annual24 import AnnualForcing
+from ssta_model.data.annual24 import AnnualForcing, historical_months
 from ssta_model.data.scientific import absolute, extract, products, verified_products
 from ssta_model.file_identity import bounded_path, digest
 from ssta_model.physics.masked_advection import OPERATOR
@@ -81,7 +81,7 @@ class Plan:
         )
 
 
-def resolve(root, backend, *, portable=False, member="one", days=0.5):
+def resolve(root, backend, *, portable=False, member="one", days=0.5, period=None):
     cfg = b.frozen_config(absolute(root))
     if (
         type(portable) is not bool
@@ -108,6 +108,9 @@ def resolve(root, backend, *, portable=False, member="one", days=0.5):
     months = tuple(map(str, first + np.arange(-1, 2 if portable else sim["intervals"])))
     if not portable and months[-1] != sim["last_month"]:
         raise ValueError("Inconsistent monthly bounds")
+    if period is not None and not portable:
+        months = historical_months(*period)
+        cases = [b.dated(c, months) for c in cases]
     return Plan(tuple(cases), months, schedule(months), portable, member)
 
 
@@ -226,6 +229,8 @@ def input_record(item, forcing, h, portable):
             raise ValueError("Changed portable scientific fields")
     else:
         m["products"] = products(h)
+        if forcing.first_index:
+            m["first_forcing_index"] = forcing.first_index
     expected = paired_exchange(grid, d["area"], d["H"])
     if item["exchange"]["graph_identity"] != grid.graph_identity:
         raise ValueError("Changed graph")
@@ -365,6 +370,7 @@ def runtime_guard(admission, runners):
         static(item["data"])
         static(item["exchange"])
         static(forcing)
+        bind(forcing, ("first_index",))
         geometry(item["geometry"])
         transport(item["grid"])
 
@@ -458,6 +464,7 @@ def admit(
     cache=None,
     expected=None,
     qualification=False,
+    period=None,
 ):
     """Read-only scientific admission. No integration, writer or implicit paths."""
     root = absolute(root)
@@ -469,7 +476,7 @@ def admit(
 
         external = fixture is not inputs
     original = source(root, external, qualification)
-    plan = resolve(root, backend, portable=portable, member=member)
+    plan = resolve(root, backend, portable=portable, member=member, period=period)
     if (backend == "native") != (cache is not None) or (
         backend == "numpy" and expected is not None
     ):
@@ -478,11 +485,12 @@ def admit(
     prepared = {}
     records = {}
     for h in HEMISPHERES:
-        item, f = (
-            fixture(h, kernel)
-            if portable
-            else extract(root, h, np.array(plan.months, dtype="datetime64[M]"), kernel)
-        )
+        if portable:
+            item, f = fixture(h, kernel)
+        else:
+            first = int(period is not None)
+            labels = np.array(plan.months[first:], dtype="datetime64[M]")
+            item, f = extract(root, h, labels, kernel, first_index=first)
         prepared[h] = (item, f)
         records[h] = input_record(item, f, h, portable)
     manifest = encode(

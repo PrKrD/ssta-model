@@ -1208,5 +1208,35 @@
       "future_owner": "E03",
       "checks": "All eight overlap windows, 28–31 days, leap, reversed and shifted labels, identical spectral arrays."
     }
+  },
+  "e06_review": {
+    "report": "e06_closure.md",
+    "date": "2026-12-31",
+    "decision": "22 verified within stated scopes. ENG-024 remains open for V04-R. No historical upgrade.",
+    "surfaces": {
+      "ENG-001": "tooling and research entry",
+      "ENG-002": "tooling and research entry",
+      "ENG-009": "tooling and research entry",
+      "ENG-010": "tooling and research entry",
+      "ENG-003": "admission, donor and journal",
+      "ENG-004": "admission, donor and journal",
+      "ENG-005": "admission, donor and journal",
+      "ENG-006": "admission, donor and journal",
+      "ENG-007": "admission, donor and journal",
+      "ENG-008": "admission, donor and journal",
+      "ENG-011": "numerical or forcing path",
+      "ENG-012": "numerical or forcing path",
+      "ENG-013": "numerical or forcing path",
+      "ENG-014": "numerical or forcing path",
+      "ENG-015": "numerical or forcing path",
+      "ENG-032": "numerical or forcing path",
+      "ENG-021": "viewer only",
+      "ENG-022": "viewer only",
+      "ENG-023": "viewer only",
+      "ENG-024": "viewer only",
+      "ENG-031": "upstream or analysis",
+      "ENG-033": "upstream or analysis",
+      "ENG-034": "upstream or analysis"
+    }
   }
 }

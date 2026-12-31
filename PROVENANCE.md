@@ -3,6 +3,15 @@
 [Current decisions](PROJECT_STATE.md) · [Experiment index](docs/experiment_index.md) ·
 [Specification](docs/a14_model_specification.md) · [Historical originals](docs/archive/pre_e00/README.md)
 
+**31 December 2026 amendment · [E06](docs/engineering/e06_closure.md).**
+Extend E04g-6c to continuous inclusive subsets of both signed 574-month
+score series (January 1979–October 2026). No refit or extrapolation. The
+preceding label is bookkeeping, not a forcing or spin-up month. From zero
+at the first month opening, advance each control with that month's heating;
+interpolate its two endpoints for B0 inflow. Store month ends at the next
+opening. Never splice zero-start runs. No change to H, damping, exchange,
+solver policy, historical IDs or E05 precision. [Evidence](docs/engineering/e06_results.json).
+
 **31 December 2026 amendment · [E05](docs/engineering/e05_storage.md).**
 Supersedes E04's output proposal, not the physical or numerical policy.
 Archive original completed fields in K at their physical instant. Fixed H (m),

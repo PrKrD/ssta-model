@@ -74,6 +74,17 @@ def resolve_settings(cfg, phase, h, days, backend):
     )
 
 
+def dated(case, months):
+    """Keep the original physics; describe the actual zero-start experiment."""
+    from dataclasses import replace
+
+    return replace(
+        case,
+        initial=f"exact zero at {months[1]}-01",
+        clock=f"{len(months) - 1} completed monthly endpoints; {months[1]} through {months[-1]}",
+    )
+
+
 def fingerprint(array):
     a = np.ascontiguousarray(array)
     h = hashlib.sha256(str((a.shape, a.dtype.str)).encode())

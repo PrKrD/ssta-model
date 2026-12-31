@@ -406,6 +406,8 @@ class MonthlyRunner:
             },
         )
 
+    first_forcing_index = 0
+
     def _check_forcing(self):
         from ssta_model.data.annual24 import PAIRS
 
@@ -413,8 +415,11 @@ class MonthlyRunner:
         if not self.preflight_only and (
             (f.identity.get("basis_sha256"), f.identity.get("runtime_sha256"))
             != PAIRS[self.h]
-            or f.identity.get("historical_months") != self.months.astype(str).tolist()
-            or f.pcs.shape != (61, 24)
+            or f.first_index != self.first_forcing_index
+            or f.identity.get("historical_months")
+            != self.months[f.first_index :].astype(str).tolist()
+            or f.pcs.shape != (len(self.months) - f.first_index, 24)
+            or not np.isfinite(f.pcs).all()
             or any(
                 v.shape != (24, *self.data["active"].shape)
                 or not np.array_equal(np.isfinite(v[0]), self.data["active"])

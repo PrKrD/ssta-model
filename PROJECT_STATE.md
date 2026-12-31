@@ -1,20 +1,27 @@
 # Fixed winter layer · current project state
 
-**31 December 2026 · [E05 complete](docs/engineering/e05_storage.md).**
+**31 December 2026 · [E06 complete; E series closed within scope](docs/engineering/e06_closure.md).**
+[Model](docs/engineering/command_catalogue.md#historical-execution) accepts continuous
+inclusive 1979-01…2026-10 windows on the authenticated pair. Zero start or
+exact same-request continuation; Annual remains the one-year convenience
+wrapper. Five years checked against retained endpoints, not an observational
+validation. **Next: M06 evidence and dependency audit**, not migration.
+
+**[E05 complete](docs/engineering/e05_storage.md).**
 [Output collections](docs/engineering/command_catalogue.md#observation-collections)
 keep exact summaries and shared geometry. Reference is lossless, routine
 0.1 mK steps for bulk monthly statistics, visual 10 mK for display only.
 Use reference for differences, events and budgets; use only pinned float64
 checkpoints for restart. No retrospective conversion or retirement.
 Twenty-two engineering findings verified within scope; ENG-024 remains V04-R.
-**Next: E06 generalised execution and independent qualification.**
+
 
 **E04 complete.** [Final integration and decisions](docs/engineering/e04g6c_closure.md)
 adopt [Annual](src/ssta_model/execution.py) for new supported paired research:
 float64, 12 h ABA, CFL .50, reusable Direct LU64 and scientific reporting.
 Automatic D (strict Stream on compatible Apple Silicon), otherwise C (native).
 Verification retains detailed diagnostics. Interactive runs the same maths,
-not a scientific record. The maintained scope is February 2008–January 2009
+not a scientific record. The original Annual benchmark is February 2008–January 2009
 on the admitted grids; the [decade](docs/engineering/e04g5d_decade.md)
 establishes near-equivalence, not identity to CG or observational skill.
 Reproduce historical work with its own settings, including native CG64,
@@ -231,7 +238,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-6b** (complete) — [Lightweight execution and error attribution](docs/engineering/e04g6b_lightweight.md).
 - **E04g-6c** (complete) — [Final execution integration and E04 closure](docs/engineering/e04g6c_closure.md), including backend selection and final qualification.
 - **E05** (complete) — [Storage optimisation, output architecture and archival qualification](docs/engineering/e05_storage.md).
-- **E06** — Remaining engineering consolidation, generalised execution, cross-platform testing, independent qualification and acceptance; reserve independent holdbacks.
+- **E06** (complete) — [Generalised execution, independent qualification and closure](docs/engineering/e06_closure.md).
 - **M06** — After E06 qualification, audit completed engineering evidence
   for external archival before V04-R. Identify exact paths, dependencies,
   recovery steps and reclaimable space. Keep required inputs, compact evidence,
@@ -246,11 +253,11 @@ delivery) extend E1–E9 as acceptance families, not milestones.
   restart history. Stress sharp positive/negative paint, Gaussian and single-cell
   anomalies, repeated strokes and frequent reseeding, polar checkerboards,
   stiff thermal modes, Gulf Stream and rapid obduction, coasts and artificial
-  boundaries. Test playback alignment, pause, restart and mode switching. Assess actual visual
+  boundaries. Correct ENG-024 and test playback alignment, pause, restart and mode switching. Assess actual visual
   fidelity, latency, rendering, sustained responsiveness and throughput with
   and without frequent perturbations. Neither approximation passes scientific residuals.
-- **U01–U12** — Scientific consolidation, mathematical derivation, independent explanation and master's viva preparation in a separate interactive ChatGPT conversation.
-- **V05** — Further scientific development and validation, including stochastic atmospheric forcing. Later long integrations,
+- **U01–U12** — Scientific consolidation, mathematical derivation, active recall, independent explanation and master's viva preparation in a separate interactive ChatGPT conversation.
+- **V05** — Further scientific development and validation, including stochastic atmospheric forcing and the damping-policy decision (16 versus the established 16.072239642825945 W m⁻² K⁻¹). Later long integrations,
   ensembles, analysis and dissertation work remain conditional. The
   [future design](docs/a14_future_research_design.md) is precision planning,
   not a production requirement or evidence of predictive skill.
@@ -258,7 +265,7 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 
 - **Final dissertation/publication preparation** — Preserve the complete repository
   on a permanent `research-archive` branch at a tagged commit, then streamline
-  main for lightweight reproduction. No history rewrite or parallel development.
+  main for lightweight reproduction with consolidated documentation and a prominent archive link. No history rewrite or parallel development.
   Do not perform this consolidation during engineering.
 
 ### Owner-approved consolidation before V05

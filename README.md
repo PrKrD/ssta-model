@@ -5,66 +5,46 @@
 
 ## Current scientific route
 
-For new supported research, use the [Annual Python interface](docs/engineering/command_catalogue.md#maintained-paired-year).
-It defaults to scientific reporting, automatic strict Stream (D) or native
-(C) transport, reusable Direct LU64 and 12 h ABA at CFL .50. Select
-verification for full diagnostics or interactive for persistent 12 h steps.
-[Final E04 results](docs/engineering/e04g6c_closure.md) cover both hemispheres,
-February 2008–January 2009. Existing headless commands and historical case
-definitions remain unchanged. [E05 collections](docs/engineering/command_catalogue.md#observation-collections)
-store exact fields by default. Choose routine for qualified regional statistics
-or visual for display only. Neither replaces a checkpoint.
-[Storage evidence and limits](docs/engineering/e05_storage.md).
+The research model evolves **potential-temperature anomalies (K) in a
+geographically varying, fixed late-winter layer**, not skin SST. It runs both
+extratropical 0.5° grids with prescribed circulation, historical Annual24
+heating and zero incoming subsurface anomaly. Each B0 trajectory receives
+boundary donors from its own transport-free thermal control. This is a
+retrospective experiment, not a forecast. [A14](docs/a14_scientific_synthesis.md)
+documents the amplitude, persistence and spatial limitations.
 
-Start with the [command and ownership catalogue](docs/engineering/command_catalogue.md).
-The prospective B0/control pair models **potential-temperature anomalies of
-a geographically varying, fixed late-winter layer**, not skin SST. It uses
-Annual24 heating, a transport-free thermal control and full wet-pairs-v2
-transport with paired exchange, zero initial and incoming anomalies, and
-half-day CN/ABA steps. [E03d](docs/engineering/e03d_representative_scale_qualification.md)
-qualifies the separate real February–March 2008 command, not the full
-five-year admission. [E04a](docs/engineering/e04a_history_verification.md) uses compact v3 receipts for
-new headless journals. [E04b](docs/engineering/e04b_execution_identity_efficiency.md) binds execution inputs at admission.
-Inactive damage can go undetected between full checks. Require successful
-completion and verify the full history before analysis. See the catalogue
-for launch and restart. [E04c](docs/engineering/e04c_monitoring_and_diagnostics.md)
-shares same-stage face diagnostics without reducing monitoring coverage.
-[E04d](docs/engineering/e04d_advection_optimisation.md) compiles native cell accounting.
-[E04e](docs/engineering/e04e_thermal_optimisation.md) adds native thermal face and projection loops. Use a fresh build and output root.
-[E04f](docs/engineering/e04f_integrated_qualification.md) separately qualifies
-twelve months through January 2009 with a July restart and full audits.
-[E04g-1](docs/engineering/e04g1_numerical_fidelity.md) compares those retained fields and budgets offline.
-[E04g-2](docs/engineering/e04g2_diagnostic_overhead.md) reuses invariant
-diagnostic work and keeps full reporting by default. Daily detail is
-experimental and omits observations, not physical checks.
-[E04g-3](docs/engineering/e04g3_implicit_solver.md) compares solver cost and heat-budget
-error in isolated trials. Historical CG and its acceptance limits are unchanged.
+## Run a historical experiment
 
-[E04g-4a](docs/engineering/e04g4a_memory.md) reduces native face traffic and
-full-reporting scratch without changing the annual trajectory.
+Use a clean Git checkout, Python 3.11 or 3.12 without optimisation and a C
+compiler. Create a virtual environment and run `python -m pip install -e .`.
+Real runs require [eight authenticated CNES/E3 and Annual24 files](docs/engineering/command_catalogue.md#historical-execution)
+not distributed with Git. Without them try the synthetic example below.
 
-[E04g-4b](docs/engineering/e04g4b_precision.md) compares experimental
-precision choices. The historical reference remains float64 CG.
+```python
+from ssta_model.execution import Model, input_files
+from ssta_model.archive import Collection
 
-[E04g-4c](docs/engineering/e04g4c_simd.md) compares optional Apple Silicon
-vector kernels with strict, contracted and approximate arithmetic. No new
-compiler flags are required for normal runs.
+print(input_files())  # verify both sets before starting
+run = Model("runs/example", start="1999-12", end="2000-02")
+out = Collection.create("runs/example-fields", run)
+tip = out.append(run, len(run.months))  # store tip independently
+saved = Collection("runs/example-fields", tip)
+saved.verify(require_complete=True)
+with saved.open("north") as ds:
+    print(ds.time.values, (ds.B0 - ds.control).isel(time=-1).max().item())
+print(saved.summary()["2000-02"]["B0/north"]["budget"])
+```
 
-[E04g-4d](docs/engineering/e04g4d_full_precision.md) compares six float64
-configurations with fresh E04f years. Stream plus reusable Direct LU64
-is now the preferred Annual backend; older commands retain their defaults.
+Choose new directories and inclusive months within **1979-01 to 2026-10**.
+A fresh start means zero, not spin-up. Default: scientific, float64 Direct
+LU64, 12 h ABA, CFL .50, strict Stream D on compatible Apple Silicon or
+native C. Use verification for full diagnostics and interactive for persistent
+stepping. [Configuration, benchmark, batching and restart](docs/engineering/command_catalogue.md#historical-execution)
+· [E06 qualification](docs/engineering/e06_closure.md) · [Storage limits](docs/engineering/e05_storage.md).
+Annual is the February 2008–January 2009 wrapper. Earlier commands retain
+their own policies; see the [engineering index](docs/engineering/README.md).
 
-[E04g-5a](docs/engineering/e04g5a_timestep.md) explains the coupling and
-transport clocks. [E04g-5b](docs/engineering/e04g5b_cfl.md) tests both
-together and finds a winter Gulf Stream failure at daily coupling.
-[E04g-5c](docs/engineering/e04g5c_splitting.md) tests daily alternatives.
-[E04g-5d](docs/engineering/e04g5d_decade.md) recommends half-day CFL 0.50
-after ten continuous years; historical reproduction stays at 0.25.
-[E04g-6a](docs/engineering/e04g6a_services.md) separates opt-in verification,
-scientific reporting and persistent interactive advancement without changing
-the numerical method. [E04g-6b](docs/engineering/e04g6b_lightweight.md)
-compares 18 interactive solver and clock combinations. The seeded
-predictor is experimental; retain D50 for full fidelity.
+## Synthetic smoke test and bounded preflight
 
 From an unoptimized Python 3.11 or 3.12 environment in the checkout:
 

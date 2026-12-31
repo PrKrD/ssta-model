@@ -221,9 +221,10 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [E04g-6b](engineering/e04g6b_lightweight.md) | E04g-6a, E04g-5d | How much does an inexact solve save? | SX1-12 saves 22.7% annual integration; daily frontal errors persist. Stress testing only | M |
 | [E04g-6c](engineering/e04g6c_closure.md) | E04g-4d, 5d, 6a/b | Can maintained services recover qualified behaviour? | Adopt annual D/C LU64-12/.50; preserve historical CG64. E04 closed | M |
 | [E05](engineering/e05_storage.md) | E04g-1, 5d, 6a–c; E01 | How small can observation products be? | Qualified exact, routine and visual collections; exact relocated restart. ENG-021–023 resolved within scope | M |
+| [E06](engineering/e06_closure.md) | E01–E05 | Can the maintained pair support continuous historical research? | 574 selectable months; five-year reference parity, leap restart and independent heating checks. Engineering closed within scope; ENG-024 to V04-R | M |
 
 ## Deferred work
 
-**D** · E06 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · M06 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.

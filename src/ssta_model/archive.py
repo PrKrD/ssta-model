@@ -124,7 +124,7 @@ class Collection:
             raise ValueError("Dense callbacks require scientific service")
         if run.service == Service.INTERACTIVE and profile != "visual":
             raise ValueError("Interactive export is visual only")
-        if run._busy or run._remaining:
+        if not run.at_boundary:
             raise ValueError("Need a month boundary")
         run.check()
         path = Path(path)
@@ -132,7 +132,7 @@ class Collection:
             raise FileExistsError(path)
         stage = Path(mkdtemp(dir=path.parent, prefix=".collection-"))
         for h in HEMS:
-            _geometry(stage / f"geometry-{h}.nc", run._runners["B0/" + h].data)
+            _geometry(stage / f"geometry-{h}.nc", run.geometry(h))
         _write(
             stage / "collection.json",
             dict(
@@ -144,7 +144,7 @@ class Collection:
                 phases=["B0"]
                 if run.service == Service.INTERACTIVE
                 else ["B0", "control"],
-                execution=json.loads(run._manifest),
+                execution=run.identity,
                 geometry={h: digest(stage / f"geometry-{h}.nc") for h in HEMS},
             ),
         )
@@ -156,7 +156,7 @@ class Collection:
         self.pin = pin
         self.verify()
 
-    def verify(self):
+    def verify(self, *, require_complete=False):
         """Check every committed byte against a trusted external tip, not staging debris."""
         root = self.path
         tip = digest(root / "collection.json")
@@ -189,6 +189,10 @@ class Collection:
             blocks.append(p)
         if tip != self.pin:
             raise ValueError("Collection pin mismatch")
+        if require_complete and (
+            meta["start"] != 0 or end != len(meta["execution"]["months"])
+        ):
+            raise ValueError("Collection does not cover the complete execution")
         self.meta, self.end, self.blocks = meta, end, tuple(blocks)
         return tip
 
@@ -203,24 +207,31 @@ class Collection:
             type(months) is not int
             or months < 1
             or run.completed != self.end
-            or run._busy
-            or run._remaining
-            or json.loads(run._manifest) != meta["execution"]
-            or run.completed + months >= len(run._runners["B0/north"].months)
+            or not run.at_boundary
+            or run.identity != meta["execution"]
+            or run.completed + months > len(run.months)
         ):
             raise ValueError("Incompatible trajectory or duration")
         run.check()
+        previous = (
+            self.blocks[-1] / "receipt.json"
+            if self.blocks
+            else self.path / "collection.json"
+        )
+        if digest(previous) != self.pin:
+            raise ValueError("Changed collection tip")
         target = self.path / f"batch-{len(self.blocks):08d}"
         if target.exists():
             raise FileExistsError(target)
         stage = Path(mkdtemp(dir=self.path, prefix=".writing-"))
         rows = {}
+        grids = {h: run.geometry(h) for h in HEMS}
         with ExitStack() as stack:
             files = {
                 h: stack.enter_context(
                     _fields(
                         stage / (h + ".nc"),
-                        run._runners["B0/" + h].data,
+                        grids[h],
                         meta,
                         digest(self.path / "collection.json"),
                         h,
@@ -231,21 +242,21 @@ class Collection:
             counts = {(phase, h): 0 for h in HEMS for phase in meta["phases"]}
             expected_count = 0
             for _ in range(months):
-                month = np.datetime64(
-                    run._runners["B0/north"].months[run.completed + 1], "M"
-                )
+                month = np.datetime64(run.months[run.completed], "M")
 
                 def store(phase, h, interval, x):
                     if meta["cadence"] == "daily" and interval % 2:
                         return
                     f = files[h]
                     i = counts[phase, h]
+                    if meta["cadence"] != "monthly" and interval != (
+                        i - expected_count + 1
+                    ) * (2 if meta["cadence"] == "daily" else 1):
+                        raise ValueError("Duplicate or missing observation")
                     stamp = (
                         int(month.astype("datetime64[h]").astype(int)) + 12 * interval
                     )
-                    if not np.array_equal(
-                        np.isfinite(x), run._runners[phase + "/" + h].data["active"]
-                    ):
+                    if not np.array_equal(np.isfinite(x), grids[h]["active"]):
                         raise ValueError("Changed observation support")
                     if phase == meta["phases"][0]:
                         f["time"][i] = stamp

@@ -4,7 +4,12 @@
 
 ## Maintained execution after E04
 
-[Annual](../src/ssta_model/execution.py) composes existing interfaces.
+[Model](../src/ssta_model/execution.py) owns the calendar and four streams.
+Annual supplies only benchmark dates. [Historical execution](engineering/command_catalogue.md#historical-execution)
+passes an inclusive period to case resolution and signed extraction; the
+dated adapter shares the monthly operators with bounded verification.
+No historical CLI or viewer dispatch. An alternative forcing provider would
+need its own admission, labels and identity, not changes to the archive.
 [Examples](engineering/command_catalogue.md#maintained-paired-year) ·
 [Decisions](engineering/e04g6c_closure.md)
 
@@ -21,6 +26,11 @@ flowchart TD
   V --> F[Detailed maps and stage files]
   S --> O[Owned observations, summaries and paired restart]
   I --> T[Owned snapshot]
+  S --> J[Lossless boundary checkpoint + external digest]
+  J --> B
+  O --> U[NetCDF batches + external tip]
+  T -->|visual only| U
+  U --> X[Verified xarray analysis]
 ```
 
 The base case remains the authenticated reference, **not** a report of
@@ -46,7 +56,7 @@ identity; no sparse factors, scratch or emitted samples are restart state.
 
 ## Observation products
 
-[Collection](../src/ssta_model/archive.py) consumes owned Annual snapshots or
+[Collection](../src/ssta_model/archive.py) consumes owned Model snapshots or
 completed scientific callbacks, never solver scratch. A member directory
 contains one immutable execution identity, two authenticated fixed grids and
 ordered, atomically published batches. Each receipt binds its predecessor,

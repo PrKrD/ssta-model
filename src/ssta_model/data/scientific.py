@@ -78,7 +78,7 @@ def verified_products(root, h, *, native_only=False):
     return paths
 
 
-def extract(root, h, months, kernel):
+def extract(root, h, months, kernel, *, first_index=0):
     """Fixed late-winter H in m, area m², signed east/south flux m³/s."""
     paths = verified_products(root, h)
     native, parent, basis, _ = paths
@@ -150,6 +150,7 @@ def extract(root, h, months, kernel):
             runtime_sha256=PAIRS[h][1],
             historical_months=months.astype(str).tolist(),
         ),
+        first_index=first_index,
     )
     return dict(
         data=d,
