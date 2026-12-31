@@ -1012,6 +1012,15 @@ unexpected changes or absences as failures; distinguish compact evidence
 verification from full rerun readiness. No data restoration or new
 scientific execution accompanies this migration.
 
+**31 December 2026 amendment · [M06](docs/m06_exact_duplicates.md).**
+The owner's separate approval covered only M06a Scenario B exact local
+copies. M06b retired 123,339 paths, not their content. Original timings,
+decisions, seals and scientific conclusions stand. Preserve all 12,081
+named donors, including installation files, and the local installation
+backup. Use the [executed ledger](docs/archive/m06_retired.json.gz)
+for exact recovery; a retired path is not a fully retained history.
+No new exception for the existing E04g-6b Finder metadata mismatch.
+
 **29 December 2026 · [E02a-3 execution contract](docs/engineering/e02a3_numerical_interface_safety.md).**
 Scientific temperatures require exact grid shape and float64. Paired admission
 checks the signed face graph against embedded incoming exchange and reduced

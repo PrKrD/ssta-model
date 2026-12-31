@@ -5,7 +5,9 @@
 inclusive 1979-01…2026-10 windows on the authenticated pair. Zero start or
 exact same-request continuation; Annual remains the one-year convenience
 wrapper. Five years checked against retained endpoints, not an observational
-validation. **Next: M06 evidence and dependency audit**, not migration.
+validation. **[M06 closed](docs/m06_exact_duplicates.md)**: only verified
+local duplicates retired. **Next: U01 — Physical foundations and the fixed
+late-winter mixed layer.**
 
 **[E05 complete](docs/engineering/e05_storage.md).**
 [Output collections](docs/engineering/command_catalogue.md#observation-collections)
@@ -239,12 +241,9 @@ delivery) extend E1–E9 as acceptance families, not milestones.
 - **E04g-6c** (complete) — [Final execution integration and E04 closure](docs/engineering/e04g6c_closure.md), including backend selection and final qualification.
 - **E05** (complete) — [Storage optimisation, output architecture and archival qualification](docs/engineering/e05_storage.md).
 - **E06** (complete) — [Generalised execution, independent qualification and closure](docs/engineering/e06_closure.md).
-- **M06** — After E06 qualification, audit completed engineering evidence
-  for external archival before U01–U06. Identify exact paths, dependencies,
-  recovery steps and reclaimable space. Keep required inputs, compact evidence,
-  original seals and replay dependencies available. Verify external copies
-  and test restoration before proposing local retirement. This roadmap entry
-  authorises no transfer or deletion. Follow the [retention policy](docs/scientific_data_retention_policy.md).
+- **M06** (complete) — [Inventory and exact duplicate retirement](docs/m06_exact_duplicates.md).
+  Preserve named donors, original receipts and recovery records. No numerical
+  regeneration or external archival authorised. Restore exact paths for historical replay.
 - **U01–U06** — Study the physical model, governing equations, forcing,
   circulation and numerical methods. Use these foundations to choose
   demonstrations and controls for V04-R.

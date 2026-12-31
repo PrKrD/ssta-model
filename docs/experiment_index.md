@@ -16,7 +16,8 @@ sensitivity, not adoption; **X** rejected or failed proposal; **I**
 inconclusive mechanism; **L** documented limitation; **D** deferred;
 **M** maintenance. R never means verified ocean skill. Reports are tracked;
 bulk output is not implied. M02 = selected bulk retired, M03 = external
-archive dependencies, reset = earlier compact evidence only. See
+archive dependencies, M06 = selected exact copies retired with local donors,
+reset = earlier compact evidence only. See
 [retention](../PROVENANCE.md#evidence) before attempting reproduction.
 
 Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-development),
@@ -183,6 +184,7 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 | [M02](m02_artifact_retirement.md) | V04-L storage gate | Ledger-controlled deletion | 2,494 exact retirements | M |
 | [M03](m03_external_scientific_archival.md) | Retained bulk | Relocate to archive | 3,990 records; transfer user-confirmed | M |
 | [M04](m04_globetest_retirement.md) | M03 | Consolidate exact inputs | Retired sibling not a runtime dependency | M |
+| [M06](m06_exact_duplicates.md) | E06 and owner review of M06a | Exact local duplicates only | 123,339 paths retired; 12,081 donors retained. No numerical-only retirement or transfer | M |
 | [E00](e00_documentation_migration.md) | A14 | Archive and reorganize documentation | One current provenance; historical layouts retained | M |
 | [E00b](e00b_documentation_corrections.md) | E00 | Verify scientific wording and proofread the index | Clarified the SST proxy, circulation sources, wavelength and spectral order; no model or result changes | M |
 
@@ -225,6 +227,6 @@ Jump to [origins](#origins-and-prototypes), [transport](#s-series-and-numerical-
 
 ## Deferred work
 
-**D** · M06 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
+**D** · U01 and subsequent stages in the [current sequence](../PROJECT_STATE.md#roadmap)
 are not started. Older next-action paragraphs, including earlier S06 and V06
 labels, are not authorizations.
